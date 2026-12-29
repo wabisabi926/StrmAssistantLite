@@ -1,4 +1,4 @@
-﻿using Emby.Notifications;
+using Emby.Notifications;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.TV;
 using MediaBrowser.Controller.Library;
@@ -48,70 +48,6 @@ namespace StrmAssistant.Common
             }
         }
 
-        public async Task IntroUpdateSendNotification(Episode episode, SessionInfo session, string introStartTime,
-            string introEndTime)
-        {
-            Resources.Culture = Thread.CurrentThread.CurrentUICulture;
-
-            if (CanDisplayMessage(session))
-            {
-                var message = new MessageCommand
-                {
-                    Header = Resources.PluginOptions_EditorTitle_Strm_Assistant,
-                    Text = string.Format(
-                        Resources.Notification_IntroUpdate_Message, episode.FindSeriesName(), episode.FindSeasonName()),
-                    TimeoutMs = 500
-                };
-                await _sessionManager.SendMessageCommand(session.Id, session.Id, message, CancellationToken.None);
-            }
-
-            var request = new NotificationRequest
-            {
-                Title =
-                    Resources.PluginOptions_EditorTitle_Strm_Assistant,
-                EventId = "introskip.update",
-                User = _userManager.GetUserById(session.UserInternalId),
-                Item = episode,
-                Session = session,
-                Description = string.Format(
-                    Resources.Notification_IntroUpdate_Description.Replace("\\n", Environment.NewLine),
-                    episode.FindSeriesName(), episode.FindSeasonName(), introStartTime, introEndTime,
-                    session.UserName)
-            };
-            _notificationManager.SendNotification(request);
-        }
-
-        public async Task CreditsUpdateSendNotification(Episode episode, SessionInfo session, string creditsDuration)
-        {
-            Resources.Culture = Thread.CurrentThread.CurrentUICulture;
-
-            if (CanDisplayMessage(session))
-            {
-                var message = new MessageCommand
-                {
-                    Header = Resources.PluginOptions_EditorTitle_Strm_Assistant,
-                    Text = string.Format(
-                        Resources.Notification_CreditsUpdate_Message, episode.FindSeriesName(), episode.FindSeasonName()),
-                    TimeoutMs = 500
-                };
-                await _sessionManager.SendMessageCommand(session.Id, session.Id, message, CancellationToken.None);
-            }
-
-            var request = new NotificationRequest
-            {
-                Title =
-                    Resources.PluginOptions_EditorTitle_Strm_Assistant,
-                EventId = "introskip.update",
-                User = _userManager.GetUserById(session.UserInternalId),
-                Item = episode,
-                Session = session,
-                Description = string.Format(
-                    Resources.Notification_CreditsUpdate_Description.Replace("\\n", Environment.NewLine),
-                    episode.FindSeriesName(), episode.FindSeasonName(), creditsDuration, session.UserName)
-
-            };
-            _notificationManager.SendNotification(request);
-        }
 
         public async Task SendMessageToAdmins(string text, long? timeout)
         {

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
 	<!-- 
 		Microsoft ResX Schema
@@ -110,9 +110,6 @@
   <data name="ScheduledTask_StartFailed" xml:space="preserve">
     <value>Failed to start the task. Review the server log.</value>
   </data>
-  <data name="MetadataCacheVerify_Failed" xml:space="preserve">
-    <value>Metadata cache verification failed. Review the server log.</value>
-  </data>
   <data name="PluginUpdate_Error_Unknown" xml:space="preserve">
     <value>Check or update failed. Review the server log.</value>
   </data>
@@ -182,33 +179,6 @@
   <data name="MediaInfoExtractOptions_CustomEncoderPath_Custom_ffmpeg_binary_used_for_image_capture_and_thumbnails__leave_empty_to_use_the_Emby_builtin__a_build_with_libplacebo_fixes_DV_P5_green_tint_" xml:space="preserve">
     <value>Used for image capture and thumbnails; blank uses the built-in.</value>
   </data>
-  <data name="PluginOptions_EnableImageCapture_Enable_Image_Capture" xml:space="preserve">
-    <value>Video Capture</value>
-  </data>
-  <data name="PluginOptions_EnableImageCapture_Perform_image_capture_for_videos_without_primary_image__Default_is_False_" xml:space="preserve">
-    <value>Captures primary images for videos without one; supports STRM and BIF previews, with optional poster cropping and backdrop generation. FFmpeg concurrency is managed by the plugin; ISO capture does not use keyframe-only filtering. Default is off.</value>
-  </data>
-  <data name="PluginOptions_EnableIntroSkip_Enable_Intro_Skip__Experimental_" xml:space="preserve">
-    <value>Enable Playback Detection</value>
-  </data>
-  <data name="PluginOptions_EnableIntroSkip_Enable_intro_skip_and_credits_skip_for_episodes__Default_is_False_" xml:space="preserve">
-    <value>Detect intro and credits in real time from playback behavior; there is no separate scheduled task. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_MaxIntroDurationSeconds" xml:space="preserve">
-    <value>Max Intro Duration (Seconds)</value>
-  </data>
-  <data name="IntroSkipOptions_MaxCreditsDurationSeconds" xml:space="preserve">
-    <value>Max Credits Duration (Seconds)</value>
-  </data>
-  <data name="PluginOptions_IntroSkipOptions_Intro_Credits_Detection" xml:space="preserve">
-    <value>Intro &amp; Credits</value>
-  </data>
-  <data name="IntroSkipOptions_LibraryScope_Library_Scope" xml:space="preserve">
-    <value>Playback Detection Libraries</value>
-  </data>
-  <data name="IntroSkipOptions_LibraryScope_TV_shows_library_scope_to_detect__Blank_includes_all_" xml:space="preserve">
-    <value>TV and mixed libraries; leave blank to include all.</value>
-  </data>
   <data name="BrandOptions_PluginVersion" xml:space="preserve">
     <value>Plugin: v{0}; Emby compatibility baseline: {1}</value>
   </data>
@@ -221,25 +191,10 @@
   <data name="Notification_CatchupUpdate_EventName" xml:space="preserve">
     <value>Favorites Updated</value>
   </data>
-  <data name="Notification_IntroSkipUpdate_EventName" xml:space="preserve">
-    <value>IntroSkip Updated</value>
-  </data>
   <data name="Notification_CatchupUpdate_EventDescription" xml:space="preserve">
     <value>Catch-up update: {0}
 
 {1} favorites</value>
-  </data>
-  <data name="Notification_IntroUpdate_Description" xml:space="preserve">
-    <value>{0} - {1} - Intro marker updated\n\nIntro start time: {2}\nIntro end time: {3}\n\nby {4}</value>
-  </data>
-  <data name="Notification_CreditsUpdate_Description" xml:space="preserve">
-    <value>{0} - {1} - Credits marker updated\n\nCredits duration: {2}\n\nby {3}</value>
-  </data>
-  <data name="Notification_IntroUpdate_Message" xml:space="preserve">
-    <value>{0} - {1} - Intro marker updated</value>
-  </data>
-  <data name="Notification_CreditsUpdate_Message" xml:space="preserve">
-    <value>{0} - {1} - Credits marker updated</value>
   </data>
   <data name="GeneralOptions_EditorTitle_General_Options" xml:space="preserve">
     <value>Tasks &amp; Memory</value>
@@ -271,12 +226,6 @@
   <data name="Favorites" xml:space="preserve">
     <value>Favorites</value>
   </data>
-  <data name="ModOptions_ExclusiveExtract_Exclusive_Extract" xml:space="preserve">
-    <value>Exclusive Extract</value>
-  </data>
-  <data name="ModOptions_ExclusiveExtract_Only_allow_this_plugin_to_extract_media_info__ffprobe__and_capture_image__ffmpeg___Default_is_OFF_" xml:space="preserve">
-    <value>Prefer plugin-managed media-info and image extraction to avoid repeated native probes. Default is off.</value>
-  </data>
   <data name="Repo_Link" xml:space="preserve">
     <value>Repository Link</value>
   </data>
@@ -286,20 +235,11 @@
   <data name="AboutOptions_EditorTitle_About" xml:space="preserve">
     <value>About</value>
   </data>
-  <data name="IntroSkipOptions_UserScope_User_Scope" xml:space="preserve">
-    <value>User Scope</value>
-  </data>
-  <data name="IntroSkipOptions_UserScope_Users_allowed_to_detect__Blank_includes_all" xml:space="preserve">
-    <value>Leave blank to include all users.</value>
-  </data>
   <data name="ModOptions_OriginalPoster_Original_Poster" xml:space="preserve">
     <value>Original Language Poster</value>
   </data>
   <data name="ModOptions_OriginalPoster_Show_original_poster_based_on_original_language__Default_is_OFF_" xml:space="preserve">
     <value>Prefer original poster based on the original language. Support TMDb, TVDB and FANART. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Built_in_Intro_Skip_Enhanced" xml:space="preserve">
-    <value>Enable Native Intro Detection</value>
   </data>
   <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
     <value>Enables intro-detection scope controls and STRM support. Default is off.</value>
@@ -457,15 +397,6 @@
   <data name="UIFunctionOptions_EnforceUserPreferencesScope_Which_of_the_first_admin_s_preferences_are_enforced_for_all_users__Default_is_LibraryOrder_" xml:space="preserve">
     <value>Select which first-administrator display preferences apply to all users. Default: Library order.</value>
   </data>
-  <data name="IntroSkipOptions_IntroDetectionFingerprintMinutes_Intro_Detection_Fingerprint_Minutes" xml:space="preserve">
-    <value>Fingerprint Detection Duration (Minutes)</value>
-  </data>
-  <data name="IntroSkipOptions_MarkerEnabledLibraryScope_Library_Scope" xml:space="preserve">
-    <value>Fingerprint Detection Libraries</value>
-  </data>
-  <data name="IntroSkipOptions_MarkerEnabledLibraryScope_Intro_detection_enabled_library_scope__Blank_includes_all_" xml:space="preserve">
-    <value>TV and mixed libraries; only libraries with intro detection enabled are listed; leave blank to include all.</value>
-  </data>
   <data name="MetadataEnhanceOptions_EnableAltMovieDbUrl" xml:space="preserve">
     <value>Use Alternative MovieDb Config</value>
   </data>
@@ -474,9 +405,6 @@
   </data>
   <data name="MetadataEnhanceOptions_EnhanceMovieDbPerson_Import_season_cast_and_update_series_people__Default_is_OFF_" xml:space="preserve">
     <value>Extract aliases during people refresh, import season cast, and merge series people across seasons. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds" xml:space="preserve">
-    <value>Main Feature Threshold (Seconds)</value>
   </data>
   <data name="InvalidAltMovieDbApiUrl" xml:space="preserve">
     <value>Alternative MovieDb API URL is invalid</value>
@@ -529,15 +457,6 @@
   <data name="MediaInfoExtractOptions_MediaInfoJsonRootFolder_Store_or_load_media_info_JSON_files_under_this_root_folder__Default_is_EMPTY_" xml:space="preserve">
     <value>Shared by extraction, backup and restore; blank uses the media folder.</value>
   </data>
-  <data name="IntroSkipOptions_ClearIntro_Confirmation" xml:space="preserve">
-    <value>Clear intro/credits markers in the selected scopes? If all scopes are blank, TV and mixed libraries are processed. Movies are not affected. Continue?</value>
-  </data>
-  <data name="ClearChapterMarkersTask_Description_Clears_behavior_based_intro_and_credits_markers" xml:space="preserve">
-    <value>Clear Intro &amp; Credits Markers</value>
-  </data>
-  <data name="ExtractIntroFingerprintTask_Name_Extract_Intro_Fingerprint" xml:space="preserve">
-    <value>Detect Intro Fingerprints</value>
-  </data>
   <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
     <value>Generate audio fingerprints and update intro markers for episodes that lack them; credits are not processed. Skipped when the fingerprint API is unavailable or intro detection enhancement is disabled.</value>
   </data>
@@ -567,9 +486,6 @@
   </data>
   <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
     <value>Scan External Subtitles &amp; Audio</value>
-  </data>
-  <data name="ScanExternalSubtitleTask_Description_Scans_external_subtitles_for_videos" xml:space="preserve">
-    <value>Scan external subtitle and audio tracks for videos and update changed tracks in media info.</value>
   </data>
   <data name="Uninstall_Warning" xml:space="preserve">
     <value>Chinese Search Enhanced is enabled and may affect search after uninstalling. Disable it and restart Emby first.</value>
@@ -615,9 +531,6 @@
   </data>
   <data name="ProxyServer_Unavailable" xml:space="preserve">
     <value>Unavailable</value>
-  </data>
-  <data name="InvalidMarkerEnabledLibraryScope" xml:space="preserve">
-    <value>No eligible library has intro detection enabled. Enable it or remove Favorites from the scope.</value>
   </data>
   <data name="NetworkOptions_EditorTitle_Network" xml:space="preserve">
     <value>Network</value>
@@ -697,9 +610,6 @@
   <data name="MetadataEnhanceOptions_Group_EpisodeGroup" xml:space="preserve">
     <value>Episode Group</value>
   </data>
-  <data name="MetadataEnhanceOptions_Group_MetadataCache" xml:space="preserve">
-    <value>Metadata Cache</value>
-  </data>
   <data name="MetadataEnhanceOptions_Group_MetadataRefresh" xml:space="preserve">
     <value>Metadata Refresh</value>
   </data>
@@ -717,18 +627,6 @@
   </data>
   <data name="MetadataEnhanceOptions_MovieDbEpisodeGroup_Support_MovieDb_episode_group_scrapping_for_TV_shows__Default_is_OFF_" xml:space="preserve">
     <value>Scrape TV shows by the selected episode group from an external source. Default is off.</value>
-  </data>
-  <data name="ExclusiveControl_IgnoreFileChange_IgnoreFileChange" xml:space="preserve">
-    <value>Ignore File Change</value>
-  </data>
-  <data name="ExclusiveControl_CatchAllBlock_CatchAllBlock" xml:space="preserve">
-    <value>Block All Probing</value>
-  </data>
-  <data name="ExclusiveControl_CatchAllAllow_CatchAllAllow" xml:space="preserve">
-    <value>Allow All Probing</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ExclusiveExtractFeatureControl_Exclusive_Extract_Feature_Control" xml:space="preserve">
-    <value>Exclusive Feature Control</value>
   </data>
   <data name="MetadataEnhanceOptions_LocalEpisodeGroup_Store_or_load_episode_group_info_to_from_JSON_file__Default_is_OFF_" xml:space="preserve">
     <value>Save episode groups to JSON or load them from JSON. Default is off.</value>
@@ -766,35 +664,11 @@
   <data name="CatchupTask_MediaInfo_MediaInfo" xml:space="preserve">
     <value>MediaInfo Extract</value>
   </data>
-  <data name="CatchupTask_IntroSkip_IntroSkip" xml:space="preserve">
-    <value>Behavior-based Marker Sync</value>
-  </data>
-  <data name="CatchupTask_Fingerprint_Fingerprint" xml:space="preserve">
-    <value>Built-in Intro Detection</value>
-  </data>
   <data name="GeneralOptions_CatchupScope_Catchup_Scope" xml:space="preserve">
     <value>Catchup Task Scope</value>
   </data>
-  <data name="IntroSkipOptions_ClientScope_Client_Scope" xml:space="preserve">
-    <value>Client Scope</value>
-  </data>
-  <data name="IntroSkipOptions_ClientScope_Allowed_clients__Default_is_Emby_Infuse_SenPlayer" xml:space="preserve">
-    <value>Client name keywords, comma-separated; default Emby, Infuse, SenPlayer. Third-party clients may not detect reliably.</value>
-  </data>
   <data name="GeneralOptions_CooldownSeconds_Cooldown_Time__Seconds___Default_is_0" xml:space="preserve">
     <value>Primary Task Cooldown (Seconds)</value>
-  </data>
-  <data name="InvalidShowSeasonIds" xml:space="preserve">
-    <value>Invalid series or season ID: {0}</value>
-  </data>
-  <data name="IntroSkipOptions_BlacklistShows_Optional_Blacklist_Shows" xml:space="preserve">
-    <value>Exclude Series/Seasons</value>
-  </data>
-  <data name="IntroSkipOptions_BlacklistKeywords_Optional_Blacklist_Keywords" xml:space="preserve">
-    <value>Exclude Keywords</value>
-  </data>
-  <data name="IntroSkipOptions_BlacklistKeywords_Skip_episodes_whose_name_contains_any_keyword_separated_by_comma_or_semicolon__Default_is_EMPTY" xml:space="preserve">
-    <value>Skip episodes whose name contains a keyword (e.g. NCOP, Menu). Default is empty.</value>
   </data>
   <data name="GeneralOptions_Tier2MaxConcurrentCount_Tier_2_Max_Concurrent_Count" xml:space="preserve">
     <value>Secondary Task Concurrency</value>
@@ -816,21 +690,6 @@
   </data>
   <data name="GeneralOptions_CooldownDurationSeconds_Applicable_to_single_thread_mode__Default_is_0_" xml:space="preserve">
     <value>Only applies in single-thread mode; range 0–60, default 0.</value>
-  </data>
-  <data name="IntroSkipOptions_IntroDetectionFingerprintMinutes_It_must_be_between_2_and_20__Default_is_10_" xml:space="preserve">
-    <value>Range 2–20. Default is 10.</value>
-  </data>
-  <data name="IntroSkipOptions_LibraryFingerprintMinutes_Per_Library_Fingerprint_Minutes" xml:space="preserve">
-    <value>Per-Library Fingerprint Duration</value>
-  </data>
-  <data name="IntroSkipOptions_LibraryFingerprintMinutes_Overrides_for_specific_libraries_in_libraryId_minutes_format_separated_by_comma__falls_back_to_the_global_value__Default_is_EMPTY_" xml:space="preserve">
-    <value>Format: libraryId:minutes, comma-separated; leave blank to use the global value.</value>
-  </data>
-  <data name="IntroSkipOptions_ParallelMarkerComputation_Parallel_Marker_Computation" xml:space="preserve">
-    <value>Parallel Fingerprint Computation</value>
-  </data>
-  <data name="IntroSkipOptions_ParallelMarkerComputation_Bypass_the_master_concurrency_limit_for_fingerprint_extraction_and_parallelize_across_all_CPU_cores__Default_is_OFF_" xml:space="preserve">
-    <value>Extract fingerprints across CPU cores, bypassing Primary Task Concurrency. Default is off.</value>
   </data>
   <data name="UIFunctionOptions_NoBoxsetsAutoCreation_Prevent_Boxsets_Auto_Creation" xml:space="preserve">
     <value>Hide Box Sets and Block Auto-Creation</value>
@@ -856,12 +715,6 @@
   <data name="UIFunctionOptions_ShowLibraryItemCount_Show_item_count_badge_on_library_cards_on_the_home_screen__Default_is_OFF_" xml:space="preserve">
     <value>Show item count badge on library cards on the home screen. Default is off.</value>
   </data>
-  <data name="UIFunctionOptions_ReverseLogLines_Logs_Newest_First" xml:space="preserve">
-    <value>Logs Newest First</value>
-  </data>
-  <data name="UIFunctionOptions_ReverseLogLines_List_server_log_files_from_newest_to_oldest__Default_is_OFF_" xml:space="preserve">
-    <value>List server log files from newest to oldest. Default is off.</value>
-  </data>
   <data name="UIFunctionOptions_BlockSearchRecommend_Block_Search_Recommendations" xml:space="preserve">
     <value>Block Search Recommendations</value>
   </data>
@@ -877,29 +730,8 @@
   <data name="ServerPreferredMetadataLanguageIsNotZh" xml:space="preserve">
     <value>Server Preferred Metadata Language is not set to Chinese. The Refresh People task was canceled.</value>
   </data>
-  <data name="IntroDetectionEnhancedNotEnabled" xml:space="preserve">
-    <value>Built-in intro detection is not enabled. Intro fingerprint detection task aborted.</value>
-  </data>
-  <data name="ExclusiveControl_IgnoreExtSubChange_IgnoreExtSubChange" xml:space="preserve">
-    <value>Ignore External Subtitle Change</value>
-  </data>
-  <data name="ExclusiveControl_NoPersistIntegration_NoPersistIntegration" xml:space="preserve">
-    <value>Skip Persistence Integration</value>
-  </data>
   <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
     <value>Reset overwrites native intro and credits markers</value>
-  </data>
-  <data name="IntroSkipOptions_IntroSkipPreferences_IntroSkip_Preferences" xml:space="preserve">
-    <value>Detection Preferences</value>
-  </data>
-  <data name="IntroSkipOptions_IntroSkipPreferences_Description" xml:space="preserve">
-    <value>Leave blank for default behavior; multiple selections allowed.</value>
-  </data>
-  <data name="InvalidFingerprintCatchup" xml:space="preserve">
-    <value>Enable Native Intro Detection before adding fingerprint extraction to catch-up.</value>
-  </data>
-  <data name="ExclusiveControl_ExtractOnFileChange_ExtractOnFileChange" xml:space="preserve">
-    <value>Re-extract on File Change</value>
   </data>
   <data name="ModOptions_ExcludeOriginalTitle_Exclude_Original_Title" xml:space="preserve">
     <value>Exclude Original Title</value>
@@ -925,9 +757,6 @@
   <data name="ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_" xml:space="preserve">
     <value>Show media info on search result items. Default is off.</value>
   </data>
-  <data name="IntroSkipPreference_NoDetectionButReset_NoDetectionButReset" xml:space="preserve">
-    <value>Manual pause creates markers; no automatic detection</value>
-  </data>
   <data name="PluginOptions_IsHarmonyModFailed_Harmony_Mod_Failed" xml:space="preserve">
     <value>Harmony patch failed. Enable debug logging and restart to troubleshoot.</value>
   </data>
@@ -952,15 +781,6 @@
   <data name="ItemOrderOption_CollectionPerItemDateCreated_CollectionPerItemDateCreated" xml:space="preserve">
     <value>Sort Collections by Item Creation Date</value>
   </data>
-  <data name="ExclusiveControl_NoIntroProtect_NoIntroProtect" xml:space="preserve">
-    <value>Allow Intro Marker Overwrite</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageCaptureOffset_Image_Capture_Offset" xml:space="preserve">
-    <value>Capture Position (%)</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageCaptureOffset_Image_capture_position_as_a_percentage_of_runtime__Default_is_10_" xml:space="preserve">
-    <value>Position as a percentage of runtime; range 10–90, default 10.</value>
-  </data>
   <data name="MediaInfoExtractOptions_MediaInfoExcludeKeywords_Media_Info_Exclude_Keywords" xml:space="preserve">
     <value>Media Info Exclusion Keywords</value>
   </data>
@@ -984,36 +804,6 @@
   </data>
   <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Strip_embedded_metadata_from_movie_and_episode_probe_results__Default_is_ON_" xml:space="preserve">
     <value>Clears embedded metadata fields and images from movie and episode probe results; applies only when Exclusive Extract is active. Default is on.</value>
-  </data>
-  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeKeywords_Video_Thumbnail_Exclude_Keywords" xml:space="preserve">
-    <value>Thumbnail Exclusion Keywords</value>
-  </data>
-  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeKeywords_Comma_separated_keywords_matched_against_the_file_path_to_skip_video_thumbnail_extraction__Default_is_EMPTY_" xml:space="preserve">
-    <value>Matched against the file path; matching items skip thumbnail extraction. Default is blank.</value>
-  </data>
-  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeMediaContainers_Video_Thumbnail_Exclude_Media_Containers" xml:space="preserve">
-    <value>Thumbnail Excluded Containers</value>
-  </data>
-  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeMediaContainers_Comma_separated_container_names_or_extensions_to_skip_video_thumbnail_extraction__Default_is_EMPTY_" xml:space="preserve">
-    <value>Matched against container name or extension; matching items skip thumbnail extraction. Default is blank.</value>
-  </data>
-  <data name="MediaInfoExtractOptions_MediaInfoExtractionTimeoutMs_Media_Info_Extraction_Timeout" xml:space="preserve">
-    <value>Extraction Timeout</value>
-  </data>
-  <data name="MediaInfoExtractOptions_MediaInfoExtractionTimeoutMs_Per_item_extraction_timeout_in_milliseconds__0_disables_the_timeout__Default_is_0_" xml:space="preserve">
-    <value>Per-item timeout in ms; 0 means unlimited. Default is 0.</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageExtractionTimeoutMultiplier_Image_Extraction_Timeout_Multiplier" xml:space="preserve">
-    <value>Image Timeout Multiplier</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageExtractionTimeoutMultiplier_Multiplier_applied_to_the_extraction_timeout_when_image_capture_runs_for_the_item__Default_is_1_" xml:space="preserve">
-    <value>Multiplier applied to the timeout during image capture. Default is 1.</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnhanceNotification_Enhance_Notification" xml:space="preserve">
-    <value>Enhanced Notifications</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnhanceNotification_Show_episode_details_in_series_notification__Default_is_OFF_" xml:space="preserve">
-    <value>Provides deep delete, metadata, image, and box set change notifications. Episode updates are grouped into an independent series summary. Default is off.</value>
   </data>
   <data name="MetadataEnhanceOptions_ChineseTvdb_Try_to_get_Chinese_or_Japanese_metadata_from_Tvdb__Default_is_OFF_" xml:space="preserve">
     <value>Prefer Chinese or Japanese metadata. Default is off.</value>
@@ -1044,18 +834,6 @@
   </data>
   <data name="ExperienceEnhanceOptions_SplitMovieButton_Split_multi_version_movies_in_all_libraries" xml:space="preserve">
     <value>Split Multi-Version Movies</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnableDeepDelete_Enable_Deep_Delete" xml:space="preserve">
-    <value>Enable Deep Delete</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnableDeepDelete_Attempt_to_cascade_delete_the_underlying_file_of_strm_or_symlink__Default_is_OFF_" xml:space="preserve">
-    <value>Delete the target file and related sidecar files. Default is off.</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnableAutoMarkWatched_Auto_Mark_Previous_Episodes_Watched" xml:space="preserve">
-    <value>Auto Mark Previous Episodes Watched</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnableAutoMarkWatched_Automatically_mark_previous_episodes_as_watched_when_current_episode_reaches_the_progress_threshold__Default_is_OFF_" xml:space="preserve">
-    <value>Automatically mark previous episodes of the same series as watched when the current episode reaches the progress threshold. Default is off.</value>
   </data>
   <data name="ExperienceEnhanceOptions_EnableMultiVersionEnhance_Multi_Version_Quality_Badges" xml:space="preserve">
     <value>Multi-Version Enhancement</value>
@@ -1102,9 +880,6 @@
   <data name="MultiVersionSortOption_SystemDefault_SystemDefault" xml:space="preserve">
     <value>System Default</value>
   </data>
-  <data name="ExperienceEnhanceOptions_OptimizeSubtitle_Optimize_Subtitle" xml:space="preserve">
-    <value>Optimize Subtitle Search</value>
-  </data>
   <data name="ExperienceEnhanceOptions_NormalizeTrackLanguage_Normalize_Track_Language" xml:space="preserve">
     <value>Normalize Track Language</value>
   </data>
@@ -1120,86 +895,8 @@
   <data name="NormalizeTrackLanguageTask_Notify_Completed" xml:space="preserve">
     <value>Language tag normalization complete: {0} item(s) checked, {1} item(s) / {2} track(s) updated</value>
   </data>
-  <data name="Health_Button_Run" xml:space="preserve">
-    <value>Check Media Info</value>
-  </data>
-  <data name="Health_Button_Export" xml:space="preserve">
-    <value>Export Check Report</value>
-  </data>
-  <data name="Health_Status_Caption" xml:space="preserve">
-    <value>Media Check</value>
-  </data>
-  <data name="Health_Status_Empty" xml:space="preserve">
-    <value>Not checked yet</value>
-  </data>
-  <data name="Health_Status_Summary" xml:space="preserve">
-    <value>Last check {0} · Critical {1} / Warning {2} / Info {3}</value>
-  </data>
-  <data name="Health_Severity_Critical" xml:space="preserve">
-    <value>Critical</value>
-  </data>
-  <data name="Health_Severity_Warning" xml:space="preserve">
-    <value>Warning</value>
-  </data>
-  <data name="Health_Severity_Info" xml:space="preserve">
-    <value>Info</value>
-  </data>
-  <data name="Health_Notify_Completed" xml:space="preserve">
-    <value>Check complete: {0} critical / {1} warning / {2} info, {3} skipped (not evaluable). Report: {4}</value>
-  </data>
-  <data name="Health_Notify_NoData" xml:space="preserve">
-    <value>No media info found. Run "Extract Media Info" first.</value>
-  </data>
-  <data name="Health_Notify_WriteFailed" xml:space="preserve">
-    <value>Failed to write check report. See log.</value>
-  </data>
-  <data name="Health_Notify_Exported" xml:space="preserve">
-    <value>Report: {0}</value>
-  </data>
-  <data name="Health_Markdown_Meta" xml:space="preserve">
-    <value>Generated {0} · {1} item(s) checked · {2} skipped (not evaluable) · {3} with issues</value>
-  </data>
-  <data name="Health_Markdown_Header" xml:space="preserve">
-    <value>Severity | Item | File | Issue</value>
-  </data>
-  <data name="Health_Markdown_Diff" xml:space="preserve">
-    <value>Since last check ({0}): {1} new · {2} resolved</value>
-  </data>
-  <data name="Health_Markdown_InfoNote" xml:space="preserve">
-    <value>Info items are counted only and not listed in detail.</value>
-  </data>
-  <data name="Health_Markdown_Truncated" xml:space="preserve">
-    <value>Only the first {0} of {1} issues are listed; see the JSON report for full details.</value>
-  </data>
-  <data name="Health_Issue_Fake4K" xml:space="preserve">
-    <value>File name claims 4K, long edge is only {0}</value>
-  </data>
-  <data name="Health_Issue_FakeHdr" xml:space="preserve">
-    <value>File name claims HDR, actual SDR ({0})</value>
-  </data>
-  <data name="Health_Issue_FakeAtmos" xml:space="preserve">
-    <value>File name contains Atmos, DTS:X, or TrueHD; audio codec is {0}</value>
-  </data>
-  <data name="Health_Issue_NoAudio" xml:space="preserve">
-    <value>No audio stream</value>
-  </data>
-  <data name="Health_Issue_NoSubtitle" xml:space="preserve">
-    <value>No subtitle stream</value>
-  </data>
-  <data name="Health_Issue_ZeroDuration" xml:space="preserve">
-    <value>Duration is zero or negative</value>
-  </data>
-  <data name="Health_Issue_UndSubtitle" xml:space="preserve">
-    <value>{0} external subtitle(s) with unrecognized language</value>
-  </data>
   <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
     <value>Check Media Info</value>
-  </data>
-  <data name="MediaHealthCheckTask_Description_Scan_media_info_for_declaration_mismatches" xml:space="preserve">
-    <value>Read-only comparison of file-name labels with extracted media info; writes a report without probing media files.</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_OptimizeSubtitle_Resolve_strm_media_path_to_local_mount_for_open_subtitles_hash_and_filename_search__requires_open_subtitles_plugin__Default_is_OFF_" xml:space="preserve">
-    <value>Optimize STRM subtitle search; requires the OpenSubtitles plugin. Default is off.</value>
   </data>
   <data name="ExperienceEnhanceOptions_FolderVideoGroupingLimit_Folder_Video_Grouping_Limit" xml:space="preserve">
     <value>Folder Video Grouping Limit</value>
@@ -1246,80 +943,8 @@
   <data name="RuntimeStatus_ServerRestarting" xml:space="preserve">
     <value>The server is restarting.</value>
   </data>
-  <data name="ExperienceEnhanceOptions_AutoMarkWatchedThreshold_Marked_Progress_Threshold" xml:space="preserve">
-    <value>Marked Progress Threshold (%)</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_AutoMarkWatchedThreshold_Playback_progress_percentage_of_current_episode_required_to_mark_previous_episodes_as_watched__5_to_100__Default_is_90_" xml:space="preserve">
-    <value>Playback progress percentage of the current episode required to mark previous episodes as watched (5 to 100). Default is 90.</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_AutoMarkWatchedExcludeFavorites_Exclude_Favorite_Episodes" xml:space="preserve">
-    <value>Exclude Favorite Episodes</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_AutoMarkWatchedExcludeFavorites_Favorite_episodes_will_not_be_automatically_marked_as_watched__Default_is_OFF_" xml:space="preserve">
-    <value>Favorite episodes will not be automatically marked as watched. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Enable_Automatic_Scraping" xml:space="preserve">
-    <value>Automatic Scraping</value>
-  </data>
-  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Scrape_intro_credits_markers_for_new_content__May_slow_down_library_scans__Default_is_OFF_" xml:space="preserve">
-    <value>Automatically scrape missing markers after refresh; may slow library scans. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_EnableIntroDbScrape_IntroDb_Intro_Credits_Scraper" xml:space="preserve">
-    <value>Enable Online Scraping</value>
-  </data>
-  <data name="IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_" xml:space="preserve">
-    <value>Fill missing markers from IntroDB and TheIntroDB. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_ScrapeLibraryScope_Scrape_Library_Scope" xml:space="preserve">
-    <value>Scrape Libraries</value>
-  </data>
-  <data name="IntroSkipOptions_ScrapeLibraryScope_TV_and_mixed_libraries_to_scrape__Blank_includes_all_" xml:space="preserve">
-    <value>TV and mixed libraries; leave blank to include all.</value>
-  </data>
-  <data name="IntroSkipOptions_IncludeMovies_Include_Movies" xml:space="preserve">
-    <value>Include Movies</value>
-  </data>
-  <data name="IntroSkipOptions_IncludeMovies_Also_scrape_movies__movies_only_get_chapter_markers_and_do_not_participate_in_skip__Default_is_OFF_" xml:space="preserve">
-    <value>Also scrape movies; movie markers only add chapters and do not participate in skip. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_IntroDbApiKey_Api_Key" xml:space="preserve">
-    <value>introdb.app API Key</value>
-  </data>
-  <data name="IntroSkipOptions_IntroDbApiKey_Optional_TheIntroDB_API_key_sent_via_Bearer_auth_to_raise_the_daily_request_limit__Default_is_empty_" xml:space="preserve">
-    <value>IntroDb (introdb.app) API key. Lookups use IMDb ID; leave empty for the public limit.</value>
-  </data>
-  <data name="IntroSkipOptions_TidbApiKey_TIDB_API_Key" xml:space="preserve">
-    <value>TheIntroDB API Key</value>
-  </data>
-  <data name="IntroSkipOptions_TidbApiKey_API_key_increases_daily_usage_limits__Default_is_empty_" xml:space="preserve">
-    <value>TheIntroDB (TIDB) API key. Lookups use TMDb ID; leave empty for the public limit.</value>
-  </data>
-  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers" xml:space="preserve">
-    <value>Provider Order</value>
-  </data>
-  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Tried_in_order_until_one_succeeds__Default_is_IntroDb_Tidb_" xml:space="preserve">
-    <value>Query order. The first source that returns both intro and credits is used as a whole; if neither is complete, fields are merged. Empty = IntroDb,Tidb (movies always try TheIntroDB first).</value>
-  </data>
   <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
     <value>Scrape Intro &amp; Credits Markers</value>
-  </data>
-  <data name="ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB" xml:space="preserve">
-    <value>Fill missing intro and credits markers from the configured online sources within the selected library scope, without overwriting markers from other sources. Movies are excluded by default.</value>
-  </data>
-  <data name="ImageCapturePostProcess_EnsureAspect16By9_Ensure_Aspect_16x9" xml:space="preserve">
-    <value>Crop Episode Images to 16:9</value>
-  </data>
-  <data name="ImageCapturePostProcess_GenerateBackdrop_Generate_Backdrop" xml:space="preserve">
-    <value>Generate Missing Backdrops</value>
-  </data>
-  <data name="ImageCapturePostProcess_EnsureAspect2By3_Ensure_Aspect_2x3" xml:space="preserve">
-    <value>Crop Non-Episode Primary Images to 2:3</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageCapturePostProcessMode_Image_Capture_Post_Processing" xml:space="preserve">
-    <value>Image Capture Post Processing</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageCapturePostProcessMode_Generate_additional_images_after_capture__Default_is_OFF_" xml:space="preserve">
-    <value>Only images in Emby’s internal metadata folder are processed; leave blank for none.</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFetchRating_Fetch_Douban_Rating" xml:space="preserve">
     <value>Douban Rating on Web</value>
@@ -1450,12 +1075,6 @@
   <data name="AreYouSureToContinue" xml:space="preserve">
     <value>Are you sure you wish to continue?</value>
   </data>
-  <data name="ExclusiveControl_ExtractAlternative_ExtractAlternative" xml:space="preserve">
-    <value>Extract Alternate Versions on Refresh</value>
-  </data>
-  <data name="ExclusiveControl_StrictProbeBlock_StrictProbeBlock" xml:space="preserve">
-    <value>Block Native Probes (Experimental)</value>
-  </data>
   <data name="ExperienceEnhanceOptions_MergeMoviePreferences_Movie_Merge_Preference" xml:space="preserve">
     <value>Movie Merge Preference</value>
   </data>
@@ -1464,9 +1083,6 @@
   </data>
   <data name="ExperienceEnhanceOptions_MergeSeriesPreferences_Series_merge_works_across_libraries_only_in_GlobalScope" xml:space="preserve">
     <value>Merging the same series across libraries works only in Global Scope.</value>
-  </data>
-  <data name="ExtractVideoThumbnailTask_Description_Extract_video_thumbnail_preview" xml:space="preserve">
-    <value>Generate video thumbnails and chapter images for eligible videos without chapter images in libraries where chapter image extraction is enabled.</value>
   </data>
   <data name="EpisodeRefreshTask_Description_Refresh_metadata_for_episodes_missing_overview" xml:space="preserve">
     <value>Refresh episode metadata and images that match the configured refresh rules, lookback period, and library scope.</value>
@@ -1485,42 +1101,6 @@
   </data>
   <data name="DisclaimerButtonText" xml:space="preserve">
     <value>Click to view the disclaimer. Do not send logs to the official team before uninstalling the plugin. Please remember this!</value>
-  </data>
-  <data name="IntroSkipOptions_BlacklistShows_List_of_Series_Id_or_Season_Id_separated_by_comma_or_semicolon__Default_is_EMPTY" xml:space="preserve">
-    <value>Series/season IDs, comma-separated. Default is empty.</value>
-  </data>
-  <data name="Notification_DeepDelete_EventName" xml:space="preserve">
-    <value>Media Deep Delete</value>
-  </data>
-  <data name="Notification_MetadataUpdate_EventName" xml:space="preserve">
-    <value>Media Metadata Updated</value>
-  </data>
-  <data name="Notification_MetadataUpdate_EventDescription" xml:space="preserve">
-    <value>{0}\nPath: {1}\nReason: {2}</value>
-  </data>
-  <data name="Notification_ImageUpdate_EventName" xml:space="preserve">
-    <value>Media Images Updated</value>
-  </data>
-  <data name="Notification_ImageUpdate_EventDescription" xml:space="preserve">
-    <value>{0}\nPath: {1}</value>
-  </data>
-  <data name="Notification_BoxsetUpdate_EventName" xml:space="preserve">
-    <value>Boxset Updated</value>
-  </data>
-  <data name="Notification_BoxsetUpdate_EventDescription" xml:space="preserve">
-    <value>Boxset: {0}\nItem: {1}\nAction: {2}</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_MetadataUpdateTrackedFields_Metadata_Update_Tracked_Fields" xml:space="preserve">
-    <value>Metadata Update Tracked Fields</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_MetadataUpdateTrackedFields_Comma_separated_metadata_fields_that_trigger_the_metadata_update_notification__blank_notifies_all__Default_is_EMPTY_" xml:space="preserve">
-    <value>Comma-separated fields that trigger notifications; blank notifies all. Filtering is skipped when change fields are unavailable.</value>
-  </data>
-  <data name="Notification_DeepDelete_EventDescription" xml:space="preserve">
-    <value>Item Name:\n{0}\n\nItem Path:\n{1}\n\nMount Paths:\n{2}</value>
-  </data>
-  <data name="DeletePersonTask_Description_Deletes_all_persons" xml:space="preserve">
-    <value>Delete all Person items from the library. Available only in debug mode.</value>
   </data>
   <data name="PersistMediaInfoOption_None_None" xml:space="preserve">
     <value>OFF</value>
@@ -1567,51 +1147,6 @@
   <data name="MetadataEnhanceOptions_EpisodeRefreshLibraryScope_Episode_refresh_library_scope__Blank_includes_all_TV_shows_libraries_" xml:space="preserve">
     <value>Library scope for scheduled episode refresh; blank includes all eligible libraries. Does not apply to catch-up.</value>
   </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheMode_Build_Local_Metadata_Cache" xml:space="preserve">
-    <value>Cache Mode</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheMode_Description" xml:space="preserve">
-    <value>Set how the local metadata cache is read and written. Default is off.</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheRootFolder_Metadata_Cache_Root_Folder" xml:space="preserve">
-    <value>Metadata Cache Root Folder</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheRootFolder_Description" xml:space="preserve">
-    <value>Root folder for the local TMDb cache/override directories. Required when the mode is not OFF. Default is empty.</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheTtlDays_Cache_TTL_Days" xml:space="preserve">
-    <value>Cache TTL (Days)</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheTtlDays_Description" xml:space="preserve">
-    <value>Passive cache entries older than this are ignored; 0 means never expire. Override and patches are unaffected. Default is 30.</value>
-  </data>
-  <data name="MetadataEnhanceOptions_ClearRecentTmdbCacheOnStartup_Clear_TMDB_Cache_On_Startup" xml:space="preserve">
-    <value>Clear TMDb cache on startup</value>
-  </data>
-  <data name="MetadataEnhanceOptions_ClearRecentTmdbCacheOnStartup_Description" xml:space="preserve">
-    <value>Clear the passive TMDb cache at startup; overrides and merge patches are kept. Default is off.</value>
-  </data>
-  <data name="MetadataCacheOption_None_None" xml:space="preserve">
-    <value>OFF</value>
-  </data>
-  <data name="MetadataCacheOption_PreferCacheThenOnline_PreferCacheThenOnline" xml:space="preserve">
-    <value>Prefer Cache Then Online</value>
-  </data>
-  <data name="MetadataCacheOption_PreferOnlineWithCache_PreferOnlineWithCache" xml:space="preserve">
-    <value>Prefer Online With Cache</value>
-  </data>
-  <data name="MetadataCacheOption_UseOverrideCacheOnly_UseOverrideCacheOnly" xml:space="preserve">
-    <value>Use Override Cache Only</value>
-  </data>
-  <data name="MetadataCacheRootFolderNotExist" xml:space="preserve">
-    <value>Metadata cache root folder is not usable (drive/parent folder missing or not writable).</value>
-  </data>
-  <data name="MetadataCacheRootFolderRequired" xml:space="preserve">
-    <value>Please specify a metadata cache root folder before enabling a cache mode.</value>
-  </data>
-  <data name="MetadataCacheRootFolderNotAllowed" xml:space="preserve">
-    <value>The folder cannot be a drive root, system folder, or Emby data directory.</value>
-  </data>
   <data name="MetadataEnhanceOptions_RefreshPersonMode_Refresh_Person_Preferences" xml:space="preserve">
     <value>Refresh Person Preferences</value>
   </data>
@@ -1642,14 +1177,8 @@
   <data name="MergeScopeOption_FolderScope_FolderScope" xml:space="preserve">
     <value>Folder Scope</value>
   </data>
-  <data name="ExclusiveControl_NoNfoSaverOptimization_No_Nfo_Saver_Optimization" xml:space="preserve">
-    <value>Disable NFO Saver Optimization</value>
-  </data>
   <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
     <value>Delete All People</value>
-  </data>
-  <data name="ExtractVideoThumbnailTask_Name_Extract_Video_Thumbnail" xml:space="preserve">
-    <value>Extract Video Thumbnails</value>
   </data>
   <data name="MergeMultiVersionTask_Name_Merge_Multi_Versions" xml:space="preserve">
     <value>Merge Multiple Versions</value>
@@ -1665,9 +1194,6 @@
   </data>
   <data name="MediaInfoExtractOptions_Group_ExtractionScope" xml:space="preserve">
     <value>Extraction Scope</value>
-  </data>
-  <data name="MediaInfoExtractOptions_Group_ImageCapture" xml:space="preserve">
-    <value>Image Capture</value>
   </data>
   <data name="MediaInfoExtractOptions_Group_IsoTool" xml:space="preserve">
     <value>ISO Extraction</value>
@@ -1741,21 +1267,6 @@
   <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
     <value>Extraction Control &amp; Performance</value>
   </data>
-  <data name="IntroSkipOptions_Group_Fingerprint" xml:space="preserve">
-    <value>Fingerprint Detection</value>
-  </data>
-  <data name="IntroSkipOptions_Group_IntroCreditsDetection" xml:space="preserve">
-    <value>Intro &amp; Credits Detection</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Enhanced" xml:space="preserve">
-    <value>Enable Native Intro &amp; Credits Detection</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Description" xml:space="preserve">
-    <value>Adds scope controls and STRM support for native intro and credits detection. Credits detection must also be enabled in the library settings. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_Group_Scrape" xml:space="preserve">
-    <value>Online Scraping</value>
-  </data>
   <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
     <value>Playback Detection</value>
   </data>
@@ -1777,9 +1288,6 @@
   <data name="ExperienceEnhanceOptions_DryRun_Description" xml:space="preserve">
     <value>Destructive operations such as clearing intro/credits markers, clearing media info, or deleting versions only write logs; nothing is saved or deleted. Re-runnable metadata overwrites such as community rating unification are not affected. Default is off.</value>
   </data>
-  <data name="ExperienceEnhanceOptions_Group_Notification" xml:space="preserve">
-    <value>Notification</value>
-  </data>
   <data name="GeneralOptions_Group_TaskConcurrency" xml:space="preserve">
     <value>Task Concurrency</value>
   </data>
@@ -1791,9 +1299,6 @@
   </data>
   <data name="GeneralOptions_Group_RuntimeStatus" xml:space="preserve">
     <value>Maintenance</value>
-  </data>
-  <data name="Options_Group_Advanced" xml:space="preserve">
-    <value>Advanced</value>
   </data>
   <data name="Options_Group_DiagnosticsMaintenance" xml:space="preserve">
     <value>Diagnostics and Maintenance</value>
@@ -1867,23 +1372,8 @@
   <data name="DisclaimerDialog_Contact_Description" xml:space="preserve">
     <value>If you believe this project may infringe any rights, please contact the developer.</value>
   </data>
-  <data name="ExperienceEnhanceOptions_LibraryScopePlayProgress_Title" xml:space="preserve">
-    <value>Track Play Progress per Library</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_LibraryScopePlayProgress_Description" xml:space="preserve">
-    <value>Track progress and favorites separately for duplicate items across libraries. After toggling, restart Emby and run "Rebuild Progress Index". Progress is not shared between modes. Default is off.</value>
-  </data>
-  <data name="RebuildUserDataKeysTask_Name_Rebuild_Play_Progress_Keys" xml:space="preserve">
-    <value>Rebuild Progress Index</value>
-  </data>
-  <data name="RebuildUserDataKeysTask_Description_Recompute_and_persist_the_per_library_user_data_key_for_every_movie_and_episode__Run_once_after_toggling_Track_Play_Progress_per_Library_and_restarting" xml:space="preserve">
-    <value>Recompute the per-library playback progress index for movies, series, seasons, and episodes. Run once after changing “Track Play Progress per Library” and restarting Emby; run again with the option off to restore the original index.</value>
-  </data>
   <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
     <value>Clean Expired Metadata Cache</value>
-  </data>
-  <data name="CleanupMetadataCacheTask_Description_Delete_expired_passive_cache_files__override_and_patches_are_kept" xml:space="preserve">
-    <value>Delete expired local metadata cache files; keep override files and patches. Does nothing when caching is disabled or Cache TTL is 0.</value>
   </data>
   <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Server_Side_Version_Label" xml:space="preserve">
     <value>Server-side Version Label</value>
@@ -1918,15 +1408,6 @@
   <data name="GeneralOptions_ImportConfig_Confirm" xml:space="preserve">
     <value>Overwrite the current settings with this file?</value>
   </data>
-  <data name="GeneralOptions_VerifyMetadataCache_Verify_Metadata_Cache" xml:space="preserve">
-    <value>Verify Metadata Cache</value>
-  </data>
-  <data name="GeneralOptions_VerifyMetadataCache_NotEnabled" xml:space="preserve">
-    <value>Metadata cache is not enabled or the folder is missing.</value>
-  </data>
-  <data name="GeneralOptions_VerifyMetadataCache_Result" xml:space="preserve">
-    <value>Cache: {0} files, {1} expired; override: {2}, patches: {3}; orphans: {4}, missing: {5}</value>
-  </data>
   <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
     <value>The plugin is disabled. Enable it in Basic Settings before extracting media info.</value>
   </data>
@@ -1944,9 +1425,6 @@
   </data>
   <data name="GeneralOptions_ConfigTransfer_Imported" xml:space="preserve">
     <value>Config imported: {0} restored, {1} rejected, {2} failed, {3} mismatched</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransfer_Failed" xml:space="preserve">
-    <value>Config operation failed: {0}</value>
   </data>
   <data name="ConfigImport_EmptyBody" xml:space="preserve">
     <value>The request body is empty. Select a configuration file.</value>
@@ -1966,20 +1444,8 @@
   <data name="PluginConfigurationCorrupt" xml:space="preserve">
     <value>The configuration is corrupt. Repair or delete it, then restart Emby.</value>
   </data>
-  <data name="GeneralOptions_ClearMetadataCache_Clear_Metadata_Cache" xml:space="preserve">
-    <value>Clear Metadata Cache</value>
-  </data>
-  <data name="GeneralOptions_ClearMetadataCacheResult_Cleared" xml:space="preserve">
-    <value>Passive metadata cache cleared ({0} file(s)).</value>
-  </data>
-  <data name="GeneralOptions_ClearMetadataCacheResult_NotInitialized" xml:space="preserve">
-    <value>Metadata cache root is not initialized; nothing was cleared.</value>
-  </data>
   <data name="ScheduledTasks_EditorTitle_Common_Tasks" xml:space="preserve">
     <value>Common Tasks</value>
-  </data>
-  <data name="ScheduledTasks_Button_Rebuild_Keys" xml:space="preserve">
-    <value>Rebuild Progress Index</value>
   </data>
   <data name="ScheduledTasks_Button_Extract_MediaInfo" xml:space="preserve">
     <value>Extract Media Info</value>
@@ -1993,18 +1459,6 @@
   <data name="Overview_Status_Caption" xml:space="preserve">
     <value>Runtime Overview</value>
   </data>
-  <data name="Health_Status_Normal" xml:space="preserve">
-    <value>OK</value>
-  </data>
-  <data name="Overview_Status_Health" xml:space="preserve">
-    <value> · Media: {0}</value>
-  </data>
-  <data name="Overview_Status_HealthCritical" xml:space="preserve">
-    <value>{0} critical</value>
-  </data>
-  <data name="Overview_Status_HealthWarning" xml:space="preserve">
-    <value>{0} warning</value>
-  </data>
   <data name="Overview_Status_Text" xml:space="preserve">
     <value>Memory {0}/{1} MB ({2}%) · tasks {3} · queue {4} · index {5} · last scan {6}</value>
   </data>
@@ -2013,9 +1467,6 @@
   </data>
   <data name="Overview_Status_QueueMedia" xml:space="preserve">
     <value>media {0}</value>
-  </data>
-  <data name="Overview_Status_QueueIntro" xml:space="preserve">
-    <value>intro {0}</value>
   </data>
   <data name="Overview_Status_QueueEpisode" xml:space="preserve">
     <value>episodes {0}</value>
@@ -2029,17 +1480,11 @@
   <data name="Overview_Status_DryRun" xml:space="preserve">
     <value> · dry run</value>
   </data>
-  <data name="Overview_Status_Conflict" xml:space="preserve">
-    <value>  · conflicting plugins: {0}</value>
-  </data>
   <data name="Overview_Status_Restart" xml:space="preserve">
     <value>  · memory over limit, restarting in {0}s</value>
   </data>
   <data name="MediaInfoExtractOptions_Group_AutoOnDemand" xml:space="preserve">
     <value>Extraction Policy</value>
-  </data>
-  <data name="MediaInfoExtractOptions_Group_StorageCapture" xml:space="preserve">
-    <value>Storage &amp; Capture</value>
   </data>
   <data name="MediaInfoExtractOptions_Group_IsoHdr" xml:space="preserve">
     <value>ISO &amp; HDR</value>
@@ -2052,21 +1497,6 @@
   </data>
 <data name="NetworkProxyOptions_Group_NetworkDirectLink" xml:space="preserve">
     <value>Network &amp; Direct Link</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_Group_NotificationAndLogs" xml:space="preserve">
-    <value>Notifications &amp; Logs</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_Group_Logs" xml:space="preserve">
-    <value>Logs</value>
-  </data>
-  <data name="IntroSkipOptions_MaxIntroDurationSeconds_Description" xml:space="preserve">
-    <value>Range 10–600, default 150.</value>
-  </data>
-  <data name="IntroSkipOptions_MaxCreditsDurationSeconds_Description" xml:space="preserve">
-    <value>Range 10–600, default 360.</value>
-  </data>
-  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds_Description" xml:space="preserve">
-    <value>Set the intro start to 0 when the first skip point exceeds this value; 30–120, default 60.</value>
   </data>
   <data name="PluginUpdateOptions_EditorTitle_Plugin_Update" xml:space="preserve">
     <value>Plugin Update</value>
@@ -2127,9 +1557,6 @@
   </data>
   <data name="PluginUpdate_Notify_MajorAvailable" xml:space="preserve">
     <value>A new major version {0} is available. Review the release notes and update manually.</value>
-  </data>
-  <data name="PluginUpdate_Notify_Failed" xml:space="preserve">
-    <value>Plugin update failed: {0}</value>
   </data>
   <data name="PluginUpdate_Error_ApiForbidden" xml:space="preserve">
     <value>GitHub refused the request or rate-limited it (403/429). Check the request limit or proxy.</value>

@@ -1,4 +1,4 @@
-﻿<root>
+<root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -22,9 +22,6 @@
   </data>
   <data name="ScheduledTask_StartFailed" xml:space="preserve">
     <value>任務啟動失敗，請查看伺服器日誌。</value>
-  </data>
-  <data name="MetadataCacheVerify_Failed" xml:space="preserve">
-    <value>元資料快取對帳失敗，請查看伺服器日誌。</value>
   </data>
   <data name="PluginUpdate_Error_Unknown" xml:space="preserve">
     <value>檢查或更新失敗，請查看伺服器日誌。</value>
@@ -95,33 +92,6 @@
   <data name="PluginOptions_MaxConcurrentCount_Max_Concurrent_Count_must_be_between_1_to_10__Default_is_1_" xml:space="preserve">
     <value>媒體資訊、截圖、縮圖、指紋任務共用；範圍 1–20，預設 1。</value>
   </data>
-  <data name="PluginOptions_EnableImageCapture_Enable_Image_Capture" xml:space="preserve">
-    <value>影片截圖</value>
-  </data>
-  <data name="PluginOptions_EnableImageCapture_Perform_image_capture_for_videos_without_primary_image__Default_is_False_" xml:space="preserve">
-    <value>為無主圖影片擷取主圖，支援 STRM 與 BIF 預覽；可選主圖裁切與背景圖產生。FFmpeg 並發由外掛統一限制，ISO 截圖不做關鍵影格最佳化。預設關閉。</value>
-  </data>
-  <data name="PluginOptions_EnableIntroSkip_Enable_Intro_Skip__Experimental_" xml:space="preserve">
-    <value>啟用播放偵測</value>
-  </data>
-  <data name="PluginOptions_EnableIntroSkip_Enable_intro_skip_and_credits_skip_for_episodes__Default_is_False_" xml:space="preserve">
-    <value>依實際播放行為即時辨識片頭片尾；無獨立計畫任務。預設關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_MaxCreditsDurationSeconds" xml:space="preserve">
-    <value>最大片尾時長（秒）</value>
-  </data>
-  <data name="IntroSkipOptions_MaxIntroDurationSeconds" xml:space="preserve">
-    <value>最大片頭時長（秒）</value>
-  </data>
-  <data name="PluginOptions_IntroSkipOptions_Intro_Credits_Detection" xml:space="preserve">
-    <value>片頭片尾</value>
-  </data>
-  <data name="IntroSkipOptions_LibraryScope_Library_Scope" xml:space="preserve">
-    <value>播放偵測媒體庫</value>
-  </data>
-  <data name="IntroSkipOptions_LibraryScope_TV_shows_library_scope_to_detect__Blank_includes_all_" xml:space="preserve">
-    <value>劇集/混合庫；留空包含全部。</value>
-  </data>
   <data name="BrandOptions_PluginVersion" xml:space="preserve">
     <value>外掛版本：v{0}；Emby 適配基準：{1}</value>
   </data>
@@ -134,34 +104,10 @@
   <data name="Notification_CatchupUpdate_EventName" xml:space="preserve">
     <value>收藏有更新</value>
   </data>
-  <data name="Notification_IntroSkipUpdate_EventName" xml:space="preserve">
-    <value>片頭片尾已更新</value>
-  </data>
   <data name="Notification_CatchupUpdate_EventDescription" xml:space="preserve">
     <value>追更模式更新：{0}
 
 {1} 的收藏</value>
-  </data>
-  <data name="Notification_IntroUpdate_Description" xml:space="preserve">
-    <value>{0} - {1} - 片頭標記已更新
-
-片頭開始：{2}
-片頭結束：{3}
-
-由 {4} 更新</value>
-  </data>
-  <data name="Notification_CreditsUpdate_Description" xml:space="preserve">
-    <value>{0} - {1} - 片尾標記已更新
-
-片尾時長：{2}
-
-由 {3} 更新</value>
-  </data>
-  <data name="Notification_IntroUpdate_Message" xml:space="preserve">
-    <value>{0} - {1} - 片頭標記已更新</value>
-  </data>
-  <data name="Notification_CreditsUpdate_Message" xml:space="preserve">
-    <value>{0} - {1} - 片尾標記已更新</value>
   </data>
   <data name="GeneralOptions_EditorTitle_General_Options" xml:space="preserve">
     <value>任務與記憶體</value>
@@ -193,23 +139,11 @@
   <data name="Favorites" xml:space="preserve">
     <value>收藏</value>
   </data>
-  <data name="ModOptions_ExclusiveExtract_Exclusive_Extract" xml:space="preserve">
-    <value>獨佔擷取</value>
-  </data>
-  <data name="ModOptions_ExclusiveExtract_Only_allow_this_plugin_to_extract_media_info__ffprobe__and_capture_image__ffmpeg___Default_is_OFF_" xml:space="preserve">
-    <value>優先由本外掛處理媒體資訊與截圖擷取，減少原生重新整理造成的重複探測。預設關閉。</value>
-  </data>
   <data name="Repo_Link" xml:space="preserve">
     <value>專案連結</value>
   </data>
   <data name="AboutOptions_EditorTitle_About" xml:space="preserve">
     <value>關於</value>
-  </data>
-  <data name="IntroSkipOptions_UserScope_User_Scope" xml:space="preserve">
-    <value>使用者範圍</value>
-  </data>
-  <data name="IntroSkipOptions_UserScope_Users_allowed_to_detect__Blank_includes_all" xml:space="preserve">
-    <value>留空包含全部使用者。</value>
   </data>
   <data name="ModOptions_OriginalPoster_Original_Poster" xml:space="preserve">
     <value>原語言海報</value>
@@ -219,9 +153,6 @@
   </data>
   <data name="ModOptions_OriginalPoster_Show_original_poster_based_on_original_language__Default_is_OFF_" xml:space="preserve">
     <value>優先使用原語言海報，支援 TMDb, TVDB, Fanart，預設為關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Built_in_Intro_Skip_Enhanced" xml:space="preserve">
-    <value>啟用原生片頭偵測</value>
   </data>
   <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
     <value>啟用片頭偵測範圍控制並支援 STRM。預設關閉。</value>
@@ -379,15 +310,6 @@
   <data name="UIFunctionOptions_EnforceUserPreferencesScope_Which_of_the_first_admin_s_preferences_are_enforced_for_all_users__Default_is_LibraryOrder_" xml:space="preserve">
     <value>選擇首位管理員強制套用於所有使用者的顯示偏好。預設：媒體庫排序。</value>
   </data>
-  <data name="IntroSkipOptions_IntroDetectionFingerprintMinutes_Intro_Detection_Fingerprint_Minutes" xml:space="preserve">
-    <value>指紋偵測時長（分鐘）</value>
-  </data>
-  <data name="IntroSkipOptions_MarkerEnabledLibraryScope_Library_Scope" xml:space="preserve">
-    <value>片頭指紋偵測媒體庫</value>
-  </data>
-  <data name="IntroSkipOptions_MarkerEnabledLibraryScope_Intro_detection_enabled_library_scope__Blank_includes_all_" xml:space="preserve">
-    <value>劇集/混合庫；僅列出已開啟片頭偵測的庫；留空包含全部。</value>
-  </data>
   <data name="MetadataEnhanceOptions_EnableAltMovieDbUrl" xml:space="preserve">
     <value>使用替代 TMDb 設定</value>
   </data>
@@ -396,9 +318,6 @@
   </data>
   <data name="MetadataEnhanceOptions_EnhanceMovieDbPerson_Import_season_cast_and_update_series_people__Default_is_OFF_" xml:space="preserve">
     <value>重新整理人物時擷取別名，匯入季的演職人員，合併劇集各季的演職人員。預設關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds" xml:space="preserve">
-    <value>正片判定閾值（秒）</value>
   </data>
   <data name="InvalidAltMovieDbApiUrl" xml:space="preserve">
     <value>替代 TMDb API 位址無效</value>
@@ -451,15 +370,6 @@
   <data name="MediaInfoExtractOptions_MediaInfoJsonRootFolder_Store_or_load_media_info_JSON_files_under_this_root_folder__Default_is_EMPTY_" xml:space="preserve">
     <value>擷取、備份、還原共用；留空與媒體檔案同目錄。</value>
   </data>
-  <data name="IntroSkipOptions_ClearIntro_Confirmation" xml:space="preserve">
-    <value>清理所選範圍的片頭片尾標記；範圍均留空時處理電視劇庫及混合庫，不處理電影。繼續？</value>
-  </data>
-  <data name="ClearChapterMarkersTask_Description_Clears_behavior_based_intro_and_credits_markers" xml:space="preserve">
-    <value>清除片頭片尾標記</value>
-  </data>
-  <data name="ExtractIntroFingerprintTask_Name_Extract_Intro_Fingerprint" xml:space="preserve">
-    <value>偵測片頭指紋</value>
-  </data>
   <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
     <value>為缺少片頭標記的單集產生音訊指紋並更新片頭標記，不處理片尾。指紋介面不可用或未啟用片頭偵測增強時不執行。</value>
   </data>
@@ -489,9 +399,6 @@
   </data>
   <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
     <value>掃描外掛字幕與音軌</value>
-  </data>
-  <data name="ScanExternalSubtitleTask_Description_Scans_external_subtitles_for_videos" xml:space="preserve">
-    <value>掃描影片的外掛字幕與外掛音軌，並將變更更新至媒體資訊。</value>
   </data>
   <data name="Uninstall_Warning" xml:space="preserve">
     <value>中文搜尋增強已啟用，卸載後可能影響搜尋。請先關閉並重新啟動 Emby。</value>
@@ -537,9 +444,6 @@
   </data>
   <data name="ProxyServer_Unavailable" xml:space="preserve">
     <value>不可用</value>
-  </data>
-  <data name="InvalidMarkerEnabledLibraryScope" xml:space="preserve">
-    <value>無適用媒體庫開啟片頭偵測。請先啟用，或取消「收藏」。</value>
   </data>
   <data name="NetworkOptions_EditorTitle_Network" xml:space="preserve">
     <value>網路</value>
@@ -619,9 +523,6 @@
   <data name="MetadataEnhanceOptions_Group_EpisodeGroup" xml:space="preserve">
     <value>劇集組</value>
   </data>
-  <data name="MetadataEnhanceOptions_Group_MetadataCache" xml:space="preserve">
-    <value>元資料快取</value>
-  </data>
   <data name="MetadataEnhanceOptions_Group_MetadataRefresh" xml:space="preserve">
     <value>元資料重新整理</value>
   </data>
@@ -639,18 +540,6 @@
   </data>
   <data name="MetadataEnhanceOptions_MovieDbEpisodeGroup_Support_MovieDb_episode_group_scrapping_for_TV_shows__Default_is_OFF_" xml:space="preserve">
     <value>以指定的劇集組刮削劇集，支援外部來源，預設為關閉。</value>
-  </data>
-  <data name="ExclusiveControl_IgnoreFileChange_IgnoreFileChange" xml:space="preserve">
-    <value>忽略檔案變更</value>
-  </data>
-  <data name="ExclusiveControl_CatchAllBlock_CatchAllBlock" xml:space="preserve">
-    <value>阻止全部探測</value>
-  </data>
-  <data name="ExclusiveControl_CatchAllAllow_CatchAllAllow" xml:space="preserve">
-    <value>允許全部探測</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ExclusiveExtractFeatureControl_Exclusive_Extract_Feature_Control" xml:space="preserve">
-    <value>獨佔功能控制</value>
   </data>
   <data name="MetadataEnhanceOptions_LocalEpisodeGroup_Store_or_load_episode_group_info_to_from_JSON_file__Default_is_OFF_" xml:space="preserve">
     <value>儲存到 JSON 檔案或從 JSON 讀取劇集組。預設關閉。</value>
@@ -688,35 +577,11 @@
   <data name="CatchupTask_MediaInfo_MediaInfo" xml:space="preserve">
     <value>媒體資訊擷取</value>
   </data>
-  <data name="CatchupTask_IntroSkip_IntroSkip" xml:space="preserve">
-    <value>行為探測標記同步</value>
-  </data>
-  <data name="CatchupTask_Fingerprint_Fingerprint" xml:space="preserve">
-    <value>原生片頭偵測</value>
-  </data>
   <data name="GeneralOptions_CatchupScope_Catchup_Scope" xml:space="preserve">
     <value>追更任務範圍</value>
   </data>
-  <data name="IntroSkipOptions_ClientScope_Client_Scope" xml:space="preserve">
-    <value>使用者端範圍</value>
-  </data>
-  <data name="IntroSkipOptions_ClientScope_Allowed_clients__Default_is_Emby_Infuse_SenPlayer" xml:space="preserve">
-    <value>使用者端名稱關鍵字，逗號分隔；預設 Emby, Infuse, SenPlayer；第三方使用者端可能偵測不準。</value>
-  </data>
   <data name="GeneralOptions_CooldownSeconds_Cooldown_Time__Seconds___Default_is_0" xml:space="preserve">
     <value>主任務冷卻時間（秒）</value>
-  </data>
-  <data name="InvalidShowSeasonIds" xml:space="preserve">
-    <value>劇集或季 ID 無效：{0}</value>
-  </data>
-  <data name="IntroSkipOptions_BlacklistShows_Optional_Blacklist_Shows" xml:space="preserve">
-    <value>排除劇集/季</value>
-  </data>
-  <data name="IntroSkipOptions_BlacklistKeywords_Optional_Blacklist_Keywords" xml:space="preserve">
-    <value>排除關鍵字</value>
-  </data>
-  <data name="IntroSkipOptions_BlacklistKeywords_Skip_episodes_whose_name_contains_any_keyword_separated_by_comma_or_semicolon__Default_is_EMPTY" xml:space="preserve">
-    <value>跳過名稱含關鍵字的劇集（NCOP、Menu、特典）。預設留空。</value>
   </data>
   <data name="GeneralOptions_Tier2MaxConcurrentCount_Tier_2_Max_Concurrent_Count" xml:space="preserve">
     <value>次級任務最大並發</value>
@@ -738,21 +603,6 @@
   </data>
   <data name="GeneralOptions_CooldownDurationSeconds_Applicable_to_single_thread_mode__Default_is_0_" xml:space="preserve">
     <value>僅單執行緒模式生效；範圍 0–60，預設 0。</value>
-  </data>
-  <data name="IntroSkipOptions_IntroDetectionFingerprintMinutes_It_must_be_between_2_and_20__Default_is_10_" xml:space="preserve">
-    <value>範圍 2–20，預設 10。</value>
-  </data>
-  <data name="IntroSkipOptions_LibraryFingerprintMinutes_Per_Library_Fingerprint_Minutes" xml:space="preserve">
-    <value>分庫指紋時長</value>
-  </data>
-  <data name="IntroSkipOptions_LibraryFingerprintMinutes_Overrides_for_specific_libraries_in_libraryId_minutes_format_separated_by_comma__falls_back_to_the_global_value__Default_is_EMPTY_" xml:space="preserve">
-    <value>格式「媒體庫ID:分鐘」，逗號分隔；留空使用全域值。</value>
-  </data>
-  <data name="IntroSkipOptions_ParallelMarkerComputation_Parallel_Marker_Computation" xml:space="preserve">
-    <value>並行指紋計算</value>
-  </data>
-  <data name="IntroSkipOptions_ParallelMarkerComputation_Bypass_the_master_concurrency_limit_for_fingerprint_extraction_and_parallelize_across_all_CPU_cores__Default_is_OFF_" xml:space="preserve">
-    <value>依 CPU 核心並行擷取指紋，不受主任務並行限制。預設關閉。</value>
   </data>
   <data name="UIFunctionOptions_NoBoxsetsAutoCreation_Prevent_Boxsets_Auto_Creation" xml:space="preserve">
     <value>隱藏合集並阻止自動建立</value>
@@ -778,12 +628,6 @@
   <data name="UIFunctionOptions_ShowLibraryItemCount_Show_item_count_badge_on_library_cards_on_the_home_screen__Default_is_OFF_" xml:space="preserve">
     <value>主螢幕媒體庫卡片顯示項目數量角標。預設為關閉。</value>
   </data>
-  <data name="UIFunctionOptions_ReverseLogLines_Logs_Newest_First" xml:space="preserve">
-    <value>日誌最新在前</value>
-  </data>
-  <data name="UIFunctionOptions_ReverseLogLines_List_server_log_files_from_newest_to_oldest__Default_is_OFF_" xml:space="preserve">
-    <value>伺服器日誌檔案按從新到舊排列。預設為關閉。</value>
-  </data>
   <data name="UIFunctionOptions_BlockSearchRecommend_Block_Search_Recommendations" xml:space="preserve">
     <value>屏蔽搜尋推薦</value>
   </data>
@@ -798,27 +642,6 @@
   </data>
   <data name="ServerPreferredMetadataLanguageIsNotZh" xml:space="preserve">
     <value>伺服器首選元資料語言未設為中文，重新整理人物任務已中止。</value>
-  </data>
-  <data name="IntroDetectionEnhancedNotEnabled" xml:space="preserve">
-    <value>原生片頭偵測增強未啟用，偵測片頭指紋任務已中止。</value>
-  </data>
-  <data name="ExclusiveControl_IgnoreExtSubChange_IgnoreExtSubChange" xml:space="preserve">
-    <value>忽略外掛字幕變更</value>
-  </data>
-  <data name="ExclusiveControl_NoPersistIntegration_NoPersistIntegration" xml:space="preserve">
-    <value>跳過持久化整合</value>
-  </data>
-  <data name="IntroSkipOptions_IntroSkipPreferences_IntroSkip_Preferences" xml:space="preserve">
-    <value>偵測偏好</value>
-  </data>
-  <data name="IntroSkipOptions_IntroSkipPreferences_Description" xml:space="preserve">
-    <value>留空使用預設行為；可多選。</value>
-  </data>
-  <data name="InvalidFingerprintCatchup" xml:space="preserve">
-    <value>未啟用原生片頭偵測增強，不能將片頭指紋加入追更任務。</value>
-  </data>
-  <data name="ExclusiveControl_ExtractOnFileChange_ExtractOnFileChange" xml:space="preserve">
-    <value>檔案變更後重新擷取</value>
   </data>
   <data name="ModOptions_ExcludeOriginalTitle_Exclude_Original_Title" xml:space="preserve">
     <value>排除原語言標題</value>
@@ -843,9 +666,6 @@
   </data>
   <data name="ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_" xml:space="preserve">
     <value>在搜尋結果項上顯示媒體資訊，預設為關閉。</value>
-  </data>
-  <data name="IntroSkipPreference_NoDetectionButReset_NoDetectionButReset" xml:space="preserve">
-    <value>僅手動暫停產生標記，不自動偵測</value>
   </data>
   <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
     <value>重設時覆蓋原生片頭片尾標記</value>
@@ -874,15 +694,6 @@
   <data name="ItemOrderOption_CollectionPerItemDateCreated_CollectionPerItemDateCreated" xml:space="preserve">
     <value>合集按項目建立日期排序</value>
   </data>
-  <data name="ExclusiveControl_NoIntroProtect_NoIntroProtect" xml:space="preserve">
-    <value>允許覆寫片頭標記</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageCaptureOffset_Image_Capture_Offset" xml:space="preserve">
-    <value>截圖位置（%）</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageCaptureOffset_Image_capture_position_as_a_percentage_of_runtime__Default_is_10_" xml:space="preserve">
-    <value>依片長百分比截取，範圍 10–90，預設 10。</value>
-  </data>
   <data name="MediaInfoExtractOptions_MediaInfoExcludeKeywords_Media_Info_Exclude_Keywords" xml:space="preserve">
     <value>媒體資訊排除關鍵字</value>
   </data>
@@ -906,36 +717,6 @@
   </data>
   <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Strip_embedded_metadata_from_movie_and_episode_probe_results__Default_is_ON_" xml:space="preserve">
     <value>清理電影和單集探測結果中的內嵌元資料欄位及內嵌影像；僅獨佔擷取模組生效。預設開啟。</value>
-  </data>
-  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeKeywords_Video_Thumbnail_Exclude_Keywords" xml:space="preserve">
-    <value>縮圖排除關鍵字</value>
-  </data>
-  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeKeywords_Comma_separated_keywords_matched_against_the_file_path_to_skip_video_thumbnail_extraction__Default_is_EMPTY_" xml:space="preserve">
-    <value>依檔案路徑比對，命中則跳過縮圖擷取。預設留空。</value>
-  </data>
-  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeMediaContainers_Video_Thumbnail_Exclude_Media_Containers" xml:space="preserve">
-    <value>縮圖排除容器</value>
-  </data>
-  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeMediaContainers_Comma_separated_container_names_or_extensions_to_skip_video_thumbnail_extraction__Default_is_EMPTY_" xml:space="preserve">
-    <value>依容器名稱或副檔名比對，命中則跳過縮圖擷取。預設留空。</value>
-  </data>
-  <data name="MediaInfoExtractOptions_MediaInfoExtractionTimeoutMs_Media_Info_Extraction_Timeout" xml:space="preserve">
-    <value>擷取逾時</value>
-  </data>
-  <data name="MediaInfoExtractOptions_MediaInfoExtractionTimeoutMs_Per_item_extraction_timeout_in_milliseconds__0_disables_the_timeout__Default_is_0_" xml:space="preserve">
-    <value>單一條目逾時（毫秒）；0 不限制。預設 0。</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageExtractionTimeoutMultiplier_Image_Extraction_Timeout_Multiplier" xml:space="preserve">
-    <value>截圖逾時倍數</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageExtractionTimeoutMultiplier_Multiplier_applied_to_the_extraction_timeout_when_image_capture_runs_for_the_item__Default_is_1_" xml:space="preserve">
-    <value>截圖時依此倍數放大逾時。預設 1。</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnhanceNotification_Enhance_Notification" xml:space="preserve">
-    <value>增強通知</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnhanceNotification_Show_episode_details_in_series_notification__Default_is_OFF_" xml:space="preserve">
-    <value>提供媒體深度刪除、元資料、影像與合集變更通知；單集更新彙總為獨立劇集通知。預設為關閉。</value>
   </data>
   <data name="MetadataEnhanceOptions_ChineseTvdb_Try_to_get_Chinese_or_Japanese_metadata_from_Tvdb__Default_is_OFF_" xml:space="preserve">
     <value>優先取得中文或日文元資料。預設關閉。</value>
@@ -966,18 +747,6 @@
   </data>
   <data name="ExperienceEnhanceOptions_SplitMovieButton_Split_multi_version_movies_in_all_libraries" xml:space="preserve">
     <value>拆分多版本電影</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnableDeepDelete_Enable_Deep_Delete" xml:space="preserve">
-    <value>啟用深度刪除</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnableDeepDelete_Attempt_to_cascade_delete_the_underlying_file_of_strm_or_symlink__Default_is_OFF_" xml:space="preserve">
-    <value>刪除目標檔案及關聯附屬檔案。預設關閉。</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnableAutoMarkWatched_Auto_Mark_Previous_Episodes_Watched" xml:space="preserve">
-    <value>自動標記前幾集已看</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_EnableAutoMarkWatched_Automatically_mark_previous_episodes_as_watched_when_current_episode_reaches_the_progress_threshold__Default_is_OFF_" xml:space="preserve">
-    <value>目前這集播放進度達到閾值時，自動標記同劇前幾集為已看。預設為關閉。</value>
   </data>
   <data name="ExperienceEnhanceOptions_EnableMultiVersionEnhance_Multi_Version_Quality_Badges" xml:space="preserve">
     <value>多版本增強</value>
@@ -1024,9 +793,6 @@
   <data name="MultiVersionSortOption_SystemDefault_SystemDefault" xml:space="preserve">
     <value>系統預設</value>
   </data>
-  <data name="ExperienceEnhanceOptions_OptimizeSubtitle_Optimize_Subtitle" xml:space="preserve">
-    <value>最佳化字幕搜尋</value>
-  </data>
   <data name="ExperienceEnhanceOptions_NormalizeTrackLanguage_Normalize_Track_Language" xml:space="preserve">
     <value>規範音軌字幕語言</value>
   </data>
@@ -1042,86 +808,8 @@
   <data name="NormalizeTrackLanguageTask_Notify_Completed" xml:space="preserve">
     <value>語言標記規範完成：檢查 {0} 個項目，修正 {1} 個項目 / {2} 條軌道</value>
   </data>
-  <data name="Health_Button_Run" xml:space="preserve">
-    <value>立即檢查片源</value>
-  </data>
-  <data name="Health_Button_Export" xml:space="preserve">
-    <value>匯出檢查報告</value>
-  </data>
-  <data name="Health_Status_Caption" xml:space="preserve">
-    <value>片源檢查</value>
-  </data>
-  <data name="Health_Status_Empty" xml:space="preserve">
-    <value>尚未檢查</value>
-  </data>
-  <data name="Health_Status_Summary" xml:space="preserve">
-    <value>上次檢查 {0} · 嚴重 {1} / 警告 {2} / 提示 {3}</value>
-  </data>
-  <data name="Health_Severity_Critical" xml:space="preserve">
-    <value>嚴重</value>
-  </data>
-  <data name="Health_Severity_Warning" xml:space="preserve">
-    <value>警告</value>
-  </data>
-  <data name="Health_Severity_Info" xml:space="preserve">
-    <value>提示</value>
-  </data>
-  <data name="Health_Notify_Completed" xml:space="preserve">
-    <value>檢查完成：嚴重 {0} / 警告 {1} / 提示 {2}，跳過 {3} 個無法檢查的項目，報告：{4}</value>
-  </data>
-  <data name="Health_Notify_NoData" xml:space="preserve">
-    <value>沒有可用的媒體資訊，請先執行「擷取媒體資訊」。</value>
-  </data>
-  <data name="Health_Notify_WriteFailed" xml:space="preserve">
-    <value>檢查報告寫入失敗，詳見日誌</value>
-  </data>
-  <data name="Health_Notify_Exported" xml:space="preserve">
-    <value>報告：{0}</value>
-  </data>
-  <data name="Health_Markdown_Meta" xml:space="preserve">
-    <value>產生時間 {0} · 檢查 {1} 個項目 · 跳過 {2} 個無法檢查的項目 · {3} 個有問題</value>
-  </data>
-  <data name="Health_Markdown_Header" xml:space="preserve">
-    <value>嚴重度 | 項目 | 檔案 | 問題</value>
-  </data>
-  <data name="Health_Markdown_Diff" xml:space="preserve">
-    <value>較上次（{0}）：新增 {1} · 已修復 {2}</value>
-  </data>
-  <data name="Health_Markdown_InfoNote" xml:space="preserve">
-    <value>提示項僅統計數量，不列出明細。</value>
-  </data>
-  <data name="Health_Markdown_Truncated" xml:space="preserve">
-    <value>僅列出前 {0} 條（共 {1} 條）；完整明細見 JSON 報告。</value>
-  </data>
-  <data name="Health_Issue_Fake4K" xml:space="preserve">
-    <value>檔名標 4K，實際長邊僅 {0}</value>
-  </data>
-  <data name="Health_Issue_FakeHdr" xml:space="preserve">
-    <value>檔名標 HDR，實際為 SDR（{0}）</value>
-  </data>
-  <data name="Health_Issue_FakeAtmos" xml:space="preserve">
-    <value>檔名含 Atmos、DTS:X 或 TrueHD，音軌編碼為 {0}</value>
-  </data>
-  <data name="Health_Issue_NoAudio" xml:space="preserve">
-    <value>沒有音訊流</value>
-  </data>
-  <data name="Health_Issue_NoSubtitle" xml:space="preserve">
-    <value>沒有字幕流</value>
-  </data>
-  <data name="Health_Issue_ZeroDuration" xml:space="preserve">
-    <value>時長小於或等於 0</value>
-  </data>
-  <data name="Health_Issue_UndSubtitle" xml:space="preserve">
-    <value>有 {0} 條外掛字幕語言未辨識</value>
-  </data>
   <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
     <value>檢查媒體資訊</value>
-  </data>
-  <data name="MediaHealthCheckTask_Description_Scan_media_info_for_declaration_mismatches" xml:space="preserve">
-    <value>唯讀比對檔名標註與已擷取的媒體資訊並產生報告，不探測媒體檔案。</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_OptimizeSubtitle_Resolve_strm_media_path_to_local_mount_for_open_subtitles_hash_and_filename_search__requires_open_subtitles_plugin__Default_is_OFF_" xml:space="preserve">
-    <value>最佳化 STRM 字幕搜尋；需要 OpenSubtitles 外掛。預設關閉。</value>
   </data>
   <data name="ExperienceEnhanceOptions_FolderVideoGroupingLimit_Folder_Video_Grouping_Limit" xml:space="preserve">
     <value>同目錄版本合併上限</value>
@@ -1168,80 +856,8 @@
   <data name="RuntimeStatus_ServerRestarting" xml:space="preserve">
     <value>伺服器正在重新啟動。</value>
   </data>
-  <data name="ExperienceEnhanceOptions_AutoMarkWatchedThreshold_Marked_Progress_Threshold" xml:space="preserve">
-    <value>標記進度閾值（%）</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_AutoMarkWatchedThreshold_Playback_progress_percentage_of_current_episode_required_to_mark_previous_episodes_as_watched__5_to_100__Default_is_90_" xml:space="preserve">
-    <value>目前這一集播放進度達到該百分比（5–100）時，自動標記前幾集為已看。預設 90。</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_AutoMarkWatchedExcludeFavorites_Exclude_Favorite_Episodes" xml:space="preserve">
-    <value>排除收藏的集</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_AutoMarkWatchedExcludeFavorites_Favorite_episodes_will_not_be_automatically_marked_as_watched__Default_is_OFF_" xml:space="preserve">
-    <value>收藏的集不會被自動標記為已看。預設為關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Enable_Automatic_Scraping" xml:space="preserve">
-    <value>自動刮削</value>
-  </data>
-  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Scrape_intro_credits_markers_for_new_content__May_slow_down_library_scans__Default_is_OFF_" xml:space="preserve">
-    <value>重新整理後自動刮削缺失標記；可能拖慢掃庫。預設關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_EnableIntroDbScrape_IntroDb_Intro_Credits_Scraper" xml:space="preserve">
-    <value>啟用線上刮削</value>
-  </data>
-  <data name="IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_" xml:space="preserve">
-    <value>從 IntroDB、TheIntroDB 補齊缺失標記。預設關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_ScrapeLibraryScope_Scrape_Library_Scope" xml:space="preserve">
-    <value>刮削媒體庫</value>
-  </data>
-  <data name="IntroSkipOptions_ScrapeLibraryScope_TV_and_mixed_libraries_to_scrape__Blank_includes_all_" xml:space="preserve">
-    <value>劇集/混合庫；留空包含全部。</value>
-  </data>
-  <data name="IntroSkipOptions_IncludeMovies_Include_Movies" xml:space="preserve">
-    <value>包含電影</value>
-  </data>
-  <data name="IntroSkipOptions_IncludeMovies_Also_scrape_movies__movies_only_get_chapter_markers_and_do_not_participate_in_skip__Default_is_OFF_" xml:space="preserve">
-    <value>同時刮削電影；僅寫章節標記，不參與跳過。預設關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_IntroDbApiKey_Api_Key" xml:space="preserve">
-    <value>introdb.app API Key</value>
-  </data>
-  <data name="IntroSkipOptions_IntroDbApiKey_Optional_TheIntroDB_API_key_sent_via_Bearer_auth_to_raise_the_daily_request_limit__Default_is_empty_" xml:space="preserve">
-    <value>introdb.app 的 Key，按 IMDb ID 查詢；留空使用公共限額。</value>
-  </data>
-  <data name="IntroSkipOptions_TidbApiKey_TIDB_API_Key" xml:space="preserve">
-    <value>TheIntroDB API Key</value>
-  </data>
-  <data name="IntroSkipOptions_TidbApiKey_API_key_increases_daily_usage_limits__Default_is_empty_" xml:space="preserve">
-    <value>TheIntroDB（TIDB）的 Key，按 TMDb ID 查詢；留空使用公共限額。</value>
-  </data>
-  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers" xml:space="preserve">
-    <value>資料源順序</value>
-  </data>
-  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Tried_in_order_until_one_succeeds__Default_is_IntroDb_Tidb_" xml:space="preserve">
-    <value>查詢順序。第一個同時提供片頭與片尾的來源會整條採用；都沒有完整資料時才按欄位互補。留空 = IntroDb,Tidb（電影始終先查 TheIntroDB）。</value>
-  </data>
   <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
     <value>刮削片頭片尾標記</value>
-  </data>
-  <data name="ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB" xml:space="preserve">
-    <value>在所選媒體庫範圍內從線上資料來源補齊片頭片尾標記，不覆寫其他來源的標記；預設不包含電影。</value>
-  </data>
-  <data name="ImageCapturePostProcess_EnsureAspect16By9_Ensure_Aspect_16x9" xml:space="preserve">
-    <value>單集圖裁為 16:9</value>
-  </data>
-  <data name="ImageCapturePostProcess_GenerateBackdrop_Generate_Backdrop" xml:space="preserve">
-    <value>產生缺失背景圖</value>
-  </data>
-  <data name="ImageCapturePostProcess_EnsureAspect2By3_Ensure_Aspect_2x3" xml:space="preserve">
-    <value>非單集主圖裁為 2:3</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageCapturePostProcessMode_Image_Capture_Post_Processing" xml:space="preserve">
-    <value>截圖後處理</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ImageCapturePostProcessMode_Generate_additional_images_after_capture__Default_is_OFF_" xml:space="preserve">
-    <value>僅處理 Emby 內部元資料目錄中的圖片；留空不處理。</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFetchRating_Fetch_Douban_Rating" xml:space="preserve">
     <value>Web 詳細頁豆瓣評分</value>
@@ -1372,12 +988,6 @@
   <data name="AreYouSureToContinue" xml:space="preserve">
     <value>確定要繼續執行？</value>
   </data>
-  <data name="ExclusiveControl_ExtractAlternative_ExtractAlternative" xml:space="preserve">
-    <value>重新整理時擷取其他版本</value>
-  </data>
-  <data name="ExclusiveControl_StrictProbeBlock_StrictProbeBlock" xml:space="preserve">
-    <value>阻止原生探測（實驗）</value>
-  </data>
   <data name="ExperienceEnhanceOptions_MergeMoviePreferences_Movie_Merge_Preference" xml:space="preserve">
     <value>電影合併偏好</value>
   </data>
@@ -1386,9 +996,6 @@
   </data>
   <data name="ExperienceEnhanceOptions_MergeSeriesPreferences_Series_merge_works_across_libraries_only_in_GlobalScope" xml:space="preserve">
     <value>跨庫的同一劇集版本合併僅在「全域範圍」下生效。</value>
-  </data>
-  <data name="ExtractVideoThumbnailTask_Description_Extract_video_thumbnail_preview" xml:space="preserve">
-    <value>在已啟用章節影像擷取的媒體庫中，為符合條件且缺少章節圖的影片產生縮圖與章節圖。</value>
   </data>
   <data name="EpisodeRefreshTask_Description_Refresh_metadata_for_episodes_missing_overview" xml:space="preserve">
     <value>依設定的重新整理規則、回溯天數與媒體庫範圍，更新需要重新整理的單集元資料與圖片。</value>
@@ -1407,42 +1014,6 @@
   </data>
   <data name="DisclaimerButtonText" xml:space="preserve">
     <value>點擊查看免責聲明。未刪除插件前，請勿發送日誌至官方​​。請務必牢記！</value>
-  </data>
-  <data name="IntroSkipOptions_BlacklistShows_List_of_Series_Id_or_Season_Id_separated_by_comma_or_semicolon__Default_is_EMPTY" xml:space="preserve">
-    <value>劇集/季 ID，逗號分隔。預設留空。</value>
-  </data>
-  <data name="Notification_DeepDelete_EventName" xml:space="preserve">
-    <value>媒體深度刪除</value>
-  </data>
-  <data name="Notification_MetadataUpdate_EventName" xml:space="preserve">
-    <value>媒體元資料更新</value>
-  </data>
-  <data name="Notification_MetadataUpdate_EventDescription" xml:space="preserve">
-    <value>{0}\n路徑：{1}\n原因：{2}</value>
-  </data>
-  <data name="Notification_ImageUpdate_EventName" xml:space="preserve">
-    <value>媒體影像更新</value>
-  </data>
-  <data name="Notification_ImageUpdate_EventDescription" xml:space="preserve">
-    <value>{0}\n路徑：{1}</value>
-  </data>
-  <data name="Notification_BoxsetUpdate_EventName" xml:space="preserve">
-    <value>合集更新</value>
-  </data>
-  <data name="Notification_BoxsetUpdate_EventDescription" xml:space="preserve">
-    <value>合集：{0}\n條目：{1}\n動作：{2}</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_MetadataUpdateTrackedFields_Metadata_Update_Tracked_Fields" xml:space="preserve">
-    <value>元資料更新追蹤欄位</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_MetadataUpdateTrackedFields_Comma_separated_metadata_fields_that_trigger_the_metadata_update_notification__blank_notifies_all__Default_is_EMPTY_" xml:space="preserve">
-    <value>設定觸發通知的欄位，逗號分隔；留空全部通知。無法取得變更欄位時不過濾。</value>
-  </data>
-  <data name="Notification_DeepDelete_EventDescription" xml:space="preserve">
-    <value>名稱:\n{0}\n\n路徑:\n{1}\n\n掛載路徑:\n{2}</value>
-  </data>
-  <data name="DeletePersonTask_Description_Deletes_all_persons" xml:space="preserve">
-    <value>刪除媒體庫中的所有人物項目。僅在偵錯模式下可用。</value>
   </data>
   <data name="PersistMediaInfoOption_None_None" xml:space="preserve">
     <value>關閉</value>
@@ -1489,51 +1060,6 @@
   <data name="MetadataEnhanceOptions_EpisodeRefreshLibraryScope_Episode_refresh_library_scope__Blank_includes_all_TV_shows_libraries_" xml:space="preserve">
     <value>計畫任務的單集重新整理範圍；留空包含全部適用媒體庫。追更不適用。</value>
   </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheMode_Build_Local_Metadata_Cache" xml:space="preserve">
-    <value>快取模式</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheMode_Description" xml:space="preserve">
-    <value>設定本機元資料快取的讀寫方式。預設關閉。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheRootFolder_Metadata_Cache_Root_Folder" xml:space="preserve">
-    <value>元資料快取根目錄</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheRootFolder_Description" xml:space="preserve">
-    <value>本機 TMDb 快取/覆蓋目錄的根目錄，模式非「關閉」時必填。預設留空。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheTtlDays_Cache_TTL_Days" xml:space="preserve">
-    <value>快取有效期（天）</value>
-  </data>
-  <data name="MetadataEnhanceOptions_MetadataCacheTtlDays_Description" xml:space="preserve">
-    <value>被動快取超過此天數後不再讀取；0 表示永不過期。override 與 patches 不受影響。預設 30。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_ClearRecentTmdbCacheOnStartup_Clear_TMDB_Cache_On_Startup" xml:space="preserve">
-    <value>啟動時清空 TMDb 快取</value>
-  </data>
-  <data name="MetadataEnhanceOptions_ClearRecentTmdbCacheOnStartup_Description" xml:space="preserve">
-    <value>每次啟動清空被動 TMDb 快取，保留 override 與合併補丁。預設關閉。</value>
-  </data>
-  <data name="MetadataCacheOption_None_None" xml:space="preserve">
-    <value>關閉</value>
-  </data>
-  <data name="MetadataCacheOption_PreferCacheThenOnline_PreferCacheThenOnline" xml:space="preserve">
-    <value>優先使用快取</value>
-  </data>
-  <data name="MetadataCacheOption_PreferOnlineWithCache_PreferOnlineWithCache" xml:space="preserve">
-    <value>線上刮削並快取</value>
-  </data>
-  <data name="MetadataCacheOption_UseOverrideCacheOnly_UseOverrideCacheOnly" xml:space="preserve">
-    <value>僅使用覆蓋快取</value>
-  </data>
-  <data name="MetadataCacheRootFolderNotExist" xml:space="preserve">
-    <value>元資料快取根目錄無法使用（所在磁碟或上層目錄不存在，或無寫入權限）。</value>
-  </data>
-  <data name="MetadataCacheRootFolderRequired" xml:space="preserve">
-    <value>啟用本機元資料快取前，請先指定快取根目錄。</value>
-  </data>
-  <data name="MetadataCacheRootFolderNotAllowed" xml:space="preserve">
-    <value>目錄不能為磁碟根、系統目錄或 Emby 資料目錄。</value>
-  </data>
   <data name="MetadataEnhanceOptions_RefreshPersonMode_Refresh_Person_Preferences" xml:space="preserve">
     <value>人物重新整理偏好</value>
   </data>
@@ -1564,14 +1090,8 @@
   <data name="MergeScopeOption_FolderScope_FolderScope" xml:space="preserve">
     <value>同目錄合併</value>
   </data>
-  <data name="ExclusiveControl_NoNfoSaverOptimization_No_Nfo_Saver_Optimization" xml:space="preserve">
-    <value>停用 NFO 儲存最佳化</value>
-  </data>
   <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
     <value>刪除所有人物項目</value>
-  </data>
-  <data name="ExtractVideoThumbnailTask_Name_Extract_Video_Thumbnail" xml:space="preserve">
-    <value>擷取影片縮圖</value>
   </data>
   <data name="MergeMultiVersionTask_Name_Merge_Multi_Versions" xml:space="preserve">
     <value>合併多版本</value>
@@ -1587,9 +1107,6 @@
   </data>
   <data name="MediaInfoExtractOptions_Group_ExtractionScope" xml:space="preserve">
     <value>擷取範圍</value>
-  </data>
-  <data name="MediaInfoExtractOptions_Group_ImageCapture" xml:space="preserve">
-    <value>影像擷取</value>
   </data>
   <data name="MediaInfoExtractOptions_Group_IsoTool" xml:space="preserve">
     <value>ISO 擷取</value>
@@ -1663,21 +1180,6 @@
   <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
     <value>擷取控制與效能</value>
   </data>
-  <data name="IntroSkipOptions_Group_Fingerprint" xml:space="preserve">
-    <value>片頭指紋偵測</value>
-  </data>
-  <data name="IntroSkipOptions_Group_IntroCreditsDetection" xml:space="preserve">
-    <value>片頭與片尾偵測</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Enhanced" xml:space="preserve">
-    <value>啟用原生片頭/片尾偵測</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Description" xml:space="preserve">
-    <value>為原生片頭/片尾偵測提供範圍控制並支援 STRM；片尾還需在媒體庫設定中開啟。預設關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_Group_Scrape" xml:space="preserve">
-    <value>線上刮削</value>
-  </data>
   <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
     <value>播放偵測</value>
   </data>
@@ -1699,9 +1201,6 @@
   <data name="ExperienceEnhanceOptions_DryRun_Description" xml:space="preserve">
     <value>清除片頭片尾標記、清理媒體資訊、刪除版本等破壞性操作僅記錄日誌，不寫庫、不刪檔案。社群評分統一等可重跑的中繼資料覆蓋不受此開關影響。預設關閉。</value>
   </data>
-  <data name="ExperienceEnhanceOptions_Group_Notification" xml:space="preserve">
-    <value>通知</value>
-  </data>
   <data name="GeneralOptions_Group_TaskConcurrency" xml:space="preserve">
     <value>任務並發</value>
   </data>
@@ -1713,9 +1212,6 @@
   </data>
   <data name="GeneralOptions_Group_RuntimeStatus" xml:space="preserve">
     <value>維護工具</value>
-  </data>
-  <data name="Options_Group_Advanced" xml:space="preserve">
-    <value>進階</value>
   </data>
   <data name="Options_Group_DiagnosticsMaintenance" xml:space="preserve">
     <value>診斷與維護</value>
@@ -1789,23 +1285,8 @@
   <data name="DisclaimerDialog_Contact_Description" xml:space="preserve">
     <value>如果認為本專案可能侵犯相關方的合法權益，請與開發者取得聯絡。</value>
   </data>
-  <data name="ExperienceEnhanceOptions_LibraryScopePlayProgress_Title" xml:space="preserve">
-    <value>各媒體庫內記錄播放進度</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_LibraryScopePlayProgress_Description" xml:space="preserve">
-    <value>多庫重複條目分別記錄進度與收藏。切換後需重新啟動並執行「重建播放進度索引」；各模式進度互不可見。預設關閉。</value>
-  </data>
-  <data name="RebuildUserDataKeysTask_Name_Rebuild_Play_Progress_Keys" xml:space="preserve">
-    <value>重建播放進度索引</value>
-  </data>
-  <data name="RebuildUserDataKeysTask_Description_Recompute_and_persist_the_per_library_user_data_key_for_every_movie_and_episode__Run_once_after_toggling_Track_Play_Progress_per_Library_and_restarting" xml:space="preserve">
-    <value>重新計算電影、劇集、季與單集的按媒體庫播放進度索引。變更「各媒體庫內記錄播放進度」並重新啟動 Emby 後執行一次；關閉該功能後再次執行可還原原始索引。</value>
-  </data>
   <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
     <value>清理過期元資料快取</value>
-  </data>
-  <data name="CleanupMetadataCacheTask_Description_Delete_expired_passive_cache_files__override_and_patches_are_kept" xml:space="preserve">
-    <value>刪除已過期的本機元資料快取檔案，保留覆寫檔案與補丁。快取未啟用或有效期為 0 時不執行。</value>
   </data>
   <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Server_Side_Version_Label" xml:space="preserve">
     <value>伺服器端版本標籤</value>
@@ -1840,15 +1321,6 @@
   <data name="GeneralOptions_ImportConfig_Confirm" xml:space="preserve">
     <value>將用此檔案覆蓋目前設定，確定繼續？</value>
   </data>
-  <data name="GeneralOptions_VerifyMetadataCache_Verify_Metadata_Cache" xml:space="preserve">
-    <value>核對元資料快取</value>
-  </data>
-  <data name="GeneralOptions_VerifyMetadataCache_NotEnabled" xml:space="preserve">
-    <value>元資料快取未啟用或目錄不存在。</value>
-  </data>
-  <data name="GeneralOptions_VerifyMetadataCache_Result" xml:space="preserve">
-    <value>快取 {0} 檔案，過期 {1}；override {2}，patches {3}；孤兒 {4}，缺少快取 {5}</value>
-  </data>
   <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
     <value>外掛已停用，無法擷取媒體資訊。請先在基礎設定中啟用外掛。</value>
   </data>
@@ -1866,9 +1338,6 @@
   </data>
   <data name="GeneralOptions_ConfigTransfer_Imported" xml:space="preserve">
     <value>設定匯入：成功 {0} 項，拒絕 {1} 項，失敗 {2} 項，回讀不一致 {3} 項</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransfer_Failed" xml:space="preserve">
-    <value>設定操作失敗：{0}</value>
   </data>
   <data name="ConfigImport_EmptyBody" xml:space="preserve">
     <value>請求內容為空，請選擇設定檔。</value>
@@ -1888,20 +1357,8 @@
   <data name="PluginConfigurationCorrupt" xml:space="preserve">
     <value>設定已損毀。請修復或刪除後重新啟動 Emby。</value>
   </data>
-  <data name="GeneralOptions_ClearMetadataCache_Clear_Metadata_Cache" xml:space="preserve">
-    <value>清理元資料快取</value>
-  </data>
-  <data name="GeneralOptions_ClearMetadataCacheResult_Cleared" xml:space="preserve">
-    <value>已清理被動元資料快取（{0} 個檔案）。</value>
-  </data>
-  <data name="GeneralOptions_ClearMetadataCacheResult_NotInitialized" xml:space="preserve">
-    <value>元資料快取目錄未初始化，未執行清理。</value>
-  </data>
   <data name="ScheduledTasks_EditorTitle_Common_Tasks" xml:space="preserve">
     <value>常用任務</value>
-  </data>
-  <data name="ScheduledTasks_Button_Rebuild_Keys" xml:space="preserve">
-    <value>重建播放進度索引</value>
   </data>
   <data name="ScheduledTasks_Button_Extract_MediaInfo" xml:space="preserve">
     <value>擷取媒體資訊</value>
@@ -1915,18 +1372,6 @@
   <data name="Overview_Status_Caption" xml:space="preserve">
     <value>執行概覽</value>
   </data>
-  <data name="Health_Status_Normal" xml:space="preserve">
-    <value>正常</value>
-  </data>
-  <data name="Overview_Status_Health" xml:space="preserve">
-    <value>　· 片源：{0}</value>
-  </data>
-  <data name="Overview_Status_HealthCritical" xml:space="preserve">
-    <value>{0} 嚴重</value>
-  </data>
-  <data name="Overview_Status_HealthWarning" xml:space="preserve">
-    <value>{0} 警告</value>
-  </data>
   <data name="Overview_Status_Text" xml:space="preserve">
     <value>記憶體 {0}/{1} MB（{2}%）· 任務 {3} · 佇列 {4} · 索引 {5} · 最近掃描 {6}</value>
   </data>
@@ -1935,9 +1380,6 @@
   </data>
   <data name="Overview_Status_QueueMedia" xml:space="preserve">
     <value>媒體 {0}</value>
-  </data>
-  <data name="Overview_Status_QueueIntro" xml:space="preserve">
-    <value>片頭 {0}</value>
   </data>
   <data name="Overview_Status_QueueEpisode" xml:space="preserve">
     <value>劇集 {0}</value>
@@ -1951,17 +1393,11 @@
   <data name="Overview_Status_DryRun" xml:space="preserve">
     <value>　· 演練模式</value>
   </data>
-  <data name="Overview_Status_Conflict" xml:space="preserve">
-    <value>　· 衝突外掛：{0}</value>
-  </data>
   <data name="Overview_Status_Restart" xml:space="preserve">
     <value>　· 記憶體超限，{0} 秒後重啟</value>
   </data>
   <data name="MediaInfoExtractOptions_Group_AutoOnDemand" xml:space="preserve">
     <value>擷取策略</value>
-  </data>
-  <data name="MediaInfoExtractOptions_Group_StorageCapture" xml:space="preserve">
-    <value>儲存與截圖</value>
   </data>
   <data name="MediaInfoExtractOptions_Group_IsoHdr" xml:space="preserve">
     <value>ISO 與 HDR</value>
@@ -1974,21 +1410,6 @@
   </data>
 <data name="NetworkProxyOptions_Group_NetworkDirectLink" xml:space="preserve">
     <value>網路與直接連結</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_Group_NotificationAndLogs" xml:space="preserve">
-    <value>通知與日誌</value>
-  </data>
-  <data name="ExperienceEnhanceOptions_Group_Logs" xml:space="preserve">
-    <value>日誌</value>
-  </data>
-  <data name="IntroSkipOptions_MaxIntroDurationSeconds_Description" xml:space="preserve">
-    <value>範圍 10–600，預設 150。</value>
-  </data>
-  <data name="IntroSkipOptions_MaxCreditsDurationSeconds_Description" xml:space="preserve">
-    <value>範圍 10–600，預設 360。</value>
-  </data>
-  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds_Description" xml:space="preserve">
-    <value>首次快進起點超過此值時，將片頭起點記為 0；範圍 30–120，預設 60。</value>
   </data>
   <data name="PluginUpdateOptions_EditorTitle_Plugin_Update" xml:space="preserve">
     <value>外掛更新</value>
@@ -2049,9 +1470,6 @@
   </data>
   <data name="PluginUpdate_Notify_MajorAvailable" xml:space="preserve">
     <value>發現新的主版本 {0}，請閱讀更新說明後手動升級。</value>
-  </data>
-  <data name="PluginUpdate_Notify_Failed" xml:space="preserve">
-    <value>外掛更新失敗：{0}</value>
   </data>
   <data name="PluginUpdate_Error_ApiForbidden" xml:space="preserve">
     <value>GitHub 拒絕存取或限流（403/429），請檢查請求限額或代理。</value>

@@ -14,7 +14,7 @@ namespace StrmAssistant.Options
     /// <c>Common/LibraryApi.cs</c>），因此两者必须同组呈现，避免用户在页面两端分别配置。
     /// </para>
     /// <para>
-    /// <c>CustomEncoderPath</c> 用于图像捕获与视频缩略图的 ffmpeg 编码（如带 libplacebo 的构建可修复 DV P5 绿屏），
+    /// <c>CustomEncoderPath</c> 用于解码/转码类外部调用（如带 libplacebo 的构建可修复 DV P5 绿屏），
     /// 与 ISO 无关，但同属"替换外部二进制"，故并入本组。
     /// </para>
     /// </summary>
