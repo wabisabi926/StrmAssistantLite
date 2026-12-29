@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using StrmAssistant.Common;
 using Xunit;
@@ -119,6 +120,9 @@ namespace StrmAssistant.Tests
 
             public byte[] ReadAllBytes(string relativePath) =>
                 Contents.TryGetValue(relativePath, out var content) ? content : Array.Empty<byte>();
+
+            public Stream OpenRead(string relativePath) =>
+                new MemoryStream(ReadAllBytes(relativePath), writable: false);
         }
     }
 }

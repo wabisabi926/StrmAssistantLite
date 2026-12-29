@@ -123,6 +123,91 @@ namespace StrmAssistant.Tests
             Assert.Equal(@"VIDEO_TS\VTS_01_1.VOB", info.RelativePath);
         }
 
+        // ---------- 碟片根目录（库条目路径） ----------
+
+        [Fact]
+        public void LooksLikeDiscDirectory_AcceptsLibraryRootFolder()
+        {
+            CreateBlurayFixture();
+
+            Assert.True(IsoMounter.LooksLikeDiscDirectory(_root));
+            Assert.True(IsoMounter.LooksLikeDiscPath(_root));
+        }
+
+        [Fact]
+        public void LooksLikeDiscDirectory_RejectsPlainAndMissingDirectories()
+        {
+            var plain = Path.Combine(_root, "plain");
+            Directory.CreateDirectory(plain);
+
+            Assert.False(IsoMounter.LooksLikeDiscDirectory(plain));
+            Assert.False(IsoMounter.LooksLikeDiscPath(plain));
+            Assert.False(IsoMounter.LooksLikeDiscDirectory(Path.Combine(_root, "missing")));
+            // ISO 文件仍只按扩展名判定，不受目录探测影响
+            Assert.True(IsoMounter.LooksLikeDiscPath("/media/movie.iso"));
+        }
+
+        [Fact]
+        public void ResolveRootDirectory_NormalisesLibraryRootFolder()
+        {
+            CreateBlurayFixture();
+
+            var root = IsoMounter.ResolveRootDirectory(_root + Path.DirectorySeparatorChar);
+
+            Assert.NotNull(root);
+            Assert.DoesNotContain("\\", root);
+            Assert.Null(IsoMounter.ResolveRootDirectory(Path.Combine(_root, "missing")));
+        }
+
+        // ---------- 多段 playlist 的目录采样 ----------
+
+        [Fact]
+        public void WriteProbeSampleFromDirectory_WritesMultiClipSample()
+        {
+            CreateMultiClipFixture(clips: 3, secondsPerClip: 2);
+
+            var destination = Path.Combine(_root, "sample.ts");
+            var title = UdfTitleResolver.WriteProbeSampleFromDirectory(_root, destination, 64L * 1024 * 1024);
+
+            Assert.NotNull(title);
+            Assert.Null(title.UnsupportedReason);
+            Assert.Equal(3, title.TotalClips);
+            Assert.Equal(3, title.SampledClips);
+            Assert.Equal(6.0, title.DurationSeconds, 3);
+            Assert.Equal(3 * 1024, title.TotalBytes);
+            Assert.True(new FileInfo(destination).Length > 0);
+        }
+
+        [Fact]
+        public void GetProbePath_MultiClipDirectoryFallsBackToSample()
+        {
+            CreateMultiClipFixture(clips: 3, secondsPerClip: 2);
+
+            var probePath = IsoMounter.GetProbePath(_root);
+
+            try
+            {
+                Assert.NotNull(probePath);
+                Assert.EndsWith(".ts", probePath, StringComparison.OrdinalIgnoreCase);
+                Assert.True(File.Exists(probePath));
+            }
+            finally
+            {
+                if (!string.IsNullOrEmpty(probePath)) File.Delete(probePath);
+            }
+        }
+
+        [Fact]
+        public void GetProbePath_SingleClipDirectoryReturnsStreamFile()
+        {
+            CreateBlurayFixture();
+
+            var probePath = IsoMounter.GetProbePath(_root);
+
+            Assert.NotNull(probePath);
+            Assert.EndsWith("00001.m2ts", probePath, StringComparison.OrdinalIgnoreCase);
+        }
+
         private void CreateBlurayFixture()
         {
             var playlistDir = Path.Combine(_root, "BDMV", "PLAYLIST");
@@ -135,6 +220,68 @@ namespace StrmAssistant.Tests
             File.WriteAllBytes(Path.Combine(streamDir, "99999.m2ts"), new byte[8192]);
             File.WriteAllBytes(Path.Combine(playlistDir, "00001.mpls"),
                 BuildMpls("00001", 10.0, new[] { 0.0, 5.0 }));
+        }
+
+        /// <summary>多段 playlist 的碟片目录夹具（真实原盘的常态：正片由许多 m2ts 片段拼成）。</summary>
+        private void CreateMultiClipFixture(int clips, int secondsPerClip)
+        {
+            var playlistDir = Path.Combine(_root, "BDMV", "PLAYLIST");
+            var streamDir = Path.Combine(_root, "BDMV", "STREAM");
+            Directory.CreateDirectory(playlistDir);
+            Directory.CreateDirectory(streamDir);
+
+            for (var i = 1; i <= clips; i++)
+                File.WriteAllBytes(Path.Combine(streamDir, i.ToString("D5") + ".m2ts"), new byte[1024]);
+
+            File.WriteAllBytes(Path.Combine(playlistDir, "00000.mpls"),
+                BuildMultiClipMpls(clips, secondsPerClip));
+        }
+
+        private static byte[] BuildMultiClipMpls(int clips, double secondsPerClip)
+        {
+            const int headerSize = 16;
+            const int stnSize = 16;
+            const int playItemBodySize = 32;
+            const int itemLength = playItemBodySize + stnSize;
+            var playlistBodySize = 6 + clips * (2 + itemLength);
+            var markStart = headerSize + 4 + playlistBodySize;
+
+            var data = new byte[markStart + 4 + 2];
+            var pos = 0;
+
+            WriteAscii(data, ref pos, "MPLS0200");
+            WriteUInt32(data, ref pos, headerSize);
+            WriteUInt32(data, ref pos, (uint)markStart);
+
+            WriteUInt32(data, ref pos, (uint)playlistBodySize);
+            WriteUInt16(data, ref pos, 0);              // 保留
+            WriteUInt16(data, ref pos, (ushort)clips);  // PlayItem 数
+            WriteUInt16(data, ref pos, 0);              // SubPath 数
+
+            for (var i = 0; i < clips; i++)
+            {
+                WriteUInt16(data, ref pos, itemLength);
+                WriteAscii(data, ref pos, (i + 1).ToString("D5"));
+                WriteAscii(data, ref pos, "M2TS");
+                WriteUInt16(data, ref pos, 0);          // 保留 + multi_angle + connection_condition
+                data[pos++] = 0;                        // stc_id
+                WriteUInt32(data, ref pos, 0);          // IN_time
+                WriteUInt32(data, ref pos, (uint)Math.Round(secondsPerClip * 45000));
+                pos += 8;                               // UO_mask_table
+                data[pos++] = 0;                        // random_access_flag
+                data[pos++] = 0;                        // still_mode
+                pos += 2;                               // still_time
+
+                WriteUInt16(data, ref pos, stnSize - 2); // STN_table 长度
+                WriteUInt16(data, ref pos, 0);
+                pos += 8;                               // 8 类流计数全 0
+                pos += 4;                               // 保留
+            }
+
+            WriteUInt32(data, ref pos, 2);              // PlayListMark 长度（仅 mark 数）
+            WriteUInt16(data, ref pos, 0);              // mark 数 = 0
+
+            return data;
         }
 
         /// <summary>

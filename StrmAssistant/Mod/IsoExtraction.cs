@@ -33,6 +33,8 @@ namespace StrmAssistant.Mod
     ///    ffprobe 能稳定读取的本地路径：
     ///    - 本地 .iso → Windows 挂载取正片；无挂载时进程内 UDF 选片，并把正片样本写成临时文件交给 ffprobe。
     ///    - 远程 http(s) ISO → HTTP Range 拉取头部窗口到本地临时文件再探测。
+    ///    - BDMV / VIDEO_TS 目录 → 单段正片直接返回碟内 m2ts / VOB；多段 playlist 按 playlist 采样成临时样本
+    ///      （宿主自带的 BlurayMounter 只会给出其中一段，时长/章节/多路流都会错）。
     ///
     /// 3. **补写章节**（Postfix 同方法，**仅本地 .iso**）：m2ts 没有章节原子，ffprobe 即使带
     ///    <c>-show_chapters</c> 也拿不到章节，导致 ISO 条目章节恒为空（进而章节图/BIF 永不生成）。
@@ -214,18 +216,21 @@ namespace StrmAssistant.Mod
 
                 // ② BDMV / VIDEO_TS 目录：本地目录直接选正片，无需挂载与临时样本
                 if (!IsoMounter.LooksLikeIsoPath(inputPath) &&
-                    (IsoMounter.LooksLikeBdmvPath(inputPath) || IsoMounter.LooksLikeVideoTsPath(inputPath)))
+                    (IsoMounter.LooksLikeBdmvPath(inputPath) || IsoMounter.LooksLikeVideoTsPath(inputPath) ||
+                     IsoMounter.LooksLikeDiscDirectory(inputPath)))
                 {
-                    var discProbePath = IsoMounter.GetProbePath(inputPath);
+                    var discInput = inputPath;
+                    var discProbePath = IsoMounter.GetProbePath(discInput);
                     if (!string.IsNullOrEmpty(discProbePath))
                     {
                         inputPath = '"' + discProbePath + '"';
                         protocol = MediaProtocol.File;
-                        logger.Info($"IsoExtraction - probing disc title for {inputPath} -> {discProbePath}");
+                        logger.Info($"IsoExtraction - probing disc title for {discInput} -> {discProbePath}");
                     }
 
-                    var discRoot = IsoMounter.ResolveDiscRoot(inputPath);
-                    __state = discRoot != null ? BuildLocalHint(discRoot) : null;
+                    var discRoot = IsoMounter.ResolveDiscRoot(discInput) ??
+                                   IsoMounter.ResolveRootDirectory(discInput);
+                    __state = string.IsNullOrEmpty(discRoot) ? null : BuildLocalHint(discRoot);
 
                     return;
                 }

@@ -222,7 +222,8 @@ namespace StrmAssistant.Common
             ProbeGate.Wait();
             try
             {
-                return WriteProbeSampleCore(image, destination, maxBytes, statsBudget, maxClips);
+                using var disc = OpenDisc(image);
+                return WriteProbeSampleCore(new UdfDiscFs(disc), destination, maxBytes, statsBudget, maxClips);
             }
             finally
             {
@@ -230,11 +231,33 @@ namespace StrmAssistant.Common
             }
         }
 
-        private static TitleInfo WriteProbeSampleCore(Stream image, string destination, long maxBytes,
+        /// <summary>
+        /// 未封装成 ISO 的碟片目录（BDMV / VIDEO_TS 文件夹）的探测样本。
+        ///
+        /// 与 ISO 版本共用同一套选片与采样逻辑，只是文件访问换成真实文件系统。
+        /// 存在原因：Emby 自带的 BlurayMounter 只能给出**单个** m2ts，多段 playlist 的
+        /// 正片时长/章节/多路流都拼不出来；采样后交给 ffprobe 才能拿到完整媒体信息。
+        /// </summary>
+        internal static TitleInfo WriteProbeSampleFromDirectory(string root, string destination, long maxBytes,
+            long statsBudget = 8L * 1024 * 1024, int maxClips = MetadataSampleMaxClips)
+        {
+            if (string.IsNullOrWhiteSpace(root)) throw new ArgumentException("root is required", nameof(root));
+
+            ProbeGate.Wait();
+            try
+            {
+                return WriteProbeSampleCore(new LocalDiscFs(root), destination, maxBytes, statsBudget, maxClips);
+            }
+            finally
+            {
+                ProbeGate.Release();
+            }
+        }
+
+        private static TitleInfo WriteProbeSampleCore(IDiscFs disc, string destination, long maxBytes,
             long statsBudget, int maxClips)
         {
-            using var disc = OpenDisc(image);
-            var title = Resolve(new UdfDiscFs(disc), true);
+            var title = Resolve(disc, true);
             if (title == null) throw new InvalidDataException("No supported Blu-ray/DVD title found in ISO");
             // 选片被拒时带上真实原因，别再统一报「缺媒体文件」误导排查
             if (!string.IsNullOrEmpty(title.UnsupportedReason))
@@ -251,7 +274,7 @@ namespace StrmAssistant.Common
             {
                 try
                 {
-                    totalBytes += disc.GetFileInfo(path).Length;
+                    totalBytes += disc.GetFileLength(path);
                 }
                 catch
                 {
@@ -275,7 +298,7 @@ namespace StrmAssistant.Common
             using var output = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.Read);
             for (var i = 0; i < samplePaths.Count; i++)
             {
-                using var input = disc.OpenFile(samplePaths[i], FileMode.Open, FileAccess.Read);
+                using var input = disc.OpenRead(samplePaths[i]);
                 if (input.Length == 0) throw new InvalidDataException("Empty media stream in ISO");
                 var head = Math.Min(input.Length, perPart);
                 CopyProbeBytes(input, output, head);
@@ -300,7 +323,7 @@ namespace StrmAssistant.Common
                 try
                 {
                     var statsPath = Path.ChangeExtension(destination, ".stats.ts");
-                    using (var src = disc.OpenFile(paths[0], FileMode.Open, FileAccess.Read))
+                    using (var src = disc.OpenRead(paths[0]))
                     {
                         // 用 title.TotalBytes（选片时累加的真实 m2ts 长度）而非 src.Length：
                         // 远程 HttpRangeStream 上的 Stream.Length 未必等于片段真实长度。
@@ -1158,6 +1181,9 @@ namespace StrmAssistant.Common
             string[] GetFiles(string relativeDir);
             long GetFileLength(string relativePath);
             byte[] ReadAllBytes(string relativePath);
+
+            /// <summary>打开影音片段读取。采样用：ISO（UDF）与本地碟片目录各有一套实现。</summary>
+            Stream OpenRead(string relativePath);
         }
 
         /// <summary>
@@ -1238,6 +1264,9 @@ namespace StrmAssistant.Common
                 return buffer.ToArray();
             }
 
+            public Stream OpenRead(string relativePath) =>
+                _udf.OpenFile(relativePath, FileMode.Open, FileAccess.Read);
+
             private static string Normalize(string path) => path.Replace('/', '\\').TrimStart('\\');
         }
 
@@ -1289,6 +1318,9 @@ namespace StrmAssistant.Common
                     throw new InvalidDataException($"metadata file exceeds the {MaxPlaylistMetadataBytes}-byte limit");
                 return File.ReadAllBytes(path);
             }
+
+            public Stream OpenRead(string relativePath) =>
+                new FileStream(ToLocal(relativePath), FileMode.Open, FileAccess.Read, FileShare.Read);
 
             private string ToLocal(string relativePath) => Path.Combine(_root, relativePath);
 

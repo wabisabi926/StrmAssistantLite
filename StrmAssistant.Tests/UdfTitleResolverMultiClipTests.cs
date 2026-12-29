@@ -151,6 +151,9 @@ namespace StrmAssistant.Tests
 
             public byte[] ReadAllBytes(string relativePath) =>
                 _files.TryGetValue(relativePath, out var data) ? data : Array.Empty<byte>();
+
+            public Stream OpenRead(string relativePath) =>
+                new MemoryStream(ReadAllBytes(relativePath), writable: false);
         }
 
         private static FakeDiscFs BuildDisc(int clipCount)

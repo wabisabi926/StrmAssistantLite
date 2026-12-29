@@ -358,7 +358,32 @@ namespace StrmAssistant.Common
 
         /// <summary>ISO / BDMV / VIDEO_TS 三类碟片来源的统一判定。</summary>
         public static bool LooksLikeDiscPath(string raw) =>
-            LooksLikeIsoPath(raw) || LooksLikeBdmvPath(raw) || LooksLikeVideoTsPath(raw);
+            LooksLikeIsoPath(raw) || LooksLikeBdmvPath(raw) || LooksLikeVideoTsPath(raw) ||
+            LooksLikeDiscDirectory(raw);
+
+        /// <summary>
+        /// 是否为「未封装的碟片目录根」：目录本身含 <c>BDMV</c> / <c>VIDEO_TS</c> 子目录。
+        ///
+        /// 库里的条目路径指向碟片根目录（如 <c>D:\movies\xxx</c>），而不是 BDMV 内部文件；
+        /// 只按 <c>/BDMV/</c> 片段判断会漏掉这种形态。需要真实文件系统查询，因此只对存在的目录成立。
+        /// </summary>
+        public static bool LooksLikeDiscDirectory(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return false;
+
+            try
+            {
+                var path = UnwrapPath(raw).TrimEnd('\\', '/');
+                if (path.Length == 0 || !Directory.Exists(path)) return false;
+
+                return Directory.Exists(Path.Combine(path, "BDMV")) ||
+                       Directory.Exists(Path.Combine(path, "VIDEO_TS"));
+            }
+            catch
+            {
+                return false;
+            }
+        }
 
         private static string UnwrapPath(string raw)
         {
@@ -403,12 +428,23 @@ namespace StrmAssistant.Common
         }
 
         /// <summary>
+        /// 路径本身就是碟片根目录（含 BDMV / VIDEO_TS 子目录）时返回规范化后的根。
+        /// 与 <see cref="ResolveDiscRoot"/> 互补：后者要求路径里带碟片目录片段。
+        /// </summary>
+        internal static string ResolveRootDirectory(string path)
+        {
+            if (!LooksLikeDiscDirectory(path)) return null;
+
+            return NormalizePathSeparators(UnwrapPath(path).TrimEnd('\\', '/'));
+        }
+
+        /// <summary>
         /// BDMV / VIDEO_TS 目录的探测输入：用同一个碟片解析器选正片，直接返回目录内的 m2ts / VOB 全路径。
         /// 不走挂载、不产生临时样本：碟片目录本身就在本地文件系统上。
         /// </summary>
         public static string GetDiscDirProbePath(string discPath)
         {
-            var root = ResolveDiscRoot(discPath);
+            var root = ResolveDiscRoot(discPath) ?? ResolveRootDirectory(discPath);
             if (string.IsNullOrEmpty(root))
             {
                 Plugin.Instance?.Logger?.Info($"IsoExtraction - disc root not resolved for {discPath}");
@@ -746,9 +782,22 @@ namespace StrmAssistant.Common
             if (string.IsNullOrEmpty(isoPath)) return null;
 
             // BDMV / VIDEO_TS 目录：本身就是本地目录，不需要挂载，直接选正片。
-            if (!LooksLikeIsoPath(isoPath) && (LooksLikeBdmvPath(isoPath) || LooksLikeVideoTsPath(isoPath)))
+            if (!LooksLikeIsoPath(isoPath) &&
+                (LooksLikeBdmvPath(isoPath) || LooksLikeVideoTsPath(isoPath) || LooksLikeDiscDirectory(isoPath)))
             {
-                return GetDiscDirProbePath(isoPath);
+                var discRoot = ResolveDiscRoot(isoPath) ?? ResolveRootDirectory(isoPath);
+                if (string.IsNullOrEmpty(discRoot)) return null;
+
+                // 单段正片：直接返回碟内 m2ts / VOB，不产生临时样本。
+                var singleClip = GetDiscDirProbePath(discRoot);
+                if (!string.IsNullOrEmpty(singleClip)) return singleClip;
+
+                // 多段 playlist：磁盘上只能看到片段文件，宿主（BlurayMounter）只会拿到其中一段，
+                // 时长/章节/多路流全错。目录就在本地文件系统上，按 playlist 采样后交给 ffprobe。
+                var sample = GetDiscDirSamplePath(discRoot);
+                if (!string.IsNullOrEmpty(sample)) return sample;
+
+                return null;
             }
 
             if (IsSupported)
@@ -917,6 +966,138 @@ namespace StrmAssistant.Common
             {
                 Plugin.Instance?.Logger?.Warn("IsoExtraction - local title sample failed: " + e.Message);
                 return null;
+            }
+        }
+
+        /// <summary>
+        /// 碟片目录（BDMV / VIDEO_TS 文件夹）多段正片的探测样本。
+        ///
+        /// 分支存在的理由与本地 ISO 采样完全相同：单文件选片会被「多段 playlist」拒绝，
+        /// 而宿主自带的 BlurayMounter 只能给出其中一段。这里按 playlist 采样头尾片段，
+        /// 交给 ffprobe 得到完整时长、流清单与章节；样本按目录内容打戳缓存，
+        /// 目录里文件变了（重新灌盘 / 换片）会自动重建。
+        /// </summary>
+        internal static string GetDiscDirSamplePath(string root)
+        {
+            if (string.IsNullOrEmpty(root)) return null;
+
+            try
+            {
+                if (!TryGetDirectoryStamp(root, out var stampLength, out var stampTicks)) return null;
+
+                EnsureSweeper();
+
+                if (LocalSamples.TryGetValue(root, out var cached) &&
+                    File.Exists(cached.TempFile) &&
+                    cached.SourceLength == stampLength &&
+                    cached.SourceLastWriteTicks == stampTicks)
+                {
+                    cached.LastUsedUtc = DateTime.UtcNow;
+                    return cached.TempFile;
+                }
+
+                lock (LocalSampleLock)
+                {
+                    if (LocalSamples.TryRemove(root, out var stale)) TryDelete(stale.TempFile);
+
+                    var tempDir = SampleDirectory;
+                    Directory.CreateDirectory(tempDir);
+                    var tempFile = Path.Combine(tempDir, "disc_" + Guid.NewGuid().ToString("N") + ".ts");
+
+                    try
+                    {
+                        var title = UdfTitleResolver.WriteProbeSampleFromDirectory(root, tempFile,
+                            LocalProbeSampleMaxBytes);
+                        if (title == null)
+                            throw new InvalidDataException("No supported Blu-ray/DVD title found in disc directory");
+
+                        TitleHints[root] = new TitleHint
+                        {
+                            Chapters = title.Chapters ?? new List<double>(),
+                            VideoStreams = title.VideoStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
+                            AudioStreams = title.AudioStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
+                            SubtitleStreams = title.SubtitleStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
+                            DurationSeconds = title.DurationSeconds,
+                            IsProbeSample = true,
+                            InputReplaced = true,
+                            SamplePath = tempFile,
+                            StatsSamplePath = title.StatsSamplePath,
+                            // 目录没有单一文件大小：用正片片段合计，客户端详情页显示的仍是正片体量
+                            SourceSize = title.TotalBytes,
+                            SourceBytes = title.TotalBytes,
+                            SourceName = title.SourceName,
+                            OriginalName = root,
+                            TotalClips = title.TotalClips,
+                            SampledClips = title.SampledClips
+                        };
+
+                        LocalSamples[root] = new LocalSampleEntry
+                        {
+                            TempFile = tempFile,
+                            LastUsedUtc = DateTime.UtcNow,
+                            SourceLength = stampLength,
+                            SourceLastWriteTicks = stampTicks
+                        };
+
+                        TrimSampleCaches();
+
+                        Plugin.Instance?.Logger?.Info(
+                            $"IsoExtraction - disc directory title sample saved: {new FileInfo(tempFile).Length} bytes, " +
+                            $"playlist={title.SourceName}, duration={title.DurationSeconds:F1}s, " +
+                            $"clips={title.SampledClips}/{title.TotalClips} for {root}");
+                        return tempFile;
+                    }
+                    catch
+                    {
+                        TryDelete(tempFile);
+                        throw;
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Plugin.Instance?.Logger?.Warn("IsoExtraction - disc directory title sample failed: " + e.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 碟片目录的缓存戳：影音片段总字节 + 最新修改时间。
+        /// 只 stat 片段目录，不读内容 —— 几百段的原盘也就几百次 stat。
+        /// </summary>
+        private static bool TryGetDirectoryStamp(string root, out long totalLength, out long lastWriteTicks)
+        {
+            totalLength = 0;
+            lastWriteTicks = 0;
+
+            try
+            {
+                var streamDirs = new[]
+                {
+                    Path.Combine(root, "BDMV", "STREAM"),
+                    Path.Combine(root, "VIDEO_TS")
+                };
+
+                var found = false;
+                foreach (var dir in streamDirs)
+                {
+                    if (!Directory.Exists(dir)) continue;
+                    found = true;
+
+                    foreach (var file in Directory.EnumerateFiles(dir))
+                    {
+                        var info = new FileInfo(file);
+                        if (!info.Exists) continue;
+                        totalLength += info.Length;
+                        lastWriteTicks = Math.Max(lastWriteTicks, info.LastWriteTimeUtc.Ticks);
+                    }
+                }
+
+                return found;
+            }
+            catch
+            {
+                return false;
             }
         }
 
