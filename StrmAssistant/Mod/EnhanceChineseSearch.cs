@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Persistence;
 using SQLitePCL.pretty;
@@ -536,7 +536,7 @@ namespace StrmAssistant.Mod
                         _cacheIdsFromTextParamsUsesPositional = _cacheIdsFromTextParams != null &&
                             _cacheIdsFromTextParams.GetParameters().Any(p => string.IsNullOrEmpty(p.Name));
 
-                        if (EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_10)
+                        if (EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_11)
                         {
                             _createSearchTerm = EmbyTargetResolver.ResolveByNameOrSignature(sqliteItemRepository,
                                 "CreateSearchTerm",
@@ -555,7 +555,7 @@ namespace StrmAssistant.Mod
                                 "CreateSearchTerm", new[] { typeof(string) }, typeof(string), true).Method;
                         }
 
-                        if (_createSearchTerm == null && EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_10)
+                        if (_createSearchTerm == null && EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_11)
                         {
                             Plugin.Instance.Logger.Info(
                                 "EnhanceChineseSearch: CreateSearchTerm not found; search-term normalization will rely on join bind params");
@@ -572,7 +572,7 @@ namespace StrmAssistant.Mod
                 if (_dbFilePath == null) missingComponents.Add("DbFilePath");
                 if (_getJoinCommandText == null) missingComponents.Add("GetJoinCommandText");
                 if (_createSearchTerm == null &&
-                    EmbyVersionAdapter.Instance.ApiVersion < EmbyApiVersion.V4_10)
+                    EmbyVersionAdapter.Instance.ApiVersion < EmbyApiVersion.V4_11)
                 {
                     missingComponents.Add("CreateSearchTerm");
                 }
@@ -1502,7 +1502,7 @@ namespace StrmAssistant.Mod
 
         private static bool PatchSearchFunctions()
         {
-            if (EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_10)
+            if (EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_11)
             {
                 // Emby 先构造原生 FTS 表达式；join postfix 将简单词交给 simple_query，
                 // 并清理绑定值中的 FTS 包装，保留多词与前缀语义。
@@ -2046,7 +2046,7 @@ namespace StrmAssistant.Mod
                         .Replace("'", string.Empty);
                 }
 
-                if (EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_10)
+                if (EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_11)
                 {
                     // Emby 传给 fts match 的是 FTS 表达式（如 "多段300"*）；
                     // simple_query 需要原始文本，否则会生成错误 token。

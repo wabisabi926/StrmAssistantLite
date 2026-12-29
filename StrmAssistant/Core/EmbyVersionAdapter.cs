@@ -71,23 +71,12 @@ namespace StrmAssistant.Core
         /// <summary>
         /// 根据版本号确定API版本
         /// </summary>
+        /// <summary>
+        /// Lite 只支持 4.11.0.28 及以上，因此只区分「受支持」与「未知」两档。
+        /// </summary>
         private EmbyApiVersion DetermineApiVersion(Version version)
         {
-            // 从高到低检查版本，确保准确匹配
-            if (version >= new Version("4.11.0.0"))
-                return EmbyApiVersion.V4_11;
-            if (version >= new Version("4.10.0.0"))
-                return EmbyApiVersion.V4_10;
-            if (version >= new Version("4.9.2.0"))
-                return EmbyApiVersion.V4_9_2;
-            if (version >= new Version("4.9.1.90"))
-                return EmbyApiVersion.V4_9_1_90;
-            if (version >= new Version("4.9.1.80"))
-                return EmbyApiVersion.V4_9_1_80;
-            if (version >= new Version("4.9.1.0"))
-                return EmbyApiVersion.V4_9_1;
-
-            return EmbyApiVersion.Unknown;
+            return version >= new Version("4.11.0.0") ? EmbyApiVersion.V4_11 : EmbyApiVersion.Unknown;
         }
         
         /// <summary>
@@ -97,11 +86,11 @@ namespace StrmAssistant.Core
         {
             return featureName switch
             {
-                "EpisodeGroups" => _apiVersion >= EmbyApiVersion.V4_9_1,
-                "EnhancedMediaInfo" => _apiVersion >= EmbyApiVersion.V4_9_1,
-                "AdvancedFingerprinting" => _apiVersion >= EmbyApiVersion.V4_9_1,
-                "OptimizedMediaSources" => _apiVersion >= EmbyApiVersion.V4_9_1,
-                "EnhancedNotifications" => _apiVersion >= EmbyApiVersion.V4_9_1,
+                "EpisodeGroups" => true,
+                "EnhancedMediaInfo" => true,
+                "AdvancedFingerprinting" => true,
+                "OptimizedMediaSources" => true,
+                "EnhancedNotifications" => true,
                 _ => false
             };
         }

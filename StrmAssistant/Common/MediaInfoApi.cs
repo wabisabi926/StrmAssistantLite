@@ -137,7 +137,7 @@ namespace StrmAssistant.Common
             _itemRepository = itemRepository;
             _jsonSerializer = jsonSerializer;
 
-            if (EmbyVersionAdapter.Instance.IsVersionAtLeast(EmbyApiVersion.V4_9_1))
+            if (EmbyVersionAdapter.Instance.IsVersionAtLeast(EmbyApiVersion.V4_11))
             {
                 try
                 {

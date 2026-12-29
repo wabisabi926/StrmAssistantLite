@@ -6,12 +6,10 @@ namespace StrmAssistant.Tests
 {
     public class DtoPatchPolicyTests
     {
-        [Theory]
-        [InlineData(EmbyApiVersion.V4_9_1)]
-        [InlineData(EmbyApiVersion.V4_10)]
-        public void OlderVersions_UseBatchDtoPatch(EmbyApiVersion version)
+        [Fact]
+        public void UnknownVersion_UsesBatchDtoPatch()
         {
-            Assert.True(DtoPatchPolicy.UseBatchDto(version));
+            Assert.True(DtoPatchPolicy.UseBatchDto(EmbyApiVersion.Unknown));
         }
 
         [Fact]

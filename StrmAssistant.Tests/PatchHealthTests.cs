@@ -229,7 +229,7 @@ namespace StrmAssistant.Tests
             var tracker = CreateTracker();
             try
             {
-                tracker.MarkComponentsUnavailable("unexpected failure", StrmAssistant.Core.EmbyApiVersion.V4_10);
+                tracker.MarkComponentsUnavailable("unexpected failure", StrmAssistant.Core.EmbyApiVersion.Unknown);
 
                 Assert.Equal(PatchStatus.Failed, tracker.Status);
                 Assert.True(tracker.IsSupported);
