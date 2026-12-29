@@ -110,7 +110,7 @@ namespace StrmAssistant.Mod
         /// </para>
         /// <para>
         /// 启动时的自动关闭只看这个号，不看插件版本号：纯 UI / 文案的小版本升级
-        /// 不该把功能关掉。当前值 2 对应 <c>strmassistant_chinese_search_norm2.done</c>。
+        /// 不该把功能关掉。当前值 2 对应 <c>&lt;ConfigName&gt;_chinese_search_norm2.done</c>。
         /// </para>
         /// </summary>
         public const int IndexSchemeVersion = 2;
@@ -148,9 +148,9 @@ namespace StrmAssistant.Mod
         private static volatile bool _patchPhase2Initialized;
         private static int _phase2Queued;
         private static string _libraryDbPath;
-        private static readonly string RebuildMarkerPath = Path.Combine(Plugin.Instance.ApplicationPaths.PluginConfigurationsPath, "strmassistant_chinese_search_rebuild.pending");
-        private static readonly string NormV2MarkerPath = Path.Combine(Plugin.Instance.ApplicationPaths.PluginConfigurationsPath, "strmassistant_chinese_search_norm2.done");
-        private static readonly string TokenizerMarkerPath = Path.Combine(Plugin.Instance.ApplicationPaths.PluginConfigurationsPath, "strmassistant_chinese_search_tokenizer.done");
+        private static readonly string RebuildMarkerPath = Path.Combine(Plugin.Instance.ApplicationPaths.PluginConfigurationsPath, Plugin.Instance.ConfigName + "_chinese_search_rebuild.pending");
+        private static readonly string NormV2MarkerPath = Path.Combine(Plugin.Instance.ApplicationPaths.PluginConfigurationsPath, Plugin.Instance.ConfigName + "_chinese_search_norm2.done");
+        private static readonly string TokenizerMarkerPath = Path.Combine(Plugin.Instance.ApplicationPaths.PluginConfigurationsPath, Plugin.Instance.ConfigName + "_chinese_search_tokenizer.done");
         /// <summary>
         /// 搜索索引是否与当前分词器同步。
         /// </summary>
