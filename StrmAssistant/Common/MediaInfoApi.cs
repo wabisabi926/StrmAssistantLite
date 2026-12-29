@@ -734,8 +734,8 @@ namespace StrmAssistant.Common
                             if (targetItem is Video video)
                             {
                                 ChapterChangeTracker.BypassInstance(video);
-                                await DeserializeChapterInfo(video, backup.Chapters, directoryService,
-                                    source, cancellationToken).ConfigureAwait(false);
+                                await DeserializeChapterInfo(video, backup.Chapters,
+                                    cancellationToken).ConfigureAwait(false);
 
                                 if (video is Episode episode && backup.ZeroFingerprintConfidence is true)
                                 {
@@ -1023,42 +1023,17 @@ namespace StrmAssistant.Common
             return false;
         }
 
-        public async Task<bool> DeserializeChapterInfo(Video item, List<ChapterInfo> chapters,
-            IDirectoryService directoryService, string source, CancellationToken cancellationToken = default)
+        /// <summary>
+        /// 恢复备份里的章节（含片头/片尾标记章节）。章节图功能已移除，这里只回写章节数据。
+        /// </summary>
+        public Task DeserializeChapterInfo(Video item, List<ChapterInfo> chapters,
+            CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var thumbnailResult = false;
 
-            if (Plugin.Instance.IsModSupported || !item.IsShortcut)
-            {
-                var localThumbnailSets =
-                    Video.GetLocalThumbnailSetInfos(item.Path, item.Id, false, directoryService);
-
-                if (localThumbnailSets.Length > 0)
-                {
-                    var options = _libraryManager.GetLibraryOptions(item);
-                    var dummyLibraryOptions = new LibraryOptions
-                    {
-                        ThumbnailImagesIntervalSeconds = 10,
-                        CacheImages = options.CacheImages
-                    };
-
-                    thumbnailResult = await Plugin.VideoThumbnailApi.RefreshThumbnailImages(item,
-                        dummyLibraryOptions, directoryService, chapters, false, false,
-                        cancellationToken);
-
-                    if (thumbnailResult)
-                    {
-                        _logger.Info("ChapterInfoPersist - Video Thumbnail Restore Success (" + source + "): " +
-                                     localThumbnailSets[0].Path);
-                    }
-                }
-            }
-
-            cancellationToken.ThrowIfCancellationRequested();
             _itemRepository.SaveChapters(item.InternalId, true, chapters);
 
-            return thumbnailResult;
+            return Task.CompletedTask;
         }
 
         public void QueueRefreshAlternateVersions(BaseItem item, MetadataRefreshOptions options, bool force)

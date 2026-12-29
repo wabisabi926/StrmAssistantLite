@@ -190,7 +190,7 @@ namespace StrmAssistant.Common
         private static void EnsureExcludeMediaCache()
         {
             var options = Plugin.Instance.MediaInfoExtractStore.GetOptions();
-            var setting = options.ImageCapture.ImageCaptureExcludeMediaContainers ?? string.Empty;
+            var setting = options.ExtractionScope.MediaInfoExcludeMediaContainers ?? string.Empty;
             var isoExtraction = options.IsoTool.EnableIsoExtraction;
 
             if (_excludeMediaCacheValid &&
@@ -413,32 +413,6 @@ namespace StrmAssistant.Common
             return item.GetMediaStreams().Any(i => i.Type == MediaStreamType.Video || i.Type == MediaStreamType.Audio);
         }
 
-        public bool ImageCaptureEnabled(BaseItem item, LibraryOptions libraryOptions)
-        {
-            var typeName = item.ExtraType == null ? item.GetType().Name : item.DisplayParent.GetType().Name;
-            var typeOptions = libraryOptions.GetTypeOptions(typeName);
-
-            return typeOptions?.ImageFetchers?.Any(f => f == "Image Capture" || f == "Embedded Images") is true;
-        }
-
-        private List<VirtualFolderInfo> GetLibrariesWithImageCapture(List<VirtualFolderInfo> libraries)
-        {
-            var librariesWithImageCapture = libraries.Where(l => l.LibraryOptions.TypeOptions.Any(t =>
-                    (t.ImageFetchers.Contains("Image Capture") &&
-                     ((l.CollectionType == CollectionType.TvShows.ToString() && t.Type == nameof(Episode)) ||
-                      (l.CollectionType == CollectionType.Movies.ToString() && t.Type == nameof(Movie)) ||
-                      (l.CollectionType == CollectionType.HomeVideos.ToString() && t.Type == nameof(Video)) ||
-                      (l.CollectionType == CollectionType.Music.ToString() && t.Type == nameof(MusicVideo)) ||
-                      (l.CollectionType == CollectionType.MusicVideos.ToString() && t.Type == nameof(MusicVideo)) ||
-                      (l.CollectionType is null && (t.Type == nameof(Episode) || t.Type == nameof(Movie))))) ||
-                    (t.ImageFetchers.Contains("Embedded Images") &&
-                     ((l.CollectionType == CollectionType.Music.ToString() && t.Type == nameof(Audio)) ||
-                      (l.CollectionType == CollectionType.AudioBooks.ToString() && t.Type == nameof(Audio))))))
-                .ToList();
-
-            return librariesWithImageCapture;
-        }
-
         /// <summary>自动补提取的防重入标记：多个库并行扫描会各自触发一次 post-scan 任务。</summary>
         private static int _autoCatchupRunning;
 
@@ -480,9 +454,6 @@ namespace StrmAssistant.Common
                 return;
             }
 
-            var timeoutMs = options.ExtractionPerformance.MediaInfoExtractionTimeoutMs;
-            var imageMultiplier = options.ExtractionPerformance.ImageExtractionTimeoutMultiplier;
-            var enableImageCapture = options.ImageCapture.EnableImageCapture;
             var mediaInfoRestoreMode =
                 options.MediaInfoPersist.PersistMediaInfoMode == PersistMediaInfoOption.Restore.ToString();
 
@@ -516,7 +487,7 @@ namespace StrmAssistant.Common
                         if (remaining.Contains(retryId)) continue;
 
                         var existing = retryItems.FirstOrDefault(i => i.InternalId == retryId);
-                        if (existing is null || !IsExtractNeeded(existing, enableImageCapture))
+                        if (existing is null || !IsExtractNeeded(existing))
                         {
                             MediaInfoRetryQueue.RecordSuccess(retryId);
                             cleaned++;
@@ -567,31 +538,14 @@ namespace StrmAssistant.Common
 
                 var task = Task.Run(async () =>
                 {
-                    CancellationTokenSource timeoutCts = null;
                     bool? result = null;
 
                     try
                     {
                         if (cancellationToken.IsCancellationRequested) return;
 
-                        var itemToken = cancellationToken;
-
-                        if (timeoutMs > 0)
-                        {
-                            var effectiveTimeout = timeoutMs;
-
-                            if (enableImageCapture && !taskItem.HasImage(ImageType.Primary, 0))
-                            {
-                                effectiveTimeout = timeoutMs * Math.Max(1, imageMultiplier);
-                            }
-
-                            timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                            timeoutCts.CancelAfter(effectiveTimeout);
-                            itemToken = timeoutCts.Token;
-                        }
-
                         result = await OrchestrateMediaInfoProcessAsync(taskItem,
-                            "MediaInfoExtract AutoCatchup", itemToken).ConfigureAwait(false);
+                            "MediaInfoExtract AutoCatchup", cancellationToken).ConfigureAwait(false);
 
                         if (result is true)
                         {
@@ -624,8 +578,6 @@ namespace StrmAssistant.Common
                     }
                     finally
                     {
-                        timeoutCts?.Dispose();
-
                         // 强制重新提取的条目：本次已处理，清除标记避免每次扫库都补回重复探测
                         if (result == true && LibraryApi.IsForceReExtract(taskItem.InternalId))
                         {
@@ -670,13 +622,12 @@ namespace StrmAssistant.Common
 
             var includeFavorites = libraryIds == null || !libraryIds.Any() || libraryIds.Contains("-1");
             var includeExtra = Plugin.Instance.MediaInfoExtractStore.GetOptions().ExtractionScope.IncludeExtra;
-            var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
 
             var resultItems = new List<BaseItem>();
 
             if (IsCatchupTaskSelected(TaskConcurrencyOptions.CatchupTask.MediaInfo))
             {
-                if (includeFavorites) resultItems = ExpandFavorites(items, true, true, enableImageCapture);
+                if (includeFavorites) resultItems = ExpandFavorites(items, true, true);
 
                 var incomingItems = items.Where(item => item is Video || item is Audio).ToList();
 
@@ -716,7 +667,6 @@ namespace StrmAssistant.Common
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).ToArray();
             var libraries = _libraryManager.GetVirtualFolders()
                 .Where(f => !libraryIds.Any() || libraryIds.Contains(f.Id)).ToList();
-            var librariesWithImageCapture = GetLibrariesWithImageCapture(libraries);
 
             _logger.Info("MediaInfoExtract - LibraryScope: " + (!libraryIds.Any()
                 ? "ALL"
@@ -727,7 +677,6 @@ namespace StrmAssistant.Common
 
             var includeExtra = Plugin.Instance.MediaInfoExtractStore.GetOptions().ExtractionScope.IncludeExtra;
             _logger.Info("Include Extra: " + includeExtra);
-            var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
 
             var favoritesWithExtra = Array.Empty<BaseItem>();
             if (libraryIds.Contains("-1"))
@@ -739,7 +688,7 @@ namespace StrmAssistant.Common
                         IsFavorite = true
                     })).GroupBy(i => i.InternalId).Select(g => g.First()).ToList();
 
-                var expanded = ExpandFavorites(favorites, false, true, enableImageCapture);
+                var expanded = ExpandFavorites(favorites, false, true);
 
                 favoritesWithExtra = expanded.Concat(includeExtra
                         ? expanded.SelectMany(f => f.GetExtras(IncludeExtraTypes))
@@ -775,43 +724,13 @@ namespace StrmAssistant.Common
                 }
 
                 var candidates = _libraryManager.GetItemList(candidateQuery);
-                var itemsMediaInfo = candidates.Where(NeedsMediaInfo).ToList();
-                var imageCaptureRoots = enableImageCapture && librariesWithImageCapture.Any()
-                    ? librariesWithImageCapture.SelectMany(l => l.Locations).Where(p => !string.IsNullOrWhiteSpace(p)).ToArray()
-                    : Array.Empty<string>();
-
-                bool IsInImageCaptureScope(BaseItem item) =>
-                    imageCaptureRoots.Any(root => PathBoundary.IsSameOrDescendant(item.Path, root));
-
-                if (enableImageCapture && imageCaptureRoots.Length > 0)
-                {
-                    var itemsImageCapture = candidates
-                        .Where(i => IsInImageCaptureScope(i) && !i.HasImage(ImageType.Primary)).ToList();
-                    items = itemsMediaInfo.Concat(itemsImageCapture).GroupBy(i => i.InternalId).Select(g => g.First())
-                        .ToArray();
-                }
-                else
-                {
-                    items = itemsMediaInfo.ToArray();
-                }
+                items = candidates.Where(NeedsMediaInfo).ToArray();
 
                 if (includeExtra)
                 {
                     candidateQuery.ExtraTypes = IncludeExtraTypes;
                     var extraCandidates = _libraryManager.GetItemList(candidateQuery);
-                    var extrasMediaInfo = extraCandidates.Where(NeedsMediaInfo).ToList();
-
-                    if (enableImageCapture && imageCaptureRoots.Length > 0)
-                    {
-                        var extrasImageCapture = extraCandidates
-                            .Where(i => IsInImageCaptureScope(i) && !i.HasImage(ImageType.Primary)).ToList();
-                        extras = extrasImageCapture.Concat(extrasMediaInfo).GroupBy(i => i.InternalId)
-                            .Select(g => g.First()).ToArray();
-                    }
-                    else
-                    {
-                        extras = extrasMediaInfo.ToArray();
-                    }
+                    extras = extraCandidates.Where(NeedsMediaInfo).ToArray();
                 }
             }
 
@@ -889,7 +808,7 @@ namespace StrmAssistant.Common
                     .Select(g => g.First())
                     .ToList();
 
-                var expanded = ExpandFavorites(favorites, false, false, false);
+                var expanded = ExpandFavorites(favorites, false, false);
 
                 favoritesWithExtra = expanded.Concat(includeExtra
                         ? expanded.SelectMany(f => f.GetExtras(IncludeExtraTypes))
@@ -981,13 +900,11 @@ namespace StrmAssistant.Common
 
         private List<BaseItem> FilterUnprocessed(List<BaseItem> items)
         {
-            var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
-
             var results = new List<BaseItem>();
 
             foreach (var item in items)
             {
-                if (IsExtractNeeded(item, enableImageCapture))
+                if (IsExtractNeeded(item))
                 {
                     results.Add(item);
                 }
@@ -1002,7 +919,7 @@ namespace StrmAssistant.Common
             return results;
         }
 
-        public bool IsExtractNeeded(BaseItem item, bool enableImageCapture)
+        public bool IsExtractNeeded(BaseItem item)
         {
             var miOptions = Plugin.Instance.MediaInfoExtractStore.GetOptions();
 
@@ -1043,27 +960,10 @@ namespace StrmAssistant.Common
                 return true;
             }
 
-            if (!enableImageCapture) return false;
-
-            if (Plugin.Instance.MediaInfoExtractStore.GetOptions().MediaInfoPersist.PersistMediaInfoMode ==
-                PersistMediaInfoOption.Restore.ToString()) return false;
-
-            var libraryOptions = _libraryManager.GetLibraryOptions(item);
-
-            switch (item)
-            {
-                case Video _:
-                    return !item.HasImage(ImageType.Primary) && ImageCaptureEnabled(item, libraryOptions);
-                case Audio _:
-                    return !item.HasImage(ImageType.Primary) && ImageCaptureEnabled(item, libraryOptions) &&
-                           item.GetMediaStreams().Any(i => i.Type == MediaStreamType.EmbeddedImage);
-                default:
-                    return false;
-            }
+            return false;
         }
 
-        public List<BaseItem> ExpandFavorites(List<BaseItem> items, bool filterNeeded, bool? preExtract,
-            bool enableImageCapture)
+        public List<BaseItem> ExpandFavorites(List<BaseItem> items, bool filterNeeded, bool? preExtract)
         {
             var itemsMultiVersions = items.SelectMany(v =>
                     _libraryManager.GetItemList(new InternalItemsQuery
@@ -1088,26 +988,7 @@ namespace StrmAssistant.Common
                     Recursive = true,
                     AncestorIds = seriesIds
                 };
-                var episodesMediaInfo = _libraryManager.GetItemList(episodesMediaInfoQuery);
-
-                if (enableImageCapture)
-                {
-                    var episodesImageCaptureQuery = new InternalItemsQuery
-                    {
-                        HasPath = true,
-                        MediaTypes = new[] { MediaType.Video },
-                        Recursive = true,
-                        AncestorIds = seriesIds
-                    };
-                    var episodesImageCapture = _libraryManager.GetItemList(episodesImageCaptureQuery)
-                        .Where(i => !i.HasImage(ImageType.Primary)).ToList();
-                    episodes = episodesMediaInfo.Concat(episodesImageCapture).GroupBy(i => i.InternalId)
-                        .Select(g => g.First()).ToArray();
-                }
-                else
-                {
-                    episodes = episodesMediaInfo;
-                }
+                episodes = _libraryManager.GetItemList(episodesMediaInfoQuery);
             }
 
             var combined = videos.Concat(episodes).GroupBy(i => i.InternalId).Select(g => g.First()).ToList();
@@ -1185,9 +1066,6 @@ namespace StrmAssistant.Common
             var persistMediaInfo = (taskItem is Video || (persistOptions.EnableAudioMetadataSnapshot && taskItem is Audio)) &&
                 (persistOverride ?? (persistMediaInfoMode != PersistMediaInfoOption.None.ToString()));
             var mediaInfoRestoreMode = persistMediaInfoMode == PersistMediaInfoOption.Restore.ToString();
-            var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
-
-            ExclusiveExtract.AllowExtractInstance(taskItem);
 
             if (persistMediaInfo || forceProbe) ChapterChangeTracker.BypassInstance(taskItem);
 
@@ -1231,77 +1109,48 @@ namespace StrmAssistant.Common
                 option.MetadataFetchers = Array.Empty<string>();
             }
 
-            if ((forceProbe || !extractSkip) && enableImageCapture &&
-                !taskItem.HasImage(ImageType.Primary) && ImageCaptureEnabled(taskItem, libraryOptions))
+            var needsAudioSnapshot = taskItem is Audio && persistOptions.EnableAudioMetadataSnapshot &&
+                persistOptions.PersistMediaInfoMode != PersistMediaInfoOption.None.ToString() &&
+                !Plugin.MediaInfoApi.HasMediaInfoJson(taskItem);
+
+            if (!forceProbe && persistMediaInfo)
             {
-                EnableImageCapture.AllowImageCaptureInstance(taskItem);
+                // 被「清除媒体信息」标记的条目不走捷径：DeserializeMediaInfo 开头有
+                // HasMediaInfo(DB) 为 true 即返回 true 的短路，会让清缓存后的重提取被跳过
+                //（实测 53ms 完成、json 不再生成）。
+                var forceReExtract = IsForceReExtract(taskItem.InternalId);
 
-                refreshOptions.ImageRefreshMode = MetadataRefreshMode.FullRefresh;
-                refreshOptions.ReplaceAllImages = true;
-
-                taskItem.DateLastRefreshed = new DateTimeOffset();
-
-                await _providerManager
-                    .RefreshSingleItem(taskItem, refreshOptions, collectionFolders, dummyLibraryOptions,
-                        cancellationToken).ConfigureAwait(false);
-
-                if (!taskItem.HasImage(ImageType.Primary))
-                {
-                    await EnableImageCapture.TryExtractPrimaryImage(taskItem, libraryOptions, cancellationToken)
-                        .ConfigureAwait(false);
-                }
-
-                if (taskItem.HasImage(ImageType.Primary))
-                {
-                    await ApplyDirectCapturePostProcessAsync(taskItem, cancellationToken)
-                        .ConfigureAwait(false);
-                }
-            }
-            else
-            {
-                var needsAudioSnapshot = taskItem is Audio && persistOptions.EnableAudioMetadataSnapshot &&
-                    persistOptions.PersistMediaInfoMode != PersistMediaInfoOption.None.ToString() &&
-                    !Plugin.MediaInfoApi.HasMediaInfoJson(taskItem);
-
-                if (!forceProbe && persistMediaInfo)
-                {
-                    // 被「清除媒体信息」标记的条目不走捷径：DeserializeMediaInfo 开头有
-                    // HasMediaInfo(DB) 为 true 即返回 true 的短路，会让清缓存后的重提取被跳过
-                    //（实测 53ms 完成、json 不再生成）。
-                    var forceReExtract = IsForceReExtract(taskItem.InternalId);
-
-                    var deserializeResult = !forceReExtract && !needsAudioSnapshot && await Plugin.MediaInfoApi
-                        .DeserializeMediaInfo(taskItem, directoryService, source, mediaInfoRestoreMode)
-                        .ConfigureAwait(false);
-
-                    if (deserializeResult)
-                    {
-                        if (Plugin.SubtitleApi.HasExternalSubtitleChanged(taskItem, directoryService, true))
-                        {
-                            await Plugin.SubtitleApi
-                                .UpdateExternalSubtitles(taskItem, refreshOptions, false, true, cancellationToken).ConfigureAwait(false);
-                        }
-
-                        return false;
-                    }
-                }
-
-                if (!forceProbe && extractSkip)
-                {
-                    return null;
-                }
-
-                foreach (var option in dummyLibraryOptions.TypeOptions)
-                {
-                    option.ImageFetchers = Array.Empty<string>();
-                }
-
-                taskItem.DateLastRefreshed = new DateTimeOffset();
-
-                await _providerManager
-                    .RefreshSingleItem(taskItem, refreshOptions, collectionFolders, dummyLibraryOptions, cancellationToken)
+                var deserializeResult = !forceReExtract && !needsAudioSnapshot && await Plugin.MediaInfoApi
+                    .DeserializeMediaInfo(taskItem, directoryService, source, mediaInfoRestoreMode)
                     .ConfigureAwait(false);
+
+                if (deserializeResult)
+                {
+                    if (Plugin.SubtitleApi.HasExternalSubtitleChanged(taskItem, directoryService, true))
+                    {
+                        await Plugin.SubtitleApi
+                            .UpdateExternalSubtitles(taskItem, refreshOptions, false, true, cancellationToken).ConfigureAwait(false);
+                    }
+
+                    return false;
+                }
             }
+
+            if (!forceProbe && extractSkip)
+            {
+                return null;
+            }
+
+            foreach (var option in dummyLibraryOptions.TypeOptions)
+            {
+                option.ImageFetchers = Array.Empty<string>();
+            }
+
+            taskItem.DateLastRefreshed = new DateTimeOffset();
+
+            await _providerManager
+                .RefreshSingleItem(taskItem, refreshOptions, collectionFolders, dummyLibraryOptions, cancellationToken)
+                .ConfigureAwait(false);
 
             if (persistMediaInfo)
             {
@@ -1310,38 +1159,6 @@ namespace StrmAssistant.Common
             }
 
             return true;
-        }
-
-        private static async Task ApplyDirectCapturePostProcessAsync(BaseItem item, CancellationToken cancellationToken)
-        {
-            var imageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture;
-
-            if (Plugin.ImagePostProcessor == null || !imageCapture.EnableImageCapture ||
-                string.IsNullOrWhiteSpace(imageCapture.ImageCapturePostProcessMode))
-            {
-                return;
-            }
-
-            var postProcessItem = item.HasImage(ImageType.Primary)
-                ? item
-                : BaseItem.ItemRepository.GetItemById(item.InternalId) ?? item;
-
-            if (!postProcessItem.HasImage(ImageType.Primary)) return;
-
-            try
-            {
-                await Task.Run(() => Plugin.ImagePostProcessor.ProcessItem(postProcessItem,
-                    imageCapture.ImageCapturePostProcessMode), cancellationToken).ConfigureAwait(false);
-            }
-            catch (OperationCanceledException)
-            {
-            }
-            catch (Exception e)
-            {
-                Plugin.Instance.Logger.Warn(
-                    "ImagePostProcess - direct capture post-processing failed: " + e.Message);
-                Plugin.Instance.Logger.Debug(e.StackTrace);
-            }
         }
 
         public static LibraryOptions CopyLibraryOptions(LibraryOptions sourceOptions)
@@ -1513,7 +1330,7 @@ namespace StrmAssistant.Common
         /// strm 目标挂载路径解析。
         /// <para>
         /// ⚠️ 每次调用都会**真实 Mount**（<see cref="InvokeMountAsync"/> 内无缓存），
-        /// 且被 <c>ExclusiveExtract.GetInputArgumentPrefix</c> 在**探测热路径**上同步调用。
+        /// 且被媒体信息探测热路径同步调用。
         /// 此处埋点用于量化其真实开销（指标常驻，逐次日志仅 DebugMode 且 ≥200ms）。
         /// </para>
         /// </summary>

@@ -52,8 +52,7 @@ namespace StrmAssistant.Common
                 return false;
             }
 
-            var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
-            if (!Plugin.LibraryApi.IsExtractNeeded(item, enableImageCapture))
+            if (!Plugin.LibraryApi.IsExtractNeeded(item))
             {
                 LogSkip($"extract not needed: {item.InternalId}");
                 return false;

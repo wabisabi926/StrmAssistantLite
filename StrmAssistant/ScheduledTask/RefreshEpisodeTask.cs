@@ -76,9 +76,6 @@ namespace StrmAssistant.ScheduledTask
                                 return;
                             }
 
-                            EnableItemExclusiveFeatures(taskItem.InternalId, ExclusiveControl.CatchAllBlock,
-                                ExclusiveControl.IgnoreExtSubChange);
-
                             await Plugin.LibraryApi.RefreshEpisodeMetadata(taskItem, cancellationToken)
                                 .ConfigureAwait(false);
                         }
@@ -95,8 +92,6 @@ namespace StrmAssistant.ScheduledTask
                         finally
                         {
                             QueueManager.Tier2Semaphore.Release();
-
-                            ClearItemExclusiveFeatures(taskItem.InternalId);
 
                             var currentCount = Interlocked.Increment(ref current);
                             progress.Report(currentCount / total * 100);

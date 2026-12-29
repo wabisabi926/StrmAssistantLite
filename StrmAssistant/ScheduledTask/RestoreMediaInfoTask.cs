@@ -96,7 +96,6 @@ namespace StrmAssistant.ScheduledTask
                             var refreshOptions = Plugin.MediaInfoApi.GetMediaInfoRefreshOptions();
                             var ds = refreshOptions.DirectoryService ?? directoryService;
 
-                            ExclusiveExtract.AllowExtractInstance(taskItem);
                             if (taskItem is Video)
                             {
                                 ChapterChangeTracker.BypassInstance(taskItem);

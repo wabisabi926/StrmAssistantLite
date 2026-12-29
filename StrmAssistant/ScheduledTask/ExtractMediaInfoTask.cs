@@ -33,14 +33,6 @@ namespace StrmAssistant.ScheduledTask
             _logger.Info("Persist MediaInfo Mode: " + persistMediaInfoMode);
             var mediaInfoRestoreMode = persistMediaInfoMode == PersistMediaInfoOption.Restore.ToString();
 
-            var timeoutMs = Plugin.Instance.MediaInfoExtractStore.GetOptions().ExtractionPerformance.MediaInfoExtractionTimeoutMs;
-            var imageMultiplier = Plugin.Instance.MediaInfoExtractStore.GetOptions().ExtractionPerformance.ImageExtractionTimeoutMultiplier;
-            var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
-            _logger.Info("Enable Image Capture: " + enableImageCapture);
-
-            if (timeoutMs > 0) _logger.Info("Media Info Extraction Timeout (ms): " + timeoutMs +
-                                            ", Image Extraction Timeout Multiplier: " + imageMultiplier);
-
             var items = Plugin.LibraryApi.FetchPreExtractTaskItems();
 
             if (items.Count > 0) IsRunning = true;
@@ -77,7 +69,6 @@ namespace StrmAssistant.ScheduledTask
                     var task = Task.Run(async () =>
                     {
                         bool? result = null;
-                        CancellationTokenSource timeoutCts = null;
 
                         try
                         {
@@ -88,19 +79,6 @@ namespace StrmAssistant.ScheduledTask
                             }
 
                             var itemToken = cancellationToken;
-                            if (timeoutMs > 0)
-                            {
-                                // 需要截图的条目按倍数放大超时（截图耗时显著高于纯探测）
-                                var effectiveTimeout = timeoutMs;
-                                if (enableImageCapture && !taskItem.HasImage(ImageType.Primary, 0))
-                                {
-                                    effectiveTimeout = timeoutMs * Math.Max(1, imageMultiplier);
-                                }
-
-                                timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-                                timeoutCts.CancelAfter(effectiveTimeout);
-                                itemToken = timeoutCts.Token;
-                            }
 
                             result = await Plugin.LibraryApi
                                 .OrchestrateMediaInfoProcessAsync(taskItem, "MediaInfoExtract Task", itemToken)
@@ -126,14 +104,7 @@ namespace StrmAssistant.ScheduledTask
                         }
                         catch (OperationCanceledException)
                         {
-                            if (!cancellationToken.IsCancellationRequested)
-                            {
-                                _logger.Warn($"MediaInfoExtract - Item timed out ({timeoutMs}ms): {taskItem.Name} - {taskItem.Path}");
-                            }
-                            else
-                            {
-                                _logger.Info($"MediaInfoExtract - Item cancelled: {taskItem.Name} - {taskItem.Path}");
-                            }
+                            _logger.Info($"MediaInfoExtract - Item cancelled: {taskItem.Name} - {taskItem.Path}");
                         }
                         catch (Exception e)
                         {
@@ -144,8 +115,6 @@ namespace StrmAssistant.ScheduledTask
                         }
                         finally
                         {
-                            timeoutCts?.Dispose();
-
                             // 强制重新提取的条目：本次已探测过，清除标记避免后续任务重复处理
                             if (result == true && LibraryApi.IsForceReExtract(taskItem.InternalId))
                             {

@@ -34,17 +34,9 @@ namespace StrmAssistant.Options
         [DisplayNameL("MediaInfoExtractOptions_Group_IsoTool", typeof(Resources))]
         public IsoToolOptions IsoTool { get; set; } = new IsoToolOptions();
 
-        /// <summary>图像捕获：无主图视频的截帧、截帧位置与画面裁剪。</summary>
-        [DisplayNameL("MediaInfoExtractOptions_Group_ImageCapture", typeof(Resources))]
-        public ImageCaptureOptions ImageCapture { get; set; } = new ImageCaptureOptions();
-
         /// <summary>HDR 标注：双层杜比视界 P7 与 HDR Vivid 的画质标签（与 ISO 提取解耦）。</summary>
         [DisplayNameL("MediaInfoExtractOptions_Group_HdrTagging", typeof(Resources))]
         public HdrTaggingOptions HdrTagging { get; set; } = new HdrTaggingOptions();
-
-        /// <summary>独占与性能：独占提取及其功能控制、提取超时、图像超时倍数。</summary>
-        [DisplayNameL("MediaInfoExtractOptions_Group_ExtractionPerformance", typeof(Resources))]
-        public ExtractionPerformanceOptions ExtractionPerformance { get; set; } = new ExtractionPerformanceOptions();
 
         /// <summary>结果与持久化：探测结果清洗、JSON 持久化 / 恢复模式。</summary>
         [DisplayNameL("MediaInfoExtractOptions_Group_MediaInfoPersist", typeof(Resources))]
@@ -57,30 +49,6 @@ namespace StrmAssistant.Options
         /// <summary>按需提取：打开详情页缺流时入队、播放时预取下一集。</summary>
         [DisplayNameL("MediaInfoExtractOptions_Group_OnDemand", typeof(Resources))]
         public OnDemandExtractOptions OnDemand { get; set; } = new OnDemandExtractOptions();
-
-        public enum ExclusiveControl
-        {
-            [DescriptionL("ExclusiveControl_IgnoreFileChange_IgnoreFileChange", typeof(Resources))]
-            IgnoreFileChange,
-            [DescriptionL("ExclusiveControl_ExtractOnFileChange_ExtractOnFileChange", typeof(Resources))]
-            ExtractOnFileChange,
-            [DescriptionL("ExclusiveControl_CatchAllAllow_CatchAllAllow", typeof(Resources))]
-            CatchAllAllow,
-            [DescriptionL("ExclusiveControl_CatchAllBlock_CatchAllBlock", typeof(Resources))]
-            CatchAllBlock,
-            [DescriptionL("ExclusiveControl_IgnoreExtSubChange_IgnoreExtSubChange", typeof(Resources))]
-            IgnoreExtSubChange,
-            [DescriptionL("ExclusiveControl_NoPersistIntegration_NoPersistIntegration", typeof(Resources))]
-            NoPersistIntegration,
-            [DescriptionL("ExclusiveControl_NoIntroProtect_NoIntroProtect", typeof(Resources))]
-            NoIntroProtect,
-            [DescriptionL("ExclusiveControl_NoNfoSaverOptimization_No_Nfo_Saver_Optimization", typeof(Resources))]
-            NoNfoSaverOptimization,
-            [DescriptionL("ExclusiveControl_ExtractAlternative_ExtractAlternative", typeof(Resources))]
-            ExtractAlternative,
-            [DescriptionL("ExclusiveControl_StrictProbeBlock_StrictProbeBlock", typeof(Resources))]
-            StrictProbeBlock
-        }
 
         public enum PersistMediaInfoOption
         {
@@ -107,13 +75,8 @@ namespace StrmAssistant.Options
                         "AutoOnDemand", "AutoCatchup", "OnDemand"),
                     new EditorGroupSpec(Resources.MediaInfoExtractOptions_Group_MediaInfoPersist,
                         "MediaInfoPersist", "MediaInfoPersist"),
-                    new EditorGroupSpec(Resources.MediaInfoExtractOptions_Group_ImageCapture,
-                        "ImageCapture", "ImageCapture"),
                     new EditorGroupSpec(Resources.MediaInfoExtractOptions_Group_IsoHdr,
-                        "IsoHdr", "HdrTagging", "IsoTool"),
-                    new EditorGroupSpec(Resources.Options_Group_Advanced + " · " +
-                                        Resources.MediaInfoExtractOptions_Group_ExtractionPerformance,
-                        "ExtractionPerformance", "ExtractionPerformance"));
+                        "IsoHdr", "HdrTagging", "IsoTool"));
 
                 // 破坏性的清除内嵌元数据放到持久化组尾。
                 EditorGroupHelper.MoveItemsToEnd(editContainer, "MediaInfoPersist",
@@ -128,9 +91,7 @@ namespace StrmAssistant.Options
         public void Initialize(ILibraryManager libraryManager)
         {
             ExtractionScope.Initialize(libraryManager);
-            ImageCapture.Initialize();
             MediaInfoPersist.Initialize();
-            ExtractionPerformance.Initialize();
         }
     }
 }

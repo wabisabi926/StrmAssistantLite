@@ -104,9 +104,6 @@ namespace StrmAssistant.Options.Store
                     var maxConcurrentCount = options.TaskConcurrency.MaxConcurrentCount;
 
                     QueueManager.UpdateMasterSemaphore(maxConcurrentCount);
-
-                    if (Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture)
-                        EnableImageCapture.UpdateResourcePool(maxConcurrentCount);
                 }
 
                 if (changedProperties.Contains(nameof(PluginOptions.TaskConcurrency.Tier2MaxConcurrentCount)))

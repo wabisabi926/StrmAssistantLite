@@ -93,31 +93,18 @@ namespace StrmAssistant.Tests
 
             var groups = container.EditorRoot.EditorItems.OfType<EditorGroup>().ToList();
 
-            // 顺序：提取范围 → 提取时机 → 持久化 → 图像 → ISO/HDR → 高级性能
+            // 顺序：提取范围 → 提取时机 → 持久化 → ISO/HDR（截图与独占提取已随功能移除）
             Assert.Equal(
-                new[] { "ExtractionScope", "AutoOnDemand", "MediaInfoPersist",
-                        "ImageCapture", "IsoHdr", "ExtractionPerformance" },
+                new[] { "ExtractionScope", "AutoOnDemand", "MediaInfoPersist", "IsoHdr" },
                 groups.Select(g => g.Name).ToArray());
 
-            // 不再有运行时合并组
+            Assert.DoesNotContain(groups, g => NameOrId(g, "ImageCapture"));
+            Assert.DoesNotContain(groups, g => NameOrId(g, "ExtractionPerformance"));
             Assert.DoesNotContain(groups, g => NameOrId(g, "MediaInfoStoragePerformance"));
-            Assert.DoesNotContain(groups, g => NameOrId(g, "StorageCapture"));
-
-            // 独占提取排在高级性能组最前（独立控制项紧随其后）
-            var perf = groups.First(g => NameOrId(g, "ExtractionPerformance"));
-            Assert.StartsWith(Resources.Options_Group_Advanced, perf.DisplayName);
-            Assert.True(NameOrId(perf.EditorItems.First(), "ExclusiveExtract"));
-            Assert.Contains(perf.EditorItems, i => NameOrId(i, "MediaInfoExtractionTimeoutMs"));
-            Assert.Contains(perf.EditorItems, i => NameOrId(i, "ImageExtractionTimeoutMultiplier"));
 
             var persist = groups.First(g => NameOrId(g, "MediaInfoPersist"));
             Assert.Contains(persist.EditorItems, i => i.Id == "MediaInfoPersist.PersistMediaInfoMode");
             Assert.Equal("MediaInfoPersist.ClearEmbeddedMetadata", persist.EditorItems.Last().Id);
-            Assert.DoesNotContain(persist.EditorItems, i => NameOrId(i, "EnableImageCapture"));
-
-            var capture = groups.First(g => NameOrId(g, "ImageCapture"));
-            Assert.Contains(capture.EditorItems, i => NameOrId(i, "EnableImageCapture"));
-            Assert.DoesNotContain(capture.EditorItems, i => NameOrId(i, "PersistMediaInfoMode"));
         }
 
         [Fact]

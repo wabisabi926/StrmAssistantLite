@@ -17,10 +17,8 @@ namespace StrmAssistant.Mod
         
         private static bool _isInitialized = false;
 
-        public static EnableImageCapture EnableImageCapture;
         public static EnhanceChineseSearch EnhanceChineseSearch;
         public static MergeMultiVersion MergeMultiVersion;
-        public static ExclusiveExtract ExclusiveExtract;
         public static ChineseMovieDb ChineseMovieDb;
         public static ClearTagline ClearTagline;
         public static PreferTraditionalChinese PreferTraditionalChinese;
@@ -65,7 +63,6 @@ namespace StrmAssistant.Mod
             typeof(PreferOriginalPoster),
             typeof(ChineseTvdb),
             typeof(NoBoxsetsAutoCreation),
-            typeof(EnableImageCapture),
             typeof(AltMovieDbConfig),
             typeof(ChineseMovieDb),
             typeof(EnhanceMovieDbPerson),
@@ -112,12 +109,10 @@ namespace StrmAssistant.Mod
                 }
             }
 
-            EnableImageCapture = new EnableImageCapture();
             EnhanceChineseSearch = new EnhanceChineseSearch();
             MovieDbEpisodeGroup = new MovieDbEpisodeGroup();
             OptimizeMovieDbEpisodeScraping = new OptimizeMovieDbEpisodeScraping();
             MergeMultiVersion = new MergeMultiVersion();
-            ExclusiveExtract = new ExclusiveExtract();
             ChineseMovieDb = new ChineseMovieDb();
             ClearTagline = new ClearTagline();
             PreferTraditionalChinese = new PreferTraditionalChinese();

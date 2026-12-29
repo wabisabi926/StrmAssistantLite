@@ -478,9 +478,6 @@ namespace StrmAssistant.Common
                                         return;
                                     }
 
-                                    EnableItemExclusiveFeatures(taskItem.InternalId, ExclusiveControl.CatchAllBlock,
-                                        ExclusiveControl.IgnoreExtSubChange);
-
                                     await Plugin.LibraryApi.RefreshEpisodeMetadata(taskItem, cancellationToken)
                                         .ConfigureAwait(false);
 
@@ -502,7 +499,6 @@ namespace StrmAssistant.Common
                                 finally
                                 {
                                     Tier2Semaphore.Release();
-                                    ClearItemExclusiveFeatures(taskItem.InternalId);
                                 }
                             }, CancellationToken.None);
                             tasks.Add(task);

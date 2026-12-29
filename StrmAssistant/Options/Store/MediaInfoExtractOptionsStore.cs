@@ -59,17 +59,6 @@ namespace StrmAssistant.Options.Store
                         Enumerable.Empty<string>());
                 }
 
-                var controlFeatures = options.ExtractionPerformance.ExclusiveControlFeatures;
-                var selectedFeatures = controlFeatures.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                    .Where(f =>
-                        !(controlFeatures.Contains(ExclusiveControl.CatchAllBlock.ToString()) &&
-                          (f == ExclusiveControl.CatchAllAllow.ToString() ||
-                           f == ExclusiveControl.ExtractOnFileChange.ToString())) &&
-                        !(controlFeatures.Contains(ExclusiveControl.IgnoreFileChange.ToString()) &&
-                          f == ExclusiveControl.ExtractOnFileChange.ToString()))
-                    .ToList();
-                options.ExtractionPerformance.ExclusiveControlFeatures = string.Join(",", selectedFeatures);
-
                 var changes = PropertyChangeDetector.DetectObjectPropertyChanges(MediaInfoExtractOptions, options);
                 _pendingChangedProperties.UnionWith(changes.Select(c => c.PropertyName));
             }
@@ -95,41 +84,6 @@ namespace StrmAssistant.Options.Store
                             PatchManager.ChapterChangeTracker.Unpatch();
                         }
                     }
-                }
-
-                if (changedProperties.Contains(nameof(ImageCaptureOptions.EnableImageCapture)))
-                {
-                    if (options.ImageCapture.EnableImageCapture)
-                    {
-                        PatchManager.EnableImageCapture.Patch();
-                        if (Plugin.Instance.MainOptionsStore.GetOptions().TaskConcurrency.MaxConcurrentCount !=
-                            EnableImageCapture.SemaphoreFFmpegMaxCount)
-                        {
-                            Plugin.Instance.ApplicationHost.NotifyPendingRestart();
-                        }
-                    }
-                    else
-                    {
-                        PatchManager.EnableImageCapture.Unpatch();
-                    }
-                }
-
-                if (changedProperties.Contains(nameof(ExtractionPerformanceOptions.ExclusiveExtract)))
-                {
-                    if (options.ExtractionPerformance.ExclusiveExtract)
-                    {
-                        PatchManager.ExclusiveExtract.Patch();
-                    }
-                    else
-                    {
-                        PatchManager.ExclusiveExtract.Unpatch();
-                    }
-                }
-
-                if (changedProperties.Contains(nameof(ExtractionPerformanceOptions.ExclusiveControlFeatures)) ||
-                    changedProperties.Contains(nameof(MediaInfoPersistOptions.PersistMediaInfoMode)))
-                {
-                    UpdateExclusiveControlFeatures(options);
                 }
 
                 if (changedProperties.Contains(nameof(ExtractionScopeOptions.LibraryScope)))
@@ -163,24 +117,11 @@ namespace StrmAssistant.Options.Store
                         ? options.MediaInfoPersist.MediaInfoJsonRootFolder
                         : "EMPTY");
                 _logger.Info("IncludeExtra is set to {0}", options.ExtractionScope.IncludeExtra);
-                _logger.Info("EnableImageCapture is set to {0}", options.ImageCapture.EnableImageCapture);
-                _logger.Info("ImageCapturePosition is set to {0}", options.ImageCapture.ImageCapturePosition);
-                _logger.Info("ForcePortraitPoster is set to {0}", options.ImageCapture.ForcePortraitPoster);
-                _logger.Info("EnsureEpisode16x9 is set to {0}", options.ImageCapture.EnsureEpisode16x9);
-                _logger.Info("ImageCapturePostProcessMode is set to {0}",
-                    string.IsNullOrEmpty(options.ImageCapture.ImageCapturePostProcessMode)
-                        ? "EMPTY"
-                        : options.ImageCapture.ImageCapturePostProcessMode);
-                _logger.Info("ExclusiveExtract is set to {0}", options.ExtractionPerformance.ExclusiveExtract);
                 _logger.Info("ClearEmbeddedMetadata is set to {0}", options.MediaInfoPersist.ClearEmbeddedMetadata);
                 _logger.Info("HdrTagging is set to {0} (DV P7={1}, Vivid={2})",
                     options.HdrTagging.EnableHdrTagging,
                     options.HdrTagging.EnableDolbyVisionProfileTagging,
                     options.HdrTagging.EnableHdrVividTagging);
-
-                var controlFeatures = GetSelectedExclusiveFeatureDescription();
-                _logger.Info("ExclusiveExtract - ControlFeatures is set to {0}",
-                    string.IsNullOrEmpty(controlFeatures) ? "EMPTY" : controlFeatures);
 
                 var libraryScope = string.Join(", ",
                     options.ExtractionScope.LibraryScope?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)

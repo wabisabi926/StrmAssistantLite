@@ -82,11 +82,9 @@ namespace StrmAssistant
         public static NotificationApi NotificationApi { get; private set; }
         public static SubtitleApi SubtitleApi { get; private set; }
         public static AutoMarkWatched AutoMarkWatched { get; private set; }
-        public static ImagePostProcessor ImagePostProcessor { get; private set; }
         public static global::StrmAssistant.Provider.Douban.DoubanAssist DoubanAssist { get; private set; }
         public static CommunityRatingService RatingUnifier { get; private set; }
         public static MetadataApi MetadataApi { get; private set; }
-        public static VideoThumbnailApi VideoThumbnailApi { get; private set; }
 
         /// <summary>影音直链等功能使用的媒体库管理器与共享 HttpClient。</summary>
         public static ILibraryManager LibraryManager { get; private set; }
@@ -360,7 +358,6 @@ namespace StrmAssistant
             MediaInfoApi = new MediaInfoApi(libraryManager, fileSystem, providerManager, mediaSourceManager,
                 itemRepository, jsonSerializer, libraryMonitor);
             ChapterApi = new ChapterApi(libraryManager, itemRepository);
-            ImagePostProcessor = new ImagePostProcessor(ffmpegManager, providerManager, fileSystem);
             DoubanAssist = new global::StrmAssistant.Provider.Douban.DoubanAssist(httpClient, jsonSerializer,
                 providerManager, fileSystem);
             RatingUnifier = new CommunityRatingService();
@@ -370,8 +367,6 @@ namespace StrmAssistant
                 itemRepository);
             MetadataApi = new MetadataApi(libraryManager, fileSystem, configurationManager, localizationManager,
                 jsonSerializer, httpClient);
-            VideoThumbnailApi = new VideoThumbnailApi(libraryManager, fileSystem, imageExtractionManager, itemRepository,
-                mediaMountManager, serverApplicationPaths, libraryMonitor, ffmpegManager);
             ShortcutMenuHelper.Initialize(configurationManager);
 
             FfmpegPathOverride.Initialize(ffmpegManager, Logger);
@@ -425,17 +420,6 @@ namespace StrmAssistant
             if (_libraryManager.IsScanRunning) return;
 
             var options = ExperienceEnhanceStore.GetOptions();
-
-            var mediaInfoOptions = MediaInfoExtractStore.GetOptions();
-            var imageCaptureOptions = mediaInfoOptions.ImageCapture;
-            var postProcessMode = imageCaptureOptions.ImageCapturePostProcessMode;
-
-            if (imageCaptureOptions.EnableImageCapture && !string.IsNullOrWhiteSpace(postProcessMode))
-            {
-                var refreshedItem = e.Argument.Item;
-
-                _ = BackgroundTaskRunner.Run("ImagePostProcess.ProcessItem", () => ImagePostProcessor.ProcessItem(refreshedItem, postProcessMode));
-            }
 
             // 豆瓣数据层：来源=豆瓣，或任意豆瓣能力（徽章/ Kodi / 简介 / 演员 / 海报）开启。
             var metadataOptions = MetadataEnhanceStore.GetOptions();
@@ -626,7 +610,6 @@ namespace StrmAssistant
         private void OnPlaybackStart(object sender, PlaybackProgressEventArgs e)
         {
             if (IsShuttingDown) return;
-            ExclusiveExtract.AllowPlaybackItem(e.Item, e.MediaSourceId);
             if (MetadataEnhanceStore.GetOptions().IsDoubanDataEnabled &&
                 (e.Item is Movie || e.Item is Episode || e.Item is Series || e.Item is Season))
             {
@@ -640,18 +623,6 @@ namespace StrmAssistant
         private void OnPlaybackStopped(object sender, PlaybackProgressEventArgs e)
         {
             if (IsShuttingDown) return;
-            if (e.Item is Video && MediaInfoExtractStore.MediaInfoExtractOptions.ExtractionPerformance.ExclusiveExtract &&
-                IsExclusiveFeatureSelected(ExclusiveControl.ExtractAlternative))
-            {
-                var targetItem = MediaInfoApi.GetItemByMediaSourceId(e.Item, e.MediaSourceId);
-
-                if (targetItem != null)
-                {
-                    var refreshOptions = MediaInfoApi.GetMediaInfoRefreshOptions();
-
-                    MediaInfoApi.QueueRefreshAlternateVersions(targetItem, refreshOptions, false);
-                }
-            }
         }
 
         private void OnItemUpdated(object sender, ItemChangeEventArgs e)

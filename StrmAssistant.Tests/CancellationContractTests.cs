@@ -44,7 +44,6 @@ namespace StrmAssistant.Tests
                 "StrmAssistant/ScheduledTask/PersistMediaInfoTask.cs",
                 "StrmAssistant/ScheduledTask/RefreshEpisodeTask.cs",
                 "StrmAssistant/ScheduledTask/NormalizeTrackLanguageTask.cs",
-                "StrmAssistant/ScheduledTask/ExtractVideoThumbnailTask.cs",
                 "StrmAssistant/ScheduledTask/RefreshPersonTask.cs"
             };
 
