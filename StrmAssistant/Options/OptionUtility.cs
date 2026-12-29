@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using static StrmAssistant.Options.TaskConcurrencyOptions;
-using static StrmAssistant.Options.IntroSkipOptions;
 using static StrmAssistant.Options.MediaInfoExtractOptions;
 using static StrmAssistant.Options.ChineseSearchOptions;
 
@@ -23,7 +22,6 @@ namespace StrmAssistant.Options
             new ConcurrentDictionary<long, ConcurrentDictionary<string, byte>>();
 
         private static HashSet<string> _selectedCatchupTasks = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        private static HashSet<string> _selectedIntroSkipPreferences = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static string[] _includeItemTypes = Array.Empty<string>();
 
         // 读取枚举成员的本地化描述（DescriptionL）。
@@ -45,7 +43,6 @@ namespace StrmAssistant.Options
         {
             UpdateExclusiveControlFeatures(Plugin.Instance.MediaInfoExtractStore.GetOptions());
             UpdateCatchupScope(Plugin.Instance.MainOptionsStore.GetOptions().TaskConcurrency.CatchupTaskScope);
-            UpdateIntroSkipPreferences(Plugin.Instance.IntroSkipStore.GetOptions().Playback.IntroSkipPreferences);
             UpdateSearchScope(Plugin.Instance.MainOptionsStore.GetOptions().ChineseSearch.SearchScope);
         }
 
@@ -147,31 +144,6 @@ namespace StrmAssistant.Options
                         Enum.TryParse(task.Trim(), true, out CatchupTask type)
                             ? type
                             : (CatchupTask?)null)
-                    .Where(type => type.HasValue)
-                    .OrderBy(type => type)
-                    .Select(type => GetEnumDescription(type.Value)));
-        }
-
-        public static void UpdateIntroSkipPreferences(string currentPreferences)
-        {
-            _selectedIntroSkipPreferences = new HashSet<string>(
-                currentPreferences?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries) ??
-                Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
-        }
-
-        public static bool IsIntroSkipPreferenceSelected(params IntroSkipPlaybackOptions.IntroSkipPreference[] preferencesToCheck)
-        {
-            return preferencesToCheck.Any(f => _selectedIntroSkipPreferences.Contains(f.ToString()));
-        }
-
-        public static string GetSelectedIntroSkipPreferenceDescription()
-        {
-            return string.Join(", ",
-                _selectedIntroSkipPreferences
-                    .Select(pref =>
-                        Enum.TryParse(pref.Trim(), true, out IntroSkipPlaybackOptions.IntroSkipPreference type)
-                            ? type
-                            : (IntroSkipPlaybackOptions.IntroSkipPreference?)null)
                     .Where(type => type.HasValue)
                     .OrderBy(type => type)
                     .Select(type => GetEnumDescription(type.Value)));

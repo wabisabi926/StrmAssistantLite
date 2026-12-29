@@ -198,12 +198,6 @@ const strmAssistantCommandSource = {
                     result.push({ name: lockCommandName, id: 'lock', icon: 'lock' });
                 }
             }
-            if (['Series', 'Season', 'Episode', 'Movie'].includes(options.items[0].Type) &&
-                (options.user && options.user.Policy.IsAdministrator || false)) {
-                const commandName = locale === 'zh-cn' ? '\u6E05\u9664\u7247\u5934\u7247\u5C3E\u6807\u8BB0' :
-                    (['zh-hk', 'zh-tw'].includes(locale) ? '\u6E05\u9664\u7247\u982D\u7247\u5C3E\u6A19\u8A18' : 'Clear Intro & Credits Markers');
-                result.push({ name: commandName, id: 'clear_intro', icon: 'clear_all' });
-            }
             if (['Movie', 'Episode', 'Series', 'Season'].includes(options.items[0].Type) &&
                 (options.user && options.user.Policy.IsAdministrator || false)) {
                 const commandName = locale === 'zh-cn' ? '\u6E05\u9664\u7AE0\u8282\u56FE' :
@@ -222,17 +216,11 @@ const strmAssistantCommandSource = {
             const result = [];
             const types = [...new Set(options.items.map(item => item.Type))];
             const allMovies = types.length === 1 && types[0] === 'Movie';
-            const allIntroClearScope = types.every(t => ['Series', 'Season', 'Episode', 'Movie'].includes(t));
             const allMediaScope = types.every(t => ['Movie', 'Episode', 'Series', 'Season', 'Audio', 'MusicAlbum', 'MusicArtist', 'MusicGenre'].includes(t));
             const allClearScope = types.every(t => ['Movie', 'Episode', 'Series', 'Season'].includes(t));
 
             if (allMovies) {
                 result.push({ name: this.globalize.translate('HeaderScanLibraryFiles'), id: 'traverse', icon: 'refresh' });
-            }
-            if (allIntroClearScope) {
-                const commandName = locale === 'zh-cn' ? '\u6E05\u9664\u7247\u5934\u7247\u5C3E\u6807\u8BB0' :
-                    (['zh-hk', 'zh-tw'].includes(locale) ? '\u6E05\u9664\u7247\u982D\u7247\u5C3E\u6A19\u8A18' : 'Clear Intro & Credits Markers');
-                result.push({ name: commandName, id: 'clear_intro', icon: 'clear_all' });
             }
             if (allClearScope) {
                 const commandName = locale === 'zh-cn' ? '\u6E05\u9664\u7AE0\u8282\u56FE' :
@@ -282,7 +270,7 @@ const strmAssistantCommandSource = {
                 return Promise.all(parentIds.map(id => responses[0].traverse(id)));
             });
         }
-        if (command === 'clear_intro' || command === 'clear_chapter' || command === 'clear_mediainfo') {
+        if (command === 'clear_chapter' || command === 'clear_mediainfo') {
             return require(['components/strmassistant/strmassistant']).then(responses => {
                 return responses[0][command](items.map(item => item.Id));
             });

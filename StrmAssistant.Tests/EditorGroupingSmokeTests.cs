@@ -193,25 +193,11 @@ namespace StrmAssistant.Tests
         }
 
         [Fact]
-        public void Intro_Groups_AreOrdered()
+        public void Intro_Groups_AreRemoved()
         {
-            var container = (EditObjectContainer)new IntroSkipOptions().CreateEditContainer();
-            var groups = container.EditorRoot.EditorItems.OfType<EditorGroup>().ToList();
-
-            Assert.Equal(new[] { "Playback", "Fingerprint", "Scrape" },
-                groups.Select(g => g.Name).ToArray());
-
-            var fingerprintGroup = groups.First(g => NameOrId(g, "Fingerprint"));
-            Assert.Equal(Resources.IntroSkipOptions_Group_Fingerprint, fingerprintGroup.DisplayName);
-            var fingerprint = fingerprintGroup.EditorItems.ToList();
-            Assert.True(fingerprint.FindIndex(i => NameOrId(i, "ParallelMarkerComputation")) <
-                        fingerprint.FindIndex(i => NameOrId(i, "MarkerEnabledLibraryScope")));
-            Assert.True(fingerprint.FindIndex(i => NameOrId(i, "MarkerEnabledLibraryScope")) <
-                        fingerprint.FindIndex(i => NameOrId(i, "LibraryFingerprintMinutes")));
-
-            var scrape = groups.First(g => NameOrId(g, "Scrape")).EditorItems.ToList();
-            Assert.True(scrape.FindIndex(i => NameOrId(i, "IncludeMovies")) <
-                        scrape.FindIndex(i => NameOrId(i, "LibraryScope")));
+            // 片头片尾已整体移除：设置页不再有 IntroSkip 组，也不再有对应 Options 类型。
+            Assert.Null(typeof(StrmAssistant.Options.CommunityRatingOptions).Assembly
+                .GetType("StrmAssistant.Options.IntroSkipOptions"));
         }
 
         [Fact]
@@ -320,7 +306,6 @@ namespace StrmAssistant.Tests
                 new ExperienceEnhanceOptions(),
                 new MediaInfoExtractOptions(),
                 new MetadataEnhanceOptions(),
-                new IntroSkipOptions(),
                 new NetworkProxyOptions()
             };
 

@@ -111,13 +111,11 @@ namespace StrmAssistant.Options.View
                 var runningTasks = _taskManager.ScheduledTasks.Count(t => t.State == TaskState.Running);
 
                 var mediaQueue = QueueManager.MediaInfoExtractItemQueue.Count;
-                var introQueue = QueueManager.FingerprintItemQueue.Count + QueueManager.IntroSkipItemQueue.Count;
                 var episodeQueue = QueueManager.EpisodeRefreshItemQueue.Count;
-                var pendingQueue = mediaQueue + introQueue + episodeQueue;
+                var pendingQueue = mediaQueue + episodeQueue;
 
                 var queueParts = new List<string>();
                 if (mediaQueue > 0) queueParts.Add(string.Format(Resources.Overview_Status_QueueMedia, mediaQueue));
-                if (introQueue > 0) queueParts.Add(string.Format(Resources.Overview_Status_QueueIntro, introQueue));
                 if (episodeQueue > 0) queueParts.Add(string.Format(Resources.Overview_Status_QueueEpisode, episodeQueue));
 
                 var queueText = queueParts.Count > 0

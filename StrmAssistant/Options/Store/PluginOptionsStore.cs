@@ -52,15 +52,6 @@ namespace StrmAssistant.Options.Store
                 {
                     options.TaskConcurrency.CatchupTaskScope = CatchupTask.MediaInfo.ToString();
                 }
-                else if (options.TaskConcurrency.CatchupMode &&
-                         !Plugin.Instance.IntroSkipStore.GetOptions().Fingerprint.UnlockIntroSkip)
-                {
-                    var taskScope = options.TaskConcurrency.CatchupTaskScope;
-                    var selectedTasks = taskScope.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                        .Where(f => f != CatchupTask.Fingerprint.ToString())
-                        .ToList();
-                    options.TaskConcurrency.CatchupTaskScope = string.Join(",", selectedTasks);
-                }
 
                 if (PatchManager.EnhanceChineseSearch != null)
                 {
@@ -116,8 +107,6 @@ namespace StrmAssistant.Options.Store
 
                     if (Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture)
                         EnableImageCapture.UpdateResourcePool(maxConcurrentCount);
-
-                    Plugin.FingerprintApi.PatchTimeout(maxConcurrentCount);
                 }
 
                 if (changedProperties.Contains(nameof(PluginOptions.TaskConcurrency.Tier2MaxConcurrentCount)))

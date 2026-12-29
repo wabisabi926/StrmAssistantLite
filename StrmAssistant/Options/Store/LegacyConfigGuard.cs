@@ -36,11 +36,6 @@ namespace StrmAssistant.Options.Store
                     "ChineseMovieDb", "ChineseTvdb",
                     "MovieDbEpisodeGroup", "MdbListApiKey"
                 },
-                ["StrmAssistant_IntroSkipOptions.json"] = new[]
-                {
-                    "UnlockIntroSkip", "ParallelMarkerComputation",
-                    "IntroDetectionFingerprintMinutes", "EnableIntroDbScrape", "EnableIntroSkip"
-                },
                 ["StrmAssistant_ExperienceEnhanceOptions.json"] = new[]
                 {
                     "MergeMultiVersion", "UIFunctionOptions",

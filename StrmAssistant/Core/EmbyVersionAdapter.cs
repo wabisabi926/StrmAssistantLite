@@ -97,7 +97,6 @@ namespace StrmAssistant.Core
         {
             return featureName switch
             {
-                "IntroSkip" => _apiVersion >= EmbyApiVersion.V4_9_1,
                 "EpisodeGroups" => _apiVersion >= EmbyApiVersion.V4_9_1,
                 "EnhancedMediaInfo" => _apiVersion >= EmbyApiVersion.V4_9_1,
                 "AdvancedFingerprinting" => _apiVersion >= EmbyApiVersion.V4_9_1,

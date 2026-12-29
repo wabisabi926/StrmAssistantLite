@@ -699,12 +699,6 @@ namespace StrmAssistant.Common
                 resultItems = items.Where(item => item is Video || item is Audio).ToList();
             }
 
-            if (IsCatchupTaskSelected(TaskConcurrencyOptions.CatchupTask.IntroSkip))
-            {
-                var episodesIntroSkip = Plugin.ChapterApi.SeasonHasIntroCredits(items.OfType<Episode>().ToList());
-                resultItems = resultItems.Concat(episodesIntroSkip).ToList();
-            }
-
             resultItems = resultItems.Where(i => i.ExtraType is null).GroupBy(i => i.InternalId).Select(g => g.First())
                 .ToList();
 
@@ -1192,10 +1186,6 @@ namespace StrmAssistant.Common
                 (persistOverride ?? (persistMediaInfoMode != PersistMediaInfoOption.None.ToString()));
             var mediaInfoRestoreMode = persistMediaInfoMode == PersistMediaInfoOption.Restore.ToString();
             var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
-            var protectedMarkers = EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_11 &&
-                                   (taskItem is Episode || taskItem is Movie)
-                ? StrmAssistant.Mod.IntroMarkerProtector.CaptureProtectedMarkers(taskItem)
-                : null;
 
             ExclusiveExtract.AllowExtractInstance(taskItem);
 
@@ -1209,7 +1199,6 @@ namespace StrmAssistant.Common
 
             if (string.IsNullOrEmpty(filePath))
             {
-                StrmAssistant.Mod.IntroMarkerProtector.RestoreProtectedMarkers(taskItem, protectedMarkers);
                 return null;
             }
 
@@ -1226,7 +1215,6 @@ namespace StrmAssistant.Common
                 var file = directoryService.GetFile(filePath);
                 if (file?.Exists != true)
                 {
-                    StrmAssistant.Mod.IntroMarkerProtector.RestoreProtectedMarkers(taskItem, protectedMarkers);
                     return null;
                 }
             }
@@ -1294,14 +1282,12 @@ namespace StrmAssistant.Common
                                 .UpdateExternalSubtitles(taskItem, refreshOptions, false, true, cancellationToken).ConfigureAwait(false);
                         }
 
-                        StrmAssistant.Mod.IntroMarkerProtector.RestoreProtectedMarkers(taskItem, protectedMarkers);
                         return false;
                     }
                 }
 
                 if (!forceProbe && extractSkip)
                 {
-                    StrmAssistant.Mod.IntroMarkerProtector.RestoreProtectedMarkers(taskItem, protectedMarkers);
                     return null;
                 }
 
@@ -1323,7 +1309,6 @@ namespace StrmAssistant.Common
                     .ConfigureAwait(false);
             }
 
-            StrmAssistant.Mod.IntroMarkerProtector.RestoreProtectedMarkers(taskItem, protectedMarkers);
             return true;
         }
 

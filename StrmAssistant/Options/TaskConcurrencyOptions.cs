@@ -51,10 +51,6 @@ namespace StrmAssistant.Options
         {
             [DescriptionL("CatchupTask_MediaInfo_MediaInfo", typeof(Resources))]
             MediaInfo,
-            [DescriptionL("CatchupTask_Fingerprint_Fingerprint", typeof(Resources))]
-            Fingerprint,
-            [DescriptionL("CatchupTask_IntroSkip_IntroSkip", typeof(Resources))]
-            IntroSkip,
             [DescriptionL("CatchupTask_EpisodeRefresh_EpisodeRefresh", typeof(Resources))]
             EpisodeRefresh
         }
@@ -86,11 +82,6 @@ namespace StrmAssistant.Options
 
         protected override void Validate(ValidationContext context)
         {
-            if (CatchupMode && CatchupTaskScope.Contains(CatchupTask.Fingerprint.ToString()) &&
-                !Plugin.Instance.IntroSkipStore.GetOptions().Fingerprint.UnlockIntroSkip)
-            {
-                context.AddValidationError(Resources.InvalidFingerprintCatchup);
-            }
         }
 
         public void Initialize()

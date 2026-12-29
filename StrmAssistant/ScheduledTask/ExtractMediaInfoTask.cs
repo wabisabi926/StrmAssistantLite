@@ -37,8 +37,6 @@ namespace StrmAssistant.ScheduledTask
             var imageMultiplier = Plugin.Instance.MediaInfoExtractStore.GetOptions().ExtractionPerformance.ImageExtractionTimeoutMultiplier;
             var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
             _logger.Info("Enable Image Capture: " + enableImageCapture);
-            var enableIntroSkip = Plugin.Instance.IntroSkipStore.GetOptions().Playback.EnableIntroSkip;
-            _logger.Info("Intro Skip Enabled: " + enableIntroSkip);
 
             if (timeoutMs > 0) _logger.Info("Media Info Extraction Timeout (ms): " + timeoutMs +
                                             ", Image Extraction Timeout Multiplier: " + imageMultiplier);
@@ -124,13 +122,6 @@ namespace StrmAssistant.ScheduledTask
                             if (result is true)
                             {
                                 MediaInfoRetryQueue.RecordSuccess(taskItem.InternalId);
-                            }
-
-                            if (enableIntroSkip && taskItem is Episode episode &&
-                                Plugin.PlaySessionMonitor.IsLibraryInScope(episode) &&
-                                Plugin.ChapterApi.SeasonHasIntroCredits(episode))
-                            {
-                                QueueManager.IntroSkipItemQueue.Enqueue(episode);
                             }
                         }
                         catch (OperationCanceledException)

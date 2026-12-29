@@ -210,7 +210,6 @@ namespace StrmAssistant.Tests
             {
                 "StrmAssistant/Options/Store/PluginOptionsStore.cs",
                 "StrmAssistant/Options/Store/MediaInfoExtractOptionsStore.cs",
-                "StrmAssistant/Options/Store/IntroSkipOptionsStore.cs",
                 "StrmAssistant/Options/Store/ExperienceEnhanceOptionsStore.cs",
                 "StrmAssistant/Options/Store/MetadataEnhanceOptionsStore.cs",
                 "StrmAssistant/Options/Store/NetworkProxyOptionsStore.cs"

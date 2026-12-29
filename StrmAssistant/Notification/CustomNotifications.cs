@@ -21,13 +21,6 @@ namespace StrmAssistant.Notification
                     Name = Resources.Notification_CatchupUpdate_EventName,
                     CategoryId = "strm.assistant",
                     CategoryName = Resources.PluginOptions_EditorTitle_Strm_Assistant
-                },
-                new NotificationTypeInfo
-                {
-                    Id = "introskip.update",
-                    Name = Resources.Notification_IntroSkipUpdate_EventName,
-                    CategoryId = "strm.assistant",
-                    CategoryName = Resources.PluginOptions_EditorTitle_Strm_Assistant
                 }
             };
 

@@ -45,8 +45,7 @@ namespace StrmAssistant.Tests
                 "StrmAssistant/ScheduledTask/RefreshEpisodeTask.cs",
                 "StrmAssistant/ScheduledTask/NormalizeTrackLanguageTask.cs",
                 "StrmAssistant/ScheduledTask/ExtractVideoThumbnailTask.cs",
-                "StrmAssistant/ScheduledTask/RefreshPersonTask.cs",
-                "StrmAssistant/ScheduledTask/ExtractIntroFingerprintTask.cs"
+                "StrmAssistant/ScheduledTask/RefreshPersonTask.cs"
             };
 
             foreach (var file in files)

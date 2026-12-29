@@ -31,7 +31,6 @@ namespace StrmAssistant.Mod
         public static AltMovieDbConfig AltMovieDbConfig;
         public static EnableProxyServer EnableProxyServer;
         public static PreferOriginalPoster PreferOriginalPoster;
-        public static UnlockIntroSkip UnlockIntroSkip;
         public static PinyinSortName PinyinSortName;
         public static EnhanceNfoMetadata EnhanceNfoMetadata;
         public static HidePersonNoImage HidePersonNoImage;
@@ -39,7 +38,6 @@ namespace StrmAssistant.Mod
         public static BeautifyMissingMetadata BeautifyMissingMetadata;
         public static EnhanceMissingEpisodes EnhanceMissingEpisodes;
         public static ChapterChangeTracker ChapterChangeTracker;
-        public static IntroMarkerProtector IntroMarkerProtector;
         public static MovieDbEpisodeGroup MovieDbEpisodeGroup;
         public static OptimizeMovieDbEpisodeScraping OptimizeMovieDbEpisodeScraping;
         public static NoBoxsetsAutoCreation NoBoxsetsAutoCreation;
@@ -130,7 +128,6 @@ namespace StrmAssistant.Mod
             AltMovieDbConfig = new AltMovieDbConfig();
             EnableProxyServer = new EnableProxyServer();
             PreferOriginalPoster = new PreferOriginalPoster();
-            UnlockIntroSkip = new UnlockIntroSkip();
             PinyinSortName = new PinyinSortName();
             EnhanceNfoMetadata = new EnhanceNfoMetadata();
             HidePersonNoImage = new HidePersonNoImage();
@@ -138,7 +135,6 @@ namespace StrmAssistant.Mod
             BeautifyMissingMetadata = new BeautifyMissingMetadata();
             EnhanceMissingEpisodes = new EnhanceMissingEpisodes();
             ChapterChangeTracker = new ChapterChangeTracker();
-            IntroMarkerProtector = new IntroMarkerProtector();
             NoBoxsetsAutoCreation = new NoBoxsetsAutoCreation();
             EnhanceNotificationSystem = new EnhanceNotificationSystem();
             EnableDeepDelete = new EnableDeepDelete();

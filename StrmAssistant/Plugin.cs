@@ -26,7 +26,6 @@ using MediaBrowser.Model.Plugins.UI;
 using MediaBrowser.Model.Serialization;
 using MediaBrowser.Model.Tasks;
 using StrmAssistant.Common;
-using StrmAssistant.IntroSkip;
 using StrmAssistant.Mod;
 using StrmAssistant.Options;
 using StrmAssistant.Options.Store;
@@ -57,7 +56,6 @@ namespace StrmAssistant
         public readonly PluginOptionsStore MainOptionsStore;
         public readonly MediaInfoExtractOptionsStore MediaInfoExtractStore;
         public readonly MetadataEnhanceOptionsStore MetadataEnhanceStore;
-        public readonly IntroSkipOptionsStore IntroSkipStore;
         public readonly ExperienceEnhanceOptionsStore ExperienceEnhanceStore;
         public readonly NetworkProxyOptionsStore NetworkProxyStore;
 
@@ -81,12 +79,9 @@ namespace StrmAssistant
         public static LibraryApi LibraryApi { get; private set; }
         public static MediaInfoApi MediaInfoApi { get; private set; }
         public static ChapterApi ChapterApi { get; private set; }
-        public static FingerprintApi FingerprintApi { get; private set; }
         public static NotificationApi NotificationApi { get; private set; }
         public static SubtitleApi SubtitleApi { get; private set; }
-        public static PlaySessionMonitor PlaySessionMonitor { get; private set; }
         public static AutoMarkWatched AutoMarkWatched { get; private set; }
-        public static IntroDbApi IntroDbApi { get; private set; }
         public static ImagePostProcessor ImagePostProcessor { get; private set; }
         public static global::StrmAssistant.Provider.Douban.DoubanAssist DoubanAssist { get; private set; }
         public static CommunityRatingService RatingUnifier { get; private set; }
@@ -200,7 +195,6 @@ namespace StrmAssistant
                 new MediaInfoExtractOptionsStore(applicationHost, Logger, ConfigName + "_" + nameof(MediaInfoExtractOptions));
             MetadataEnhanceStore =
                 new MetadataEnhanceOptionsStore(applicationHost, Logger, ConfigName + "_" + nameof(MetadataEnhanceOptions));
-            IntroSkipStore = new IntroSkipOptionsStore(applicationHost, Logger, ConfigName + "_" + nameof(IntroSkipOptions));
             ExperienceEnhanceStore = new ExperienceEnhanceOptionsStore(applicationHost, Logger,
                 ConfigName + "_" + nameof(ExperienceEnhanceOptions));
             NetworkProxyStore = new NetworkProxyOptionsStore(applicationHost, Logger,
@@ -366,14 +360,10 @@ namespace StrmAssistant
             MediaInfoApi = new MediaInfoApi(libraryManager, fileSystem, providerManager, mediaSourceManager,
                 itemRepository, jsonSerializer, libraryMonitor);
             ChapterApi = new ChapterApi(libraryManager, itemRepository);
-            IntroDbApi = new IntroDbApi(jsonSerializer, libraryManager);
             ImagePostProcessor = new ImagePostProcessor(ffmpegManager, providerManager, fileSystem);
             DoubanAssist = new global::StrmAssistant.Provider.Douban.DoubanAssist(httpClient, jsonSerializer,
                 providerManager, fileSystem);
             RatingUnifier = new CommunityRatingService();
-            FingerprintApi = new FingerprintApi(libraryManager, fileSystem, applicationPaths, ffmpegManager,
-                mediaEncoder, mediaMountManager, jsonSerializer, itemRepository, serverApplicationHost);
-            PlaySessionMonitor = new PlaySessionMonitor(libraryManager, userManager, sessionManager);
             AutoMarkWatched = new AutoMarkWatched(libraryManager, userManager, sessionManager, userDataManager);
             NotificationApi = new NotificationApi(notificationManager, userManager, sessionManager);
             SubtitleApi = new SubtitleApi(libraryManager, fileSystem, mediaProbeManager, localizationManager,
@@ -409,7 +399,6 @@ namespace StrmAssistant
             }
 
             if (MainOptionsStore.GetOptions().TaskConcurrency.CatchupMode) QueueManager.Initialize();
-            if (IntroSkipStore.GetOptions().Playback.EnableIntroSkip) PlaySessionMonitor.Initialize();
             if (ExperienceEnhanceStore.GetOptions().Playback.EnableAutoMarkWatched) AutoMarkWatched.Initialize();
             MemoryGuard.Apply(Logger,
                 MainOptionsStore.GetOptions().Memory.EnableMemoryAutoRestart,
@@ -436,20 +425,6 @@ namespace StrmAssistant
             if (_libraryManager.IsScanRunning) return;
 
             var options = ExperienceEnhanceStore.GetOptions();
-
-            var introSkipOptions = IntroSkipStore.GetOptions();
-
-            if (introSkipOptions.Scrape.EnableIntroDbScrape && introSkipOptions.Scrape.EnableAutomaticIntroScraping)
-            {
-                if (e.Argument.Item is Series refreshedSeries && IntroDbApi.IsLibraryInScope(refreshedSeries))
-                {
-                    _ = BackgroundTaskRunner.Run("IntroDb.ScrapeSeries", () => IntroDbApi.ScrapeSeriesAsync(refreshedSeries, CancellationToken.None));
-                }
-                else if (e.Argument.Item is Movie refreshedMovie && introSkipOptions.Scrape.IncludeMovies)
-                {
-                    _ = BackgroundTaskRunner.Run("IntroDb.ScrapeMovie", () => IntroDbApi.ScrapeMovieAsync(refreshedMovie, CancellationToken.None));
-                }
-            }
 
             var mediaInfoOptions = MediaInfoExtractStore.GetOptions();
             var imageCaptureOptions = mediaInfoOptions.ImageCapture;
@@ -578,13 +553,6 @@ namespace StrmAssistant
 
                 if (library.CollectionType == CollectionType.TvShows.ToString() || library.CollectionType is null)
                 {
-                    PlaySessionMonitor.UpdateLibraryPathsInScope();
-                    FingerprintApi.UpdateLibraryPathsInScope();
-                    IntroDbApi?.UpdateLibraryPathsInScope();
-
-                    if (IntroSkipStore.GetOptions().Fingerprint.UnlockIntroSkip)
-                        FingerprintApi.UpdateLibraryIntroDetectionFingerprintLength();
-
                     if (ExperienceEnhanceStore.GetOptions().Merge.MergeMultiVersion)
                         LibraryApi.EnsureLibraryEnabledAutomaticSeriesGrouping();
                 }
@@ -627,32 +595,9 @@ namespace StrmAssistant
 
                 if ((e.Item is Video || e.Item is Audio) && MainOptionsStore.PluginOptions.TaskConcurrency.CatchupMode)
                 {
-                    if (IntroSkipStore.IntroSkipOptions.Fingerprint.UnlockIntroSkip &&
-                        IsCatchupTaskSelected(CatchupTask.Fingerprint) &&
-                        e.Item is Episode && FingerprintApi.IsLibraryInScope(e.Item) &&
-                        (!deserializeResult || FingerprintApi.IsExtractNeeded(e.Item)))
+                    if (IsCatchupTaskSelected(CatchupTask.MediaInfo) && !deserializeResult)
                     {
-                        QueueManager.FingerprintItemQueue.Enqueue(e.Item);
-                    }
-                    else
-                    {
-                        if (IsCatchupTaskSelected(CatchupTask.MediaInfo) && !deserializeResult)
-                        {
-                            QueueManager.MediaInfoExtractItemQueue.Enqueue(e.Item);
-                        }
-
-                        if (IsCatchupTaskSelected(CatchupTask.IntroSkip) &&
-                            e.Item is Episode && PlaySessionMonitor.IsLibraryInScope(e.Item))
-                        {
-                            if (!deserializeResult)
-                            {
-                                QueueManager.MediaInfoExtractItemQueue.Enqueue(e.Item);
-                            }
-                            else if (e.Item is Episode episode && ChapterApi.SeasonHasIntroCredits(episode))
-                            {
-                                QueueManager.IntroSkipItemQueue.Enqueue(episode);
-                            }
-                        }
+                        QueueManager.MediaInfoExtractItemQueue.Enqueue(e.Item);
                     }
 
                     if (IsCatchupTaskSelected(CatchupTask.EpisodeRefresh) && e.Item is Episode ep &&
@@ -712,8 +657,6 @@ namespace StrmAssistant
         private void OnItemUpdated(object sender, ItemChangeEventArgs e)
         {
             if (IsShuttingDown) return;
-            // 标记写入后的内部条目更新只用于通知客户端，不触发插件的元数据更新通知
-            if (IntroMarkerNotifier.IsMarkerUpdate) return;
 
             if (MetadataEnhanceStore.GetOptions().PersonEnhance.EnhanceMovieDbPerson &&
                 (e.UpdateReason & (ItemUpdateType.MetadataDownload | ItemUpdateType.MetadataImport)) != 0)
@@ -835,13 +778,6 @@ namespace StrmAssistant
                 if (!LibraryApi.ExcludedCollectionTypes.Contains(library.CollectionType))
                 {
                     LibraryApi.UpdateLibraryPathsInScope();
-
-                    if (library.CollectionType == CollectionType.TvShows.ToString() || library.CollectionType is null)
-                    {
-                        PlaySessionMonitor.UpdateLibraryPathsInScope();
-                        FingerprintApi.UpdateLibraryPathsInScope();
-                        IntroDbApi?.UpdateLibraryPathsInScope();
-                    }
                 }
             }
         }
@@ -852,13 +788,7 @@ namespace StrmAssistant
             if (e.UserData.IsFavorite)
             {
                 if (MainOptionsStore.PluginOptions.TaskConcurrency.CatchupMode &&
-                    IntroSkipStore.IntroSkipOptions.Fingerprint.UnlockIntroSkip && IsCatchupTaskSelected(CatchupTask.Fingerprint) &&
-                    FingerprintApi.IsLibraryInScope(e.Item) && (e.Item is Series || e.Item is Episode))
-                {
-                    QueueManager.FingerprintItemQueue.Enqueue(e.Item);
-                }
-                else if (MainOptionsStore.PluginOptions.TaskConcurrency.CatchupMode &&
-                         IsCatchupTaskSelected(CatchupTask.MediaInfo))
+                    IsCatchupTaskSelected(CatchupTask.MediaInfo))
                 {
                     QueueManager.MediaInfoExtractItemQueue.Enqueue(e.Item);
                 }
@@ -1187,7 +1117,7 @@ namespace StrmAssistant
                     _pages = new List<IPluginUIPageController>
                     {
                         new MainPageController(GetPluginInfo(), _libraryManager, MainOptionsStore,
-                            MediaInfoExtractStore, MetadataEnhanceStore, IntroSkipStore, ExperienceEnhanceStore,
+                            MediaInfoExtractStore, MetadataEnhanceStore, ExperienceEnhanceStore,
                             NetworkProxyStore, _taskManager, _sessionManager)
                     };
                 }

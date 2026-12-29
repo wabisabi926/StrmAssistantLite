@@ -21,7 +21,7 @@ namespace StrmAssistant.Options.View
         public MainPageController(PluginInfo pluginInfo, ILibraryManager libraryManager,
             PluginOptionsStore mainOptionsStore, MediaInfoExtractOptionsStore mediaInfoExtractOptionsStore,
             MetadataEnhanceOptionsStore metadataEnhanceOptionsStore,
-            IntroSkipOptionsStore introSkipOptionsStore, ExperienceEnhanceOptionsStore experienceEnhanceOptionsStore,
+            ExperienceEnhanceOptionsStore experienceEnhanceOptionsStore,
             NetworkProxyOptionsStore networkProxyOptionsStore,
             MediaBrowser.Model.Tasks.ITaskManager taskManager,
             MediaBrowser.Controller.Session.ISessionManager sessionManager)
@@ -59,10 +59,6 @@ namespace StrmAssistant.Options.View
                 Resources.ResourceManager.GetString("PluginOptions_MetadataEnhanceOptions_Metadata_Enhance",
                     Plugin.Instance.DefaultUICulture),
                 e => new MetadataEnhancePageView(pluginInfo, metadataEnhanceOptionsStore)));
-            _tabPages.Add(new TabPageController(pluginInfo, nameof(IntroSkipPageView),
-                Resources.ResourceManager.GetString("PluginOptions_IntroSkipOptions_Intro_Credits_Detection",
-                    Plugin.Instance.DefaultUICulture),
-                e => new IntroSkipPageView(pluginInfo, libraryManager, introSkipOptionsStore)));
             _tabPages.Add(new TabPageController(pluginInfo, nameof(NetworkProxyPageView),
                 Resources.ResourceManager.GetString("NetworkProxyOptions_EditorTitle_Network_Direct_Link",
                     Plugin.Instance.DefaultUICulture),

@@ -18,8 +18,6 @@ namespace StrmAssistant.Common
     {
         private static readonly ILogger Logger;
         private static DateTime _mediaInfoProcessLastRunTime = DateTime.MinValue;
-        private static DateTime _introSkipProcessLastRunTime = DateTime.MinValue;
-        private static DateTime _fingerprintProcessLastRunTime = DateTime.MinValue;
         private static DateTime _episodeRefreshProcessLastRunTime = DateTime.MinValue;
         private static readonly TimeSpan ThrottleInterval = TimeSpan.FromSeconds(30);
 
@@ -41,22 +39,12 @@ namespace StrmAssistant.Common
         private static int _currentTier2MaxConcurrentCount;
 
         public static CancellationTokenSource MediaInfoTokenSource;
-        public static CancellationTokenSource IntroSkipTokenSource;
-        public static CancellationTokenSource FingerprintTokenSource;
         public static CancellationTokenSource EpisodeRefreshTokenSource;
         public static AdjustableSemaphore MasterSemaphore;
         public static AdjustableSemaphore Tier2Semaphore;
-        /// <summary>
-        /// 并行声纹计算专用信号量（CPU 核数），仅在 ParallelMarkerComputation 开启时由
-        /// ExtractIntroFingerprintTask 使用，绕过为 ffprobe 设计的 MasterSemaphore 限流。
-        /// </summary>
-        public static AdjustableSemaphore ParallelMarkerSemaphore;
         public static ConcurrentQueue<BaseItem> MediaInfoExtractItemQueue = new ConcurrentQueue<BaseItem>();
-        public static ConcurrentQueue<Episode> IntroSkipItemQueue = new ConcurrentQueue<Episode>();
-        public static ConcurrentQueue<BaseItem> FingerprintItemQueue = new ConcurrentQueue<BaseItem>();
         public static ConcurrentQueue<Episode> EpisodeRefreshItemQueue = new ConcurrentQueue<Episode>(); 
         public static Task MediaInfoProcessTask;
-        public static Task FingerprintProcessTask;
         public static Task EpisodeRefreshProcessTask;
 
         public static bool IsMediaInfoProcessTaskRunning { get; private set; }
@@ -70,36 +58,11 @@ namespace StrmAssistant.Common
 
             MasterSemaphore = new AdjustableSemaphore(_currentMasterMaxConcurrentCount);
             Tier2Semaphore = new AdjustableSemaphore(_currentTier2MaxConcurrentCount);
-            ParallelMarkerSemaphore = new AdjustableSemaphore(Math.Max(1, Environment.ProcessorCount));
         }
 
         public static void Initialize()
         {
             StartMediaInfoProcessing(clearQueue: true);
-
-            if (FingerprintProcessTask is null)
-            {
-                FingerprintItemQueue.Clear();
-                FingerprintProcessTask = Fingerprint_ProcessItemQueueAsync()
-                    .ContinueWith(task =>
-                    {
-                        if (task.IsFaulted)
-                        {
-                            Logger.Debug(
-                                $"(Trace) Fingerprint_ProcessItemQueueAsync terminated unexpectedly. Exception: {task.Exception?.Flatten()}");
-                        }
-                        else if (task.IsCanceled)
-                        {
-                            Logger.Debug("(Trace) Fingerprint_ProcessItemQueueAsync was canceled.");
-                        }
-                        else
-                        {
-                            Logger.Debug("(Trace) Fingerprint_ProcessItemQueueAsync completed successfully.");
-                        }
-
-                        FingerprintProcessTask = null;
-                    }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
-            }
 
             if (EpisodeRefreshProcessTask is null)
             {
@@ -338,12 +301,6 @@ namespace StrmAssistant.Common
                                         return;
                                     }
 
-                                    if (IsCatchupTaskSelected(CatchupTask.IntroSkip) &&
-                                        taskItem is Episode episode && Plugin.PlaySessionMonitor.IsLibraryInScope(episode))
-                                    {
-                                        IntroSkipItemQueue.Enqueue(episode);
-                                    }
-
                                     Logger.Info("MediaInfoExtract - Item processed: " + taskItem.Name + " - " +
                                                 taskItem.Path);
                                     MediaInfoRetryQueue.RecordSuccess(taskItem.InternalId);
@@ -431,367 +388,6 @@ namespace StrmAssistant.Common
             else
             {
                 Logger.Info("MediaInfo - ProcessItemQueueAsync Cancelled");
-            }
-        }
-
-        public static async Task Fingerprint_ProcessItemQueueAsync()
-        {
-            Logger.Info("Fingerprint - ProcessItemQueueAsync Started");
-
-            // 4.11 起原生 MarkerDetector 接管片头/片尾检测，插件指纹管线不可用。
-            // 若不短路，CreateTitleFingerprint 委托为 null，每集都会抛 NRE 并刷日志。
-            if (!Plugin.FingerprintApi.IsRuntimeSupported)
-            {
-                Logger.Info(
-                    "Fingerprint - skipped: plugin fingerprint pipeline unavailable on this Emby version " +
-                    "(native MarkerDetector in use)");
-                return;
-            }
-
-            FingerprintTokenSource = new CancellationTokenSource();
-            var cancellationToken = FingerprintTokenSource.Token;
-
-            var dequeueItems = new List<BaseItem>();
-            var deferredItems = new List<BaseItem>();
-
-            while (!cancellationToken.IsCancellationRequested)
-            {
-                var timeSinceLastRun = DateTime.UtcNow - _fingerprintProcessLastRunTime;
-                var remainingTime = ThrottleInterval - timeSinceLastRun;
-                if (remainingTime > TimeSpan.Zero)
-                {
-                    try
-                    {
-                        await Task.Delay(remainingTime, cancellationToken).ConfigureAwait(false);
-                    }
-                    catch
-                    {
-                        break;
-                    }
-                }
-
-                if (!FingerprintItemQueue.IsEmpty)
-                {
-                    var maxConcurrentCount = Plugin.Instance.MainOptionsStore.GetOptions().TaskConcurrency.MaxConcurrentCount;
-                    var currentQueueCount = FingerprintItemQueue.Count;
-                    
-                    dequeueItems.Clear();
-                    deferredItems.Clear();
-
-                    while (FingerprintItemQueue.TryDequeue(out var dequeueItem))
-                    {
-                        var library = dequeueItem.GetTopParent();
-                        var progress = library?.GetRefreshProgress();
-
-                        if (currentQueueCount < maxConcurrentCount && progress.HasValue)
-                        {
-                            deferredItems.Add(dequeueItem);
-                        }
-                        else
-                        {
-                            dequeueItems.Add(dequeueItem);
-                        }
-                    }
-
-                    Logger.Info("IntroFingerprintExtract - Clear Item Queue Started");
-
-                    var episodes = Plugin.FingerprintApi.FetchFingerprintQueueItems(dequeueItems);
-
-                    if (IsCatchupTaskSelected(CatchupTask.MediaInfo, CatchupTask.IntroSkip))
-                    {
-                        var episodeIds = episodes.Select(e => e.InternalId).ToHashSet();
-                        var mediaInfoItems = dequeueItems.Where(i => !episodeIds.Contains(i.InternalId));
-
-                        foreach (var item in mediaInfoItems)
-                        {
-                            MediaInfoExtractItemQueue.Enqueue(item);
-                        }
-                    }
-
-                    episodes = FilterByCatchupMinWait(episodes, i => FingerprintItemQueue.Enqueue(i));
-
-                    if (episodes.Count > 0)
-                    {
-                        Logger.Info("Master Max Concurrent Count: " + maxConcurrentCount);
-                        var cooldownSeconds = maxConcurrentCount == 1
-                            ? Plugin.Instance.MainOptionsStore.GetOptions().TaskConcurrency.CooldownDurationSeconds
-                            : (int?)null;
-                        if (cooldownSeconds.HasValue)
-                            Logger.Info("Cooldown Duration Seconds: " + cooldownSeconds.Value);
-                        var enableImageCapture = Plugin.Instance.MediaInfoExtractStore.GetOptions().ImageCapture.EnableImageCapture;
-
-                        var groupedBySeason = episodes.GroupBy(e => e.Season).ToList();
-                        var seasonTasks = new List<Task>();
-                        
-                        IsMediaInfoProcessTaskRunning = true;
-
-                        foreach (var season in groupedBySeason)
-                        {
-                            var taskSeason = season.Key;
-
-                            if (cancellationToken.IsCancellationRequested)
-                            {
-                                Logger.Info("IntroFingerprintExtract - Season cancelled: " + taskSeason.Name + " - " +
-                                            taskSeason.Path);
-                                break;
-                            }
-
-                            var episodeTasks = new List<Task>();
-                            var seasonSkip = false;
-
-                            foreach (var episode in season)
-                            {
-                                var taskItem = episode;
-
-                                try
-                                {
-                                    await MasterSemaphore.WaitAsync(cancellationToken).ConfigureAwait(false);
-                                }
-                                catch
-                                {
-                                    break;
-                                }
-
-                                if (cancellationToken.IsCancellationRequested)
-                                {
-                                    MasterSemaphore.Release();
-                                    break;
-                                }
-
-                                var task = Task.Run(async () =>
-                                {
-                                    bool? result1 = null;
-                                    Tuple<string, bool> result2 = null;
-
-                                    try
-                                    {
-                                        if (cancellationToken.IsCancellationRequested)
-                                        {
-                                            Logger.Info("IntroFingerprintExtract - Episode cancelled: " +
-                                                        taskItem.Name + " - " + taskItem.Path);
-                                            return;
-                                        }
-
-                                        if (Plugin.LibraryApi.IsExtractNeeded(taskItem, enableImageCapture))
-                                        {
-                                            result1 = await Plugin.LibraryApi.OrchestrateMediaInfoProcessAsync(taskItem,
-                                                    "IntroFingerprintExtract Catchup", cancellationToken)
-                                                .ConfigureAwait(false);
-
-                                            if (result1 is null)
-                                            {
-                                                Logger.Info(
-                                                    "IntroFingerprintExtract - Episode skipped or non-existent: " +
-                                                    taskItem.Name + " - " + taskItem.Path);
-                                                seasonSkip = true;
-                                                return;
-                                            }
-                                        }
-
-                                        var dateCreated = taskItem.DateCreated;
-                                        taskItem.DateCreated = new DateTimeOffset(
-                                            new DateTime(dateCreated.Year, dateCreated.Month, dateCreated.Day,
-                                                dateCreated.Hour, dateCreated.Minute, dateCreated.Second),
-                                            dateCreated.Offset);
-
-                                        result2 = await Plugin.FingerprintApi
-                                            .CreateTitleFingerprint(taskItem, cancellationToken)
-                                            .ConfigureAwait(false);
-
-                                        Logger.Info("IntroFingerprintExtract - Episode processed: " + taskItem.Name +
-                                                    " - " + taskItem.Path);
-                                    }
-                                    catch (OperationCanceledException)
-                                    {
-                                        Logger.Info("IntroFingerprintExtract - Episode cancelled: " + taskItem.Name +
-                                                    " - " + taskItem.Path);
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        Logger.Error("IntroFingerprintExtract - Episode failed: " + taskItem.Name +
-                                                     " - " + taskItem.Path);
-                                        Logger.Error(e.Message);
-                                        Logger.Debug(e.StackTrace);
-                                    }
-                                    finally
-                                    {
-                                        if ((result1 is true || result2?.Item2 is true) && cooldownSeconds.HasValue)
-                                        {
-                                            try
-                                            {
-                                                await Task.Delay(cooldownSeconds.Value * 1000, cancellationToken)
-                                                    .ConfigureAwait(false);
-                                            }
-                                            catch
-                                            {
-                                                // ignored
-                                            }
-                                        }
-
-                                        MasterSemaphore.Release();
-                                    }
-                                }, CancellationToken.None);
-                                episodeTasks.Add(task);
-                            }
-
-                            if (seasonSkip)
-                            {
-                                await Task.WhenAll(episodeTasks).ConfigureAwait(false);
-
-                                Logger.Info("IntroFingerprintExtract - Season skipped: " + taskSeason.Name + " - " +
-                                            taskSeason.Path);
-                            }
-                            else
-                            {
-                                if (cancellationToken.IsCancellationRequested)
-                                {
-                                    Logger.Info("IntroFingerprintExtract - Season cancelled: " + taskSeason.Name +
-                                                " - " + taskSeason.Path);
-                                    break;
-                                }
-
-                                var seasonTask = Task.Run(async () =>
-                                {
-                                    await Task.WhenAll(episodeTasks).ConfigureAwait(false);
-
-                                    try
-                                    {
-                                        await Tier2Semaphore.WaitAsync(cancellationToken).ConfigureAwait(false);
-                                    }
-                                    catch
-                                    {
-                                        return;
-                                    }
-
-                                    if (cancellationToken.IsCancellationRequested)
-                                    {
-                                        Tier2Semaphore.Release();
-                                        Logger.Info("IntroFingerprintExtract - Season cancelled: " + taskSeason.Name +
-                                                    " - " + taskSeason.Path);
-                                        return;
-                                    }
-
-                                    try
-                                    {
-                                        await Plugin.FingerprintApi
-                                            .UpdateIntroMarkerForSeason(taskSeason, cancellationToken)
-                                            .ConfigureAwait(false);
-                                    }
-                                    catch (OperationCanceledException)
-                                    {
-                                        Logger.Info("IntroFingerprintExtract - Season cancelled: " + taskSeason.Name +
-                                                    " - " + taskSeason.Path);
-                                    }
-                                    catch (Exception e)
-                                    {
-                                        Logger.Error("IntroFingerprintExtract - Season failed: " + taskSeason.Name +
-                                                     " - " + taskSeason.Path);
-                                        Logger.Error(e.Message);
-                                        Logger.Debug(e.StackTrace);
-                                    }
-                                    finally
-                                    {
-                                        Tier2Semaphore.Release();
-                                    }
-                                }, CancellationToken.None);
-                                seasonTasks.Add(seasonTask);
-
-                                // 大型剧集库下 seasonTasks 也会累积，闭包会钉住整季 Episode 引用
-                                if (seasonTasks.Count >= TaskPruneThreshold)
-                                {
-                                    seasonTasks.RemoveAll(t => t.IsCompleted);
-                                }
-                            }
-                        }
-                        await Task.WhenAll(seasonTasks).ConfigureAwait(false);
-                        seasonTasks.Clear();
-                        episodes.Clear();
-                        dequeueItems.Clear();
-
-                        IsMediaInfoProcessTaskRunning = false;
-
-                        // 指纹提取通常伴随大量 PCM/JSON 缓冲，结束后立即触发清理
-                        MemoryCleaner.RequestCleanup("IntroFingerprintExtract Batch");
-                    }
-
-                    Logger.Info("IntroFingerprintExtract - Clear Item Queue Stopped");
-                }
-
-                if (deferredItems.Count > 0)
-                {
-                    Logger.Info("IntroFingerprintExtract - Enqueue Deferred Count: " + deferredItems.Count);
-
-                    foreach (var item in deferredItems)
-                    {
-                        FingerprintItemQueue.Enqueue(item);
-                    }
-                }
-
-                _fingerprintProcessLastRunTime = DateTime.UtcNow;
-            }
-
-            if (FingerprintItemQueue.IsEmpty)
-            {
-                Logger.Info("Fingerprint - ProcessItemQueueAsync Stopped");
-            }
-            else
-            {
-                Logger.Info("Fingerprint - ProcessItemQueueAsync Cancelled");
-            }
-        }
-
-        public static async Task IntroSkip_ProcessItemQueueAsync()
-        {
-            Logger.Info("IntroSkip - ProcessItemQueueAsync Started");
-
-            IntroSkipTokenSource = new CancellationTokenSource();
-            var cancellationToken = IntroSkipTokenSource.Token;
-
-            var dequeueItems = new List<Episode>();
-
-            while (!cancellationToken.IsCancellationRequested)
-            {
-                var timeSinceLastRun = DateTime.UtcNow - _introSkipProcessLastRunTime;
-                var remainingTime = ThrottleInterval - timeSinceLastRun;
-                if (remainingTime > TimeSpan.Zero)
-                {
-                    try
-                    {
-                        await Task.Delay(remainingTime, cancellationToken).ConfigureAwait(false);
-                    }
-                    catch
-                    {
-                        break;
-                    }
-                }
-
-                if (!IntroSkipItemQueue.IsEmpty)
-                {
-                    dequeueItems.Clear();
-                    while (IntroSkipItemQueue.TryDequeue(out var dequeueItem))
-                    {
-                        dequeueItems.Add(dequeueItem);
-                    }
-
-                    if (dequeueItems.Count > 0)
-                    {
-                        Logger.Info("IntroSkip - Clear Item Queue Started");
-
-                        Plugin.ChapterApi.PopulateIntroCredits(dequeueItems);
-
-                        Logger.Info("IntroSkip - Clear Item Queue Stopped");
-                    }
-                }
-                _introSkipProcessLastRunTime = DateTime.UtcNow;
-            }
-
-            if (IntroSkipItemQueue.IsEmpty)
-            {
-                Logger.Info("IntroSkip - ProcessItemQueueAsync Stopped");
-            }
-            else
-            {
-                Logger.Info("IntroSkip - ProcessItemQueueAsync Cancelled");
             }
         }
 
@@ -951,11 +547,9 @@ namespace StrmAssistant.Common
         public static async Task ShutdownAsync(TimeSpan timeout)
         {
             MediaInfoTokenSource?.Cancel();
-            IntroSkipTokenSource?.Cancel();
-            FingerprintTokenSource?.Cancel();
             EpisodeRefreshTokenSource?.Cancel();
 
-            var tasks = new[] { MediaInfoProcessTask, FingerprintProcessTask, EpisodeRefreshProcessTask }
+            var tasks = new[] { MediaInfoProcessTask, EpisodeRefreshProcessTask }
                 .Where(t => t != null)
                 .ToArray();
             if (tasks.Length > 0)
@@ -964,12 +558,8 @@ namespace StrmAssistant.Common
             }
 
             MediaInfoTokenSource?.Dispose();
-            IntroSkipTokenSource?.Dispose();
-            FingerprintTokenSource?.Dispose();
             EpisodeRefreshTokenSource?.Dispose();
             MediaInfoTokenSource = null;
-            IntroSkipTokenSource = null;
-            FingerprintTokenSource = null;
             EpisodeRefreshTokenSource = null;
         }
 

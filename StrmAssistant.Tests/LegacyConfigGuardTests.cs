@@ -42,14 +42,6 @@ namespace StrmAssistant.Tests
         }
 
         [Fact]
-        public void Detects_Flat_Intro_Options()
-        {
-            Write("StrmAssistant_IntroSkipOptions.json", "{\"UnlockIntroSkip\":true}");
-
-            Assert.NotNull(LegacyConfigGuard.Detect(_configDir));
-        }
-
-        [Fact]
         public void Ignores_Current_Grouped_Config()
         {
             Write("StrmAssistant.json", "{\"ChineseSearch\":{\"EnhanceChineseSearch\":true}}");
