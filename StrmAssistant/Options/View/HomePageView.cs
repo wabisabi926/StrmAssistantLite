@@ -92,7 +92,7 @@ namespace StrmAssistant.Options.View
                 $"[{Resources.PluginOptions_EditorTitle_Strm_Assistant}] {message}", 8000);
 
         /// <summary>
-        /// 刷新「运行概览」状态条：内存 / 任务 / 队列 / 索引 / 片源检查，异常时追加冲突插件与重启倒计时。
+        /// 刷新「运行概览」状态条：内存 / 任务 / 队列 / 索引，异常时追加重启倒计时。
         /// 只占一行，放在品牌之下、总开关之上。
         /// </summary>
         private void PopulateOverview()
@@ -149,34 +149,8 @@ namespace StrmAssistant.Options.View
                     ? FormatLastScan(lastScan.Value)
                     : Resources.Overview_Status_None;
 
-                MediaHealthReport healthReport = null;
-                try
-                {
-                    healthReport = MediaHealthService.Load();
-                }
-                catch
-                {
-                    // 状态摘要读取失败不影响运行概览
-                }
-
-                var healthText = healthReport == null
-                    ? Resources.Health_Status_Empty
-                    : healthReport.Critical > 0
-                        ? string.Format(Resources.Overview_Status_HealthCritical, healthReport.Critical)
-                        : healthReport.Warning > 0
-                            ? string.Format(Resources.Overview_Status_HealthWarning, healthReport.Warning)
-                            : Resources.Health_Status_Normal;
-
-                var conflicts = ConflictDetector.GetConflictingAssemblies();
-
                 var text = string.Format(Resources.Overview_Status_Text,
                     workingSetMb, threshold, percent, runningTasks, queueText, indexText, lastScanText);
-                text += string.Format(Resources.Overview_Status_Health, healthText);
-
-                if (conflicts.Length > 0)
-                {
-                    text += string.Format(Resources.Overview_Status_Conflict, string.Join(", ", conflicts));
-                }
 
                 if (DryRunMode.Enabled)
                 {
@@ -191,20 +165,11 @@ namespace StrmAssistant.Options.View
                     text += string.Format(Resources.Overview_Status_Restart, seconds);
                 }
 
-                var status = MemoryGuard.IsRestartPending || conflicts.Length > 0 || percent >= 90
+                var status = MemoryGuard.IsRestartPending || percent >= 90
                     ? ItemStatus.Failed
                     : percent >= 75 || !indexInSync || DryRunMode.Enabled
                         ? ItemStatus.Warning
                         : ItemStatus.Succeeded;
-
-                if (healthReport?.Critical > 0)
-                {
-                    status = ItemStatus.Failed;
-                }
-                else if (healthReport?.Warning > 0 && status != ItemStatus.Failed)
-                {
-                    status = ItemStatus.Warning;
-                }
 
                 PluginOptions.OverviewStatus = new StatusItem(
                     Resources.Overview_Status_Caption, text, status);
@@ -278,30 +243,6 @@ namespace StrmAssistant.Options.View
                     RaiseUIViewInfoChanged();
                     return Task.FromResult<IPluginUIView>(this);
 
-                case "ClearMetadataCache":
-                {
-                    if (DryRunMode.Skip("clear passive metadata cache", Plugin.Instance.Logger))
-                    {
-                        PopulateOverview();
-                        RaiseUIViewInfoChanged();
-                        return Task.FromResult<IPluginUIView>(this);
-                    }
-
-                    var removed = LocalMetadataCache.ClearPassiveCache();
-
-                    Plugin.Instance.Logger.Info($"HomePage - 手动清理元数据被动缓存: {removed} 个文件");
-
-                    Plugin.NotificationApi?.SendMessageToAdmins(
-                        removed >= 0
-                            ? string.Format(Resources.GeneralOptions_ClearMetadataCacheResult_Cleared, removed)
-                            : Resources.GeneralOptions_ClearMetadataCacheResult_NotInitialized,
-                        8000);
-
-                    PopulateOverview();
-                    RaiseUIViewInfoChanged();
-                    return Task.FromResult<IPluginUIView>(this);
-                }
-
                 case "ExportConfig":
                     HandleExportConfig();
                     PopulateOverview();
@@ -313,28 +254,6 @@ namespace StrmAssistant.Options.View
                     PopulateOverview();
                     RaiseUIViewInfoChanged();
                     return Task.FromResult<IPluginUIView>(this);
-
-                case "VerifyMetadataCache":
-                    HandleVerifyMetadataCache();
-                    PopulateOverview();
-                    RaiseUIViewInfoChanged();
-                    return Task.FromResult<IPluginUIView>(this);
-
-                case "ExportMediaHealth":
-                {
-                    var exportedPath = MediaHealthService.ExportMarkdown();
-                    var message = !string.IsNullOrEmpty(exportedPath)
-                        ? string.Format(Resources.Health_Notify_Exported, exportedPath)
-                        : File.Exists(MediaHealthService.ReportPath)
-                            ? Resources.Health_Notify_WriteFailed
-                            : Resources.Health_Status_Empty;
-
-                    Plugin.Instance.Logger.Info("HomePage - " + message);
-                    Plugin.NotificationApi?.SendMessageToAdmins(message, 12000);
-                    PopulateOverview();
-                    RaiseUIViewInfoChanged();
-                    return Task.FromResult<IPluginUIView>(this);
-                }
 
                 case "ScheduleIndexRebuild":
                     EnhanceChineseSearch.ScheduleIndexRebuild();
@@ -420,21 +339,6 @@ namespace StrmAssistant.Options.View
 
                 var message = string.Format(Resources.GeneralOptions_ConfigTransfer_Imported,
                     result.ValuesRestored, result.Rejected.Count, result.Failed.Count, result.Mismatched.Count);
-                Plugin.Instance.Logger.Info("HomePage - " + message);
-                Plugin.NotificationApi?.SendMessageToAdmins(message, 12000);
-            }
-            catch (Exception e)
-            {
-                HandleConfigTransferError(e);
-            }
-        }
-
-        private void HandleVerifyMetadataCache()
-        {
-            try
-            {
-                var result = MetadataCacheVerifyService.Run();
-                var message = MetadataCacheVerifyService.BuildSummary(result);
                 Plugin.Instance.Logger.Info("HomePage - " + message);
                 Plugin.NotificationApi?.SendMessageToAdmins(message, 12000);
             }

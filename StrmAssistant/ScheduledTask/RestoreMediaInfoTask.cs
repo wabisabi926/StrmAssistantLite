@@ -115,20 +115,6 @@ namespace StrmAssistant.ScheduledTask
                             Interlocked.Increment(ref restored);
                             cancellationToken.ThrowIfCancellationRequested();
 
-                            try
-                            {
-                                if (Plugin.SubtitleApi.HasExternalSubtitleChanged(taskItem, ds, true))
-                                {
-                                    await Plugin.SubtitleApi
-                                        .UpdateExternalSubtitles(taskItem, refreshOptions, false, true, cancellationToken)
-                                        .ConfigureAwait(false);
-                                }
-                            }
-                            catch (Exception e)
-                            {
-                                _logger.Warn($"MediaInfoRestore - Subtitle refresh failed: {taskItem.Name} - {e.Message}");
-                            }
-
                         }
                         catch (OperationCanceledException)
                         {

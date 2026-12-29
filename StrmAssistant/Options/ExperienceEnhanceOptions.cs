@@ -2,7 +2,6 @@ using Emby.Web.GenericEdit;
 using Emby.Web.GenericEdit.Editors;
 using MediaBrowser.Model.GenericEdit;
 using MediaBrowser.Model.LocalizationAttributes;
-using StrmAssistant.Core;
 using StrmAssistant.Properties;
 using System;
 using System.Collections.Generic;
@@ -14,7 +13,7 @@ namespace StrmAssistant.Options
 {
     /// <summary>
     /// 体验增强设置根节点。
-    /// 设置项按功能拆到 4 个分组类（多版本合并 / 多版本展示 / 播放与清理 / 通知），
+    /// 设置项按功能拆到 3 个分组类（多版本合并 / 多版本展示 / 播放与清理），
     /// 外加既有的「界面功能」子组。本类只负责声明分组。
     /// 注意：分组的属性名与分组类名不同（避免实例成员遮蔽类型名导致初始化表达式无法解析）。
     /// </summary>
@@ -31,17 +30,13 @@ namespace StrmAssistant.Options
         [DisplayNameL("ExperienceEnhanceOptions_Group_VersionDisplay", typeof(Resources))]
         public VersionDisplayOptions Display { get; set; } = new VersionDisplayOptions();
 
-        /// <summary>播放与清理：自动标记已看、深度删除、字幕路径优化。</summary>
+        /// <summary>播放与清理：字幕轨道语言规范化。</summary>
         [DisplayNameL("ExperienceEnhanceOptions_Group_Playback", typeof(Resources))]
         public ExperiencePlaybackOptions Playback { get; set; } = new ExperiencePlaybackOptions();
 
         /// <summary>安全：演练模式，破坏性操作只记录不执行。</summary>
         [DisplayNameL("ExperienceEnhanceOptions_Group_Safety", typeof(Resources))]
         public SafetyOptions Safety { get; set; } = new SafetyOptions();
-
-        /// <summary>通知：自定义通知与触发字段；剧集摘要取决于 Emby 通知接口支持情况。</summary>
-        [DisplayNameL("ExperienceEnhanceOptions_Group_Notification", typeof(Resources))]
-        public ExperienceNotificationOptions Notification { get; set; } = new ExperienceNotificationOptions();
 
         /// <summary>
         /// 显示优化：详情页人物列表、分集标题、缺集视图、剧集卡片上的显示效果。
@@ -54,7 +49,7 @@ namespace StrmAssistant.Options
         [DisplayNameL("LibraryOrderOptions_EditorTitle_Library_and_Order", typeof(Resources))]
         public LibraryOrderOptions LibraryOrder { get; set; } = new LibraryOrderOptions();
 
-        /// <summary>搜索与日志：搜索结果卡片信息、搜索页推荐区块、服务器日志列表顺序。</summary>
+        /// <summary>搜索与日志：搜索结果卡片信息、搜索页推荐区块。</summary>
         [DisplayNameL("SearchLogOptions_EditorTitle_Search_and_Logs", typeof(Resources))]
         public SearchLogOptions SearchLog { get; set; } = new SearchLogOptions();
 
@@ -78,16 +73,7 @@ namespace StrmAssistant.Options
                     new EditorGroupSpec(Resources.ItemDisplayOptions_EditorTitle_Item_Display,
                         "ItemDisplay", "ItemDisplay"),
                     new EditorGroupSpec(Resources.LibraryOrderOptions_EditorTitle_Library_and_Order,
-                        "LibraryOrder", "LibraryOrder"),
-                    new EditorGroupSpec(EmbyVersionAdapter.GetCurrentApiVersion() >= EmbyApiVersion.V4_11
-                        ? Resources.ExperienceEnhanceOptions_Group_Logs
-                        : Resources.ExperienceEnhanceOptions_Group_NotificationAndLogs,
-                        "NotificationsLogs", "Notification", "SearchLog"));
-
-                // 搜索结果卡片信息与搜索页推荐属于显示效果，移入显示优化分组。
-                EditorGroupHelper.MoveItems(editContainer, "NotificationsLogs", "ItemDisplay",
-                    nameof(SearchLogOptions.ShowMediaInfo),
-                    nameof(SearchLogOptions.BlockSearchRecommend));
+                        "LibraryOrder", "LibraryOrder"));
 
                 // 合并/画质设置在前，拆分电影按钮和进度作为操作放到组尾。
                 EditorGroupHelper.MoveItemsToEnd(editContainer, "MultipleVersions",

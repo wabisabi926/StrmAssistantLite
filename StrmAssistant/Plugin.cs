@@ -81,7 +81,6 @@ namespace StrmAssistant
         public static ChapterApi ChapterApi { get; private set; }
         public static NotificationApi NotificationApi { get; private set; }
         public static SubtitleApi SubtitleApi { get; private set; }
-        public static AutoMarkWatched AutoMarkWatched { get; private set; }
         public static global::StrmAssistant.Provider.Douban.DoubanAssist DoubanAssist { get; private set; }
         public static CommunityRatingService RatingUnifier { get; private set; }
         public static MetadataApi MetadataApi { get; private set; }
@@ -145,14 +144,11 @@ namespace StrmAssistant
                 // 初始化高性能反射系统
                 FastReflection.Initialize(Logger);
                 
-                // 初始化性能监控
-                PerformanceMonitor.Initialize(Logger);
-                
                 // 初始化服务定位器
                 ServiceLocator.Initialize(Logger);
                 
                 Logger.Info($"Core architecture initialized - Emby {applicationHost.ApplicationVersion} (API Version: {EmbyVersionAdapter.Instance.ApiVersion})");
-                Logger.Info("FastReflection and PerformanceMonitor enabled for optimal performance");
+                Logger.Info("FastReflection enabled for optimal performance");
             }
             catch (Exception ex)
             {
@@ -307,29 +303,6 @@ namespace StrmAssistant
                 Logger.Warn($"Health check failed: {ex.Message}");
             }
             
-            // 初始化优化建议系统
-            try
-            {
-                OptimizationAdvisor.Initialize(Logger);
-                var suggestions = OptimizationAdvisor.Instance.GetSuggestions();
-                
-                if (suggestions.Count > 0 && DebugMode)
-                {
-                    var criticalSuggestions = suggestions.Where(s => 
-                        s.Priority == OptimizationPriority.Critical || s.Priority == OptimizationPriority.High).ToList();
-                    
-                    if (criticalSuggestions.Any())
-                    {
-                        Logger.Warn($"Found {criticalSuggestions.Count} optimization suggestions. Use OptimizationAdvisor for details.");
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.Debug($"Optimization advisor initialization failed: {ex.Message}");
-            }
-            
-            // 启动定期性能报告（仅在DebugMode下，每60分钟一次）
             // 启动定期内存清理器（按配置启停，防止 Emby 内存持续增长）
             try
             {
@@ -341,19 +314,6 @@ namespace StrmAssistant
                 Logger.Warn($"MemoryCleaner initialization failed: {ex.Message}");
             }
 
-            if (DebugMode)
-            {
-                try
-                {
-                    PerformanceReporter.Initialize(Logger, intervalMinutes: 60);
-                    Logger.Debug("PerformanceReporter started - Reports every 60 minutes");
-                }
-                catch (Exception ex)
-                {
-                    Logger.Debug($"PerformanceReporter initialization failed: {ex.Message}");
-                }
-            }
-
             LibraryApi = new LibraryApi(libraryManager, providerManager, fileSystem, mediaMountManager, userManager);
             MediaInfoApi = new MediaInfoApi(libraryManager, fileSystem, providerManager, mediaSourceManager,
                 itemRepository, jsonSerializer, libraryMonitor);
@@ -361,10 +321,8 @@ namespace StrmAssistant
             DoubanAssist = new global::StrmAssistant.Provider.Douban.DoubanAssist(httpClient, jsonSerializer,
                 providerManager, fileSystem);
             RatingUnifier = new CommunityRatingService();
-            AutoMarkWatched = new AutoMarkWatched(libraryManager, userManager, sessionManager, userDataManager);
             NotificationApi = new NotificationApi(notificationManager, userManager, sessionManager);
-            SubtitleApi = new SubtitleApi(libraryManager, fileSystem, mediaProbeManager, localizationManager,
-                itemRepository);
+            SubtitleApi = new SubtitleApi(itemRepository);
             MetadataApi = new MetadataApi(libraryManager, fileSystem, configurationManager, localizationManager,
                 jsonSerializer, httpClient);
             ShortcutMenuHelper.Initialize(configurationManager);
@@ -373,28 +331,7 @@ namespace StrmAssistant
             var mediaInfoOptions = MediaInfoExtractStore.GetOptions();
             FfmpegPathOverride.Apply(mediaInfoOptions.IsoTool.CustomProbePath, mediaInfoOptions.IsoTool.CustomEncoderPath);
 
-            var metadataCacheOptions = MetadataEnhanceStore.GetOptions();
-            if (metadataCacheOptions.MetadataCache.IsMetadataCacheEnabled)
-            {
-                var (cacheOk, cacheError) =
-                    LocalMetadataCache.ValidateAndInitialize(metadataCacheOptions.MetadataCache.MetadataCacheRootFolder);
-                Logger.Info(cacheOk
-                    ? $"MetadataCache - initialized at {LocalMetadataCache.Root} (mode={metadataCacheOptions.MetadataCache.MetadataCacheMode})"
-                    : $"MetadataCache - root invalid ({cacheError}): {metadataCacheOptions.MetadataCache.MetadataCacheRootFolder}");
-
-                // 启动时清被动缓存：TMDB 侧改了数据后，避免一直命中旧缓存
-                if (cacheOk && metadataCacheOptions.MetadataCache.ClearRecentTmdbCacheOnStartup)
-                {
-                    var removed = LocalMetadataCache.ClearPassiveCache();
-
-                    Logger.Info(removed >= 0
-                        ? $"MetadataCache - passive cache cleared on startup ({removed} file(s) removed)"
-                        : "MetadataCache - passive cache clear skipped: cache root not initialized");
-                }
-            }
-
             if (MainOptionsStore.GetOptions().TaskConcurrency.CatchupMode) QueueManager.Initialize();
-            if (ExperienceEnhanceStore.GetOptions().Playback.EnableAutoMarkWatched) AutoMarkWatched.Initialize();
             MemoryGuard.Apply(Logger,
                 MainOptionsStore.GetOptions().Memory.EnableMemoryAutoRestart,
                 MainOptionsStore.GetOptions().Memory.MemoryAutoRestartThresholdMB);
@@ -548,13 +485,6 @@ namespace StrmAssistant
             if (IsShuttingDown) return;
             try
             {
-                // 合集变更通知：条目加入合集
-                if (ExperienceEnhanceStore.GetOptions().Notification.EnhanceNotificationSystem &&
-                    (e.Parent ?? e.Item?.Parent) is BoxSet boxsetAdded)
-                {
-                    NotificationApi.BoxsetUpdateSendNotification(boxsetAdded, e.Item, true);
-                }
-
                 var deserializeResult = false;
 
                 if (e.Item is Video && MediaInfoExtractStore.GetOptions().MediaInfoPersist.PersistMediaInfoMode !=
@@ -641,94 +571,11 @@ namespace StrmAssistant
                     MetadataApi.UpdateSeriesPeople(series);
                 }
             }
-
-            // 增强通知系统：元数据/图像更新通知（发给管理员）
-            if (ExperienceEnhanceStore.GetOptions().Notification.EnhanceNotificationSystem &&
-                (e.Item is Video || e.Item is Audio))
-            {
-                if ((e.UpdateReason & ItemUpdateType.ImageUpdate) != 0)
-                {
-                    NotificationApi.ImageUpdateSendNotification(e.Item);
-                }
-                else if ((e.UpdateReason &
-                          (ItemUpdateType.MetadataDownload | ItemUpdateType.MetadataEdit |
-                           ItemUpdateType.MetadataImport)) != 0)
-                {
-                    var trackedFields = ExperienceEnhanceStore.GetOptions().Notification.MetadataUpdateTrackedFields;
-                    if (MatchesTrackedFields(e, trackedFields))
-                    {
-                        if (e.Item is Episode episode &&
-                            EmbyVersionAdapter.Instance.ApiVersion >= EmbyApiVersion.V4_11)
-                        {
-                            NotificationApi.QueueEpisodeSummary(episode);
-                        }
-                        else
-                        {
-                            NotificationApi.MetadataUpdateSendNotification(e.Item,
-                                string.Format(Resources.Notification_MetadataUpdate_EventDescription.Replace("\\n",
-                                    Environment.NewLine), e.Item.Name, e.Item.Path,
-                                    DescribeUpdateReason(e.UpdateReason)));
-                        }
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// MetadataUpdateTrackedFields 过滤：逗号分隔的字段名（如 Overview,CommunityRating），
-        /// 为空表示全部通知。若 Emby 提供 ItemChangeEventArgs.MetadataChangedFields 则按其过滤，
-        /// 否则退化为 UpdateReason 粒度（始终命中）。
-        /// </summary>
-        private static bool MatchesTrackedFields(ItemChangeEventArgs e, string trackedFields)
-        {
-            var tracked = (trackedFields ?? string.Empty)
-                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                .Select(f => f.Trim())
-                .Where(f => f.Length > 0)
-                .ToArray();
-
-            if (tracked.Length == 0) return true;
-
-            try
-            {
-                var property = typeof(ItemChangeEventArgs).GetProperty("MetadataChangedFields",
-                    BindingFlags.Public | BindingFlags.Instance);
-                if (property?.GetValue(e) is IEnumerable<string> changed)
-                {
-                    var changedFields = changed as string[] ?? changed.ToArray();
-                    if (changedFields.Length == 0) return true;
-
-                    return changedFields.Any(c => tracked.Any(t =>
-                        string.Equals(t, c, StringComparison.OrdinalIgnoreCase)));
-                }
-            }
-            catch (Exception)
-            {
-                // 字段不可用则不阻断通知
-            }
-
-            return true;
-        }
-
-        private static string DescribeUpdateReason(ItemUpdateType reason)
-        {
-            if ((reason & ItemUpdateType.MetadataDownload) != 0) return "MetadataDownload";
-            if ((reason & ItemUpdateType.MetadataEdit) != 0) return "MetadataEdit";
-            if ((reason & ItemUpdateType.MetadataImport) != 0) return "MetadataImport";
-            if ((reason & ItemUpdateType.ImageUpdate) != 0) return "ImageUpdate";
-            return reason.ToString();
         }
 
         private void OnItemRemoved(object sender, ItemChangeEventArgs e)
         {
             if (IsShuttingDown) return;
-            // 合集变更通知：条目移出合集
-            if (ExperienceEnhanceStore.GetOptions().Notification.EnhanceNotificationSystem &&
-                (e.Parent ?? e.Item?.Parent) is BoxSet boxsetRemoved)
-            {
-                NotificationApi.BoxsetUpdateSendNotification(boxsetRemoved, e.Item, false);
-            }
-
             if (e.Item is Video && MediaInfoExtractStore.GetOptions().MediaInfoPersist.PersistMediaInfoMode !=
                 PersistMediaInfoOption.Restore.ToString())
             {
@@ -808,10 +655,8 @@ namespace StrmAssistant
                 Logger.Warn($"Background task shutdown failed: {ex.Message}");
             }
 
-            NotificationApi?.Dispose();
             MemoryGuard.Stop();
             MemoryCleaner.DisposeInstance();
-            PerformanceReporter.DisposeInstance();
             LibraryApi.FlushForceReExtract();
             PatchManager.Shutdown();
             Common.IsoMounter.DismountAll();

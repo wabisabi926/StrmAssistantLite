@@ -995,66 +995,63 @@ namespace StrmAssistant.Common
 
             try
             {
-                using (PerfProbe.Measure("IsoMounter.RemoteChapters", 3000))
+                if (!HttpRangeStream.TryOpen(isoUrl, out var stream, out var error))
                 {
-                    if (!HttpRangeStream.TryOpen(isoUrl, out var stream, out var error))
+                    Plugin.Instance?.Logger?.Info(
+                        $"IsoExtraction - remote iso does not support Range, chapters skipped: {error}");
+
+                    RemoteHints[isoUrl] = new RemoteHintEntry { Hint = null, LastUsedUtc = DateTime.UtcNow };
+                    return false;
+                }
+
+                using (stream)
+                {
+                    var info = UdfTitleResolver.Resolve(stream, isoUrl);
+                    if (!string.IsNullOrEmpty(info?.UnsupportedReason))
+                        Plugin.Instance?.Logger?.Warn("IsoExtraction - " + info.UnsupportedReason);
+
+                    var usable = string.IsNullOrEmpty(info?.UnsupportedReason);
+                    var resolved = usable
+                        ? new TitleHint
+                        {
+                            Chapters = info.Chapters ?? new List<double>(),
+                            VideoStreams = info.VideoStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
+                            AudioStreams = info.AudioStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
+                            SubtitleStreams = info.SubtitleStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
+                            DurationSeconds = info.DurationSeconds,
+                            SourceName = info.SourceName
+                        }
+                        : null;
+
+                    if (resolved != null && resolved.Chapters.Count > 0)
                     {
                         Plugin.Instance?.Logger?.Info(
-                            $"IsoExtraction - remote iso does not support Range, chapters skipped: {error}");
-
-                        RemoteHints[isoUrl] = new RemoteHintEntry { Hint = null, LastUsedUtc = DateTime.UtcNow };
-                        return false;
+                            $"IsoExtraction - remote playlist chapters resolved for {SafeShorten(isoUrl)}: " +
+                            $"{resolved.Chapters.Count} (first={resolved.Chapters[0]:F3}s, last={resolved.Chapters[resolved.Chapters.Count - 1]:F3}s)");
                     }
-
-                    using (stream)
+                    else
                     {
-                        var info = UdfTitleResolver.Resolve(stream, isoUrl);
-                        if (!string.IsNullOrEmpty(info?.UnsupportedReason))
-                            Plugin.Instance?.Logger?.Warn("IsoExtraction - " + info.UnsupportedReason);
-
-                        var usable = string.IsNullOrEmpty(info?.UnsupportedReason);
-                        var resolved = usable
-                            ? new TitleHint
-                            {
-                                Chapters = info.Chapters ?? new List<double>(),
-                                VideoStreams = info.VideoStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
-                                AudioStreams = info.AudioStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
-                                SubtitleStreams = info.SubtitleStreams ?? new List<UdfTitleResolver.MplsStreamInfo>(),
-                                DurationSeconds = info.DurationSeconds,
-                                SourceName = info.SourceName
-                            }
-                            : null;
-
-                        if (resolved != null && resolved.Chapters.Count > 0)
-                        {
-                            Plugin.Instance?.Logger?.Info(
-                                $"IsoExtraction - remote playlist chapters resolved for {SafeShorten(isoUrl)}: " +
-                                $"{resolved.Chapters.Count} (first={resolved.Chapters[0]:F3}s, last={resolved.Chapters[resolved.Chapters.Count - 1]:F3}s)");
-                        }
-                        else
-                        {
-                            Plugin.Instance?.Logger?.Info(
-                                $"IsoExtraction - remote iso has no resolvable playlist chapters: {SafeShorten(isoUrl)}");
-                        }
-
-                        if (resolved != null && (resolved.AudioStreams.Count > 0 || resolved.SubtitleStreams.Count > 0))
-                        {
-                            Plugin.Instance?.Logger?.Info(
-                                $"IsoExtraction - remote playlist STN resolved for {SafeShorten(isoUrl)}: " +
-                                $"{resolved.AudioStreams.Count} audio, {resolved.SubtitleStreams.Count} subtitle, " +
-                                $"{resolved.DurationSeconds:F1}s");
-                        }
-
-                        RemoteHints[isoUrl] = new RemoteHintEntry
-                        {
-                            Hint = resolved,
-                            UnsupportedReason = info?.UnsupportedReason,
-                            LastUsedUtc = DateTime.UtcNow
-                        };
-
-                        hint = resolved;
-                        return resolved != null && !resolved.IsEmpty;
+                        Plugin.Instance?.Logger?.Info(
+                            $"IsoExtraction - remote iso has no resolvable playlist chapters: {SafeShorten(isoUrl)}");
                     }
+
+                    if (resolved != null && (resolved.AudioStreams.Count > 0 || resolved.SubtitleStreams.Count > 0))
+                    {
+                        Plugin.Instance?.Logger?.Info(
+                            $"IsoExtraction - remote playlist STN resolved for {SafeShorten(isoUrl)}: " +
+                            $"{resolved.AudioStreams.Count} audio, {resolved.SubtitleStreams.Count} subtitle, " +
+                            $"{resolved.DurationSeconds:F1}s");
+                    }
+
+                    RemoteHints[isoUrl] = new RemoteHintEntry
+                    {
+                        Hint = resolved,
+                        UnsupportedReason = info?.UnsupportedReason,
+                        LastUsedUtc = DateTime.UtcNow
+                    };
+
+                    hint = resolved;
+                    return resolved != null && !resolved.IsEmpty;
                 }
             }
             catch (Exception e)

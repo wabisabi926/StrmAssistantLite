@@ -58,10 +58,6 @@ namespace StrmAssistant.Options
         [DisplayNameL("MetadataEnhanceOptions_Group_MetadataRefresh", typeof(Resources))]
         public MetadataRefreshOptions MetadataRefresh { get; set; } = new MetadataRefreshOptions();
 
-        /// <summary>本地元数据缓存：缓存模式与缓存根目录。</summary>
-        [DisplayNameL("MetadataEnhanceOptions_Group_MetadataCache", typeof(Resources))]
-        public MetadataCacheOptions MetadataCache { get; set; } = new MetadataCacheOptions();
-
         /// <summary>社区评分来源是否为豆瓣；为 true 时豆瓣评分直接接管社区评分，无需额外开关。</summary>
         [Browsable(false)]
         public bool IsDoubanRatingSource => CommunityRating?.ParsedSource == CommunityRatingSourceOption.Douban;
@@ -158,9 +154,7 @@ namespace StrmAssistant.Options
                     new EditorGroupSpec(Resources.MetadataEnhanceOptions_Group_ScrapeEpisodeGroup,
                         "ScrapeEpisodeGroup", "ScrapeOptimize", "EpisodeGroup"),
                     new EditorGroupSpec(Resources.MetadataEnhanceOptions_Group_EpisodeRefresh,
-                        "EpisodeRefresh", "MetadataRefresh"),
-                    new EditorGroupSpec(Resources.MetadataEnhanceOptions_Group_MetadataCache,
-                        "MetadataCache", "MetadataCache"));
+                        "EpisodeRefresh", "MetadataRefresh"));
 
                 // 影评人评分来自 MdbList（IMDb 体系），归入社区评分组；只换 UI 位置。
                 EditorGroupHelper.MoveItems(editContainer, "DoubanAssist", "CommunityRating",
@@ -197,14 +191,6 @@ namespace StrmAssistant.Options
             PersonEnhance.Initialize();
             CommunityRating.Initialize();
             MetadataRefresh.Initialize();
-            MetadataCache.Initialize();
-        }
-
-        protected override void Validate(ValidationContext context)
-        {
-            // UI 上 MetadataCache 已独立分组，但 Emby 仍不会自动递归校验；
-            // 这里直接调用子对象的校验逻辑，校验规则本身不变。
-            MetadataCache.ValidateOptions(context);
         }
     }
 }

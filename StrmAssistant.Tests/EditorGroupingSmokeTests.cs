@@ -115,7 +115,7 @@ namespace StrmAssistant.Tests
 
             Assert.Equal(
                 new[] { "ChineseMetadata", "CommunityRating", "DoubanAssist", "PosterPerson",
-                        "ScrapeEpisodeGroup", "EpisodeRefresh", "MetadataCache" },
+                        "ScrapeEpisodeGroup", "EpisodeRefresh" },
                 groups.Select(g => g.Name).ToArray());
 
             var community = groups.First(g => NameOrId(g, "CommunityRating"));
@@ -161,11 +161,6 @@ namespace StrmAssistant.Tests
 
             var refresh = groups.First(g => NameOrId(g, "EpisodeRefresh"));
             Assert.Contains(refresh.EditorItems, i => NameOrId(i, "EpisodeRefreshScope"));
-            Assert.DoesNotContain(refresh.EditorItems, i => NameOrId(i, "MetadataCacheMode"));
-
-            var cache = groups.First(g => NameOrId(g, "MetadataCache"));
-            Assert.Contains(cache.EditorItems, i => NameOrId(i, "MetadataCacheMode"));
-            Assert.DoesNotContain(cache.EditorItems, i => NameOrId(i, "EpisodeRefreshScope"));
 
             var chinese = groups.First(g => NameOrId(g, "ChineseMetadata"));
             Assert.Contains(chinese.EditorItems, i => NameOrId(i, "PinyinSortName"));
@@ -208,16 +203,12 @@ namespace StrmAssistant.Tests
             var groups = container.EditorRoot.EditorItems.OfType<EditorGroup>().ToList();
 
             Assert.Equal(
-                new[] { "MultipleVersions", "Playback", "ItemDisplay", "LibraryOrder", "NotificationsLogs" },
+                new[] { "MultipleVersions", "Playback", "ItemDisplay", "LibraryOrder", "SearchLog" },
                 groups.Select(g => g.Name).ToArray());
 
             var playback = groups.First(g => NameOrId(g, "Playback"));
             var playbackItems = playback.EditorItems.ToList();
             Assert.Contains(playbackItems, i => NameOrId(i, "DryRun"));
-            Assert.Contains(playbackItems, i => NameOrId(i, "EnableDeepDelete"));
-            Assert.True(playbackItems.FindIndex(i => NameOrId(i, "DryRun")) >
-                        playbackItems.FindIndex(i => NameOrId(i, "EnableDeepDelete")));
-            Assert.Contains(playbackItems, i => i.Id == "Playback.LibraryScopePlayProgress");
             Assert.DoesNotContain(groups, g => NameOrId(g, "AdvancedPlayback"));
             Assert.DoesNotContain(groups, g => NameOrId(g, "Safety"));
 
@@ -227,14 +218,10 @@ namespace StrmAssistant.Tests
             Assert.True(versions.FindIndex(i => NameOrId(i, "SplitMoviesButton")) <
                         versions.FindIndex(i => NameOrId(i, "SplitMoviesProgress")));
 
-            var itemDisplay = groups.First(g => NameOrId(g, "ItemDisplay"));
-            var notifications = groups.First(g => NameOrId(g, "NotificationsLogs"));
-            Assert.Equal(Resources.ExperienceEnhanceOptions_Group_NotificationAndLogs, notifications.DisplayName);
-            Assert.Contains(itemDisplay.EditorItems, i => NameOrId(i, "ShowMediaInfo"));
-            Assert.Contains(itemDisplay.EditorItems, i => NameOrId(i, "BlockSearchRecommend"));
-            Assert.DoesNotContain(notifications.EditorItems, i => NameOrId(i, "ShowMediaInfo"));
-            Assert.DoesNotContain(notifications.EditorItems, i => NameOrId(i, "BlockSearchRecommend"));
-            Assert.Contains(notifications.EditorItems, i => NameOrId(i, "ReverseLogLines"));
+            var searchLog = groups.First(g => NameOrId(g, "SearchLog"));
+            Assert.Contains(searchLog.EditorItems, i => NameOrId(i, "ShowMediaInfo"));
+            Assert.Contains(searchLog.EditorItems, i => NameOrId(i, "BlockSearchRecommend"));
+            Assert.DoesNotContain(groups, g => NameOrId(g, "NotificationsLogs"));
         }
 
         [Fact]
@@ -252,7 +239,6 @@ namespace StrmAssistant.Tests
                 .Concat(diagnostics.EditorItems.OfType<EditorButtonGroup>()
                     .SelectMany(group => group.EditorItems))
                 .ToList();
-            Assert.Contains(buttons, item => NameOrId(item, "MediaHealthCheckButton"));
             Assert.Contains(buttons, item => NameOrId(item, "ExportConfigButton"));
             Assert.Contains(buttons, item => NameOrId(item, "CheckUpdateButton"));
             Assert.Equal("RuntimeStatus.RestartServerButton", buttons.Last().Id);
@@ -267,17 +253,14 @@ namespace StrmAssistant.Tests
             var tasks = groups.First(g => NameOrId(g, "ScheduledTasks"));
             var taskButtons = tasks.EditorItems.OfType<EditorButtonGroup>().Single().EditorItems.ToList();
             Assert.Equal(
-                new[] { "ExtractMediaInfoButton", "RefreshEpisodesButton", "MergeMultiVersionButton",
-                        "RebuildUserDataKeysButton" },
+                new[] { "ExtractMediaInfoButton", "RefreshEpisodesButton", "MergeMultiVersionButton" },
                 taskButtons.Select(b => b.Name).ToArray());
 
             var maintenance = groups.First(g => NameOrId(g, "DiagnosticsMaintenance"));
             var maintenanceButtons = maintenance.EditorItems.OfType<EditorButtonGroup>().First()
                 .EditorItems.ToList();
             Assert.Equal(
-                new[] { "VerifyMetadataCacheButton", "MediaHealthCheckButton", "ExportMediaHealthButton",
-                        "CleanMemoryNowButton", "ScheduleIndexRebuildButton", "OptimizeSearchIndexButton",
-                        "ClearMetadataCacheButton" },
+                new[] { "CleanMemoryNowButton", "ScheduleIndexRebuildButton", "OptimizeSearchIndexButton" },
                 maintenanceButtons.Select(b => b.Name).ToArray());
             Assert.Equal("RestartServerButton", maintenance.EditorItems.OfType<EditorButtonGroup>()
                 .SelectMany(group => group.EditorItems)

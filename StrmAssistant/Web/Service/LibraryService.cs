@@ -70,8 +70,6 @@ namespace StrmAssistant.Web.Service
             }
 
             var deleteItems = deletePlan.Authorized.ToList();
-            var enableDeepDelete = Plugin.Instance.ExperienceEnhanceStore.GetOptions().Playback.EnableDeepDelete;
-            var enableNotification = Plugin.Instance.ExperienceEnhanceStore.GetOptions().Notification.EnhanceNotificationSystem;
 
             if (DryRunMode.Skip($"delete {deleteItems.Count} version item(s)", _logger))
             {
@@ -83,15 +81,12 @@ namespace StrmAssistant.Web.Service
                 };
             }
 
-            var allMountPaths = new Dictionary<string, bool?>();
-            var authorizedDeleteScopes = new List<string[]>();
             var deleteFiles = new List<string>();
             var metadataDirectories = new List<string>();
 
             foreach (var deleteItem in deleteItems)
             {
-                var deleteScope = GetDeepDeleteScope(deleteItem);
-                if (deleteScope.Length > 0) authorizedDeleteScopes.Add(deleteScope);
+                var deleteScope = GetDeleteScope(deleteItem);
                 foreach (var path in Plugin.LibraryApi.GetDeletePaths(deleteItem)
                              .Where(p => !p.IsDirectory &&
                                          (deleteScope.Length == 0 ||
@@ -104,30 +99,6 @@ namespace StrmAssistant.Web.Service
                 if (!string.IsNullOrEmpty(metadataPath) && _fileSystem.DirectoryExists(metadataPath))
                 {
                     metadataDirectories.Add(metadataPath);
-                }
-
-                if (enableDeepDelete || enableNotification)
-                {
-                    var mountPaths = Plugin.LibraryApi.PrepareDeepDelete(deleteItem, GetDeepDeleteScope(deleteItem));
-                    foreach (var pair in mountPaths)
-                    {
-                        allMountPaths.TryAdd(pair.Key, pair.Value);
-                    }
-                }
-            }
-
-            if (enableDeepDelete)
-            {
-                foreach (var mountPath in allMountPaths.Where(p => p.Value is true).Select(p => p.Key))
-                {
-                    foreach (var path in Plugin.LibraryApi.GetDeletePaths(mountPath)
-                                 .Where(p => !p.IsDirectory &&
-                                             (authorizedDeleteScopes.Count == 0 ||
-                                              authorizedDeleteScopes.Any(scope =>
-                                                  PathBoundary.IsLocalFileInScope(p.FullName, scope)))))
-                    {
-                        deleteFiles.Add(path.FullName);
-                    }
                 }
             }
 
@@ -153,12 +124,6 @@ namespace StrmAssistant.Web.Service
                              string.Join(" | ", transaction.RetainedStagingPaths));
             }
 
-            if (enableNotification && allMountPaths.Count > 0 && user != null)
-            {
-                _ = BackgroundTaskRunner.Run("DeepDelete.Notify", () => Plugin.NotificationApi.DeepDeleteSendNotification(item, user,
-                    new HashSet<string>(allMountPaths.Keys)));
-            }
-
             return new DeleteVersionResult
             {
                 Status = "Deleted",
@@ -168,7 +133,7 @@ namespace StrmAssistant.Web.Service
             };
         }
 
-        private string[] GetDeepDeleteScope(BaseItem item)
+        private string[] GetDeleteScope(BaseItem item)
         {
             var options = _libraryManager.GetLibraryOptions(item);
             var paths = options?.PathInfos?

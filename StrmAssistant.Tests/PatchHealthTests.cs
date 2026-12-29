@@ -377,7 +377,7 @@ namespace StrmAssistant.Tests
         public void IsCoreFeature_UsesSharedClassification()
         {
             var optional = CreateTracker(typeof(EnhanceChineseSearch));
-            var core = CreateTracker(typeof(EnableDeepDelete));
+            var core = CreateTracker(typeof(IsoExtraction));
             try
             {
                 Assert.False(PatchManager.IsCoreFeature(optional));

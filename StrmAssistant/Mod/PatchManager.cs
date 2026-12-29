@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using StrmAssistant.Core;
 using System;
 using System.Collections.Concurrent;
@@ -23,7 +23,6 @@ namespace StrmAssistant.Mod
         public static ClearTagline ClearTagline;
         public static PreferTraditionalChinese PreferTraditionalChinese;
         public static DefaultTmdbLibrary DefaultTmdbLibrary;
-        public static OptimizeSubtitle OptimizeSubtitle;
         public static ChineseTvdb ChineseTvdb;
         public static EnhanceMovieDbPerson EnhanceMovieDbPerson;
         public static AltMovieDbConfig AltMovieDbConfig;
@@ -39,11 +38,8 @@ namespace StrmAssistant.Mod
         public static MovieDbEpisodeGroup MovieDbEpisodeGroup;
         public static OptimizeMovieDbEpisodeScraping OptimizeMovieDbEpisodeScraping;
         public static NoBoxsetsAutoCreation NoBoxsetsAutoCreation;
-        public static EnhanceNotificationSystem EnhanceNotificationSystem;
-        public static EnableDeepDelete EnableDeepDelete;
         public static StrmDirectRedirect StrmDirectRedirect;
         public static LiveTvDirectRedirect LiveTvDirectRedirect;
-        public static LocalTmdbCache LocalTmdbCache;
         public static OptimizeItemOrder OptimizeItemOrder;
         public static ShowCollectionsFromSeasons ShowCollectionsFromSeasons;
         public static EnforceUserPreferences EnforceUserPreferences;
@@ -53,9 +49,7 @@ namespace StrmAssistant.Mod
         public static HdrVividTagging HdrVividTagging;
         public static HdrStaticMetadata HdrStaticMetadata;
         public static DoubanRatingRefresh DoubanRatingRefresh;
-        public static LibraryScopePlayProgress LibraryScopePlayProgress;
         public static ServerSideVersionLabel ServerSideVersionLabel;
-        public static ReverseLogLines ReverseLogLines;
 
         private static readonly HashSet<Type> OptionalFeatureTypes = new HashSet<Type>
         {
@@ -71,7 +65,6 @@ namespace StrmAssistant.Mod
             typeof(OptimizeMovieDbEpisodeScraping),
             typeof(StrmDirectRedirect),
             typeof(LiveTvDirectRedirect),
-            typeof(LibraryScopePlayProgress),
             typeof(ServerSideVersionLabel)
         };
 
@@ -117,7 +110,6 @@ namespace StrmAssistant.Mod
             ClearTagline = new ClearTagline();
             PreferTraditionalChinese = new PreferTraditionalChinese();
             DefaultTmdbLibrary = new DefaultTmdbLibrary();
-            OptimizeSubtitle = new OptimizeSubtitle();
             ChineseTvdb = new ChineseTvdb();
             EnhanceMovieDbPerson = new EnhanceMovieDbPerson();
             AltMovieDbConfig = new AltMovieDbConfig();
@@ -131,11 +123,8 @@ namespace StrmAssistant.Mod
             EnhanceMissingEpisodes = new EnhanceMissingEpisodes();
             ChapterChangeTracker = new ChapterChangeTracker();
             NoBoxsetsAutoCreation = new NoBoxsetsAutoCreation();
-            EnhanceNotificationSystem = new EnhanceNotificationSystem();
-            EnableDeepDelete = new EnableDeepDelete();
             StrmDirectRedirect = new StrmDirectRedirect();
             LiveTvDirectRedirect = new LiveTvDirectRedirect();
-            LocalTmdbCache = new LocalTmdbCache();
             OptimizeItemOrder = new OptimizeItemOrder();
             ShowCollectionsFromSeasons = new ShowCollectionsFromSeasons();
             EnforceUserPreferences = new EnforceUserPreferences();
@@ -145,9 +134,7 @@ namespace StrmAssistant.Mod
             HdrVividTagging = new HdrVividTagging();
             HdrStaticMetadata = new HdrStaticMetadata();
             DoubanRatingRefresh = new DoubanRatingRefresh();
-            LibraryScopePlayProgress = new LibraryScopePlayProgress();
             ServerSideVersionLabel = new ServerSideVersionLabel();
-            ReverseLogLines = new ReverseLogLines();
 
             // ★ 总览日志：遍历所有 PatchTracker，打印每个模块的最终状态（Info 级别，无需开启 DebugMode）
             try

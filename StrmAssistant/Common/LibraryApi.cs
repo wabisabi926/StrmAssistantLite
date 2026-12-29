@@ -1,4 +1,4 @@
-using Emby.Media.Common.Extensions;
+﻿using Emby.Media.Common.Extensions;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Audio;
 using MediaBrowser.Controller.Entities.Movies;
@@ -1126,12 +1126,6 @@ namespace StrmAssistant.Common
 
                 if (deserializeResult)
                 {
-                    if (Plugin.SubtitleApi.HasExternalSubtitleChanged(taskItem, directoryService, true))
-                    {
-                        await Plugin.SubtitleApi
-                            .UpdateExternalSubtitles(taskItem, refreshOptions, false, true, cancellationToken).ConfigureAwait(false);
-                    }
-
                     return false;
                 }
             }
@@ -1331,15 +1325,11 @@ namespace StrmAssistant.Common
         /// <para>
         /// ⚠️ 每次调用都会**真实 Mount**（<see cref="InvokeMountAsync"/> 内无缓存），
         /// 且被媒体信息探测热路径同步调用。
-        /// 此处埋点用于量化其真实开销（指标常驻，逐次日志仅 DebugMode 且 ≥200ms）。
         /// </para>
         /// </summary>
         public async Task<string> GetStrmMountPath(string strmPath)
         {
-            using (PerfProbe.Measure("LibraryApi.GetStrmMountPath", 200))
-            {
-                return await GetStrmMountPathCore(strmPath).ConfigureAwait(false);
-            }
+            return await GetStrmMountPathCore(strmPath).ConfigureAwait(false);
         }
 
         private async Task<string> GetStrmMountPathCore(string strmPath)
@@ -1608,123 +1598,6 @@ namespace StrmAssistant.Common
             return new[] { new FileSystemMetadata { FullName = item.Path, IsDirectory = item is Folder } }
                 .Concat(relatedFiles)
                 .ToArray();
-        }
-
-        public FileSystemMetadata[] GetDeletePaths(string path)
-        {
-            var folder = _fileSystem.GetDirectoryName(path);
-
-            if (!_fileSystem.DirectoryExists(folder)) return Array.Empty<FileSystemMetadata>();
-
-            var basename = Path.GetFileNameWithoutExtension(path);
-            var relatedFiles = GetRelatedPaths(basename, folder);
-
-            return new[] { _fileSystem.GetFileInfo(path) }.Concat(relatedFiles).Where(f => f.Exists).ToArray();
-        }
-
-        public Dictionary<string, bool?> PrepareDeepDelete(BaseItem item)
-        {
-            return PrepareDeepDelete(item, null);
-        }
-
-        public Dictionary<string, bool?> PrepareDeepDelete(BaseItem item, string[] scope)
-        {
-            var deleteItems = new List<BaseItem> { item };
-
-            if (item is Folder)
-            {
-                deleteItems.AddRange(((Folder)item).GetItemList(new InternalItemsQuery
-                {
-                    Recursive = true,
-                    ForceOriginalFolders = item is Playlist || item is BoxSet
-                }));
-            }
-
-            deleteItems = deleteItems.Where(i => i is IHasMediaSources).ToList();
-
-            var mountPaths = new Dictionary<string, bool?>();
-            var hasScope = scope != null && scope.Length > 0;
-            var single = !hasScope;
-
-            bool IsLocalPathInScope(string path)
-            {
-                if (!hasScope || string.IsNullOrWhiteSpace(path)) return true;
-                if (Uri.TryCreate(path, UriKind.Absolute, out var uri) && !uri.IsFile) return true;
-                return PathBoundary.IsLocalFileInScope(path, scope);
-            }
-
-            foreach (var workItem in deleteItems)
-            {
-                var mediaSources =
-                    workItem.GetMediaSources(!single, false, _libraryManager.GetLibraryOptions(workItem));
-                mediaSources = mediaSources.Where(s =>
-                        single || IsLocalPathInScope(s.Path))
-                    .ToList();
-
-                var staticMediaSources = Plugin.MediaInfoApi.GetStaticMediaSources(workItem, !single)
-                    .ToDictionary(s => s.Id, s => s.Path);
-
-                foreach (var source in mediaSources)
-                {
-                    if (IsFileShortcut(source.Path))
-                    {
-                        if (staticMediaSources.TryGetValue(source.Id, out var mountPath) &&
-                            Uri.TryCreate(mountPath, UriKind.Absolute, out var uri) && uri.IsAbsoluteUri &&
-                            !string.IsNullOrEmpty(mountPath) && !IsFileShortcut(mountPath) &&
-                            IsLocalPathInScope(mountPath))
-                        {
-                            mountPaths.TryAdd(mountPath, uri.Scheme == Uri.UriSchemeFile);
-                        }
-                    }
-                    else if (IsSymlink(source.Path))
-                    {
-                        var targetPath = GetSymlinkTarget(source.Path);
-
-                        if (!string.IsNullOrEmpty(targetPath) &&
-                            Uri.TryCreate(targetPath, UriKind.Absolute, out var uri) && uri.IsAbsoluteUri &&
-                            uri.Scheme == Uri.UriSchemeFile && PathBoundary.IsLocalFileInScope(targetPath, scope))
-                        {
-                            mountPaths.TryAdd(targetPath, true);
-                        }
-                    }
-                    else
-                    {
-                        mountPaths.TryAdd(source.Path, null);
-                    }
-                }
-            }
-
-            return mountPaths;
-        }
-
-        public void ExecuteDeepDelete(HashSet<string> mountPaths)
-        {
-            if (DryRunMode.Skip($"deep delete {mountPaths?.Count ?? 0} path(s)", _logger)) return;
-
-            var deletePaths = new HashSet<FileSystemMetadata>(new FileSystemMetadataComparer());
-
-            foreach (var mountPath in mountPaths)
-            {
-                foreach (var path in GetDeletePaths(mountPath))
-                {
-                    deletePaths.Add(path);
-                }
-            }
-
-            foreach (var path in deletePaths.Where(p => !p.IsDirectory))
-            {
-                try
-                {
-                    _logger.Info("DeepDelete - Attempting to delete file: " + path.FullName);
-                    _fileSystem.DeleteFile(path.FullName, true);
-                }
-                catch (Exception e)
-                {
-                    _logger.Error("DeepDelete - Failed to delete file: " + path.FullName);
-                    _logger.Error(e.Message);
-                    _logger.Debug(e.StackTrace);
-                }
-            }
         }
 
         public async Task RefreshEpisodeMetadata(Episode taskItem, CancellationToken cancellationToken)

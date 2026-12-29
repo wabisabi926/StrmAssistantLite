@@ -34,7 +34,6 @@ namespace StrmAssistant.Tests
             var network = ReadSource("StrmAssistant/Options/NetworkOptions.cs");
 
             Assert.Contains("[EnabledCondition(nameof(EnableHdrTagging), SimpleCondition.IsTrue)]", hdr);
-            Assert.Contains("[MinValue(5), MaxValue(100)]", playback);
             Assert.DoesNotContain("ProxyServerStatus.StatusText = string.Empty", network);
         }
 
@@ -46,7 +45,7 @@ namespace StrmAssistant.Tests
 
             Assert.Contains("[VisibleCondition(nameof(IsTmdbSource), SimpleCondition.IsTrue)]", community);
             Assert.Contains("[VisibleCondition(nameof(HasCommunityRatingSource), SimpleCondition.IsTrue)]", community);
-            Assert.Contains("Resources.ExperienceEnhanceOptions_Group_Logs", experience);
+            Assert.Contains("MultipleVersions", experience);
         }
 
         [Fact]

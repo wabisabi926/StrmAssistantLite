@@ -209,33 +209,6 @@ namespace StrmAssistant.Options.Store
                     }
                 }
 
-                if (changedProperties.Contains(nameof(MetadataCacheOptions.MetadataCacheMode)) ||
-                    changedProperties.Contains(nameof(MetadataCacheOptions.MetadataCacheRootFolder)))
-                {
-                    if (options.MetadataCache.IsMetadataCacheEnabled)
-                    {
-                        var (ok, error) = LocalMetadataCache.ValidateAndInitialize(
-                            options.MetadataCache.MetadataCacheRootFolder);
-                        if (ok)
-                        {
-                            _logger.Info("MetadataCache - root initialized: {0} (mode={1})",
-                                LocalMetadataCache.Root, options.MetadataCache.MetadataCacheMode);
-                            PatchManager.LocalTmdbCache.Patch();
-                        }
-                        else
-                        {
-                            _logger.Warn("MetadataCache - root invalid ({0}): {1}", error,
-                                options.MetadataCache.MetadataCacheRootFolder);
-                            PatchManager.LocalTmdbCache.Unpatch();
-                        }
-                    }
-                    else
-                    {
-                        LocalMetadataCache.Reset();
-                        PatchManager.LocalTmdbCache.Unpatch();
-                    }
-                }
-
                 _logger.Info("ChineseMovieDb is set to {0}", options.ChineseMetadata.ChineseMovieDb);
                 _logger.Info("MovieDbFallbackLanguages is set to {0}", options.ChineseMetadata.FallbackLanguages);
                 _logger.Info("ChineseTvdb is set to {0}", options.ChineseMetadata.ChineseTvdb);
@@ -280,11 +253,6 @@ namespace StrmAssistant.Options.Store
                     !string.IsNullOrEmpty(options.MetadataRefresh.EpisodeRefreshLibraryScope)
                         ? options.MetadataRefresh.EpisodeRefreshLibraryScope
                         : "<all>");
-                _logger.Info("MetadataCacheMode is set to {0}", options.MetadataCache.MetadataCacheMode);
-                _logger.Info("MetadataCacheRootFolder is set to {0}",
-                    !string.IsNullOrEmpty(options.MetadataCache.MetadataCacheRootFolder)
-                        ? options.MetadataCache.MetadataCacheRootFolder
-                        : "EMPTY");
             }
         }
     }

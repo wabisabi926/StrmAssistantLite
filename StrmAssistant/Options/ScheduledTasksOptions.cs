@@ -35,11 +35,5 @@ namespace StrmAssistant.Options
             {
                 Icon = IconNames.queue, Data1 = "RunScheduledTask", Data2 = "MergeMultiVersionTask"
             };
-
-        public ButtonItem RebuildUserDataKeysButton =>
-            new ButtonItem(Resources.ScheduledTasks_Button_Rebuild_Keys)
-            {
-                Icon = IconNames.schedule, Data1 = "RunScheduledTask", Data2 = "RebuildUserDataKeysTask"
-            };
     }
 }

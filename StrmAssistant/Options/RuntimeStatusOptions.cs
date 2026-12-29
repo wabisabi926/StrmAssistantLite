@@ -22,28 +22,6 @@ namespace StrmAssistant.Options
         [Browsable(false)]
         public string ConfigTransferFolder { get; set; } = string.Empty;
 
-        public ButtonItem VerifyMetadataCacheButton =>
-            new ButtonItem(Resources.GeneralOptions_VerifyMetadataCache_Verify_Metadata_Cache)
-            {
-                Icon = IconNames.queue, Data1 = "VerifyMetadataCache"
-            };
-
-        /// <summary>
-        /// 片源体检：只读，不探测媒体、不改条目数据，结果写插件配置目录。
-        /// 与「校验元数据缓存」并列，属于同一类只读校验操作。
-        /// </summary>
-        public ButtonItem MediaHealthCheckButton =>
-            new ButtonItem(Resources.Health_Button_Run)
-            {
-                Icon = IconNames.info, Data1 = "RunScheduledTask", Data2 = "MediaHealthCheckTask"
-            };
-
-        public ButtonItem ExportMediaHealthButton =>
-            new ButtonItem(Resources.Health_Button_Export)
-            {
-                Icon = IconNames.queue, Data1 = "ExportMediaHealth"
-            };
-
         public ButtonItem CleanMemoryNowButton =>
             new ButtonItem(Resources.GeneralOptions_CleanMemoryNow_Clean_Memory_Now)
             {
@@ -61,13 +39,6 @@ namespace StrmAssistant.Options
             new ButtonItem(Resources.GeneralOptions_OptimizeSearchIndex_Optimize_Search_Index)
             {
                 Icon = IconNames.cleaning_services, Data1 = "OptimizeSearchIndex"
-            };
-
-        public ButtonItem ClearMetadataCacheButton =>
-            new ButtonItem(Resources.GeneralOptions_ClearMetadataCache_Clear_Metadata_Cache)
-            {
-                Icon = IconNames.delete_sweep, Data1 = "ClearMetadataCache",
-                ConfirmationPrompt = Resources.AreYouSureToContinue
             };
 
         public ButtonItem RestartServerButton =>

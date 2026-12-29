@@ -88,70 +88,10 @@ namespace StrmAssistant.Options.Store
                 // UI 注入选项变更：重新生成前端注入字符串，下次请求即生效
                 if (changedProperties.Contains(nameof(ItemDisplayOptions.ReplaceUnplayedWithTotal)) ||
                     changedProperties.Contains(nameof(LibraryOrderOptions.ShowLibraryItemCount)) ||
-                    changedProperties.Contains(nameof(SearchLogOptions.ReverseLogLines)) ||
                     changedProperties.Contains(nameof(SearchLogOptions.BlockSearchRecommend)) ||
                     changedProperties.Contains(nameof(SearchLogOptions.ShowMediaInfo)))
                 {
                     Web.Helper.ShortcutMenuHelper.Refresh();
-                }
-
-                if (changedProperties.Contains(nameof(ExperiencePlaybackOptions.OptimizeSubtitle)))
-                {
-                    if (options.Playback.OptimizeSubtitle && options.IsModSupported)
-                    {
-                        PatchManager.OptimizeSubtitle.Patch();
-                    }
-                    else
-                    {
-                        PatchManager.OptimizeSubtitle.Unpatch();
-                    }
-                }
-
-                if (changedProperties.Contains(nameof(ExperiencePlaybackOptions.LibraryScopePlayProgress)))
-                {
-                    // 重启生效：GetUserDataKey 方法体极小，JIT 可能已内联，
-                    // 运行中 Patch/Unpatch 会出现「部分调用点不生效」。
-                    Mod.LibraryScopePlayProgress.ClearCache();
-
-                    if (options.Playback.LibraryScopePlayProgress && options.IsModSupported)
-                    {
-                        PatchManager.LibraryScopePlayProgress.Patch();
-                    }
-                    else
-                    {
-                        PatchManager.LibraryScopePlayProgress.Unpatch();
-                    }
-
-                    Plugin.Instance.ApplicationHost.NotifyPendingRestart();
-
-                    _logger.Warn(options.Playback.LibraryScopePlayProgress
-                        ? "LibraryScopePlayProgress enabled - restart Emby, then run 'Rebuild Per-Library Progress Index'. " +
-                          "Existing play progress/favorites will be invisible under the new key until the task runs."
-                        : "LibraryScopePlayProgress disabled - restart Emby, then run 'Rebuild Per-Library Progress Index' to restore the original keys.");
-                }
-
-                if (changedProperties.Contains(nameof(ExperienceNotificationOptions.EnhanceNotificationSystem)))
-                {
-                    if (options.Notification.EnhanceNotificationSystem)
-                    {
-                        PatchManager.EnhanceNotificationSystem.Patch();
-                    }
-                    else
-                    {
-                        PatchManager.EnhanceNotificationSystem.Unpatch();
-                    }
-                }
-                
-                if (changedProperties.Contains(nameof(ExperiencePlaybackOptions.EnableDeepDelete)))
-                {
-                    if (options.Playback.EnableDeepDelete)
-                    {
-                        PatchManager.EnableDeepDelete.Patch();
-                    }
-                    else
-                    {
-                        PatchManager.EnableDeepDelete.Unpatch();
-                    }
                 }
 
                 if (changedProperties.Contains(nameof(ExperienceEnhanceOptions.Display.EnableServerSideVersionLabel)) ||
@@ -284,8 +224,6 @@ namespace StrmAssistant.Options.Store
                     _logger.Info("MergeMultiVersion is set to {0}", options.Merge.MergeMultiVersion);
                     _logger.Info("MergeMoviesPreference is set to {0}", options.Merge.MergeMoviesPreference.GetDescription());
                     _logger.Info("MergeSeriesPreference is set to {0}", options.Merge.MergeSeriesPreference.GetDescription());
-                    _logger.Info("EnhanceNotificationSystem is set to {0}", options.Notification.EnhanceNotificationSystem);
-                    _logger.Info("EnableDeepDelete is set to {0}", options.Playback.EnableDeepDelete);
                     _logger.Info("HidePersonNoImage is set to {0}", options.ItemDisplay.HidePersonNoImage);
                     var hidePersonPreference = string.Join(", ",
                         options.ItemDisplay.HidePersonPreference
@@ -305,9 +243,6 @@ namespace StrmAssistant.Options.Store
                         options.LibraryOrder.NoBoxsetsAutoCreation);
 
                     _logger.Info("NormalizeTrackLanguage is set to {0}", options.Playback.NormalizeTrackLanguage);
-                    _logger.Info("EnableAutoMarkWatched is set to {0}", options.Playback.EnableAutoMarkWatched);
-                    _logger.Info("AutoMarkWatchedThreshold is set to {0}", options.Playback.AutoMarkWatchedThreshold);
-                    _logger.Info("AutoMarkWatchedExcludeFavorites is set to {0}", options.Playback.AutoMarkWatchedExcludeFavorites);
                     _logger.Info("EnableMultiVersionEnhance is set to {0}", options.Display.EnableMultiVersionEnhance);
                     _logger.Info("FolderVideoGroupingLimit is set to {0}", options.Merge.FolderVideoGroupingLimit);
 

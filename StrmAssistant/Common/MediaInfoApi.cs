@@ -298,143 +298,140 @@ namespace StrmAssistant.Common
         private List<MediaSourceInfo> GetStaticMediaSourcesByRef(BaseItem item, bool enableAlternateMediaSources,
             LibraryOptions libraryOptions)
         {
-            using (PerformanceMonitor.Instance?.Measure("MediaInfoApi.GetStaticMediaSources"))
+            // 4.11 的缓存委托：参数顺序与原 5 参方法一致（item, enablePathSubstitution, fillChapters, profile, user）
+            if (_getStaticMediaSourcesDirect != null)
             {
-                // 4.11 的缓存委托：参数顺序与原 5 参方法一致（item, enablePathSubstitution, fillChapters, profile, user）
-                if (_getStaticMediaSourcesDirect != null)
+                try
                 {
+                    return _getStaticMediaSourcesDirect(item, enableAlternateMediaSources, false, null, null);
+                }
+                catch (Exception ex)
+                {
+                    _logger.Error($"Cached delegate invocation failed: {ex.Message}");
+                    _getStaticMediaSourcesDirect = null;
+                    return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
+                }
+            }
+
+            switch (PatchTracker.FallbackPatchApproach)
+            {
+                case PatchApproach.Harmony:
                     try
                     {
-                        return _getStaticMediaSourcesDirect(item, enableAlternateMediaSources, false, null, null);
+                        return GetStaticMediaSourcesStub(_mediaSourceManager, item, enableAlternateMediaSources,
+                            false, null, null);
                     }
                     catch (Exception ex)
                     {
-                        _logger.Error($"Cached delegate invocation failed: {ex.Message}");
-                        _getStaticMediaSourcesDirect = null;
-                        return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
+                        _logger.Error($"Harmony stub invocation failed, falling back to reflection: {ex.Message}");
+                        if (Plugin.Instance.DebugMode)
+                        {
+                            _logger.Debug(ex.StackTrace);
+                        }
+                        // 尝试降级到反射
+                        PatchTracker.FallbackPatchApproach = PatchApproach.Reflection;
+                        return GetStaticMediaSourcesByRef(item, enableAlternateMediaSources, libraryOptions);
                     }
-                }
-
-                switch (PatchTracker.FallbackPatchApproach)
+                
+            case PatchApproach.Reflection:
+                if (_getStaticMediaSources == null)
                 {
-                    case PatchApproach.Harmony:
-                        try
-                        {
-                            return GetStaticMediaSourcesStub(_mediaSourceManager, item, enableAlternateMediaSources,
-                                false, null, null);
-                        }
-                        catch (Exception ex)
-                        {
-                            _logger.Error($"Harmony stub invocation failed, falling back to reflection: {ex.Message}");
-                            if (Plugin.Instance.DebugMode)
-                            {
-                                _logger.Debug(ex.StackTrace);
-                            }
-                            // 尝试降级到反射
-                            PatchTracker.FallbackPatchApproach = PatchApproach.Reflection;
-                            return GetStaticMediaSourcesByRef(item, enableAlternateMediaSources, libraryOptions);
-                        }
+                    // 反射方法不可用，使用公共API
+                    return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
+                }
+                
+                try
+                {
+                    // 动态检测参数数量并调用相应的方法签名
+                    var parameters = _getStaticMediaSources.GetParameters();
+                    object[] args;
                     
-                case PatchApproach.Reflection:
-                    if (_getStaticMediaSources == null)
+                    if (parameters.Length == 5)
                     {
-                        // 反射方法不可用，使用公共API
-                        return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
+                        // 版本1 (4.9.1.80+): (item, enablePathSubstitution, enableUserData, profile, user)
+                        args = new object[] { item, enableAlternateMediaSources, false, null, null };
                     }
-                    
-                    try
+                    else if (parameters.Length == 7)
                     {
-                        // 动态检测参数数量并调用相应的方法签名
-                        var parameters = _getStaticMediaSources.GetParameters();
-                        object[] args;
-                        
-                        if (parameters.Length == 5)
+                        // 版本2 (旧版本): (item, enablePathSubstitution, enableUserData, fillChapters, libraryOptions, profile, user)
+                        args = new object[] { item, enableAlternateMediaSources, false, false, libraryOptions, null, null };
+                    }
+                    else if (parameters.Length == 6)
+                    {
+                        // 版本3 (可能的其他签名): 6个参数
+                        // 尝试智能匹配参数类型
+                        if (parameters[4].ParameterType == typeof(LibraryOptions))
                         {
-                            // 版本1 (4.9.1.80+): (item, enablePathSubstitution, enableUserData, profile, user)
+                            args = new object[] { item, enableAlternateMediaSources, false, false, libraryOptions, null };
+                        }
+                        else
+                        {
+                            args = new object[] { item, enableAlternateMediaSources, false, false, null, null };
+                        }
+                    }
+                    else
+                    {
+                        _logger.Warn($"GetStaticMediaSources unexpected parameter count: {parameters.Length}");
+                        _logger.Warn($"Parameter types: {string.Join(", ", parameters.Select(p => p.ParameterType.Name))}");
+                        
+                        // 尝试使用最常见的5参数版本
+                        if (parameters.Length >= 5)
+                        {
                             args = new object[] { item, enableAlternateMediaSources, false, null, null };
-                        }
-                        else if (parameters.Length == 7)
-                        {
-                            // 版本2 (旧版本): (item, enablePathSubstitution, enableUserData, fillChapters, libraryOptions, profile, user)
-                            args = new object[] { item, enableAlternateMediaSources, false, false, libraryOptions, null, null };
-                        }
-                        else if (parameters.Length == 6)
-                        {
-                            // 版本3 (可能的其他签名): 6个参数
-                            // 尝试智能匹配参数类型
-                            if (parameters[4].ParameterType == typeof(LibraryOptions))
+                            // 补充额外的null参数
+                            if (parameters.Length > 5)
                             {
-                                args = new object[] { item, enableAlternateMediaSources, false, false, libraryOptions, null };
-                            }
-                            else
-                            {
-                                args = new object[] { item, enableAlternateMediaSources, false, false, null, null };
+                                var extendedArgs = new object[parameters.Length];
+                                Array.Copy(args, extendedArgs, Math.Min(args.Length, parameters.Length));
+                                args = extendedArgs;
                             }
                         }
                         else
                         {
-                            _logger.Warn($"GetStaticMediaSources unexpected parameter count: {parameters.Length}");
-                            _logger.Warn($"Parameter types: {string.Join(", ", parameters.Select(p => p.ParameterType.Name))}");
-                            
-                            // 尝试使用最常见的5参数版本
-                            if (parameters.Length >= 5)
-                            {
-                                args = new object[] { item, enableAlternateMediaSources, false, null, null };
-                                // 补充额外的null参数
-                                if (parameters.Length > 5)
-                                {
-                                    var extendedArgs = new object[parameters.Length];
-                                    Array.Copy(args, extendedArgs, Math.Min(args.Length, parameters.Length));
-                                    args = extendedArgs;
-                                }
-                            }
-                            else
-                            {
-                                // 参数太少，回退到公共API
-                                _logger.Error($"Cannot invoke method with only {parameters.Length} parameters");
-                                return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
-                            }
-                        }
-                        
-                        var result = _getStaticMediaSources.Invoke(_mediaSourceManager, args);
-                        if (result is List<MediaSourceInfo> mediaSourceList)
-                        {
-                            return mediaSourceList;
-                        }
-                        else
-                        {
-                            _logger.Error($"Unexpected return type from GetStaticMediaSources: {result?.GetType().Name ?? "null"}");
+                            // 参数太少，回退到公共API
+                            _logger.Error($"Cannot invoke method with only {parameters.Length} parameters");
                             return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
                         }
                     }
-                    catch (TargetInvocationException tie)
-                    {
-                        var innerEx = tie.InnerException ?? tie;
-                        _logger.Error($"Failed to invoke GetStaticMediaSources via reflection: {innerEx.Message}");
-                        if (Plugin.Instance.DebugMode)
-                        {
-                            _logger.Debug($"Inner exception: {innerEx.GetType().Name}");
-                            _logger.Debug(innerEx.StackTrace);
-                        }
-                        // 回退到公共API
-                        return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger.Error($"Failed to invoke GetStaticMediaSources via reflection: {ex.Message}");
-                        if (Plugin.Instance.DebugMode)
-                        {
-                            _logger.Debug($"Exception type: {ex.GetType().Name}");
-                            _logger.Debug(ex.StackTrace);
-                        }
-                        // 回退到公共API
-                        return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
-                    }
                     
-                    default:
-                        // 回退到公共API
+                    var result = _getStaticMediaSources.Invoke(_mediaSourceManager, args);
+                    if (result is List<MediaSourceInfo> mediaSourceList)
+                    {
+                        return mediaSourceList;
+                    }
+                    else
+                    {
+                        _logger.Error($"Unexpected return type from GetStaticMediaSources: {result?.GetType().Name ?? "null"}");
                         return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
+                    }
                 }
+                catch (TargetInvocationException tie)
+                {
+                    var innerEx = tie.InnerException ?? tie;
+                    _logger.Error($"Failed to invoke GetStaticMediaSources via reflection: {innerEx.Message}");
+                    if (Plugin.Instance.DebugMode)
+                    {
+                        _logger.Debug($"Inner exception: {innerEx.GetType().Name}");
+                        _logger.Debug(innerEx.StackTrace);
+                    }
+                    // 回退到公共API
+                    return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
+                }
+                catch (Exception ex)
+                {
+                    _logger.Error($"Failed to invoke GetStaticMediaSources via reflection: {ex.Message}");
+                    if (Plugin.Instance.DebugMode)
+                    {
+                        _logger.Debug($"Exception type: {ex.GetType().Name}");
+                        _logger.Debug(ex.StackTrace);
+                    }
+                    // 回退到公共API
+                    return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
+                }
+                
+                default:
+                    // 回退到公共API
+                    return GetStaticMediaSourcesByApi(item, enableAlternateMediaSources, libraryOptions);
             }
         }
 

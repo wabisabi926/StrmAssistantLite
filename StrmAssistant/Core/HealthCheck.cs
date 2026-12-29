@@ -60,7 +60,6 @@ namespace StrmAssistant.Core
                 // 1. 检查核心组件
                 result.AddCheck("EmbyVersionAdapter", CheckEmbyVersionAdapter());
                 result.AddCheck("FastReflection", CheckFastReflection());
-                result.AddCheck("PerformanceMonitor", CheckPerformanceMonitor());
                 result.AddCheck("ServiceLocator", CheckServiceLocator());
                 
                 // 2. 检查Harmony补丁状态
@@ -118,23 +117,6 @@ namespace StrmAssistant.Core
             }
         }
         
-        private HealthStatus CheckPerformanceMonitor()
-        {
-            try
-            {
-                var slowOps = PerformanceMonitor.Instance.GetSlowOperations(2000);
-                if (slowOps.Length > 10)
-                {
-                    return HealthStatus.Degraded;
-                }
-                return HealthStatus.Healthy;
-            }
-            catch
-            {
-                return HealthStatus.Unhealthy;
-            }
-        }
-        
         private HealthStatus CheckServiceLocator()
         {
             try
@@ -172,12 +154,6 @@ namespace StrmAssistant.Core
         {
             try
             {
-                var slowOps = PerformanceMonitor.Instance.GetSlowOperations(5000);
-                if (slowOps.Length > 5)
-                {
-                    return HealthStatus.Degraded;
-                }
-                
                 // 检查FastReflection性能
                 var stats = FastReflection.Instance.GetPerformanceStats();
                 if (stats.TotalInvocations > 1000 && stats.CacheHitRate < 70)
@@ -231,10 +207,6 @@ namespace StrmAssistant.Core
             // 性能统计
             try
             {
-                sb.AppendLine("=== Performance Statistics ===");
-                sb.AppendLine(PerformanceMonitor.Instance.GetPerformanceReport(detailed: false));
-                sb.AppendLine();
-                
                 sb.AppendLine("=== FastReflection Statistics ===");
                 var stats = FastReflection.Instance.GetPerformanceStats();
                 sb.AppendLine(stats.ToString());

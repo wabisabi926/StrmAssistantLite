@@ -1076,8 +1076,8 @@ define([
                 });
             }
 
-            // 日志倒序由服务端 ReverseLogLines 补丁在 API 层完成（反向分页），
-            // 前端不再做 DOM 反转，否则会和分页顺序叠加导致错乱。
+            // 日志倒序由服务端在 API 层完成（反向分页），前端不做 DOM 反转，
+            // 否则会和分页顺序叠加导致错乱。
 
             function scanSearchRecs() {
                 if (!cfg().blockSearchRecommend) return;

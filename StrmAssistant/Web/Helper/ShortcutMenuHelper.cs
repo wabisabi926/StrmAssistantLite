@@ -312,7 +312,7 @@ setTimeout(() => {
 (function () {
     try {
         console.log('[StrmAssistant] web ui script v' + 'SA_SCRIPT_VERSION');
-        window.__saUI = { replaceUnplayedWithTotal: REPLACE_UNPLAYED_TOTAL, showLibraryItemCount: SHOW_LIB_COUNT, reverseLogLines: REVERSE_LOGS, blockSearchRecommend: BLOCK_SEARCH_RECS, showMediaInfo: SHOW_MEDIA_INFO };
+        window.__saUI = { replaceUnplayedWithTotal: REPLACE_UNPLAYED_TOTAL, showLibraryItemCount: SHOW_LIB_COUNT, blockSearchRecommend: BLOCK_SEARCH_RECS, showMediaInfo: SHOW_MEDIA_INFO };
         if (typeof require !== 'function') {
             console.warn('StrmAssistant: AMD require unavailable, skip UI bootstrap');
             return;
@@ -335,7 +335,6 @@ setTimeout(() => {
                 .Replace("SA_SCRIPT_VERSION", scriptVersion)
                 .Replace("REPLACE_UNPLAYED_TOTAL", uiOptions.ItemDisplay.ReplaceUnplayedWithTotal ? "true" : "false")
                 .Replace("SHOW_LIB_COUNT", uiOptions.LibraryOrder.ShowLibraryItemCount ? "true" : "false")
-                .Replace("REVERSE_LOGS", uiOptions.SearchLog.ReverseLogLines ? "true" : "false")
                 .Replace("BLOCK_SEARCH_RECS", uiOptions.SearchLog.BlockSearchRecommend ? "true" : "false")
                 .Replace("SHOW_MEDIA_INFO", uiOptions.SearchLog.ShowMediaInfo ? "true" : "false");
             ModifiedShortcutsString += uiConfig;
