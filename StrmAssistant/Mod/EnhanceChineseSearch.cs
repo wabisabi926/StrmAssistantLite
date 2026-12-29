@@ -752,6 +752,14 @@ namespace StrmAssistant.Mod
 
         private static bool PatchPhase2(IDatabaseConnection connection)
         {
+            var csOptions = Plugin.Instance.MainOptionsStore.GetOptions().ChineseSearch;
+            if (!csOptions.EnhanceChineseSearch && !csOptions.EnhanceChineseSearchRestore)
+            {
+                // 功能未启用：这里无事可做，直接标记为已初始化。
+                // 否则每次建连都会排一个延迟 3 秒的后台任务、再刷两行 tokenizer 日志，日志被淹没。
+                return true;
+            }
+
             var ftsTableName = "fts_search9";
 
             var tokenizerCheckQuery = $@"
