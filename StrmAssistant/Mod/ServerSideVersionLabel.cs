@@ -17,8 +17,13 @@ namespace StrmAssistant.Mod
     /// 网页端的版本角标由 <c>strmassistant.js</c> 在 DOM 上渲染，只有浏览器能看到；
     /// Kodi、Apple TV、手机 App 的版本下拉读的是服务端下发的
     /// <see cref="MediaSourceInfo.Name"/>（默认值 = 去掉扩展名的文件名）。
-    /// 这里在 <c>MediaSourceManager.GetStaticMediaSources</c> 出参上改写该字段，
-    /// 让所有客户端看到同一套标签。
+    /// 这里在 <c>BaseItem.GetMediaSources</c> 出参上改写该字段，让所有客户端看到同一套标签。
+    ///
+    /// 为什么挂在这里而不是 <c>MediaSourceManager.GetStaticMediaSources</c>：
+    /// Emby 4.11 把 MediaSourceManager 的实现类整体混淆了，Harmony/MonoMod 无法为
+    /// 混淆类型里的方法生成替换体（生成期 NullReferenceException），无论 Prefix 还是 Postfix 都打不上。
+    /// <c>BaseItem.GetMediaSources</c> 在未混淆的 MediaBrowser.Controller 里，是 DTO 与
+    /// PlaybackInfo 两条路径的共同入口，挂一个点即可覆盖。
     ///
     /// 安全性：
     /// - 只改 <c>Name</c>，**不改 <c>Path</c>** —— Path 参与条目身份与播放，动了会出大问题。
@@ -50,18 +55,14 @@ namespace StrmAssistant.Mod
         {
             try
             {
-                var managerType = EmbyTargetResolver.GetImplementationType(BaseItem.MediaSourceManager) ??
-                                  EmbyTargetResolver.FindImplementationType(
-                                      Assembly.Load("Emby.Server.Implementations"),
-                                      typeof(MediaBrowser.Controller.Library.IMediaSourceManager));
-
-                // 只取最内层重载（10 参）：其余重载都会转到它，打一个点即可覆盖 DTO 与 PlaybackInfo 两条路径
-                _target = Require(EmbyTargetResolver.ResolveByName(managerType, "GetStaticMediaSources",
+                // BaseItem.GetMediaSources(User, bool, bool, bool, bool, BaseItem[], LibraryOptions, CancellationToken)
+                // 是 DTO 与 PlaybackInfo 的共同入口；它在未混淆的 MediaBrowser.Controller 里，Harmony 可以正常打补丁。
+                _target = Require(EmbyTargetResolver.ResolveByName(typeof(BaseItem), "GetMediaSources",
                     new[]
                     {
-                        typeof(BaseItem), typeof(bool), typeof(bool), typeof(bool), typeof(bool),
-                        typeof(BaseItem[]), typeof(MediaBrowser.Model.Configuration.LibraryOptions),
-                        typeof(MediaBrowser.Model.Dlna.DeviceProfile), typeof(MediaBrowser.Controller.Entities.User),
+                        typeof(MediaBrowser.Controller.Entities.User), typeof(bool), typeof(bool), typeof(bool),
+                        typeof(bool), typeof(BaseItem[]),
+                        typeof(MediaBrowser.Model.Configuration.LibraryOptions),
                         typeof(System.Threading.CancellationToken)
                     }, typeof(List<MediaSourceInfo>), false)).Method;
             }
@@ -73,7 +74,7 @@ namespace StrmAssistant.Mod
             if (_target == null)
             {
                 Plugin.Instance.Logger.Warn(
-                    "ServerSideVersionLabel - MediaSourceManager.GetStaticMediaSources(10 params) not found");
+                    "ServerSideVersionLabel - BaseItem.GetMediaSources(8 params) not found");
 
                 PatchTracker.FallbackPatchApproach = PatchApproach.None;
                 PatchTracker.IsSupported = false;
@@ -82,16 +83,16 @@ namespace StrmAssistant.Mod
 
         protected override void Prepare(bool apply)
         {
-            PatchUnpatch(PatchTracker, apply, _target, postfix: nameof(GetStaticMediaSourcesPostfix));
+            PatchUnpatch(PatchTracker, apply, _target, postfix: nameof(GetMediaSourcesPostfix));
         }
 
         [HarmonyPostfix]
-        private static void GetStaticMediaSourcesPostfix(BaseItem __0, List<MediaSourceInfo> __result)
+        private static void GetMediaSourcesPostfix(BaseItem __instance, List<MediaSourceInfo> __result)
         {
             try
             {
                 if (__result == null || __result.Count < 2) return;
-                if (!(__0 is Video)) return;
+                if (!(__instance is Video)) return;
 
                 var display = Plugin.Instance.ExperienceEnhanceStore.GetOptions().Display;
                 if (!display.EnableMultiVersionEnhance || !display.EnableServerSideVersionLabel) return;
