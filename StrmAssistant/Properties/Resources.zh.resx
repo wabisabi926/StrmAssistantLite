@@ -1,0 +1,2134 @@
+﻿<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LegacyConfigWarning" xml:space="preserve">
+    <value>检测到旧版配置（{0}）。4.0 起不再内置迁移，请先切换到 3.0.0.78 并完成一次启动迁移，再升级到 4.0。</value>
+  </data>
+  <data name="Plugin_Description" xml:space="preserve">
+    <value>提取媒体信息并启用片头片尾跳过</value>
+  </data>
+  <data name="Operation_Failed" xml:space="preserve">
+    <value>操作失败，请查看服务器日志。</value>
+  </data>
+  <data name="ScheduledTask_StartFailed" xml:space="preserve">
+    <value>任务启动失败，请查看服务器日志。</value>
+  </data>
+  <data name="MetadataCacheVerify_Failed" xml:space="preserve">
+    <value>元数据缓存对账失败，请查看服务器日志。</value>
+  </data>
+  <data name="PluginUpdate_Error_Unknown" xml:space="preserve">
+    <value>检查或更新失败，请查看服务器日志。</value>
+  </data>
+  <data name="PluginUpdate_Error_NoVersion" xml:space="preserve">
+    <value>发布版本中没有可识别的版本号。</value>
+  </data>
+  <data name="PluginUpdate_Error_NoAsset" xml:space="preserve">
+    <value>发布版本 {0} 中没有匹配的 DLL 资产。</value>
+  </data>
+  <data name="PluginUpdate_Error_CurrentDllNotFound" xml:space="preserve">
+    <value>无法定位当前插件 DLL。</value>
+  </data>
+  <data name="PluginUpdate_Error_ReplaceFailed" xml:space="preserve">
+    <value>替换插件文件失败，下载文件已保留。</value>
+  </data>
+  <data name="PluginUpdate_Error_Prerelease" xml:space="preserve">
+    <value>最新发布版本为草稿或预发布版本。</value>
+  </data>
+  <data name="PluginUpdate_Error_SizeMismatch" xml:space="preserve">
+    <value>下载文件大小与发布资产不一致。</value>
+  </data>
+  <data name="PluginUpdate_Error_DigestMismatch" xml:space="preserve">
+    <value>下载文件 SHA-256 校验失败。</value>
+  </data>
+  <data name="PluginUpdate_Error_AssemblyMismatch" xml:space="preserve">
+    <value>下载文件不是当前插件程序集。</value>
+  </data>
+  <data name="PluginUpdate_Error_VersionMismatch" xml:space="preserve">
+    <value>下载文件版本与发布版本不一致。</value>
+  </data>
+  <data name="PluginOptions_CatchupMode_Catch_up_Mode__Experimental_" xml:space="preserve">
+    <value>追更模式</value>
+  </data>
+  <data name="PluginOptions_CatchupMode_Catch_up_users_favorites__exclusive_to_Strm___Default_is_False_" xml:space="preserve">
+    <value>处理新入库影音；收藏变更可触发指定任务。默认关闭。</value>
+  </data>
+  <data name="PluginOptions_IncludeExtra_Include_Extra" xml:space="preserve">
+    <value>包含分段与附加内容</value>
+  </data>
+  <data name="PluginOptions_IncludeExtra_Include_media_extras_to_extract__Default_is_False_" xml:space="preserve">
+    <value>同时提取分段与附加内容。默认关闭。</value>
+  </data>
+  <data name="PluginOptions_MaxConcurrentCount_Max_Concurrent_Count" xml:space="preserve">
+    <value>主任务最大并发</value>
+  </data>
+  <data name="PluginOptions_MaxConcurrentCount_Max_Concurrent_Count_must_be_between_1_to_10__Default_is_1_" xml:space="preserve">
+    <value>媒体信息、截图、缩略图、指纹任务共享；范围 1–20，默认 1。</value>
+  </data>
+  <data name="PluginOptions_EditorTitle_Strm_Extract" xml:space="preserve">
+    <value>媒体信息</value>
+  </data>
+  <data name="PluginOptions_LibraryScope_Library_Scope" xml:space="preserve">
+    <value>媒体库范围</value>
+  </data>
+  <data name="PluginOptions_LibraryScope_Library_scope_to_extract__Blank_includes_all_" xml:space="preserve">
+    <value>留空包含全部媒体库；视频缩略图需在 Emby 媒体库设置中开启“生成视频预览缩略图”。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CustomProbePath_Custom_Probe_Path" xml:space="preserve">
+    <value>自定义 ffprobe</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CustomProbePath_Custom_ffprobe_binary_used_for_media_info_extraction__leave_empty_to_use_the_Emby_builtin__supports_rffmpeg_wrapper_for_distributed_extraction_" xml:space="preserve">
+    <value>留空使用 Emby 内置；支持 rffmpeg。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CustomEncoderPath_Custom_Encoder_Path" xml:space="preserve">
+    <value>自定义 ffmpeg</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CustomEncoderPath_Custom_ffmpeg_binary_used_for_image_capture_and_thumbnails__leave_empty_to_use_the_Emby_builtin__a_build_with_libplacebo_fixes_DV_P5_green_tint_" xml:space="preserve">
+    <value>截图与缩略图使用；留空使用内置。</value>
+  </data>
+  <data name="PluginOptions_EnableImageCapture_Enable_Image_Capture" xml:space="preserve">
+    <value>视频截图</value>
+  </data>
+  <data name="PluginOptions_EnableImageCapture_Perform_image_capture_for_videos_without_primary_image__Default_is_False_" xml:space="preserve">
+    <value>为无主图视频截取主图，支持 STRM 与 BIF 预览；可选主图裁剪与背景图生成。FFmpeg 并发由插件统一限制，ISO 截图不做关键帧优化。默认关闭。</value>
+  </data>
+  <data name="PluginOptions_EnableIntroSkip_Enable_Intro_Skip__Experimental_" xml:space="preserve">
+    <value>启用播放探测</value>
+  </data>
+  <data name="PluginOptions_EnableIntroSkip_Enable_intro_skip_and_credits_skip_for_episodes__Default_is_False_" xml:space="preserve">
+    <value>根据实际播放行为实时识别片头片尾；无独立计划任务。默认关闭。</value>
+  </data>
+  <data name="IntroSkipOptions_MaxCreditsDurationSeconds" xml:space="preserve">
+    <value>最大片尾时长（秒）</value>
+  </data>
+  <data name="IntroSkipOptions_MaxIntroDurationSeconds" xml:space="preserve">
+    <value>最大片头时长（秒）</value>
+  </data>
+  <data name="PluginOptions_IntroSkipOptions_Intro_Credits_Detection" xml:space="preserve">
+    <value>片头片尾</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryScope_Library_Scope" xml:space="preserve">
+    <value>播放探测媒体库</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryScope_TV_shows_library_scope_to_detect__Blank_includes_all_" xml:space="preserve">
+    <value>剧集/混合库；留空包含全部。</value>
+  </data>
+  <data name="BrandOptions_PluginVersion" xml:space="preserve">
+    <value>插件版本：v{0}；Emby 适配基线：{1}</value>
+  </data>
+  <data name="PluginOptions_EditorTitle_Strm_Assistant" xml:space="preserve">
+    <value>神医助手 Lite</value>
+  </data>
+  <data name="PluginOptions_IncompatibleMessage_Please_uninstall_the_conflict_plugin_Strm_Extract" xml:space="preserve">
+    <value>请卸载功能重复的插件 StrmExtract.dll 以及存在线程安全问题的插件 InfuseSync.dll，然后重启 Emby。</value>
+  </data>
+  <data name="Notification_CatchupUpdate_EventName" xml:space="preserve">
+    <value>收藏有更新</value>
+  </data>
+  <data name="Notification_IntroSkipUpdate_EventName" xml:space="preserve">
+    <value>片头片尾已更新</value>
+  </data>
+  <data name="Notification_CatchupUpdate_EventDescription" xml:space="preserve">
+    <value>追更模式更新：{0}
+
+{1} 的收藏</value>
+  </data>
+  <data name="Notification_IntroUpdate_Description" xml:space="preserve">
+    <value>{0} - {1} - 片头标记已更新
+
+片头开始：{2}
+片头结束：{3}
+
+由 {4} 更新</value>
+  </data>
+  <data name="Notification_CreditsUpdate_Description" xml:space="preserve">
+    <value>{0} - {1} - 片尾标记已更新
+
+片尾时长：{2}
+
+由 {3} 更新</value>
+  </data>
+  <data name="Notification_IntroUpdate_Message" xml:space="preserve">
+    <value>{0} - {1} - 片头标记已更新</value>
+  </data>
+  <data name="Notification_CreditsUpdate_Message" xml:space="preserve">
+    <value>{0} - {1} - 片尾标记已更新</value>
+  </data>
+  <data name="GeneralOptions_EditorTitle_General_Options" xml:space="preserve">
+    <value>任务与内存</value>
+  </data>
+  <data name="GeneralOptions_MergeMultiVersion_Merge_Multiple_Versions" xml:space="preserve">
+    <value>自动合并多版本</value>
+  </data>
+  <data name="GeneralOptions_MergeMultiVersion_Auto_merge_multiple_versions_if_in_the_same_folder_" xml:space="preserve">
+    <value>扫库时自动合并电影和电视节目为多版本，不需符合官方严格的命名规范，默认关闭。</value>
+  </data>
+  <data name="PluginOptions_ModOptions_Mod_Features" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="ModOptions_ChineseMovieDb_Chinese_MovieDb" xml:space="preserve">
+    <value>TMDb 中文元数据</value>
+  </data>
+  <data name="ModOptions_ChineseMovieDb_Optimize_MovieDb_for_Chinese_metadata__Default_is_OFF_" xml:space="preserve">
+    <value>优先获取中文或日文元数据。默认关闭。</value>
+  </data>
+  <data name="ModOptions_TvdbFallbackLanguages_TVDB_Fallback_Languages" xml:space="preserve">
+    <value>TVDB 备选语言</value>
+  </data>
+  <data name="ModOptions_FallbackLanguages_Fallback_Languages" xml:space="preserve">
+    <value>TMDb 备选语言</value>
+  </data>
+  <data name="ModOptions_FallbackLanguages_Fallback_languages__Default_is_zh_SG_" xml:space="preserve">
+    <value>备选元数据语言，优先级从左至右。默认 zh-SG。</value>
+  </data>
+  <data name="Favorites" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="ModOptions_ExclusiveExtract_Exclusive_Extract" xml:space="preserve">
+    <value>独占提取</value>
+  </data>
+  <data name="ModOptions_ExclusiveExtract_Only_allow_this_plugin_to_extract_media_info__ffprobe__and_capture_image__ffmpeg___Default_is_OFF_" xml:space="preserve">
+    <value>优先由本插件处理媒体信息与截图提取，减少原生刷新造成的重复探测。默认关闭。</value>
+  </data>
+  <data name="Repo_Link" xml:space="preserve">
+    <value>项目链接</value>
+  </data>
+  <data name="Wiki_Link" xml:space="preserve">
+    <value>功能介绍</value>
+  </data>
+  <data name="AboutOptions_EditorTitle_About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="IntroSkipOptions_UserScope_User_Scope" xml:space="preserve">
+    <value>用户范围</value>
+  </data>
+  <data name="IntroSkipOptions_UserScope_Users_allowed_to_detect__Blank_includes_all" xml:space="preserve">
+    <value>留空包含全部用户。</value>
+  </data>
+  <data name="ModOptions_OriginalPoster_Original_Poster" xml:space="preserve">
+    <value>原语言海报</value>
+  </data>
+  <data name="ModOptions_OriginalPoster_Show_original_poster_based_on_original_language__Default_is_OFF_" xml:space="preserve">
+    <value>优先使用原语言海报，支持 TMDb, TVDB, Fanart，默认关闭。</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Built_in_Intro_Skip_Enhanced" xml:space="preserve">
+    <value>启用原生片头探测</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
+    <value>启用片头检测范围控制并支持 STRM。默认关闭。</value>
+  </data>
+  <data name="ModOptions_EnhanceChineseSearch_Enhance_Chinese_Search" xml:space="preserve">
+    <value>中文搜索增强</value>
+  </data>
+  <data name="ModOptions_EnhanceChineseSearch_Support_Chinese_fuzzy_search_and_Pinyin_search__Default_is_OFF_" xml:space="preserve">
+    <value>启用中文模糊匹配、拼音检索，并支持简繁与常用标点归一化。依赖 Emby SQLite 分词组件，组件不可用时回退原生搜索。默认关闭。</value>
+  </data>
+  <data name="ItemType_Movie_Movie" xml:space="preserve">
+    <value>电影</value>
+  </data>
+  <data name="ItemType_Book_Book" xml:space="preserve">
+    <value>书籍</value>
+  </data>
+  <data name="ItemType_Collection_Collection" xml:space="preserve">
+    <value>合集</value>
+  </data>
+  <data name="ItemType_Episode_Episode" xml:space="preserve">
+    <value>集</value>
+  </data>
+  <data name="ItemType_Game_Game" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="ItemType_Genre_Genre" xml:space="preserve">
+    <value>流派</value>
+  </data>
+  <data name="ItemType_LiveTv_LiveTv" xml:space="preserve">
+    <value>电视直播</value>
+  </data>
+  <data name="ItemType_Music_Music" xml:space="preserve">
+    <value>音乐</value>
+  </data>
+  <data name="ItemType_MusicAlbum_MusicAlbum" xml:space="preserve">
+    <value>专辑</value>
+  </data>
+  <data name="ItemType_Person_Person" xml:space="preserve">
+    <value>人物</value>
+  </data>
+  <data name="ItemType_Photo_Photo" xml:space="preserve">
+    <value>照片</value>
+  </data>
+  <data name="ItemType_PhotoAlbum_PhotoAlbum" xml:space="preserve">
+    <value>相册</value>
+  </data>
+  <data name="ItemType_Playlist_Playlist" xml:space="preserve">
+    <value>播放列表</value>
+  </data>
+  <data name="ItemType_Series_Series" xml:space="preserve">
+    <value>电视节目</value>
+  </data>
+  <data name="ItemType_Studio_Studio" xml:space="preserve">
+    <value>工作室</value>
+  </data>
+  <data name="ItemType_Tag_Tag" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="ItemType_Trailer_Trailer" xml:space="preserve">
+    <value>预告片</value>
+  </data>
+  <data name="ModOptions_SearchScope_Search_Scope" xml:space="preserve">
+    <value>搜索范围</value>
+  </data>
+  <data name="ModOptions_SearchScope_Include_item_types__Blank_includes_all_" xml:space="preserve">
+    <value>搜索包含的类型，默认为电影，合集，电视节目，留空包含所有。</value>
+  </data>
+  <data name="DirectLinkOptions_EditorTitle_Direct_Link" xml:space="preserve">
+    <value>影音直链</value>
+  </data>
+  <data name="ModOptions_EnableStrmDirectRedirect_Strm_302_Direct_Link" xml:space="preserve">
+    <value>STRM 302 直链</value>
+  </data>
+  <data name="ModOptions_EnableStrmDirectRedirect_Smart_direct_link_for_video_and_music_Strm_urls_without_server_relay__Default_is_OFF_" xml:space="preserve">
+    <value>智能重定向视频和音乐 STRM 地址，无需服务端转发。默认关闭。</value>
+  </data>
+  <data name="ModOptions_EnableLiveTvDirectRedirect_LiveTV_Direct_Link" xml:space="preserve">
+    <value>Live TV 直链</value>
+  </data>
+  <data name="ModOptions_EnableLiveTvDirectRedirect_Smart_direct_link_for_LiveTV_source_urls_without_server_relay__Default_is_OFF_" xml:space="preserve">
+    <value>智能重定向电视源地址，无需服务端转发。默认关闭。</value>
+  </data>
+  <data name="ModOptions_StrmDirectRedirectFollow302_Follow_302_Redirect" xml:space="preserve">
+    <value>跟随 302 重定向</value>
+  </data>
+  <data name="ModOptions_StrmDirectRedirectFollow302_Auto_resolve_the_real_302_url_of_cloud_drives__OFF_uses_the_original_url_in_the_strm_file__Default_is_OFF_" xml:space="preserve">
+    <value>自动跟随网盘 302 真实直链；关闭时使用 STRM 文件内的原始地址。默认关闭。</value>
+  </data>
+  <data name="ModOptions_StrmVideoDirectRedirectClientBlacklist_Video_Direct_Link_Client_Blacklist" xml:space="preserve">
+    <value>视频直链客户端黑名单</value>
+  </data>
+  <data name="ModOptions_StrmVideoDirectRedirectClientBlacklist_Client_name_keyword_match__matched_clients_are_blocked_from_video_strm_direct_link__Separated_by_comma__semicolon_or_newline" xml:space="preserve">
+    <value>按客户端名称关键字匹配，命中的客户端禁止视频 STRM 直链。支持逗号、分号或换行分隔。默认留空。</value>
+  </data>
+  <data name="ModOptions_StrmAudioDirectRedirectClientBlacklist_Music_Direct_Link_Client_Blacklist" xml:space="preserve">
+    <value>音乐直链客户端黑名单</value>
+  </data>
+  <data name="ModOptions_StrmAudioDirectRedirectClientBlacklist_Client_name_keyword_match__matched_clients_are_blocked_from_music_strm_direct_link__Separated_by_comma__semicolon_or_newline" xml:space="preserve">
+    <value>按客户端名称关键字匹配，命中的客户端禁止音乐 STRM 直链。支持逗号、分号或换行分隔。默认留空。</value>
+  </data>
+  <data name="ModOptions_PinyinSortName_Pinyin_Sort_Title" xml:space="preserve">
+    <value>拼音首字母排序</value>
+  </data>
+  <data name="ModOptions_PinyinSortName_Auto_generate_pinyin_initials_as_sort_title" xml:space="preserve">
+    <value>自动把标题中的中文转换为拼音首字母作为排序标题，默认关闭。</value>
+  </data>
+  <data name="PluginOptions_MetadataEnhanceOptions_Metadata_Enhance" xml:space="preserve">
+    <value>元数据</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnhanceNfoMetadata_Nfo_Metadata_Import_Enhanced" xml:space="preserve">
+    <value>增强 NFO 元数据导入</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnhanceNfoMetadata_Add_support_to_import_actor_image_url__Default_is_OFF_" xml:space="preserve">
+    <value>支持从 NFO 导入演员图片 URL。默认关闭。</value>
+  </data>
+  <data name="ModOptions_HidePersonNoImage_Hide_Person_without_Image" xml:space="preserve">
+    <value>按偏好隐藏演职人员</value>
+  </data>
+  <data name="ModOptions_HidePersonNoImage_Hide_person_without_image__Default_is_OFF_" xml:space="preserve">
+    <value>按偏好隐藏电影/剧集页面的演职人员；仅隐藏，不删除，仍可搜索。默认关闭。</value>
+  </data>
+  <data name="ItemType_MusicArtist_MusicArtist" xml:space="preserve">
+    <value>艺人</value>
+  </data>
+  <data name="ItemDisplayOptions_EditorTitle_Item_Display" xml:space="preserve">
+    <value>界面显示</value>
+  </data>
+  <data name="LibraryOrderOptions_EditorTitle_Library_and_Order" xml:space="preserve">
+    <value>媒体库与排序</value>
+  </data>
+  <data name="SearchLogOptions_EditorTitle_Search_and_Logs" xml:space="preserve">
+    <value>搜索与日志</value>
+  </data>
+  <data name="UIFunctionOptions_BeautifyMissingMetadata_Beautify_Missing_Metadata" xml:space="preserve">
+    <value>美化标题显示</value>
+  </data>
+  <data name="UIFunctionOptions_BeautifyMissingMetadata_Beautify_missing_metadata_for_episode_display__Default_is_OFF_" xml:space="preserve">
+    <value>中文单集名与文件名相同时显示为“第 N 集”，并规范附加部分标题。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_EnforceLibraryOrder_Enforce_Library_Order" xml:space="preserve">
+    <value>强制用户显示偏好</value>
+  </data>
+  <data name="UIFunctionOptions_EnforceLibraryOrder_Enforce_library_order_per_the_first_admin__Default_if_OFF_" xml:space="preserve">
+    <value>将首位管理员的显示偏好应用于所有用户。默认关闭。</value>
+  </data>
+  <data name="EnforceUserDisplayOption_LibraryOrder_LibraryOrder" xml:space="preserve">
+    <value>媒体库排序</value>
+  </data>
+  <data name="EnforceUserDisplayOption_SeriesDisplay_SeriesDisplay" xml:space="preserve">
+    <value>季集显示样式</value>
+  </data>
+  <data name="UIFunctionOptions_EnforceUserPreferencesScope_Enforce_User_Preferences_Scope" xml:space="preserve">
+    <value>强制用户偏好范围</value>
+  </data>
+  <data name="UIFunctionOptions_EnforceUserPreferencesScope_Which_of_the_first_admin_s_preferences_are_enforced_for_all_users__Default_is_LibraryOrder_" xml:space="preserve">
+    <value>选择首位管理员强制应用于所有用户的显示偏好。默认：媒体库排序。</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDetectionFingerprintMinutes_Intro_Detection_Fingerprint_Minutes" xml:space="preserve">
+    <value>指纹检测时长（分钟）</value>
+  </data>
+  <data name="IntroSkipOptions_MarkerEnabledLibraryScope_Library_Scope" xml:space="preserve">
+    <value>片头指纹检测媒体库</value>
+  </data>
+  <data name="IntroSkipOptions_MarkerEnabledLibraryScope_Intro_detection_enabled_library_scope__Blank_includes_all_" xml:space="preserve">
+    <value>剧集/混合库；仅列出已开启片头检测的库；留空包含全部。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableAltMovieDbUrl" xml:space="preserve">
+    <value>使用替代 TMDb 配置</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnhanceMovieDbPerson_Enhance_MovieDb_Person" xml:space="preserve">
+    <value>TMDb 演职人员增强</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnhanceMovieDbPerson_Import_season_cast_and_update_series_people__Default_is_OFF_" xml:space="preserve">
+    <value>刷新人物时提取别名，导入季的演职人员，合并剧集各季的演职人员。默认关闭。</value>
+  </data>
+  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds" xml:space="preserve">
+    <value>正片判定阈值（秒）</value>
+  </data>
+  <data name="InvalidAltMovieDbApiUrl" xml:space="preserve">
+    <value>替代 TMDb API 地址无效</value>
+  </data>
+  <data name="InvalidAltMovieDbImageUrl" xml:space="preserve">
+    <value>替代 TMDb 图像地址无效</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbApiUrl_Alternative_MovieDb_Api_Url" xml:space="preserve">
+    <value>替代 TMDb API 地址</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbImageUrl_Alternative_MovieDb_Image_Url" xml:space="preserve">
+    <value>替代 TMDb 图像地址</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbApiUrl_Default_alternative_is_https___api_tmdb_org" xml:space="preserve">
+    <value>留空使用系统默认；可填写镜像地址，如 https://api.tmdb.org。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbImageUrl_No_default_alternative__Provide_by_yourself_" xml:space="preserve">
+    <value>留空使用系统默认 https://image.tmdb.org；也可填写镜像地址。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbApiKey_Alternative_MovieDb_Api_Key" xml:space="preserve">
+    <value>替代 TMDb API 密钥</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbApiKey_Provide_your_own_MovieDb_Api_Key__Blank_uses_system_default_" xml:space="preserve">
+    <value>请自备 API 密钥，留空使用系统默认。</value>
+  </data>
+  <data name="InvalidAltMovieDbApiKey" xml:space="preserve">
+    <value>替代 TMDb API 密钥无效</value>
+  </data>
+  <data name="MediaInfoExtractOptions_PersistMediaInfo_Persist_MediaInfo" xml:space="preserve">
+    <value>持久化</value>
+  </data>
+  <data name="MediaInfoExtractOptions_PersistMediaInfo_Persist_media_info_in_JSON_file__Default_is_OFF_" xml:space="preserve">
+    <value>优先读取 JSON；缺失时探测并写入。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_EnhanceMissingEpisodes_Missing_Episodes_Enhanced" xml:space="preserve">
+    <value>缺集查看增强</value>
+  </data>
+  <data name="UIFunctionOptions_EnhanceMissingEpisodes_Add_MovieDb_support_for_the_missing_episodes_function__Default_is_OFF_" xml:space="preserve">
+    <value>在缺集视图中支持 TMDb 与剧集组。默认关闭。</value>
+  </data>
+  <data name="MediaInfoPersistOptions_EnableAudioMetadataSnapshot_Music_Metadata_Snapshot" xml:space="preserve">
+    <value>音乐元数据快照</value>
+  </data>
+  <data name="MediaInfoPersistOptions_EnableAudioMetadataSnapshot_Save_and_restore_song_metadata_and_enable_audio_catchup__Default_is_OFF_" xml:space="preserve">
+    <value>保存并恢复歌曲名、专辑、艺术家、流派、音轨号、碟号、年份与 Provider ID；开启后音频纳入自动补漏。默认关闭。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoJsonRootFolder_MediaInfo_Json_Root_Folder" xml:space="preserve">
+    <value>媒体信息 JSON 目录</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoJsonRootFolder_Store_or_load_media_info_JSON_files_under_this_root_folder__Default_is_EMPTY_" xml:space="preserve">
+    <value>提取、备份、恢复共用；留空与媒体文件同目录。</value>
+  </data>
+  <data name="IntroSkipOptions_ClearIntro_Confirmation" xml:space="preserve">
+    <value>清理所选范围的片头片尾标记；范围均留空时处理电视剧库及混合库，不处理电影。继续？</value>
+  </data>
+  <data name="ClearChapterMarkersTask_Description_Clears_behavior_based_intro_and_credits_markers" xml:space="preserve">
+    <value>清除片头片尾标记</value>
+  </data>
+  <data name="ExtractIntroFingerprintTask_Name_Extract_Intro_Fingerprint" xml:space="preserve">
+    <value>检测片头指纹</value>
+  </data>
+  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
+    <value>为缺少片头标记的单集生成音频指纹并更新片头标记，不处理片尾。指纹接口不可用或未启用片头检测增强时不执行。</value>
+  </data>
+  <data name="ExtractMediaInfoTask_Name_Extract_MediaInfo" xml:space="preserve">
+    <value>提取媒体信息</value>
+  </data>
+  <data name="ExtractMediaInfoTask_Description_Extracts_media_info_from_videos_and_audios" xml:space="preserve">
+    <value>提取视频和音频的媒体信息；启用截图后，为符合条件且缺少主图的视频生成截图。</value>
+  </data>
+  <data name="PersistMediaInfoTask_Name_Persist_MediaInfo" xml:space="preserve">
+    <value>导出媒体信息</value>
+  </data>
+  <data name="PersistMediaInfoTask_Description_Persists_media_info_to_json_file" xml:space="preserve">
+    <value>为已有媒体信息的条目导出或刷新 JSON 文件。仅包含元数据，不探测或复制媒体文件。</value>
+  </data>
+  <data name="RestoreMediaInfoTask_Name_Restore_MediaInfo" xml:space="preserve">
+    <value>恢复媒体信息</value>
+  </data>
+  <data name="RestoreMediaInfoTask_Description_Restores_media_info_from_JSON_file" xml:space="preserve">
+    <value>从 JSON 恢复数据库中缺失的媒体信息、章节和缩略图；不覆盖已有媒体信息。</value>
+  </data>
+  <data name="RefreshPersonTask_Name_Refresh_Chinese_Actor" xml:space="preserve">
+    <value>刷新人物信息</value>
+  </data>
+  <data name="RefreshPersonTask_Description_Refreshes_and_repairs_Chinese_actors" xml:space="preserve">
+    <value>刷新人物信息与头像，并清理重复人物条目。服务器首选元数据语言必须为中文。</value>
+  </data>
+  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
+    <value>扫描外挂字幕与音轨</value>
+  </data>
+  <data name="ScanExternalSubtitleTask_Description_Scans_external_subtitles_for_videos" xml:space="preserve">
+    <value>扫描视频的外挂字幕与外挂音轨，并将变化更新到媒体信息。</value>
+  </data>
+  <data name="Uninstall_Warning" xml:space="preserve">
+    <value>中文搜索增强已启用，卸载后可能影响搜索。请先关闭并重启 Emby。</value>
+  </data>
+  <data name="InvalidProxyServer" xml:space="preserve">
+    <value>代理服务器无效，格式为 http[s]://[&amp;lt;username&amp;gt;:&amp;lt;password&amp;gt;@]&amp;lt;host&amp;gt;[:&amp;lt;port&amp;gt;]</value>
+  </data>
+  <data name="InvalidDiscoveryUrl" xml:space="preserve">
+    <value>发现地址无效，必须是合法的 http/https 绝对地址，例如 http://media.example.com:8096</value>
+  </data>
+  <data name="NetworkOptions_LocalDiscoveryUrl_Customize_Local_Discovery_Url" xml:space="preserve">
+    <value>自定义本地发现 URL</value>
+  </data>
+  <data name="NetworkOptions_LocalDiscoveryUrl_Discover_local_reverse_proxy__Default_is_OFF_" xml:space="preserve">
+    <value>局域网 UDP 发现协议返回的地址；留空使用默认本地地址。</value>
+  </data>
+  <data name="ModOptions_ProxyServer_Proxy_Server" xml:space="preserve">
+    <value>代理服务器</value>
+  </data>
+  <data name="ModOptions_ProxyServer_Enable_http_proxy_server__Blank_is_OFF_" xml:space="preserve">
+    <value>HTTP(S) 代理；通过连通性测试后启用。留空或测试失败则停用，修改后需重启。</value>
+  </data>
+  <data name="NetworkOptions_ProxyMode_Proxy_Mode" xml:space="preserve">
+    <value>代理模式</value>
+  </data>
+  <data name="NetworkOptions_ProxyMode_Global_proxies_all_outbound_requests__ScrapeOnly_proxies_only_the_scraping_whitelist_hosts__Default_is_Global_" xml:space="preserve">
+    <value>全局代理出站请求；回送地址和私网 IPv4 直连。仅刮削模式只代理刮削白名单主机。默认为全局。</value>
+  </data>
+  <data name="ProxyMode_Global_Global" xml:space="preserve">
+    <value>全局</value>
+  </data>
+  <data name="ProxyMode_ScrapeOnly_ScrapeOnly" xml:space="preserve">
+    <value>仅刮削</value>
+  </data>
+  <data name="NetworkOptions_ScrapeProxyWhitelist_Scrape_Proxy_Whitelist" xml:space="preserve">
+    <value>刮削代理白名单</value>
+  </data>
+  <data name="NetworkOptions_ScrapeProxyWhitelist_Comma_separated_host_suffixes_that_go_through_the_proxy_in_ScrapeOnly_mode__Default_covers_TMDB_and_TVDB_" xml:space="preserve">
+    <value>仅刮削模式下走代理的主机后缀，逗号分隔。默认覆盖 TMDb 和 TVDB。</value>
+  </data>
+  <data name="ProxyServer_Available" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="ProxyServer_Unavailable" xml:space="preserve">
+    <value>不可用</value>
+  </data>
+  <data name="InvalidMarkerEnabledLibraryScope" xml:space="preserve">
+    <value>无适用媒体库开启片头检测。请先启用，或取消“收藏”。</value>
+  </data>
+  <data name="NetworkOptions_EditorTitle_Network" xml:space="preserve">
+    <value>网络</value>
+  </data>
+  <data name="NetworkOptions_EnableProxyServer_Enable_Proxy_Server" xml:space="preserve">
+    <value>启用代理服务器</value>
+  </data>
+  <data name="NetworkOptions_EnableProxyServer_Enable_Proxy_Server__Default_is_OFF_" xml:space="preserve">
+    <value>服务器对外 HTTP 请求使用代理，默认关闭。</value>
+  </data>
+  <data name="ItemType_Season_Season" xml:space="preserve">
+    <value>季</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_AltMovieDb" xml:space="preserve">
+    <value>TMDb 接口</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_ChineseMetadata" xml:space="preserve">
+    <value>中文元数据</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_CommunityRating" xml:space="preserve">
+    <value>社区评分</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingSource_Community_Rating_Source" xml:space="preserve">
+    <value>社区评分来源</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingSource_Description" xml:space="preserve">
+    <value>按所选来源统一 CommunityRating。选择 TMDb 或 IMDb 时由本插件写入，选择豆瓣时由豆瓣评分流程写入。默认不干预。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingWorkflowNote" xml:space="preserve">
+    <value>社区评分来源决定 CommunityRating 的唯一写入口。豆瓣取分规则不同但复用此入口；建议先运行“同步评分数据”补齐豆瓣 ID 与缓存，再运行“统一社区评分”。</value>
+  </data>
+  <data name="CommunityRatingSourceOption_None_Do_Not_Interfere" xml:space="preserve">
+    <value>不干预（保持现状）</value>
+  </data>
+  <data name="CommunityRatingSourceOption_Tmdb_TMDb" xml:space="preserve">
+    <value>TMDb</value>
+  </data>
+  <data name="CommunityRatingSourceOption_Imdb_IMDb_via_MdbList" xml:space="preserve">
+    <value>IMDb（经 MdbList）</value>
+  </data>
+  <data name="CommunityRatingSourceOption_Douban_Douban" xml:space="preserve">
+    <value>豆瓣</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingMinVotes_Minimum_Votes" xml:space="preserve">
+    <value>最低票数</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingMinVotes_Description" xml:space="preserve">
+    <value>TMDb 票数低于此值时跳过该条目，避免样本过少导致分数虚高。0 表示不限制。仅作用于 TMDb。默认 5。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingClearWhenMissing_Clear_When_No_Rating" xml:space="preserve">
+    <value>无评分时清空</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingClearWhenMissing_Description" xml:space="preserve">
+    <value>所选来源无可用评分时清空原有社区评分，条目将显示为无评分。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Unify_Now" xml:space="preserve">
+    <value>统一评分</value>
+  </data>
+  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Description" xml:space="preserve">
+    <value>按当前来源统一全库社区评分；豆瓣来源不受评分回看期限制。请先保存设置；可在“计划任务”中设置定期触发器。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Douban_Confirmation" xml:space="preserve">
+    <value>豆瓣评分优先取自已匹配的豆瓣条目，缺失时按 IMDb ID 查询第三方接口。将处理全库，不受评分回看期限制；查询失败时保持原评分。继续？</value>
+  </data>
+  <data name="UnifyCommunityRatingTask_Name_Unify_Community_Rating" xml:space="preserve">
+    <value>统一社区评分</value>
+  </data>
+  <data name="UnifyCommunityRatingTask_Description_Unify_CommunityRating_to_the_configured_source" xml:space="preserve">
+    <value>按所选来源统一全库电影与剧集的社区评分。TMDb/IMDb 由社区评分服务取分；豆瓣走豆瓣条目缓存 → IMDb 快照 → 轻量接口，处理全库且不受回看期限制。默认不配置触发器。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_DoubanAssist" xml:space="preserve">
+    <value>豆瓣</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanAssistWorkflowNote" xml:space="preserve">
+    <value>以下能力各自独立勾选，但共用同一次豆瓣条目匹配、缓存与频控；MdbList 影评人评分实际走 MdbList，不触发豆瓣请求。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_EpisodeGroup" xml:space="preserve">
+    <value>剧集组</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_MetadataCache" xml:space="preserve">
+    <value>元数据缓存</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_MetadataRefresh" xml:space="preserve">
+    <value>元数据刷新</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_PersonEnhance" xml:space="preserve">
+    <value>人物增强</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_PosterSort" xml:space="preserve">
+    <value>海报与排序</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_ScrapeOptimize" xml:space="preserve">
+    <value>刮削优化</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MovieDbEpisodeGroup_Support_MovieDb_Episode_Group" xml:space="preserve">
+    <value>支持 TMDb 剧集组刮削</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MovieDbEpisodeGroup_Support_MovieDb_episode_group_scrapping_for_TV_shows__Default_is_OFF_" xml:space="preserve">
+    <value>用指定的剧集组刮削剧集，支持外部源，默认关闭。</value>
+  </data>
+  <data name="ExclusiveControl_IgnoreFileChange_IgnoreFileChange" xml:space="preserve">
+    <value>忽略文件变更</value>
+  </data>
+  <data name="ExclusiveControl_CatchAllBlock_CatchAllBlock" xml:space="preserve">
+    <value>阻止全部探测</value>
+  </data>
+  <data name="ExclusiveControl_CatchAllAllow_CatchAllAllow" xml:space="preserve">
+    <value>允许全部探测</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ExclusiveExtractFeatureControl_Exclusive_Extract_Feature_Control" xml:space="preserve">
+    <value>独占功能控制</value>
+  </data>
+  <data name="MetadataEnhanceOptions_LocalEpisodeGroup_Store_or_load_episode_group_info_to_from_JSON_file__Default_is_OFF_" xml:space="preserve">
+    <value>保存到 JSON 文件或从 JSON 读取剧集组。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMovieDbEpisodeGroupExtendedInfo_Episode_Group_Extended_Info" xml:space="preserve">
+    <value>剧集组扩展信息</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMovieDbEpisodeGroupExtendedInfo_Apply_custom_season_overview_and_air_date_fields_from_the_episode_group_json__Default_is_OFF_" xml:space="preserve">
+    <value>应用剧集组 json 中自定义的季简介（overview）与首播日期（air_date）字段。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_LocalEpisodeGroup_Local_Episode_Group" xml:space="preserve">
+    <value>启用本地剧集组</value>
+  </data>
+  <data name="MetadataEnhanceOptions_OptimizeMovieDbEpisodeScraping_Optimize_MovieDb_Episode_Scraping" xml:space="preserve">
+    <value>优化 MovieDb 单集刮削</value>
+  </data>
+  <data name="MetadataEnhanceOptions_OptimizeMovieDbEpisodeScraping_Fetch_episode_metadata_by_season_to_reduce_TMDB_requests__Default_is_OFF_" xml:space="preserve">
+    <value>按季获取单集元数据以减少 TMDb 请求，默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DisableMovieDbEpisodeScrapingFallback_Disable_Per_Episode_Fallback" xml:space="preserve">
+    <value>禁用逐集补充查询</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DisableMovieDbEpisodeScrapingFallback_Skip_per_episode_requests_when_season_data_is_empty__Default_is_OFF_" xml:space="preserve">
+    <value>当按季获取成功但该集数据缺失或为空时，跳过逐集补充查询。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DisableEpisodeImageScraping_Disable_Episode_Image_Scraping" xml:space="preserve">
+    <value>禁用集图片刮削</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DisableEpisodeImageScraping_Skip_all_episode_image_requests_to_speed_up_library_import__Default_is_OFF_" xml:space="preserve">
+    <value>跳过所有单集图片请求以加快入库速度，默认关闭。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EditorTitle_Experience_Enhance" xml:space="preserve">
+    <value>高级功能</value>
+  </data>
+  <data name="CatchupTask_MediaInfo_MediaInfo" xml:space="preserve">
+    <value>媒体信息提取</value>
+  </data>
+  <data name="CatchupTask_IntroSkip_IntroSkip" xml:space="preserve">
+    <value>行为探测标记同步</value>
+  </data>
+  <data name="CatchupTask_Fingerprint_Fingerprint" xml:space="preserve">
+    <value>原生片头探测</value>
+  </data>
+  <data name="GeneralOptions_CatchupScope_Catchup_Scope" xml:space="preserve">
+    <value>追更任务范围</value>
+  </data>
+  <data name="IntroSkipOptions_ClientScope_Client_Scope" xml:space="preserve">
+    <value>客户端范围</value>
+  </data>
+  <data name="IntroSkipOptions_ClientScope_Allowed_clients__Default_is_Emby_Infuse_SenPlayer" xml:space="preserve">
+    <value>客户端名关键字，逗号分隔；默认 Emby, Infuse, SenPlayer；第三方客户端可能探测不准。</value>
+  </data>
+  <data name="GeneralOptions_CooldownSeconds_Cooldown_Time__Seconds___Default_is_0" xml:space="preserve">
+    <value>主任务冷却时间（秒）</value>
+  </data>
+  <data name="InvalidShowSeasonIds" xml:space="preserve">
+    <value>剧集或季 ID 无效：{0}</value>
+  </data>
+  <data name="IntroSkipOptions_BlacklistShows_Optional_Blacklist_Shows" xml:space="preserve">
+    <value>排除剧集/季</value>
+  </data>
+  <data name="IntroSkipOptions_BlacklistKeywords_Optional_Blacklist_Keywords" xml:space="preserve">
+    <value>排除关键字</value>
+  </data>
+  <data name="IntroSkipOptions_BlacklistKeywords_Skip_episodes_whose_name_contains_any_keyword_separated_by_comma_or_semicolon__Default_is_EMPTY" xml:space="preserve">
+    <value>跳过名称含关键字的剧集（NCOP、Menu、特典）。默认留空。</value>
+  </data>
+  <data name="GeneralOptions_Tier2MaxConcurrentCount_Tier_2_Max_Concurrent_Count" xml:space="preserve">
+    <value>次级任务最大并发</value>
+  </data>
+  <data name="GeneralOptions_Tier2MaxConcurrentCount_Refresh_metadata__subtitle__local_tasks__Default_is_1_" xml:space="preserve">
+    <value>刷新人物、剧集元数据、扫描外挂字幕和本地任务等共用；范围 1–20，默认 1。</value>
+  </data>
+  <data name="GeneralOptions_EnableMemoryCleanup_Title" xml:space="preserve">
+    <value>启用定期内存清理</value>
+  </data>
+  <data name="GeneralOptions_EnableMemoryCleanup_Description" xml:space="preserve">
+    <value>定期回收内存，并在 Windows 上裁剪工作集。默认开启。</value>
+  </data>
+  <data name="GeneralOptions_MemoryCleanupInterval_Title" xml:space="preserve">
+    <value>内存清理间隔（分钟）</value>
+  </data>
+  <data name="GeneralOptions_MemoryCleanupInterval_Description" xml:space="preserve">
+    <value>内存清理间隔，必须在 1 至 120 之间，默认为 5。</value>
+  </data>
+  <data name="GeneralOptions_CooldownDurationSeconds_Applicable_to_single_thread_mode__Default_is_0_" xml:space="preserve">
+    <value>仅单线程模式生效；范围 0–60，默认 0。</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDetectionFingerprintMinutes_It_must_be_between_2_and_20__Default_is_10_" xml:space="preserve">
+    <value>范围 2–20，默认 10。</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryFingerprintMinutes_Per_Library_Fingerprint_Minutes" xml:space="preserve">
+    <value>分库指纹时长</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryFingerprintMinutes_Overrides_for_specific_libraries_in_libraryId_minutes_format_separated_by_comma__falls_back_to_the_global_value__Default_is_EMPTY_" xml:space="preserve">
+    <value>格式“媒体库ID:分钟”，逗号分隔；留空使用全局值。</value>
+  </data>
+  <data name="IntroSkipOptions_ParallelMarkerComputation_Parallel_Marker_Computation" xml:space="preserve">
+    <value>并行指纹计算</value>
+  </data>
+  <data name="IntroSkipOptions_ParallelMarkerComputation_Bypass_the_master_concurrency_limit_for_fingerprint_extraction_and_parallelize_across_all_CPU_cores__Default_is_OFF_" xml:space="preserve">
+    <value>按 CPU 核心并行提取指纹，不受主任务并发限制。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_NoBoxsetsAutoCreation_Prevent_Boxsets_Auto_Creation" xml:space="preserve">
+    <value>隐藏合集并阻止自动创建</value>
+  </data>
+  <data name="UIFunctionOptions_NoBoxsetsAutoCreation_Prevent_automatic_boxset_library_creation__Default_is_OFF_" xml:space="preserve">
+    <value>从用户视图隐藏合集媒体库，并阻止可拦截的自动创建。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_OptimizeMediaItemOrder_Optimize_Media_Item_Display_Order" xml:space="preserve">
+    <value>优化条目显示排序</value>
+  </data>
+  <data name="UIFunctionOptions_OptimizeMediaItemOrder_Optimize_natural_sort__in_library_collection_order__Default_is_OFF_" xml:space="preserve">
+    <value>启用自然排序、倒序季集或按创建日期排列合集。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_ReplaceUnplayedWithTotal_Show_Total_Episodes" xml:space="preserve">
+    <value>显示总集数</value>
+  </data>
+  <data name="UIFunctionOptions_ReplaceUnplayedWithTotal_Show_total_episode_count_instead_of_unplayed_count_on_series_cards__Default_is_OFF_" xml:space="preserve">
+    <value>剧集卡片显示总集数而非未观看数。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_ShowLibraryItemCount_Show_Library_Item_Count" xml:space="preserve">
+    <value>显示媒体库项目数量</value>
+  </data>
+  <data name="UIFunctionOptions_ShowLibraryItemCount_Show_item_count_badge_on_library_cards_on_the_home_screen__Default_is_OFF_" xml:space="preserve">
+    <value>主屏幕媒体库卡片显示项目数量角标。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_ReverseLogLines_Logs_Newest_First" xml:space="preserve">
+    <value>日志最新在前</value>
+  </data>
+  <data name="UIFunctionOptions_ReverseLogLines_List_server_log_files_from_newest_to_oldest__Default_is_OFF_" xml:space="preserve">
+    <value>服务器日志文件按从新到旧排列。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_BlockSearchRecommend_Block_Search_Recommendations" xml:space="preserve">
+    <value>屏蔽搜索推荐</value>
+  </data>
+  <data name="UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_" xml:space="preserve">
+    <value>隐藏搜索页的推荐区块。默认关闭。</value>
+  </data>
+  <data name="UIFunctionOptions_ShowCollectionsFromSeasons_Show_Collections_from_Seasons" xml:space="preserve">
+    <value>显示季的合集归属</value>
+  </data>
+  <data name="UIFunctionOptions_ShowCollectionsFromSeasons_Show_collections_for_TV_show_considering_its_seasons__Default_is_OFF_" xml:space="preserve">
+    <value>在剧集页显示合集时，同时考虑其季的合集归属。默认关闭。</value>
+  </data>
+  <data name="ServerPreferredMetadataLanguageIsNotZh" xml:space="preserve">
+    <value>服务器首选元数据语言未设为中文，刷新人物任务已中止。</value>
+  </data>
+  <data name="IntroDetectionEnhancedNotEnabled" xml:space="preserve">
+    <value>原生片头探测增强未启用，检测片头指纹任务已中止。</value>
+  </data>
+  <data name="ExclusiveControl_IgnoreExtSubChange_IgnoreExtSubChange" xml:space="preserve">
+    <value>忽略外挂字幕变更</value>
+  </data>
+  <data name="ExclusiveControl_NoPersistIntegration_NoPersistIntegration" xml:space="preserve">
+    <value>跳过持久化整合</value>
+  </data>
+  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
+    <value>重置时覆盖原生片头片尾标记</value>
+  </data>
+  <data name="IntroSkipOptions_IntroSkipPreferences_IntroSkip_Preferences" xml:space="preserve">
+    <value>探测偏好</value>
+  </data>
+  <data name="IntroSkipOptions_IntroSkipPreferences_Description" xml:space="preserve">
+    <value>留空使用默认行为；可多选。</value>
+  </data>
+  <data name="InvalidFingerprintCatchup" xml:space="preserve">
+    <value>未启用原生片头探测增强，不能将片头指纹加入追更任务。</value>
+  </data>
+  <data name="ExclusiveControl_ExtractOnFileChange_ExtractOnFileChange" xml:space="preserve">
+    <value>文件变更后重提取</value>
+  </data>
+  <data name="ModOptions_ExcludeOriginalTitle_Exclude_Original_Title" xml:space="preserve">
+    <value>排除原语言标题</value>
+  </data>
+  <data name="ModOptions_ExcludeOriginalTitle_Exclude_original_title_from_search__Default_is_OFF_" xml:space="preserve">
+    <value>排除原语言标题搜索，默认关闭。</value>
+  </data>
+  <data name="ModOptions_DigitsAsTmdbId_Digits_As_Tmdb_Id" xml:space="preserve">
+    <value>纯数字作为 TMDb ID</value>
+  </data>
+  <data name="ModOptions_DigitsAsTmdbId_Treat_a_pure_numeric_search_term_as_a_TMDB_id__Default_is_OFF_" xml:space="preserve">
+    <value>将纯数字搜索词（如 550）作为 TMDb ID 进行精确匹配，默认关闭。</value>
+  </data>
+  <data name="ModOptions_MixedChineseVariants_Mixed_Chinese_Variants" xml:space="preserve">
+    <value>简繁与异体字互通</value>
+  </data>
+  <data name="ModOptions_MixedChineseVariants_Match_traditional_simplified_and_variant_Chinese_characters_interchangeably__Default_is_OFF_" xml:space="preserve">
+    <value>搜索时繁体、简体与异体字互通匹配，默认关闭。</value>
+  </data>
+  <data name="ModOptions_ShowMediaInfo_Show_Media_Info" xml:space="preserve">
+    <value>显示媒体信息</value>
+  </data>
+  <data name="ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_" xml:space="preserve">
+    <value>在搜索结果项上显示媒体信息，默认关闭。</value>
+  </data>
+  <data name="IntroSkipPreference_NoDetectionButReset_NoDetectionButReset" xml:space="preserve">
+    <value>仅手动暂停生成标记，不自动探测</value>
+  </data>
+  <data name="PluginOptions_IsHarmonyModFailed_Harmony_Mod_Failed" xml:space="preserve">
+    <value>Harmony 补丁套用失败。请启用调试日志并重启后排查。</value>
+  </data>
+  <data name="HidePersonOption_NoImage_NoImage" xml:space="preserve">
+    <value>无头像人员</value>
+  </data>
+  <data name="HidePersonOption_ActorOnly_ActorOnly" xml:space="preserve">
+    <value>仅显示演员与客串人物</value>
+  </data>
+  <data name="HidePersonOption_NonChinese_NonChinese" xml:space="preserve">
+    <value>仅中文名</value>
+  </data>
+  <data name="ItemOrderOption_NaturalSort_NaturalSort" xml:space="preserve">
+    <value>自然排序</value>
+  </data>
+  <data name="ItemOrderOption_ReverseSeasonOrder_ReverseSeasonOrder" xml:space="preserve">
+    <value>季倒序显示</value>
+  </data>
+  <data name="ItemOrderOption_ReverseEpisodeOrder_ReverseEpisodeOrder" xml:space="preserve">
+    <value>集倒序显示</value>
+  </data>
+  <data name="ItemOrderOption_CollectionPerItemDateCreated_CollectionPerItemDateCreated" xml:space="preserve">
+    <value>合集按条目创建日期排序</value>
+  </data>
+  <data name="ExclusiveControl_NoIntroProtect_NoIntroProtect" xml:space="preserve">
+    <value>允许覆盖片头标记</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageCaptureOffset_Image_Capture_Offset" xml:space="preserve">
+    <value>截图位置（%）</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageCaptureOffset_Image_capture_position_as_a_percentage_of_runtime__Default_is_10_" xml:space="preserve">
+    <value>按片长百分比截取，范围 10–90，默认 10。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExcludeKeywords_Media_Info_Exclude_Keywords" xml:space="preserve">
+    <value>媒体信息排除关键字</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExcludeKeywords_Comma_separated_keywords_matched_against_the_file_path_to_skip_media_info_extraction__Default_is_EMPTY_" xml:space="preserve">
+    <value>按文件路径匹配，命中则跳过提取。默认留空。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExcludeMediaContainers_Media_Info_Exclude_Media_Containers" xml:space="preserve">
+    <value>媒体信息排除容器</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExcludeMediaContainers_Comma_separated_container_names_or_extensions_to_skip_media_info_extraction__Default_is_EMPTY_" xml:space="preserve">
+    <value>按容器名或扩展名匹配，命中则跳过提取。默认留空。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableIsoExtraction_Enable_ISO_Extraction" xml:space="preserve">
+    <value>ISO 提取</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableIsoExtraction_Include_ISO_images_in_media_info_extraction__Windows_native_OS_mount__Linux_Docker_in_process_UDF_read_with_custom_ffprobe__Default_is_OFF_" xml:space="preserve">
+    <value>本地/远程 ISO 纳入提取；Windows 自动挂载，Linux/Docker 读取 UDF 并采样。远程 ISO 使用采样文件截图，可能失败。默认关闭。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Clear_Embedded_Metadata" xml:space="preserve">
+    <value>清除内嵌元数据</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Strip_embedded_metadata_from_movie_and_episode_probe_results__Default_is_ON_" xml:space="preserve">
+    <value>清理电影和单集探测结果中的内嵌元数据字段及内嵌图像；仅独占提取模块生效。默认开启。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeKeywords_Video_Thumbnail_Exclude_Keywords" xml:space="preserve">
+    <value>缩略图排除关键字</value>
+  </data>
+  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeKeywords_Comma_separated_keywords_matched_against_the_file_path_to_skip_video_thumbnail_extraction__Default_is_EMPTY_" xml:space="preserve">
+    <value>按文件路径匹配，命中则跳过缩略图提取。默认留空。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeMediaContainers_Video_Thumbnail_Exclude_Media_Containers" xml:space="preserve">
+    <value>缩略图排除容器</value>
+  </data>
+  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeMediaContainers_Comma_separated_container_names_or_extensions_to_skip_video_thumbnail_extraction__Default_is_EMPTY_" xml:space="preserve">
+    <value>按容器名或扩展名匹配，命中则跳过缩略图提取。默认留空。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExtractionTimeoutMs_Media_Info_Extraction_Timeout" xml:space="preserve">
+    <value>提取超时</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExtractionTimeoutMs_Per_item_extraction_timeout_in_milliseconds__0_disables_the_timeout__Default_is_0_" xml:space="preserve">
+    <value>单条目超时（毫秒）；0 不限制。默认 0。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageExtractionTimeoutMultiplier_Image_Extraction_Timeout_Multiplier" xml:space="preserve">
+    <value>截图超时倍数</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageExtractionTimeoutMultiplier_Multiplier_applied_to_the_extraction_timeout_when_image_capture_runs_for_the_item__Default_is_1_" xml:space="preserve">
+    <value>截图时按此倍数放大超时。默认 1。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnhanceNotification_Enhance_Notification" xml:space="preserve">
+    <value>增强通知</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnhanceNotification_Show_episode_details_in_series_notification__Default_is_OFF_" xml:space="preserve">
+    <value>提供媒体深度删除、元数据、图像与合集变更通知；单集更新汇总为独立剧集通知。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ChineseTvdb_Try_to_get_Chinese_or_Japanese_metadata_from_Tvdb__Default_is_OFF_" xml:space="preserve">
+    <value>优先获取中文或日文元数据。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ChineseTvdb_Customize_Tvdb_Fallback_Language" xml:space="preserve">
+    <value>TVDB 中文元数据</value>
+  </data>
+  <data name="MetadataEnhanceOptions_BlockNonFallbackLanguage_Block_Non_Fallback_Language" xml:space="preserve">
+    <value>屏蔽非备选语言名称与简介</value>
+  </data>
+  <data name="MetadataEnhanceOptions_BlockNonFallbackLanguage_Block_English_such_non_fallback_language_in_overview__Default_is_OFF_" xml:space="preserve">
+    <value>屏蔽非中文名称与简介；启用日文备选时保留日文。默认关闭。</value>
+  </data>
+  <data name="Operation_Success" xml:space="preserve">
+    <value>操作成功</value>
+  </data>
+  <data name="MergeScopeOption_LibraryScope_LibraryScope" xml:space="preserve">
+    <value>各媒体库内合并</value>
+  </data>
+  <data name="MergeScopeOption_GlobalScope_GlobalScope" xml:space="preserve">
+    <value>跨媒体库合并</value>
+  </data>
+  <data name="MergeMovieTask_Description_Merge_movies_per_library_or_across_libraries_per_preference" xml:space="preserve">
+    <value>在设置的范围内合并电影与剧集的多个版本。可手动运行，也可在启用多版本合并后由媒体库扫描任务自动运行。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_SplitMovieButton_Confirmation" xml:space="preserve">
+    <value>将拆分所有电影媒体库中的多版本电影。继续？</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_SplitMovieButton_Split_multi_version_movies_in_all_libraries" xml:space="preserve">
+    <value>拆分多版本电影</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableDeepDelete_Enable_Deep_Delete" xml:space="preserve">
+    <value>启用深度删除</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableDeepDelete_Attempt_to_cascade_delete_the_underlying_file_of_strm_or_symlink__Default_is_OFF_" xml:space="preserve">
+    <value>删除目标文件及关联附属文件。默认关闭。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableAutoMarkWatched_Auto_Mark_Previous_Episodes_Watched" xml:space="preserve">
+    <value>自动标记前几集已看</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableAutoMarkWatched_Automatically_mark_previous_episodes_as_watched_when_current_episode_reaches_the_progress_threshold__Default_is_OFF_" xml:space="preserve">
+    <value>当前集播放进度达到阈值时，自动标记同剧前几集为已看。默认关闭。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableMultiVersionEnhance_Multi_Version_Quality_Badges" xml:space="preserve">
+    <value>多版本增强</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableMultiVersionEnhance_Show_quality_badges_and_sort_by_quality_on_multi_version_detail_pages__Default_is_OFF_" xml:space="preserve">
+    <value>显示版本标签，可设置来源与排序。默认关闭。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MultiVersionDisplayOption_Version_Display_Option" xml:space="preserve">
+    <value>版本显示方式</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MultiVersionDisplayOption_Version_label_source__SystemDefault_MediaInfo_or_FileNameWithoutExtension__Default_is_MediaInfo_" xml:space="preserve">
+    <value>版本标签来源：系统默认 / 画质 / 画质与文件信息 / 文件名。默认“画质”。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MultiVersionSortOption_Version_Sort_Option" xml:space="preserve">
+    <value>版本排序方式</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MultiVersionSortOption_Version_sort_order__SystemDefault_HighToLowQuality_LowToHighQuality_PathAscending_or_PathDescending__Default_is_SystemDefault_" xml:space="preserve">
+    <value>版本排序：系统默认 / 画质降序 / 画质升序 / 路径升序 / 路径降序。</value>
+  </data>
+  <data name="MultiVersionDisplayOption_FileNameWithoutExtension_FileNameWithoutExtension" xml:space="preserve">
+    <value>文件名（不含扩展名）</value>
+  </data>
+  <data name="MultiVersionDisplayOption_MediaInfo_MediaInfo" xml:space="preserve">
+    <value>画质</value>
+  </data>
+  <data name="MultiVersionDisplayOption_MediaInfoExtended_MediaInfoExtended" xml:space="preserve">
+    <value>画质与文件信息</value>
+  </data>
+  <data name="MultiVersionDisplayOption_SystemDefault_SystemDefault" xml:space="preserve">
+    <value>系统默认</value>
+  </data>
+  <data name="MultiVersionSortOption_HighToLowQuality_HighToLowQuality" xml:space="preserve">
+    <value>画质降序</value>
+  </data>
+  <data name="MultiVersionSortOption_LowToHighQuality_LowToHighQuality" xml:space="preserve">
+    <value>画质升序</value>
+  </data>
+  <data name="MultiVersionSortOption_PathAscending_PathAscending" xml:space="preserve">
+    <value>路径升序</value>
+  </data>
+  <data name="MultiVersionSortOption_PathDescending_PathDescending" xml:space="preserve">
+    <value>路径降序</value>
+  </data>
+  <data name="MultiVersionSortOption_SystemDefault_SystemDefault" xml:space="preserve">
+    <value>系统默认</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_OptimizeSubtitle_Optimize_Subtitle" xml:space="preserve">
+    <value>优化字幕搜索</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_NormalizeTrackLanguage_Normalize_Track_Language" xml:space="preserve">
+    <value>规范音轨字幕语言</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_NormalizeTrackLanguage_Fix_undetermined_language_tags_on_external_audio_and_subtitles__Simplified_and_Traditional_Chinese_are_shown_in_titles__Default_is_OFF_" xml:space="preserve">
+    <value>修正外挂音轨与字幕上无法识别的语言标记，让 Emby 自带的语言偏好能正确匹配；简体与繁体体现在轨道标题中。默认关闭。</value>
+  </data>
+  <data name="NormalizeTrackLanguageTask_Name_Normalize_Track_Language" xml:space="preserve">
+    <value>规范音轨字幕语言</value>
+  </data>
+  <data name="NormalizeTrackLanguageTask_Description_Fix_language_tags_on_external_audio_and_subtitles" xml:space="preserve">
+    <value>修正外挂音轨和字幕中未识别的语言标签。未启用语言规范化时不执行。</value>
+  </data>
+  <data name="NormalizeTrackLanguageTask_Notify_Completed" xml:space="preserve">
+    <value>语言标签规范完成：检查 {0} 个条目，修正 {1} 个条目 / {2} 条轨道</value>
+  </data>
+  <data name="Health_Button_Run" xml:space="preserve">
+    <value>立即检查片源</value>
+  </data>
+  <data name="Health_Button_Export" xml:space="preserve">
+    <value>导出检查报告</value>
+  </data>
+  <data name="Health_Status_Caption" xml:space="preserve">
+    <value>片源检查</value>
+  </data>
+  <data name="Health_Status_Empty" xml:space="preserve">
+    <value>尚未检查</value>
+  </data>
+  <data name="Health_Status_Summary" xml:space="preserve">
+    <value>上次检查 {0} · 严重 {1} / 警告 {2} / 提示 {3}</value>
+  </data>
+  <data name="Health_Severity_Critical" xml:space="preserve">
+    <value>严重</value>
+  </data>
+  <data name="Health_Severity_Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Health_Severity_Info" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="Health_Notify_Completed" xml:space="preserve">
+    <value>检查完成：严重 {0} / 警告 {1} / 提示 {2}，跳过 {3} 个无法检查的条目，报告：{4}</value>
+  </data>
+  <data name="Health_Notify_NoData" xml:space="preserve">
+    <value>没有可用的媒体信息，请先运行“提取媒体信息”</value>
+  </data>
+  <data name="Health_Notify_WriteFailed" xml:space="preserve">
+    <value>检查报告写入失败，详见日志</value>
+  </data>
+  <data name="Health_Notify_Exported" xml:space="preserve">
+    <value>报告：{0}</value>
+  </data>
+  <data name="Health_Markdown_Meta" xml:space="preserve">
+    <value>生成时间 {0} · 检查 {1} 个条目 · 跳过 {2} 个无法检查的条目 · {3} 个有问题</value>
+  </data>
+  <data name="Health_Markdown_Header" xml:space="preserve">
+    <value>严重度 | 条目 | 文件 | 问题</value>
+  </data>
+  <data name="Health_Markdown_Diff" xml:space="preserve">
+    <value>较上次（{0}）：新增 {1} · 已修复 {2}</value>
+  </data>
+  <data name="Health_Markdown_InfoNote" xml:space="preserve">
+    <value>提示项仅统计数量，不列出明细。</value>
+  </data>
+  <data name="Health_Markdown_Truncated" xml:space="preserve">
+    <value>仅列出前 {0} 条（共 {1} 条）；完整明细见 JSON 报告。</value>
+  </data>
+  <data name="Health_Issue_Fake4K" xml:space="preserve">
+    <value>文件名标 4K，实际长边仅 {0}</value>
+  </data>
+  <data name="Health_Issue_FakeHdr" xml:space="preserve">
+    <value>文件名标 HDR，实际为 SDR（{0}）</value>
+  </data>
+  <data name="Health_Issue_FakeAtmos" xml:space="preserve">
+    <value>文件名含 Atmos、DTS:X 或 TrueHD，音轨编码为 {0}</value>
+  </data>
+  <data name="Health_Issue_NoAudio" xml:space="preserve">
+    <value>没有音频流</value>
+  </data>
+  <data name="Health_Issue_NoSubtitle" xml:space="preserve">
+    <value>没有字幕流</value>
+  </data>
+  <data name="Health_Issue_ZeroDuration" xml:space="preserve">
+    <value>时长小于或等于 0</value>
+  </data>
+  <data name="Health_Issue_UndSubtitle" xml:space="preserve">
+    <value>有 {0} 条外挂字幕语言未识别</value>
+  </data>
+  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
+    <value>检查媒体信息</value>
+  </data>
+  <data name="MediaHealthCheckTask_Description_Scan_media_info_for_declaration_mismatches" xml:space="preserve">
+    <value>只读比对文件名标注与已提取的媒体信息并生成报告，不探测媒体文件。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_OptimizeSubtitle_Resolve_strm_media_path_to_local_mount_for_open_subtitles_hash_and_filename_search__requires_open_subtitles_plugin__Default_is_OFF_" xml:space="preserve">
+    <value>优化 STRM 字幕搜索；需要 OpenSubtitles 插件。默认关闭。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_FolderVideoGroupingLimit_Folder_Video_Grouping_Limit" xml:space="preserve">
+    <value>同目录版本合并上限</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_FolderVideoGroupingLimit_Maximum_number_of_videos_in_the_same_folder_eligible_for_multi_version_merge__8_is_the_Emby_default__Default_is_8_" xml:space="preserve">
+    <value>同一文件夹内可参与多版本合并的视频数量上限。Emby 默认值为 8。</value>
+  </data>
+  <data name="PluginOptions_CatchupMinWaitSeconds_Min_Wait_After_Library_Insert__Seconds_" xml:space="preserve">
+    <value>入库后最小等待（秒）</value>
+  </data>
+  <data name="PluginOptions_CatchupMinWaitSeconds_Seconds_to_wait_after_an_item_enters_the_library_before_catch_up_processes_it__letting_initial_scraping_finish__Default_is_0_" xml:space="preserve">
+    <value>入库后等待秒数，用于避开首轮刮削；0–7200，默认 0。</value>
+  </data>
+  <data name="PluginOptions_EnableMemoryAutoRestart_Auto_Restart_On_Memory_Limit" xml:space="preserve">
+    <value>内存超限自动重启</value>
+  </data>
+  <data name="PluginOptions_EnableMemoryAutoRestart_Automatically_restart_the_server_after_working_set_exceeds_the_limit_sustained__Admins_get_a_countdown_notification__Default_is_OFF_" xml:space="preserve">
+    <value>工作集持续超过上限后自动重启服务器，管理员会收到倒计时通知。默认关闭。</value>
+  </data>
+  <data name="PluginOptions_MemoryAutoRestartThresholdMB_Memory_Limit" xml:space="preserve">
+    <value>内存上限（MB）</value>
+  </data>
+  <data name="PluginOptions_MemoryAutoRestartThresholdMB_Working_set_limit_in_MB_before_restart_countdown_starts__Default_is_4096_" xml:space="preserve">
+    <value>工作集超过该 MB 数后开始重启倒计时。默认 4096。</value>
+  </data>
+  <data name="GeneralOptions_CleanMemoryNow_Clean_Memory_Now" xml:space="preserve">
+    <value>立即回收内存</value>
+  </data>
+  <data name="GeneralOptions_ScheduleIndexRebuild_Schedule_Search_Index_Rebuild" xml:space="preserve">
+    <value>计划重建搜索索引</value>
+  </data>
+  <data name="GeneralOptions_OptimizeSearchIndex_Optimize_Search_Index" xml:space="preserve">
+    <value>优化搜索索引</value>
+  </data>
+  <data name="GeneralOptions_OptimizeSearchIndex_Reclaimed" xml:space="preserve">
+    <value>搜索索引已优化，回收 {0} 页（{1} 字节）。</value>
+  </data>
+  <data name="GeneralOptions_OptimizeSearchIndex_Failed" xml:space="preserve">
+    <value>搜索索引优化失败，请查看服务器日志。</value>
+  </data>
+  <data name="GeneralOptions_RestartServer_Restart_Server" xml:space="preserve">
+    <value>重启服务器</value>
+  </data>
+  <data name="RuntimeStatus_ServerRestarting" xml:space="preserve">
+    <value>服务器正在重启。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_AutoMarkWatchedThreshold_Marked_Progress_Threshold" xml:space="preserve">
+    <value>标记进度阈值（%）</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_AutoMarkWatchedThreshold_Playback_progress_percentage_of_current_episode_required_to_mark_previous_episodes_as_watched__5_to_100__Default_is_90_" xml:space="preserve">
+    <value>当前集播放进度达到该百分比（5–100）时，自动标记前几集为已看。默认 90。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_AutoMarkWatchedExcludeFavorites_Exclude_Favorite_Episodes" xml:space="preserve">
+    <value>排除收藏的集</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_AutoMarkWatchedExcludeFavorites_Favorite_episodes_will_not_be_automatically_marked_as_watched__Default_is_OFF_" xml:space="preserve">
+    <value>收藏的集不会被自动标记为已看。默认关闭。</value>
+  </data>
+  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Enable_Automatic_Scraping" xml:space="preserve">
+    <value>自动刮削</value>
+  </data>
+  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Scrape_intro_credits_markers_for_new_content__May_slow_down_library_scans__Default_is_OFF_" xml:space="preserve">
+    <value>刷新后自动刮削缺失标记；可能拖慢扫库。默认关闭。</value>
+  </data>
+  <data name="IntroSkipOptions_EnableIntroDbScrape_IntroDb_Intro_Credits_Scraper" xml:space="preserve">
+    <value>启用在线刮削</value>
+  </data>
+  <data name="IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_" xml:space="preserve">
+    <value>从 IntroDB、TheIntroDB 补齐缺失标记。默认关闭。</value>
+  </data>
+  <data name="IntroSkipOptions_ScrapeLibraryScope_Scrape_Library_Scope" xml:space="preserve">
+    <value>刮削媒体库</value>
+  </data>
+  <data name="IntroSkipOptions_ScrapeLibraryScope_TV_and_mixed_libraries_to_scrape__Blank_includes_all_" xml:space="preserve">
+    <value>剧集/混合库；留空包含全部。</value>
+  </data>
+  <data name="IntroSkipOptions_IncludeMovies_Include_Movies" xml:space="preserve">
+    <value>包含电影</value>
+  </data>
+  <data name="IntroSkipOptions_IncludeMovies_Also_scrape_movies__movies_only_get_chapter_markers_and_do_not_participate_in_skip__Default_is_OFF_" xml:space="preserve">
+    <value>同时刮削电影；仅写章节标记，不参与跳过。默认关闭。</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDbApiKey_Api_Key" xml:space="preserve">
+    <value>introdb.app API Key</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDbApiKey_Optional_TheIntroDB_API_key_sent_via_Bearer_auth_to_raise_the_daily_request_limit__Default_is_empty_" xml:space="preserve">
+    <value>introdb.app 的 Key，按 IMDb ID 查询；留空使用公共限额。</value>
+  </data>
+  <data name="IntroSkipOptions_TidbApiKey_TIDB_API_Key" xml:space="preserve">
+    <value>TheIntroDB API Key</value>
+  </data>
+  <data name="IntroSkipOptions_TidbApiKey_API_key_increases_daily_usage_limits__Default_is_empty_" xml:space="preserve">
+    <value>TheIntroDB（TIDB）的 Key，按 TMDb ID 查询；留空使用公共限额。</value>
+  </data>
+  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers" xml:space="preserve">
+    <value>数据源顺序</value>
+  </data>
+  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Tried_in_order_until_one_succeeds__Default_is_IntroDb_Tidb_" xml:space="preserve">
+    <value>查询顺序。第一个同时提供片头与片尾的源会被整条采用；都没有完整数据时才按字段互补。留空 = IntroDb,Tidb（电影始终先查 TheIntroDB）。</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
+    <value>刮削片头片尾标记</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB" xml:space="preserve">
+    <value>在所选媒体库范围内从在线数据源补齐片头片尾标记，不覆盖其他来源的标记；默认不包含电影。</value>
+  </data>
+  <data name="ImageCapturePostProcess_EnsureAspect16By9_Ensure_Aspect_16x9" xml:space="preserve">
+    <value>单集图裁为 16:9</value>
+  </data>
+  <data name="ImageCapturePostProcess_GenerateBackdrop_Generate_Backdrop" xml:space="preserve">
+    <value>生成缺失背景图</value>
+  </data>
+  <data name="ImageCapturePostProcess_EnsureAspect2By3_Ensure_Aspect_2x3" xml:space="preserve">
+    <value>非单集主图裁为 2:3</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageCapturePostProcessMode_Image_Capture_Post_Processing" xml:space="preserve">
+    <value>截图后处理</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageCapturePostProcessMode_Generate_additional_images_after_capture__Default_is_OFF_" xml:space="preserve">
+    <value>仅处理 Emby 内部元数据目录中的图片；留空不处理。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanFetchRating_Fetch_Douban_Rating" xml:space="preserve">
+    <value>Web 详情页豆瓣评分</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanFetchRating_Description" xml:space="preserve">
+    <value>抓取并缓存豆瓣评分。社区评分来源设为豆瓣时，此开关不生效。默认开启。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanFillOverview_Fill_Overview_Genres_Productions" xml:space="preserve">
+    <value>补全简介与类型</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanFillOverview_Description" xml:space="preserve">
+    <value>仅补缺失的简介、类型与制片地区，不覆盖已有值。仅对中文条目生效。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMdbListCriticRating_Update_Critic_Ratings" xml:space="preserve">
+    <value>更新影评人评分</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMdbListCriticRating_Description" xml:space="preserve">
+    <value>将烂番茄评分写入影评人评分（CriticRating），不修改社区评分。需填写 MdbList API Key；留空时此开关不生效。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanRatingToKodi_Description" xml:space="preserve">
+    <value>将豆瓣评分写入 ProviderIds（DoubanRating），供 Kodi 皮肤、皮肤助手或其它读取 Emby 元数据的工具使用；不修改社区评分。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMdbListProviderRatings_Write_MdbList_Ratings_to_ProviderIds" xml:space="preserve">
+    <value>写入 MdbList 评分到 ProviderIds</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMdbListProviderRatings_Description" xml:space="preserve">
+    <value>将所选 MdbList 评分写入 ProviderIds，供 Kodi 皮肤、皮肤助手或其它读取 Emby 元数据的工具使用；不修改社区评分。需填写 MdbList API Key。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSources_Sources" xml:space="preserve">
+    <value>MdbList 评分来源</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSources_Description" xml:space="preserve">
+    <value>选择要写入 ProviderIds 的 MdbList 评分；未勾选的来源不会写入。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Imdb_IMDb" xml:space="preserve">
+    <value>IMDb</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Metacritic_Metacritic" xml:space="preserve">
+    <value>Metacritic</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_MetacriticUser_Metacritic_User" xml:space="preserve">
+    <value>Metacritic 用户</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Tomatoes_Rotten_Tomatoes" xml:space="preserve">
+    <value>烂番茄</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Popcorn_Rotten_Tomatoes_Audience" xml:space="preserve">
+    <value>烂番茄观众</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Trakt_Trakt" xml:space="preserve">
+    <value>Trakt</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Letterboxd_Letterboxd" xml:space="preserve">
+    <value>Letterboxd</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_RogerEbert_RogerEbert" xml:space="preserve">
+    <value>RogerEbert</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_MyAnimeList_MyAnimeList" xml:space="preserve">
+    <value>MyAnimeList</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanCastChinese_Description" xml:space="preserve">
+    <value>将纯英文演员名替换为豆瓣中文名。仅对中文条目生效。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanPosterFallback_Description" xml:space="preserve">
+    <value>电影缺少主图且首选元数据语言为中文时，使用豆瓣海报。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanRefreshIntervalDays_Description" xml:space="preserve">
+    <value>条目被查看或播放时，距上次检查超过此天数才刷新。0 表示关闭。默认 7 天。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_RatingUpdateLookbackDays_Description" xml:space="preserve">
+    <value>只更新首播日期在此天数内的条目；首次写入与手动全库同步不受此限制。0 表示不限制。默认 365 天。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanCookie_Description" xml:space="preserve">
+    <value>用于豆瓣网页、演员表与图片请求；Access Token 不覆盖这些请求。留空匿名访问，遇到访问限制时设置。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanAccessToken_Description" xml:space="preserve">
+    <value>豆瓣开放平台 V2 Token。配置后优先使用官方接口，覆盖简介、评分、类型、地区、语言；演员表仍通过网页获取，海报取自搜索建议，Cookie 仍可能需要。默认留空。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListApiKey_Description" xml:space="preserve">
+    <value>按 IMDb ID 取分：来源为 IMDb 时写入社区评分，启用影评人评分时写入烂番茄分，启用 ProviderIds 输出时写入所选评分。来源为 IMDb、开启影评人评分或 ProviderIds 输出时必填；留空时 MdbList 相关开关保持可见但不可用。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearSeasonMapButton_Description" xml:space="preserve">
+    <value>清除已缓存的季映射，让季条目重新匹配。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanCookie_Douban_Cookie" xml:space="preserve">
+    <value>豆瓣 Cookie</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanAccessToken_Douban_Access_Token" xml:space="preserve">
+    <value>豆瓣 Access Token</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanRatingToKodi_Sync_Douban_Rating_to_Kodi" xml:space="preserve">
+    <value>写入豆瓣评分到 ProviderIds</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanRefreshIntervalDays_On_Demand_Refresh_Interval_Days" xml:space="preserve">
+    <value>按需刷新间隔（天）</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListApiKey_MdbList_Api_Key" xml:space="preserve">
+    <value>MdbList API Key</value>
+  </data>
+  <data name="MetadataEnhanceOptions_RatingUpdateLookbackDays_Rating_Update_Lookback_Days" xml:space="preserve">
+    <value>评分更新回看天数</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearTagline_Clear_Tagline" xml:space="preserve">
+    <value>清除标语</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearTagline_Clear_taglines_populated_by_the_MovieDb_provider_on_refresh__Default_is_OFF_" xml:space="preserve">
+    <value>刷新时清除 MovieDb 刮削器填充的标语。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_PreferTraditionalChinese_Prefer_Traditional_Chinese" xml:space="preserve">
+    <value>优先繁中</value>
+  </data>
+  <data name="MetadataEnhanceOptions_PreferTraditionalChinese_Convert_simplified_Chinese_overviews_from_the_MovieDb_provider_to_traditional_on_refresh__Default_is_OFF_" xml:space="preserve">
+    <value>刷新时将 MovieDb 刮削的简体中文概要转换为繁体。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DefaultNewLibraryTmdb_Default_New_Library_Tmdb" xml:space="preserve">
+    <value>新建媒体库默认 TMDb</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DefaultNewLibraryTmdb_Prefer_TheMovieDb_over_Tvdb_as_the_default_fetcher_when_creating_new_libraries__Default_is_OFF_" xml:space="preserve">
+    <value>新建媒体库时优先使用 TheMovieDb 作为默认刮削器。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanCastChinese_Douban_Cast_Chinese_Names" xml:space="preserve">
+    <value>演员中文名</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanPosterFallback_Douban_Poster_Fallback" xml:space="preserve">
+    <value>海报备用来源</value>
+  </data>
+  <data name="AreYouSureToContinue" xml:space="preserve">
+    <value>您确定要继续吗？</value>
+  </data>
+  <data name="ExclusiveControl_ExtractAlternative_ExtractAlternative" xml:space="preserve">
+    <value>刷新时提取其他版本</value>
+  </data>
+  <data name="ExclusiveControl_StrictProbeBlock_StrictProbeBlock" xml:space="preserve">
+    <value>阻止原生探测（实验）</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MergeMoviePreferences_Movie_Merge_Preference" xml:space="preserve">
+    <value>电影合并偏好</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MergeSeriesPreferences_Series_Merge_Preference" xml:space="preserve">
+    <value>剧集合并偏好</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MergeSeriesPreferences_Series_merge_works_across_libraries_only_in_GlobalScope" xml:space="preserve">
+    <value>跨库的同一剧集版本合并仅在“全局范围”下生效。</value>
+  </data>
+  <data name="ExtractVideoThumbnailTask_Description_Extract_video_thumbnail_preview" xml:space="preserve">
+    <value>在已启用章节图像提取的媒体库中，为符合条件且缺少章节图的视频生成缩略图与章节图。</value>
+  </data>
+  <data name="EpisodeRefreshTask_Description_Refresh_metadata_for_episodes_missing_overview" xml:space="preserve">
+    <value>按设置的刷新规则、回溯天数和媒体库范围，更新需要刷新的单集元数据与图片。</value>
+  </data>
+  <data name="CatchupTask_EpisodeRefresh_EpisodeRefresh" xml:space="preserve">
+    <value>剧集元数据刷新</value>
+  </data>
+  <data name="ItemType_Video_Video" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoRestoreMode_Only_restore_media_info__chapters__and_video_thumbnails_from_JSON_or_BIF__skipping_extraction__Default_is_OFF_" xml:space="preserve">
+    <value>只从 JSON/BIF 恢复，不探测。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoRestoreMode_MediaInfo_Restore_Mode" xml:space="preserve">
+    <value>仅恢复</value>
+  </data>
+  <data name="DisclaimerButtonText" xml:space="preserve">
+    <value>点击查看免责声明。未删除插件前，请勿发送日志至官方。请务必牢记！</value>
+  </data>
+  <data name="IntroSkipOptions_BlacklistShows_List_of_Series_Id_or_Season_Id_separated_by_comma_or_semicolon__Default_is_EMPTY" xml:space="preserve">
+    <value>剧集/季 ID，逗号分隔。默认留空。</value>
+  </data>
+  <data name="Notification_DeepDelete_EventName" xml:space="preserve">
+    <value>媒体深度删除</value>
+  </data>
+  <data name="Notification_MetadataUpdate_EventName" xml:space="preserve">
+    <value>媒体元数据更新</value>
+  </data>
+  <data name="Notification_MetadataUpdate_EventDescription" xml:space="preserve">
+    <value>{0}\n路径：{1}\n原因：{2}</value>
+  </data>
+  <data name="Notification_ImageUpdate_EventName" xml:space="preserve">
+    <value>媒体影像更新</value>
+  </data>
+  <data name="Notification_ImageUpdate_EventDescription" xml:space="preserve">
+    <value>{0}\n路径：{1}</value>
+  </data>
+  <data name="Notification_BoxsetUpdate_EventName" xml:space="preserve">
+    <value>合集更新</value>
+  </data>
+  <data name="Notification_BoxsetUpdate_EventDescription" xml:space="preserve">
+    <value>合集：{0}\n条目：{1}\n动作：{2}</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MetadataUpdateTrackedFields_Metadata_Update_Tracked_Fields" xml:space="preserve">
+    <value>元数据更新追踪字段</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MetadataUpdateTrackedFields_Comma_separated_metadata_fields_that_trigger_the_metadata_update_notification__blank_notifies_all__Default_is_EMPTY_" xml:space="preserve">
+    <value>设置触发通知的字段，逗号分隔；留空全部通知。无法获取变更字段时不过滤。</value>
+  </data>
+  <data name="Notification_DeepDelete_EventDescription" xml:space="preserve">
+    <value>名称:\n{0}\n\n路径:\n{1}\n\n挂载路径:\n{2}</value>
+  </data>
+  <data name="DeletePersonTask_Description_Deletes_all_persons" xml:space="preserve">
+    <value>删除媒体库中的所有人物条目。仅在调试模式下可用。</value>
+  </data>
+  <data name="PersistMediaInfoOption_None_None" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Disclaimer" xml:space="preserve">
+    <value>免责声明</value>
+  </data>
+  <data name="OKButtonCaption" xml:space="preserve">
+    <value>接受</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshScope_Episode_Metadata_Refresh_Scope" xml:space="preserve">
+    <value>单集刷新范围</value>
+  </data>
+  <data name="EpisodeRefreshOption_NoOverview_No_Overview" xml:space="preserve">
+    <value>无简介</value>
+  </data>
+  <data name="EpisodeRefreshOption_NoImage_No_Image" xml:space="preserve">
+    <value>无图</value>
+  </data>
+  <data name="EpisodeRefreshOption_NonChineseOverview_Non_Chinese_Overview" xml:space="preserve">
+    <value>非中文简介</value>
+  </data>
+  <data name="EpisodeRefreshOption_DefaultEpisodeName_Default_Episode_Name" xml:space="preserve">
+    <value>默认集标题</value>
+  </data>
+  <data name="EpisodeRefreshOption_DefaultSeasonName_Default_Season_Name" xml:space="preserve">
+    <value>默认季标题</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshScope_Episode_refresh_scope_for_scheduled_task_and_catch_up__Default_is_no_overview_and_no_image_" xml:space="preserve">
+    <value>设置计划任务与追更的单集刷新条件；媒体库范围另设。</value>
+  </data>
+  <data name="EpisodeRefreshOption_ReplaceCapturedImage_Replace_Captured_Image" xml:space="preserve">
+    <value>替换视频截图</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshLookBackDays_Episode_Refresh_Lookback_Days" xml:space="preserve">
+    <value>单集刷新回溯天数</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshLookbackDays_Episode_metadata_refresh_lookback_days__Default_is_365_" xml:space="preserve">
+    <value>计划任务剧集元数据刷新的回溯天数，默认为365天。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshLibraryScope_Episode_Refresh_Library_Scope" xml:space="preserve">
+    <value>单集刷新媒体库范围</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshLibraryScope_Episode_refresh_library_scope__Blank_includes_all_TV_shows_libraries_" xml:space="preserve">
+    <value>计划任务的单集刷新范围；留空包含全部适用媒体库。追更不适用。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheMode_Build_Local_Metadata_Cache" xml:space="preserve">
+    <value>缓存模式</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheMode_Description" xml:space="preserve">
+    <value>设置本地元数据缓存的读写方式。默认关闭。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheRootFolder_Metadata_Cache_Root_Folder" xml:space="preserve">
+    <value>元数据缓存根目录</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheRootFolder_Description" xml:space="preserve">
+    <value>本地 TMDb 缓存/覆盖目录的根目录，模式非“关闭”时必填。默认留空。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheTtlDays_Cache_TTL_Days" xml:space="preserve">
+    <value>缓存有效期（天）</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheTtlDays_Description" xml:space="preserve">
+    <value>被动缓存超过该天数后不再读取；0 表示永不过期。override 与 patches 不受影响。默认 30。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearRecentTmdbCacheOnStartup_Clear_TMDB_Cache_On_Startup" xml:space="preserve">
+    <value>启动时清空 TMDb 缓存</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearRecentTmdbCacheOnStartup_Description" xml:space="preserve">
+    <value>每次启动清空被动 TMDb 缓存，保留 override 与合并补丁。默认关闭。</value>
+  </data>
+  <data name="MetadataCacheOption_None_None" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="MetadataCacheOption_PreferCacheThenOnline_PreferCacheThenOnline" xml:space="preserve">
+    <value>优先使用缓存</value>
+  </data>
+  <data name="MetadataCacheOption_PreferOnlineWithCache_PreferOnlineWithCache" xml:space="preserve">
+    <value>在线刮削并缓存</value>
+  </data>
+  <data name="MetadataCacheOption_UseOverrideCacheOnly_UseOverrideCacheOnly" xml:space="preserve">
+    <value>仅使用覆盖缓存</value>
+  </data>
+  <data name="MetadataCacheRootFolderNotExist" xml:space="preserve">
+    <value>元数据缓存根目录不可用（所在盘或上级目录不存在，或无写入权限）。</value>
+  </data>
+  <data name="MetadataCacheRootFolderRequired" xml:space="preserve">
+    <value>启用本地元数据缓存前，请先指定缓存根目录。</value>
+  </data>
+  <data name="MetadataCacheRootFolderNotAllowed" xml:space="preserve">
+    <value>目录不能为盘符根、系统目录或 Emby 数据目录。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_RefreshPersonMode_Refresh_Person_Preferences" xml:space="preserve">
+    <value>人物刷新偏好</value>
+  </data>
+  <data name="MetadataEnhanceOptions_RefreshPersonMode_By_default__refresh_metadata__30_days_old__excluding_adults_and_those_with_an_avatar_" xml:space="preserve">
+    <value>默认跳过 30 天内更新且姓名、简介均为中文的人物；已有头像时不刷新图片。</value>
+  </data>
+  <data name="RefreshPersonOption_Default_Default" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="RefreshPersonOption_FullRefresh_FullRefresh" xml:space="preserve">
+    <value>刷新全部人物元数据</value>
+  </data>
+  <data name="RefreshPersonOption_NoAdult_NoAdult" xml:space="preserve">
+    <value>排除成人人物</value>
+  </data>
+  <data name="RefreshPersonOption_ExcludeIfChinese_ExcludeIfChinese" xml:space="preserve">
+    <value>已有中文元数据则排除</value>
+  </data>
+  <data name="RefreshPersonOption_DownloadImagesInAdvance_DownloadImagesInAdvance" xml:space="preserve">
+    <value>预先下载头像</value>
+  </data>
+  <data name="RefreshPersonOption_DefaultImageRefresh_DefaultImageRefresh" xml:space="preserve">
+    <value>优先跳过已有头像</value>
+  </data>
+  <data name="RefreshPersonOption_FullImageRefresh_FullImageRefresh" xml:space="preserve">
+    <value>刷新全部人物图片</value>
+  </data>
+  <data name="MergeScopeOption_FolderScope_FolderScope" xml:space="preserve">
+    <value>同目录合并</value>
+  </data>
+  <data name="ExclusiveControl_NoNfoSaverOptimization_No_Nfo_Saver_Optimization" xml:space="preserve">
+    <value>禁用 NFO 保存优化</value>
+  </data>
+  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
+    <value>删除所有人物条目</value>
+  </data>
+  <data name="ExtractVideoThumbnailTask_Name_Extract_Video_Thumbnail" xml:space="preserve">
+    <value>提取视频缩略图</value>
+  </data>
+  <data name="MergeMultiVersionTask_Name_Merge_Multi_Versions" xml:space="preserve">
+    <value>合并多版本</value>
+  </data>
+  <data name="BuildDoubanCacheTask_Name_Build_Douban_Cache" xml:space="preserve">
+    <value>同步评分数据</value>
+  </data>
+  <data name="BuildDoubanCacheTask_Description_Pre_fetches_Douban_subject_data_for_movies_and_series_into_the_local_cache__Cached_items_are_skipped" xml:space="preserve">
+    <value>同步电影、剧集和季的豆瓣 ID、条目数据与勾选的评分输出；按设置写入评分徽章、DoubanRating、简介、演员、海报与 MdbList 评分。仅当社区评分来源为豆瓣时更新 CommunityRating；其他来源不动社区评分。默认不配置触发器。</value>
+  </data>
+  <data name="RefreshEpisodeTask_Name_Refresh_Episode" xml:space="preserve">
+    <value>刷新单集元数据</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_ExtractionScope" xml:space="preserve">
+    <value>提取范围</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_ImageCapture" xml:space="preserve">
+    <value>图像捕获</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_IsoTool" xml:space="preserve">
+    <value>ISO 提取</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_HdrTagging" xml:space="preserve">
+    <value>HDR 标注</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableHdrTagging_Enable_HDR_tagging" xml:space="preserve">
+    <value>HDR 标注</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableHdrTagging_Tag_HDR_Vivid_and_dual_layer_Dolby_Vision_Profile_7__Requires_a_server_restart__Default_is_OFF_" xml:space="preserve">
+    <value>为 HDR Vivid 与双层杜比视界添加画质标签；修改后需重启。默认关闭。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableDolbyVisionProfileTagging_Tag_dual_layer_Dolby_Vision_as_Profile_7" xml:space="preserve">
+    <value>标注双层杜比视界为 Profile 7</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableDolbyVisionProfileTagging_Marks_the_1080p_enhancement_layer_as_Profile_7_6__Keep_ON_unless_your_player_mishandles_it_" xml:space="preserve">
+    <value>将 1080p 增强层标为 Profile 7.6；Emby 不区分 FEL/MEL。播放异常时关闭。默认开启。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableHdrVividTagging_Show_HDR_Vivid_label" xml:space="preserve">
+    <value>显示 HDR Vivid 标签</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CaptureHdrStaticMetadata_Capture_HDR_static_metadata" xml:space="preserve">
+    <value>补采 HDR 静态元数据</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CaptureHdrStaticMetadata_Read_MaxCLL_MaxFALL_and_mastering_display_from_probe_side_data_and_write_them_to_the_video_track_title__Default_is_OFF_" xml:space="preserve">
+    <value>读取 HDR 静态元数据（MaxCLL / MaxFALL 与母版显示信息），写入视频轨标题；仅补充信息，不改变播放与画质判定。默认关闭。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableHdrVividTagging_Detects_CUVA_dynamic_metadata_and_shows_the_video_range_label_as_HDR_Vivid_" xml:space="preserve">
+    <value>检测 CUVA 元数据；HDR 片源会额外读一帧。默认开启。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_MediaInfoPersist" xml:space="preserve">
+    <value>信息持久化</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_AutoCatchup" xml:space="preserve">
+    <value>自动补漏</value>
+  </data>
+  <data name="MediaInfoExtractOptions_AutoExtractOnScan_Auto_Extract_After_Library_Scan" xml:space="preserve">
+    <value>扫库后补全</value>
+  </data>
+  <data name="MediaInfoExtractOptions_AutoExtractOnScan_When_enabled__items_missing_media_info_are_extracted_automatically_after_each_library_scan__Default_is_ON_" xml:space="preserve">
+    <value>扫描后提取缺失媒体信息。默认开启。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_AutoRetryFailed_Auto_Retry_Failed_Items" xml:space="preserve">
+    <value>失败重试</value>
+  </data>
+  <data name="MediaInfoExtractOptions_AutoRetryFailed_Failed_or_unreachable_items_are_recorded_and_retried_on_the_next_scan__Default_is_ON_" xml:space="preserve">
+    <value>失败条目在下次扫库时重试。默认开启。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MaxRetryAttempts_Max_Retry_Attempts" xml:space="preserve">
+    <value>重试次数上限</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MaxRetryAttempts_Maximum_retry_attempts_per_item__items_exceeding_this_limit_are_removed_from_the_queue__Default_is_3_" xml:space="preserve">
+    <value>超过后移出重试队列。默认 3 次。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_OnDemand" xml:space="preserve">
+    <value>按需提取</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ExtractOnBrowse_Extract_When_Opening_Details" xml:space="preserve">
+    <value>打开详情页时提取</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ExtractOnBrowse_Extract_in_the_background_when_opening_a_detail_page_for_an_item_without_media_info__Default_is_OFF_" xml:space="preserve">
+    <value>详情页发现缺少媒体信息时后台提取。默认关闭。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableMediaInfoPreload_Preload_Next_Episode_During_Playback" xml:space="preserve">
+    <value>播放时预加载下一集</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableMediaInfoPreload_Extract_media_info_for_the_next_episode_in_the_background_while_playing__Default_is_OFF_" xml:space="preserve">
+    <value>播放时后台提取下一集媒体信息。默认关闭。</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
+    <value>提取控制与性能</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Fingerprint" xml:space="preserve">
+    <value>片头指纹检测</value>
+  </data>
+  <data name="IntroSkipOptions_Group_IntroCreditsDetection" xml:space="preserve">
+    <value>片头与片尾检测</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Enhanced" xml:space="preserve">
+    <value>启用原生片头/片尾探测</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Description" xml:space="preserve">
+    <value>为原生片头/片尾检测提供范围控制并支持 STRM；片尾还需在媒体库设置中开启。默认关闭。</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Scrape" xml:space="preserve">
+    <value>在线刮削</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
+    <value>播放探测</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_VersionMerge" xml:space="preserve">
+    <value>合并</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_VersionDisplay" xml:space="preserve">
+    <value>展示</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_Playback" xml:space="preserve">
+    <value>播放、清理与安全</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_Safety" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_DryRun_Dry_Run" xml:space="preserve">
+    <value>演练模式</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_DryRun_Description" xml:space="preserve">
+    <value>清除片头片尾标记、清理媒体信息、删除版本等破坏性操作仅记录日志，不写库、不删文件。社区评分统一等可重跑的元数据覆盖不受此开关影响。默认关闭。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_Notification" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="GeneralOptions_Group_TaskConcurrency" xml:space="preserve">
+    <value>任务并发</value>
+  </data>
+  <data name="GeneralOptions_Group_Memory" xml:space="preserve">
+    <value>内存管理</value>
+  </data>
+  <data name="GeneralOptions_Group_ConfigTransfer" xml:space="preserve">
+    <value>配置备份与恢复</value>
+  </data>
+  <data name="GeneralOptions_Group_RuntimeStatus" xml:space="preserve">
+    <value>维护工具</value>
+  </data>
+  <data name="Options_Group_Advanced" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="Options_Group_DiagnosticsMaintenance" xml:space="preserve">
+    <value>诊断与维护</value>
+  </data>
+  <data name="ModOptions_Group_ChineseSearch" xml:space="preserve">
+    <value>中文搜索</value>
+  </data>
+  <data name="PluginOptions_EditorTitle_Basic_Settings" xml:space="preserve">
+    <value>基础设置</value>
+  </data>
+  <data name="PluginOptions_EnablePlugin_Enable_Plugin" xml:space="preserve">
+    <value>启用插件</value>
+  </data>
+  <data name="PluginOptions_EnablePlugin_Description" xml:space="preserve">
+    <value>关闭后停止插件功能，保留设置读写。重启后生效。默认开启。</value>
+  </data>
+  <data name="NetworkProxyOptions_EditorTitle_Network_Direct_Link" xml:space="preserve">
+    <value>网络与接口</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearSeasonMapButton_Clear_Season_Map" xml:space="preserve">
+    <value>清除季映射</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_MultipleVersions" xml:space="preserve">
+    <value>多版本</value>
+  </data>
+  <data name="DisclaimerDialog_EditorTitle_Disclaimer" xml:space="preserve">
+    <value>免责声明</value>
+  </data>
+  <data name="DisclaimerDialog_Statement_Disclaimer" xml:space="preserve">
+    <value>本项目为 GPL-3.0 开源项目，与 Emby LLC 没有任何关联，也未获得 Emby LLC 的授权或认可。本项目的目的是为合法购买并安装了 Emby 软件的用户提供额外的功能增强和使用便利。卸载本插件前，请勿向官方提交日志。</value>
+  </data>
+  <data name="DisclaimerDialog_UsageNoticeCaption_TermsOfUse" xml:space="preserve">
+    <value>使用须知</value>
+  </data>
+  <data name="DisclaimerDialog_LegalUse_Title" xml:space="preserve">
+    <value>合法使用</value>
+  </data>
+  <data name="DisclaimerDialog_LegalUse_Description" xml:space="preserve">
+    <value>本项目仅适用于合法安装和使用 Emby 软件的用户。&#10;使用本项目时，用户需自行确保遵守 Emby 软件的服务条款和使用许可协议。</value>
+  </data>
+  <data name="DisclaimerDialog_License_Title" xml:space="preserve">
+    <value>开源协议</value>
+  </data>
+  <data name="DisclaimerDialog_License_Description" xml:space="preserve">
+    <value>本项目免费提供，无付费版本，按 GPL-3.0 发布。&#10;使用、修改和分发请遵循 GPL-3.0；衍生作品须同样以 GPL-3.0 发布并保留版权声明。</value>
+  </data>
+  <data name="DisclaimerDialog_NoProprietaryComponents_Title" xml:space="preserve">
+    <value>不包含 Emby 专有组件</value>
+  </data>
+  <data name="DisclaimerDialog_NoProprietaryComponents_Description" xml:space="preserve">
+    <value>本项目未包含 Emby 软件的任何专有组件（例如：DLL 文件、代码、图标或其他版权资源）。&#10;使用本项目不会直接修改或分发 Emby 软件本身。</value>
+  </data>
+  <data name="DisclaimerDialog_FeatureLimits_Title" xml:space="preserve">
+    <value>功能限制</value>
+  </data>
+  <data name="DisclaimerDialog_FeatureLimits_Description" xml:space="preserve">
+    <value>本项目不会绕过 Emby 的授权机制、数字版权保护 (DRM)，或以任何方式解锁其付费功能。&#10;本项目仅在运行时动态注入代码，且不会篡改 Emby 软件的核心功能。</value>
+  </data>
+  <data name="DisclaimerDialog_UserResponsibility_Title" xml:space="preserve">
+    <value>用户责任</value>
+  </data>
+  <data name="DisclaimerDialog_UserResponsibility_Description" xml:space="preserve">
+    <value>用户在使用本项目时，需自行承担遵守相关法律法规的责任。&#10;如果用户使用本项目违反了 Emby 的服务条款或相关法律法规，本项目开发者概不负责。</value>
+  </data>
+  <data name="DisclaimerDialog_DisclaimerCaption_LimitationOfLiability" xml:space="preserve">
+    <value>免责声明</value>
+  </data>
+  <data name="DisclaimerDialog_Liability_Description" xml:space="preserve">
+    <value>本项目开发者不对因使用本项目而可能导致的任何直接或间接后果，&#10;包括但不限于数据丢失、软件故障或法律纠纷负责。</value>
+  </data>
+  <data name="DisclaimerDialog_Contact_Description" xml:space="preserve">
+    <value>如果认为本项目可能侵犯相关方的合法权益，请与开发者取得联系。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_LibraryScopePlayProgress_Title" xml:space="preserve">
+    <value>各媒体库内记录播放进度</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_LibraryScopePlayProgress_Description" xml:space="preserve">
+    <value>多库重复条目分别记录进度与收藏。切换后需重启并运行“重建播放进度索引”；各模式进度互不可见。默认关闭。</value>
+  </data>
+  <data name="RebuildUserDataKeysTask_Name_Rebuild_Play_Progress_Keys" xml:space="preserve">
+    <value>重建播放进度索引</value>
+  </data>
+  <data name="RebuildUserDataKeysTask_Description_Recompute_and_persist_the_per_library_user_data_key_for_every_movie_and_episode__Run_once_after_toggling_Track_Play_Progress_per_Library_and_restarting" xml:space="preserve">
+    <value>重算电影、剧集、季和单集的按媒体库播放进度索引。更改“各媒体库内记录播放进度”并重启 Emby 后运行一次；关闭该功能后再次运行可恢复原索引。</value>
+  </data>
+  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
+    <value>清理过期元数据缓存</value>
+  </data>
+  <data name="CleanupMetadataCacheTask_Description_Delete_expired_passive_cache_files__override_and_patches_are_kept" xml:space="preserve">
+    <value>删除已过期的本地元数据缓存文件，保留覆盖文件与补丁。缓存未启用或有效期为 0 时不执行。</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Server_Side_Version_Label" xml:space="preserve">
+    <value>服务端版本标签</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Write_the_same_label_into_MediaSourceInfo_Name_so_Kodi_Apple_TV_and_mobile_apps_see_it_too__Only_applies_when_a_title_has_multiple_versions__Default_is_OFF_" xml:space="preserve">
+    <value>将版本标签写入服务端媒体源名称；仅限多版本条目，且标签来源不能为系统默认。默认关闭。</value>
+  </data>
+  <data name="ScheduledTasks_EditorTitle_Scheduled_Tasks" xml:space="preserve">
+    <value>常用任务</value>
+  </data>
+  <data name="ScheduledTasks_Started" xml:space="preserve">
+    <value>已开始执行：{0}</value>
+  </data>
+  <data name="ScheduledTasks_AlreadyRunning" xml:space="preserve">
+    <value>任务正在运行：{0}</value>
+  </data>
+  <data name="ScheduledTasks_NotFound" xml:space="preserve">
+    <value>任务不存在：{0}</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransferFolder_Config_Transfer_Folder" xml:space="preserve">
+    <value>配置导出/导入目录</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransferFolder_Description" xml:space="preserve">
+    <value>留空使用插件配置目录。导出写入 StrmAssistant-Config.json，导入读取同名文件。</value>
+  </data>
+  <data name="GeneralOptions_ExportConfig_Export_Config" xml:space="preserve">
+    <value>导出配置</value>
+  </data>
+  <data name="GeneralOptions_ImportConfig_Import_Config" xml:space="preserve">
+    <value>导入配置</value>
+  </data>
+  <data name="GeneralOptions_ImportConfig_Confirm" xml:space="preserve">
+    <value>将用该文件覆盖当前配置，确定继续？</value>
+  </data>
+  <data name="GeneralOptions_VerifyMetadataCache_Verify_Metadata_Cache" xml:space="preserve">
+    <value>核对元数据缓存</value>
+  </data>
+  <data name="GeneralOptions_VerifyMetadataCache_NotEnabled" xml:space="preserve">
+    <value>元数据缓存未启用或目录不存在。</value>
+  </data>
+  <data name="GeneralOptions_VerifyMetadataCache_Result" xml:space="preserve">
+    <value>缓存 {0} 文件，过期 {1}；override {2}，patches {3}；孤儿 {4}，缺缓存 {5}</value>
+  </data>
+  <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
+    <value>插件已停用，无法提取媒体信息。请先在基础设置中启用插件。</value>
+  </data>
+  <data name="MediaInfoMenu_NoSupportedItems" xml:space="preserve">
+    <value>所选项目无可处理视频。</value>
+  </data>
+  <data name="MediaInfoMenu_DryRun" xml:space="preserve">
+    <value>演练模式：未删除任何媒体信息。</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransfer_Exported" xml:space="preserve">
+    <value>已导出配置：{0}</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransfer_FileMissing" xml:space="preserve">
+    <value>未找到配置文件：{0}</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransfer_Imported" xml:space="preserve">
+    <value>配置导入：成功 {0} 项，拒绝 {1} 项，失败 {2} 项，回读不一致 {3} 项</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransfer_Failed" xml:space="preserve">
+    <value>配置操作失败：{0}</value>
+  </data>
+  <data name="ConfigImport_EmptyBody" xml:space="preserve">
+    <value>请求内容为空，请选择配置文件。</value>
+  </data>
+  <data name="ConfigImport_TooLarge" xml:space="preserve">
+    <value>配置文件超过 1 MB 上限。</value>
+  </data>
+  <data name="ConfigImport_MissingValues" xml:space="preserve">
+    <value>配置文件缺少 values 字段。</value>
+  </data>
+  <data name="ConfigImport_InvalidJson" xml:space="preserve">
+    <value>配置文件 JSON 无效：{0}。</value>
+  </data>
+  <data name="ConfigImport_Failed" xml:space="preserve">
+    <value>导入失败：{0}。请查看服务器日志。</value>
+  </data>
+  <data name="PluginConfigurationCorrupt" xml:space="preserve">
+    <value>配置已损坏。请修复或删除后重启 Emby。</value>
+  </data>
+  <data name="GeneralOptions_ClearMetadataCache_Clear_Metadata_Cache" xml:space="preserve">
+    <value>清理元数据缓存</value>
+  </data>
+  <data name="GeneralOptions_ClearMetadataCacheResult_Cleared" xml:space="preserve">
+    <value>已清理被动元数据缓存（{0} 个文件）。</value>
+  </data>
+  <data name="GeneralOptions_ClearMetadataCacheResult_NotInitialized" xml:space="preserve">
+    <value>元数据缓存目录未初始化，未执行清理。</value>
+  </data>
+  <data name="ScheduledTasks_EditorTitle_Common_Tasks" xml:space="preserve">
+    <value>常用任务</value>
+  </data>
+  <data name="ScheduledTasks_Button_Rebuild_Keys" xml:space="preserve">
+    <value>重建播放进度索引</value>
+  </data>
+  <data name="ScheduledTasks_Button_Extract_MediaInfo" xml:space="preserve">
+    <value>提取媒体信息</value>
+  </data>
+  <data name="ScheduledTasks_Button_Merge_MultiVersion" xml:space="preserve">
+    <value>合并多版本</value>
+  </data>
+  <data name="ScheduledTasks_Button_Refresh_Episodes" xml:space="preserve">
+    <value>刷新单集元数据</value>
+  </data>
+  <data name="Overview_Status_Caption" xml:space="preserve">
+    <value>运行概览</value>
+  </data>
+  <data name="Health_Status_Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Overview_Status_Health" xml:space="preserve">
+    <value>　· 片源：{0}</value>
+  </data>
+  <data name="Overview_Status_HealthCritical" xml:space="preserve">
+    <value>{0} 严重</value>
+  </data>
+  <data name="Overview_Status_HealthWarning" xml:space="preserve">
+    <value>{0} 警告</value>
+  </data>
+  <data name="Overview_Status_Text" xml:space="preserve">
+    <value>内存 {0}/{1} MB（{2}%）· 任务 {3} · 队列 {4} · 索引 {5} · 最近扫描 {6}</value>
+  </data>
+  <data name="Overview_Status_QueueBreakdown" xml:space="preserve">
+    <value>{0}（{1}）</value>
+  </data>
+  <data name="Overview_Status_QueueMedia" xml:space="preserve">
+    <value>媒体 {0}</value>
+  </data>
+  <data name="Overview_Status_QueueIntro" xml:space="preserve">
+    <value>片头 {0}</value>
+  </data>
+  <data name="Overview_Status_QueueEpisode" xml:space="preserve">
+    <value>剧集 {0}</value>
+  </data>
+  <data name="Overview_Status_IndexPending" xml:space="preserve">
+    <value>待重建</value>
+  </data>
+  <data name="Overview_Status_None" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="Overview_Status_DryRun" xml:space="preserve">
+    <value>　· 演练模式</value>
+  </data>
+  <data name="Overview_Status_Conflict" xml:space="preserve">
+    <value>　· 冲突插件：{0}</value>
+  </data>
+  <data name="Overview_Status_Restart" xml:space="preserve">
+    <value>　· 内存超限，{0} 秒后重启</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_AutoOnDemand" xml:space="preserve">
+    <value>提取策略</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_StorageCapture" xml:space="preserve">
+    <value>存储与截图</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_IsoHdr" xml:space="preserve">
+    <value>ISO 与 HDR</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_PosterPerson" xml:space="preserve">
+    <value>海报与人物</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_ScrapeEpisodeGroup" xml:space="preserve">
+    <value>剧集刮削与分组</value>
+  </data>
+<data name="NetworkProxyOptions_Group_NetworkDirectLink" xml:space="preserve">
+    <value>网络与直链</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_NotificationAndLogs" xml:space="preserve">
+    <value>通知与日志</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_Logs" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="IntroSkipOptions_MaxIntroDurationSeconds_Description" xml:space="preserve">
+    <value>范围 10–600，默认 150。</value>
+  </data>
+  <data name="IntroSkipOptions_MaxCreditsDurationSeconds_Description" xml:space="preserve">
+    <value>范围 10–600，默认 360。</value>
+  </data>
+  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds_Description" xml:space="preserve">
+    <value>首次快进起点超过此值时，将片头起点记为 0；范围 30–120，默认 60。</value>
+  </data>
+  <data name="PluginUpdateOptions_EditorTitle_Plugin_Update" xml:space="preserve">
+    <value>插件更新</value>
+  </data>
+  <data name="PluginUpdateOptions_CheckUpdate_Check_for_Updates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="PluginUpdateOptions_AutoDownloadUpdate_Auto_Download_Updates" xml:space="preserve">
+    <value>自动下载更新</value>
+  </data>
+  <data name="PluginUpdateOptions_AutoDownloadUpdate_Description" xml:space="preserve">
+    <value>自动安装同一主版本更新；主版本升级需手动处理。默认关闭。</value>
+  </data>
+  <data name="PluginUpdateOptions_GitHubToken_GitHub_Token" xml:space="preserve">
+    <value>GitHub Token</value>
+  </data>
+  <data name="PluginUpdateOptions_GitHubToken_Description" xml:space="preserve">
+    <value>可选。提高 GitHub API 限额（未登录 60 次/小时/IP，登录后 5000 次/小时）。仅在直连时发送，不经过代理。</value>
+  </data>
+  <data name="PluginUpdateOptions_GitHubProxy_GitHub_Proxy" xml:space="preserve">
+    <value>GitHub 代理</value>
+  </data>
+  <data name="PluginUpdateOptions_GitHubProxy_Description" xml:space="preserve">
+    <value>可选。GitHub 访问加速前缀（如镜像地址），留空直连。API 限额用尽时会尝试 Releases 页面回退。</value>
+  </data>
+  <data name="PluginUpdateTask_Name_Check_Plugin_Updates" xml:space="preserve">
+    <value>检查插件更新</value>
+  </data>
+  <data name="PluginUpdateTask_Description_Checks_GitHub_Releases_and_optionally_updates" xml:space="preserve">
+    <value>每周检查官方 GitHub Release；启用自动下载后安装同一主版本的更新，更新后需重启 Emby。</value>
+  </data>
+  <data name="PluginUpdate_Status_NeverChecked" xml:space="preserve">
+    <value>尚未检查</value>
+  </data>
+  <data name="PluginUpdate_Status_Summary" xml:space="preserve">
+    <value>当前 {0} · 最新 {1} · 检查于 {2}</value>
+  </data>
+  <data name="PluginUpdate_Status_UpToDate" xml:space="preserve">
+    <value>已是最新</value>
+  </data>
+  <data name="PluginUpdate_Status_UpdateAvailable" xml:space="preserve">
+    <value>可更新到 {0}</value>
+  </data>
+  <data name="PluginUpdate_Status_Updated" xml:space="preserve">
+    <value>已更新到 {0}，重启后生效</value>
+  </data>
+  <data name="PluginUpdate_Status_MajorAvailable" xml:space="preserve">
+    <value>发现新的主版本 {0}，请手动升级。</value>
+  </data>
+  <data name="PluginUpdate_Status_Failed" xml:space="preserve">
+    <value>检查失败</value>
+  </data>
+  <data name="PluginUpdate_Notify_UpdateAvailable" xml:space="preserve">
+    <value>发现插件更新 {0}。</value>
+  </data>
+  <data name="PluginUpdate_Notify_Updated" xml:space="preserve">
+    <value>插件已更新到 {0}，请重启 Emby 生效。</value>
+  </data>
+  <data name="PluginUpdate_Notify_MajorAvailable" xml:space="preserve">
+    <value>发现新的主版本 {0}，请阅读更新说明后手动升级。</value>
+  </data>
+  <data name="PluginUpdate_Notify_Failed" xml:space="preserve">
+    <value>插件更新失败：{0}</value>
+  </data>
+  <data name="PluginUpdate_Error_ApiForbidden" xml:space="preserve">
+    <value>GitHub 拒绝访问或限流（403/429），请检查请求限额或代理。</value>
+  </data>
+  <data name="PluginUpdate_Error_DownloadForbidden" xml:space="preserve">
+    <value>插件下载失败（403/429），请检查发布资产或代理。</value>
+  </data>
+  <data name="PluginUpdate_Error_Unauthorized" xml:space="preserve">
+    <value>GitHub 认证失败（401）：Token 无效或已过期。</value>
+  </data>
+  <data name="PluginUpdate_Error_ApiNotFound" xml:space="preserve">
+    <value>GitHub 仓库或 Release 不存在（404）。</value>
+  </data>
+  <data name="PluginUpdate_Error_DownloadNotFound" xml:space="preserve">
+    <value>下载地址不存在（404）：Release 资产可能已被删除。</value>
+  </data>
+  <data name="PluginUpdate_Error_HttpStatus" xml:space="preserve">
+    <value>GitHub 返回 HTTP {0}。</value>
+  </data>
+  <data name="PluginUpdate_Error_Network" xml:space="preserve">
+    <value>无法连接 GitHub，请检查网络、代理或防火墙。</value>
+  </data>
+  <data name="PluginUpdate_Error_FallbackFailed" xml:space="preserve">
+    <value>GitHub API 不可用，Releases 页面回退也失败：{0}</value>
+  </data>
+  <data name="PluginUpdate_Error_FallbackParse" xml:space="preserve">
+    <value>Releases 页面未返回可识别的版本标签。</value>
+  </data>
+  <data name="PluginUpdate_Error_MissingDigest" xml:space="preserve">
+    <value>发布资产缺少有效 SHA-256，自动安装已跳过。请检查资产或重试。</value>
+  </data>
+  <data name="PluginUpdate_Activity_UpdateAvailable" xml:space="preserve">
+    <value>发现插件更新</value>
+  </data>
+  <data name="PluginUpdate_Activity_Updated" xml:space="preserve">
+    <value>插件已更新</value>
+  </data>
+  <data name="PluginUpdate_Activity_Failed" xml:space="preserve">
+    <value>插件更新失败</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_EpisodeRefresh" xml:space="preserve">
+    <value>单集元数据刷新</value>
+  </data>
+  <data name="ModOptions_TvdbFallbackLanguages_TVDB_Fallback_Languages_Description" xml:space="preserve">
+    <value>TVDB 备选元数据语言，优先级从左至右。默认 zhtw,yue。</value>
+  </data>
+  <data name="CommunityRating_Notify_Apply" xml:space="preserve">
+    <value>社区评分统一完成：来源 {0}，共 {1} 项；更新 {2}，无变化 {3}，清空 {4}，已锁定 {5}，无 ID {6}，无评分 {7}，票数不足 {8}，失败 {9}。</value>
+  </data>
+  <data name="DoubanUnify_Notify_Summary" xml:space="preserve">
+    <value>豆瓣评分统一完成：共 {0} 项；更新 {1}，无变化 {2}，清空 {3}，已锁定 {4}，无 ID {5}，无评分 {6}，失败 {7}。</value>
+  </data>
+  <data name="MemoryGuard_Notify_Restart" xml:space="preserve">
+    <value>内存 {0} MB 超过上限 {1} MB，服务器将在 {2} 秒后自动重启。</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbConfig_Description" xml:space="preserve">
+    <value>可选。仅替换 MovieDb 的 TMDb API 地址、图片地址和 Key，不是网络代理；关闭时使用 MovieDb 默认配置。不影响 IMDb、MdbList 和豆瓣。</value>
+  </data>
+  <data name="ScheduledTask_Category_MediaInfo" xml:space="preserve">
+    <value>媒体信息</value>
+  </data>
+  <data name="ScheduledTask_Category_Metadata" xml:space="preserve">
+    <value>元数据</value>
+  </data>
+  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
+    <value>片头片尾</value>
+  </data>
+  <data name="ScheduledTask_Category_MultiVersion" xml:space="preserve">
+    <value>多版本</value>
+  </data>
+  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
+    <value>维护工具</value>
+  </data>
+  <data name="ScheduledTask_Category_PluginUpdate" xml:space="preserve">
+    <value>插件更新</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_DryRunPreview" xml:space="preserve">
+    <value>演练：将拆分 {0} 组</value>
+  </data>
+</root>

@@ -1,0 +1,293 @@
+﻿using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller.Entities.Audio;
+using MediaBrowser.Controller.Entities.Movies;
+using MediaBrowser.Controller.Entities.TV;
+using MediaBrowser.Controller.LiveTv;
+using MediaBrowser.Controller.Playlists;
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using static StrmAssistant.Options.TaskConcurrencyOptions;
+using static StrmAssistant.Options.IntroSkipOptions;
+using static StrmAssistant.Options.MediaInfoExtractOptions;
+using static StrmAssistant.Options.ChineseSearchOptions;
+
+namespace StrmAssistant.Options
+{
+    public static class Utility
+    {
+        private static HashSet<string> _selectedExclusiveFeatures = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static readonly ConcurrentDictionary<long, ConcurrentDictionary<string, byte>> ItemExclusiveFeatures =
+            new ConcurrentDictionary<long, ConcurrentDictionary<string, byte>>();
+
+        private static HashSet<string> _selectedCatchupTasks = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static HashSet<string> _selectedIntroSkipPreferences = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static string[] _includeItemTypes = Array.Empty<string>();
+
+        // 读取枚举成员的本地化描述（DescriptionL）。
+        // Emby 4.10 起 Emby.Media.Common.Extensions.EnumExtensions.GetDescription 经由 EnumCache
+        // 按属性的精确类型查找，无法命中 DescriptionAttribute 的派生类（DescriptionLAttribute），
+        // 会回退为裸枚举名；此处改为按基类匹配，与 4.9 的行为保持一致。
+        public static string GetEnumDescription(Enum value)
+        {
+            var field = value.GetType().GetField(value.ToString());
+            var description = field?
+                .GetCustomAttributes(typeof(DescriptionAttribute), false)
+                .OfType<DescriptionAttribute>()
+                .FirstOrDefault()?.Description;
+
+            return description ?? value.ToString();
+        }
+
+        public static void InitializeOptionCache()
+        {
+            UpdateExclusiveControlFeatures(Plugin.Instance.MediaInfoExtractStore.GetOptions());
+            UpdateCatchupScope(Plugin.Instance.MainOptionsStore.GetOptions().TaskConcurrency.CatchupTaskScope);
+            UpdateIntroSkipPreferences(Plugin.Instance.IntroSkipStore.GetOptions().Playback.IntroSkipPreferences);
+            UpdateSearchScope(Plugin.Instance.MainOptionsStore.GetOptions().ChineseSearch.SearchScope);
+        }
+
+        public static void UpdateExclusiveControlFeatures(MediaInfoExtractOptions options)
+        {
+            var featureSet = new HashSet<string>(
+                options.ExtractionPerformance.ExclusiveControlFeatures?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries) ??
+                Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+
+            if (options.MediaInfoPersist.PersistMediaInfoMode == PersistMediaInfoOption.Restore.ToString())
+            {
+                featureSet.Add(ExclusiveControl.IgnoreFileChange.ToString());
+                featureSet.Add(ExclusiveControl.CatchAllBlock.ToString());
+            }
+            else if (options.MediaInfoPersist.PersistMediaInfoMode == PersistMediaInfoOption.None.ToString())
+            {
+                featureSet.Add(ExclusiveControl.NoPersistIntegration.ToString());
+            }
+
+            _selectedExclusiveFeatures = featureSet;
+        }
+
+        public static bool IsExclusiveFeatureSelected(long? itemId = null, params ExclusiveControl[] featuresToCheck)
+        {
+            if (itemId.HasValue && ItemExclusiveFeatures.TryGetValue(itemId.Value, out var itemFeatures))
+            {
+                return featuresToCheck.Any(f => itemFeatures.ContainsKey(f.ToString()));
+            }
+
+            return featuresToCheck.Any(f => _selectedExclusiveFeatures.Contains(f.ToString()));
+        }
+
+        public static bool IsExclusiveFeatureSelected(params ExclusiveControl[] featuresToCheck)
+        {
+            return IsExclusiveFeatureSelected(null, featuresToCheck);
+        }
+
+        public static void EnableItemExclusiveFeatures(long itemId, params ExclusiveControl[] features)
+        {
+            var itemFeatures = ItemExclusiveFeatures.GetOrAdd(itemId, _ => new ConcurrentDictionary<string, byte>());
+
+            foreach (var feature in features)
+            {
+                itemFeatures.TryAdd(feature.ToString(), 0);
+            }
+        }
+
+        public static void DisableItemExclusiveFeatures(long itemId, params ExclusiveControl[] features)
+        {
+            if (ItemExclusiveFeatures.TryGetValue(itemId, out var itemFeatures))
+            {
+                foreach (var feature in features)
+                {
+                    itemFeatures.TryRemove(feature.ToString(), out _);
+                }
+
+                if (itemFeatures.IsEmpty)
+                {
+                    ItemExclusiveFeatures.TryRemove(itemId, out _);
+                }
+            }
+        }
+
+        public static void ClearItemExclusiveFeatures(long itemId)
+        {
+            ItemExclusiveFeatures.TryRemove(itemId, out _);
+        }
+
+        public static string GetSelectedExclusiveFeatureDescription()
+        {
+            return string.Join(", ",
+                _selectedExclusiveFeatures
+                    .Select(feature =>
+                        Enum.TryParse(feature.Trim(), true, out ExclusiveControl type)
+                            ? type
+                            : (ExclusiveControl?)null)
+                    .Where(type => type.HasValue)
+                    .OrderBy(type => type)
+                    .Select(type => GetEnumDescription(type.Value)));
+        }
+
+        public static void UpdateCatchupScope(string currentScope)
+        {
+            _selectedCatchupTasks = new HashSet<string>(
+                currentScope?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries) ??
+                Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+        }
+
+        public static bool IsCatchupTaskSelected(params CatchupTask[] tasksToCheck)
+        {
+            return tasksToCheck.Any(f => _selectedCatchupTasks.Contains(f.ToString()));
+        }
+
+        public static string GetSelectedCatchupTaskDescription()
+        {
+            return string.Join(", ",
+                _selectedCatchupTasks
+                    .Select(task =>
+                        Enum.TryParse(task.Trim(), true, out CatchupTask type)
+                            ? type
+                            : (CatchupTask?)null)
+                    .Where(type => type.HasValue)
+                    .OrderBy(type => type)
+                    .Select(type => GetEnumDescription(type.Value)));
+        }
+
+        public static void UpdateIntroSkipPreferences(string currentPreferences)
+        {
+            _selectedIntroSkipPreferences = new HashSet<string>(
+                currentPreferences?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries) ??
+                Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+        }
+
+        public static bool IsIntroSkipPreferenceSelected(params IntroSkipPlaybackOptions.IntroSkipPreference[] preferencesToCheck)
+        {
+            return preferencesToCheck.Any(f => _selectedIntroSkipPreferences.Contains(f.ToString()));
+        }
+
+        public static string GetSelectedIntroSkipPreferenceDescription()
+        {
+            return string.Join(", ",
+                _selectedIntroSkipPreferences
+                    .Select(pref =>
+                        Enum.TryParse(pref.Trim(), true, out IntroSkipPlaybackOptions.IntroSkipPreference type)
+                            ? type
+                            : (IntroSkipPlaybackOptions.IntroSkipPreference?)null)
+                    .Where(type => type.HasValue)
+                    .OrderBy(type => type)
+                    .Select(type => GetEnumDescription(type.Value)));
+        }
+
+        public static void UpdateSearchScope(string currentScope)
+        {
+            var searchScope = currentScope?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries) ??
+                              Array.Empty<string>();
+
+            var includeItemTypes = new List<string>();
+
+            foreach (var scope in searchScope)
+            {
+                if (Enum.TryParse(scope, true, out SearchItemType type))
+                {
+                    switch (type)
+                    {
+                        case SearchItemType.Book:
+                            includeItemTypes.AddRange(new[] { nameof(Book) });
+                            break;
+                        case SearchItemType.Collection:
+                            includeItemTypes.AddRange(new[] { nameof(BoxSet) });
+                            break;
+                        case SearchItemType.Episode:
+                            includeItemTypes.AddRange(new[] { nameof(Episode) });
+                            break;
+                        case SearchItemType.Game:
+                            includeItemTypes.AddRange(new[] { nameof(Game), nameof(GameSystem) });
+                            break;
+                        case SearchItemType.Genre:
+                            includeItemTypes.AddRange(new[] { nameof(MusicGenre), nameof(GameGenre), nameof(Genre) });
+                            break;
+                        case SearchItemType.LiveTv:
+                            includeItemTypes.AddRange(new[]
+                            {
+                                nameof(LiveTvChannel), nameof(LiveTvProgram), "LiveTVSeries"
+                            });
+                            break;
+                        case SearchItemType.Movie:
+                            includeItemTypes.AddRange(new[] { nameof(Movie) });
+                            break;
+                        case SearchItemType.Music:
+                            includeItemTypes.AddRange(new[] { nameof(Audio), nameof(MusicVideo) });
+                            break;
+                        case SearchItemType.MusicAlbum:
+                            includeItemTypes.AddRange(new[] { nameof(MusicAlbum) });
+                            break;
+                        case SearchItemType.Person:
+                            includeItemTypes.AddRange(new[] { nameof(Person) });
+                            break;
+                        case SearchItemType.MusicArtist:
+                            includeItemTypes.AddRange(new[] { nameof(MusicArtist) });
+                            break;
+                        case SearchItemType.Photo:
+                            includeItemTypes.AddRange(new[] { nameof(Photo) });
+                            break;
+                        case SearchItemType.PhotoAlbum:
+                            includeItemTypes.AddRange(new[] { nameof(PhotoAlbum) });
+                            break;
+                        case SearchItemType.Playlist:
+                            includeItemTypes.AddRange(new[] { nameof(Playlist) });
+                            break;
+                        case SearchItemType.Series:
+                            includeItemTypes.AddRange(new[] { nameof(Series) });
+                            break;
+                        case SearchItemType.Season:
+                            includeItemTypes.AddRange(new[] { nameof(Season) });
+                            break;
+                        case SearchItemType.Studio:
+                            includeItemTypes.AddRange(new[] { nameof(Studio) });
+                            break;
+                        case SearchItemType.Tag:
+                            includeItemTypes.AddRange(new[] { nameof(Tag) });
+                            break;
+                        case SearchItemType.Trailer:
+                            includeItemTypes.AddRange(new[] { nameof(Trailer) });
+                            break;
+                        case SearchItemType.Video:
+                            includeItemTypes.AddRange(new[] { nameof(Video) });
+                            break;
+                    }
+                }
+            }
+
+            _includeItemTypes = includeItemTypes.ToArray();
+        }
+
+        public static string[] GetSearchScope()
+        {
+            return _includeItemTypes;
+        }
+
+        public static string[] GetValidLibraryIds(string scope)
+        {
+            var libraryIds = scope?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+
+            var validLibraryIds = Array.Empty<string>();
+
+            if (libraryIds?.Any() is true)
+            {
+                var parsedIds = libraryIds.Select(id => long.TryParse(id, out var result) ? result : (long?)null)
+                    .Where(id => id.HasValue)
+                    .Select(id => id.Value)
+                    .ToArray();
+
+                if (parsedIds.Any())
+                {
+                    validLibraryIds = BaseItem.LibraryManager
+                        .GetInternalItemIds(new InternalItemsQuery { ItemIds = parsedIds })
+                        .Select(id => id.ToString())
+                        .ToArray();
+                }
+            }
+
+            return validLibraryIds;
+        }
+    }
+}

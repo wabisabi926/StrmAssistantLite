@@ -1,0 +1,125 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net6.0</TargetFrameworks>
+    <!-- Lite 独立版本体系：v1.0.0.x，与 Plus 的 4.0.1.x 解耦 -->
+    <AssemblyName>StrmAssistantLite</AssemblyName>
+    <AssemblyVersion>1.0.0.1</AssemblyVersion>
+    <FileVersion>1.0.0.1</FileVersion>
+    <Version>1.0.0.1</Version>
+    <InformationalVersion>1.0.0.1</InformationalVersion>
+    <CopyLocalLockFileAssemblies>True</CopyLocalLockFileAssemblies>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Tokenizer\linux\libsimple.so" />
+    <None Remove="Tokenizer\linux-arm64\libsimple.so" />
+    <None Remove="Tokenizer\win\libsimple.so" />
+    <None Remove="Web\Resources\strmassistant.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\thumb.png" />
+    <EmbeddedResource Include="Tokenizer\linux\libsimple.so" />
+    <EmbeddedResource Include="Tokenizer\linux-arm64\libsimple.so" />
+    <EmbeddedResource Include="Tokenizer\win\libsimple.so" />
+    <EmbeddedResource Include="Web\Resources\strmassistant.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CHTCHSConv" Version="1.0.0">
+    </PackageReference>
+    <PackageReference Include="DiscUtils.Udf" Version="0.16.13">
+      <!-- 跨平台 ISO 读取（MIT）；传递引入 DiscUtils.Core / DiscUtils.Streams / DiscUtils.Iso9660 -->
+    </PackageReference>
+    <PackageReference Include="ILRepack" Version="2.0.42">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+    <PackageReference Include="mediabrowser.server.core" Version="4.9.1.90">
+      <!-- 当前支持4.9.1.0及更高版本 -->
+    </PackageReference>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <!-- 卫星资源嵌入只在 Windows 发布构建需要（build.yml 跑在 windows-latest）。
+         Resource.Embedder 2.2.0 的 MSBuild Task 在 Linux 上用反斜杠拼自身 Core.dll 路径且丢开头 /，
+         会让 test-linux 在卫星注入阶段编译失败；Linux CI 只跑单测，不需要嵌入卫星资源。 -->
+    <PackageReference Include="Resource.Embedder" Version="2.2.0" Condition="'$(OS)'=='Windows_NT'" />
+    <PackageReference Include="SQLitePCL.pretty.core" Version="1.2.2" />
+    <PackageReference Include="TinyPinyin" Version="1.1.0">
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Resources.zh-hant.resx">
+      <DependentUpon>Resources.resx</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Resources.zh.resx">
+      <DependentUpon>Resources.resx</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <PropertyGroup>
+    <!-- 可通过 /p:StrmAssistantPluginOutputDir=... 覆盖部署目录 -->
+    <!-- 默认指向**当前实际运行**的 4.10.2.0 实例；其他实例需显式覆盖 -->
+    <StrmAssistantPluginOutputDir Condition="'$(StrmAssistantPluginOutputDir)'=='' and '$(OS)'=='Windows_NT'">D:\下载\embyserver-win-x64-4.11\programdata\plugins</StrmAssistantPluginOutputDir>
+
+    <!-- 显式拼接输出目录，避免 Build 目标里 TargetPath/TargetDir 为空 -->
+    <StrmAssistantBuildOutputDir>$(MSBuildProjectDirectory)/bin/$(Configuration)/$(TargetFramework)/</StrmAssistantBuildOutputDir>
+    <StrmAssistantMergedAssembly>$(StrmAssistantBuildOutputDir)$(AssemblyName).dll</StrmAssistantMergedAssembly>
+    <!-- 发布包命名：StrmAssistantLite_v1.0.0.1.dll；程序集名 StrmAssistantLite，与 Plus 的 StrmAssistant 互不冲突 -->
+    <StrmAssistantPackageAssembly>$(StrmAssistantBuildOutputDir)StrmAssistantLite_v$(Version).dll</StrmAssistantPackageAssembly>
+
+    <!-- ILRepack 可执行文件：优先使用 NuGet 包目录，避免 $(ILRepack) 这类空属性 -->
+    <ILRepackExe Condition="'$(ILRepackExe)'=='' and '$(NuGetPackageRoot)'!='' and '$(OS)'=='Windows_NT'">$(NuGetPackageRoot)ilrepack\2.0.42\tools\ILRepack.exe</ILRepackExe>
+    <ILRepackExe Condition="'$(ILRepackExe)'=='' and '$(NuGetPackageRoot)'!='' and '$(OS)'!='Windows_NT'">$(NuGetPackageRoot)ilrepack/2.0.42/tools/ILRepack.exe</ILRepackExe>
+    <ILRepackExe Condition="'$(ILRepackExe)'=='' and '$(UserProfile)'!='' and '$(OS)'=='Windows_NT'">$(UserProfile)\.nuget\packages\ilrepack\2.0.42\tools\ILRepack.exe</ILRepackExe>
+    <ILRepackExe Condition="'$(ILRepackExe)'=='' and '$(UserProfile)'!='' and '$(OS)'!='Windows_NT'">$(UserProfile)/.nuget/packages/ilrepack/2.0.42/tools/ILRepack.exe</ILRepackExe>
+
+    <!-- ILRepack.exe 是 net6.0 托管程序：Windows 直接执行；Linux/macOS 需要用 dotnet 前缀 -->
+    <ILRepackRunner Condition="'$(OS)'!='Windows_NT'">dotnet </ILRepackRunner>
+  </PropertyGroup>
+
+  <!-- 资源键一致性校验 + 自动修复：Emby 的 DisplayNameL/DescriptionL 走反射查 Resources 公共静态属性，
+       而 Resources.Designer.cs 不会由 dotnet build 重新生成。忘记同步会导致设置页 500。
+       传 fix 开关：把「代码引用 + resx 有 + Designer 缺」的属性自动补进 Designer（幂等）；
+       其余问题（resx 缺键、缺译文）仍然打印 [FAIL] 提示。
+       ContinueOnError：只提示不阻断构建（本地无 python 时也不影响编译）。 -->
+  <Target Name="CheckResxKeys" BeforeTargets="CoreCompile"
+          Condition="Exists('$(MSBuildProjectDirectory)\..\tools\check_resx_keys.py')">
+    <Exec Command="python &quot;$(MSBuildProjectDirectory)\..\tools\check_resx_keys.py&quot; --quiet --fix"
+          ContinueOnError="true" StandardOutputImportance="high" StandardErrorImportance="high" />
+  </Target>
+
+  <Target Name="PostBuildMerge" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
+    <Message Importance="high" Text="StrmAssistant: build output dir -> $(StrmAssistantBuildOutputDir)" />
+    <Message Importance="high" Text="StrmAssistant: ILRepack merge -> $(StrmAssistantMergedAssembly)" />
+    <Message Importance="high" Text="StrmAssistant: ILRepack exe -> $(ILRepackExe)" />
+    <Exec Command="$(ILRepackRunner)&quot;$(ILRepackExe)&quot; /out:&quot;$(StrmAssistantMergedAssembly)&quot; &quot;$(StrmAssistantMergedAssembly)&quot; &quot;$(StrmAssistantBuildOutputDir)0Harmony.dll&quot; &quot;$(StrmAssistantBuildOutputDir)ChineseConverter.dll&quot; &quot;$(StrmAssistantBuildOutputDir)TinyPinyin.dll&quot; &quot;$(StrmAssistantBuildOutputDir)DiscUtils.Core.dll&quot; &quot;$(StrmAssistantBuildOutputDir)DiscUtils.Streams.dll&quot; &quot;$(StrmAssistantBuildOutputDir)DiscUtils.Udf.dll&quot; &quot;$(StrmAssistantBuildOutputDir)DiscUtils.Iso9660.dll&quot; /lib:&quot;$(StrmAssistantBuildOutputDir)&quot;" />
+
+    <Copy SourceFiles="$(StrmAssistantMergedAssembly)"
+          DestinationFiles="$(StrmAssistantPackageAssembly)"
+          OverwriteReadOnlyFiles="true"
+          SkipUnchangedFiles="false" />
+    <Message Importance="high" Text="StrmAssistant: versioned package -> $(StrmAssistantPackageAssembly)" />
+
+    <MakeDir Condition="'$(StrmAssistantPluginOutputDir)'!=''" Directories="$(StrmAssistantPluginOutputDir)" />
+    <Copy Condition="'$(StrmAssistantPluginOutputDir)'!=''"
+          SourceFiles="$(StrmAssistantMergedAssembly)"
+          DestinationFiles="$(StrmAssistantPluginOutputDir)\$(TargetFileName)"
+          OverwriteReadOnlyFiles="true"
+          SkipUnchangedFiles="false" />
+    <Message Condition="'$(StrmAssistantPluginOutputDir)'!=''" Importance="high" Text="StrmAssistant: deployed merged plugin -> $(StrmAssistantPluginOutputDir)\$(TargetFileName)" />
+    <Message Condition="'$(StrmAssistantPluginOutputDir)'==''" Importance="normal" Text="StrmAssistant: skip auto-deploy (set /p:StrmAssistantPluginOutputDir=... if needed)." />
+  </Target>
+</Project>

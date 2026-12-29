@@ -1,0 +1,213 @@
+using Emby.Web.GenericEdit;
+using Emby.Web.GenericEdit.Common;
+using Emby.Web.GenericEdit.Elements;
+using Emby.Web.GenericEdit.Elements.List;
+using MediaBrowser.Model.Attributes;
+using MediaBrowser.Model.LocalizationAttributes;
+using StrmAssistant.Properties;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+
+namespace StrmAssistant.Options
+{
+    /// <summary>
+    /// 社区评分来源。写入的是 Emby 唯一的 <c>CommunityRating</c> 字段，
+    /// 因此同一时间只能有一个来源生效（互斥）。
+    /// </summary>
+    public enum CommunityRatingSourceOption
+    {
+        [DescriptionL("CommunityRatingSourceOption_None_Do_Not_Interfere", typeof(Resources))]
+        None,
+        [DescriptionL("CommunityRatingSourceOption_Tmdb_TMDb", typeof(Resources))]
+        Tmdb,
+        [DescriptionL("CommunityRatingSourceOption_Imdb_IMDb_via_MdbList", typeof(Resources))]
+        Imdb,
+        [DescriptionL("CommunityRatingSourceOption_Douban_Douban", typeof(Resources))]
+        Douban
+    }
+
+    /// <summary>
+    /// 可写入 <c>ProviderIds</c> 的 MdbList 评分来源。
+    /// 这里只列“辅助评分”；IMDb / TMDb 已有专用键，不重复。
+    /// </summary>
+    public enum MdbListProviderRatingSourceOption
+    {
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_Imdb_IMDb", typeof(Resources))]
+        Imdb,
+
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_Metacritic_Metacritic",
+            typeof(Resources))]
+        Metacritic,
+
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_MetacriticUser_Metacritic_User",
+            typeof(Resources))]
+        MetacriticUser,
+
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_Tomatoes_Rotten_Tomatoes",
+            typeof(Resources))]
+        Tomatoes,
+
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_Popcorn_Rotten_Tomatoes_Audience",
+            typeof(Resources))]
+        Popcorn,
+
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_Trakt_Trakt", typeof(Resources))]
+        Trakt,
+
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_Letterboxd_Letterboxd",
+            typeof(Resources))]
+        Letterboxd,
+
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_RogerEbert_RogerEbert",
+            typeof(Resources))]
+        RogerEbert,
+
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSource_MyAnimeList_MyAnimeList",
+            typeof(Resources))]
+        MyAnimeList
+    }
+
+    /// <summary>
+    /// 元数据增强 · 社区评分分组：把 CommunityRating 统一为 TMDB / IMDb（或豆瓣）。
+    ///
+    /// 背景：Emby 的 CommunityRating 是单字段，刮削器、豆瓣覆盖、NFO、历史数据都往里写，
+    /// 谁最后写谁生效且不记录来源，于是同一库里会混着不同来源的分数。这里提供一个唯一写入口。
+    /// </summary>
+    public class CommunityRatingOptions : EditableOptionsBase
+    {
+        [DisplayNameL("MetadataEnhanceOptions_Group_CommunityRating", typeof(Resources))]
+        public override string EditorTitle => Resources.MetadataEnhanceOptions_Group_CommunityRating;
+
+        [Browsable(false)]
+        public List<EditorSelectOption> CommunityRatingSourceList { get; set; } = new List<EditorSelectOption>();
+
+        [DisplayNameL("MetadataEnhanceOptions_CommunityRatingSource_Community_Rating_Source", typeof(Resources))]
+        [DescriptionL("MetadataEnhanceOptions_CommunityRatingSource_Description", typeof(Resources))]
+        [SelectItemsSource(nameof(CommunityRatingSourceList))]
+        public string CommunityRatingSource { get; set; } = CommunityRatingSourceOption.None.ToString();
+
+        [DisplayName("")]
+        public LabelItem WorkflowNote => new LabelItem(Resources.MetadataEnhanceOptions_CommunityRatingWorkflowNote);
+
+        /// <summary>
+        /// MdbList API Key：外部评分源的凭据，由「来源 = IMDb」的社区评分与
+        /// 豆瓣分组里的「更新影评人评分」共用。凭据属于服务而非某个功能，因此放在本分组。
+        /// </summary>
+        [DisplayNameL("MetadataEnhanceOptions_MdbListApiKey_MdbList_Api_Key", typeof(Resources))]
+        [DescriptionL("MetadataEnhanceOptions_MdbListApiKey_Description", typeof(Resources))]
+        public string MdbListApiKey { get; set; } = string.Empty;
+
+        [Browsable(false)]
+        public bool HasMdbListApiKey => !string.IsNullOrWhiteSpace(MdbListApiKey);
+
+        [Browsable(false)]
+        public List<EditorSelectOption> MdbListProviderRatingSourceList { get; set; } =
+            new List<EditorSelectOption>();
+
+        /// <summary>
+        /// 把 MdbList 的辅助评分写入 ProviderIds，供 Kodi 皮肤、皮肤助手或其它读取
+        /// Emby 元数据的工具使用。与社区评分互不影响。
+        /// </summary>
+        [DisplayNameL("MetadataEnhanceOptions_EnableMdbListProviderRatings_Write_MdbList_Ratings_to_ProviderIds",
+            typeof(Resources))]
+        [DescriptionL("MetadataEnhanceOptions_EnableMdbListProviderRatings_Description", typeof(Resources))]
+        [Required]
+        [EnabledCondition(nameof(HasMdbListApiKey), SimpleCondition.IsTrue)]
+        public bool EnableMdbListProviderRatings { get; set; } = false;
+
+        /// <summary>逗号分隔的 <see cref="MdbListProviderRatingSourceOption"/> 名称。</summary>
+        [DisplayNameL("MetadataEnhanceOptions_MdbListProviderRatingSources_Sources", typeof(Resources))]
+        [DescriptionL("MetadataEnhanceOptions_MdbListProviderRatingSources_Description", typeof(Resources))]
+        [EditMultilSelect]
+        [SelectItemsSource(nameof(MdbListProviderRatingSourceList))]
+        [VisibleCondition(nameof(IsMdbListProviderRatingEnabled), SimpleCondition.IsTrue)]
+        public string MdbListProviderRatingSources { get; set; } = "Imdb,Metacritic,Trakt";
+
+        [Browsable(false)]
+        public IReadOnlyList<MdbListProviderRatingSourceOption> ParsedProviderRatingSources =>
+            (MdbListProviderRatingSources ?? string.Empty)
+            .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(value => Enum.TryParse<MdbListProviderRatingSourceOption>(value.Trim(), true, out var parsed)
+                ? (MdbListProviderRatingSourceOption?)parsed
+                : null)
+            .Where(value => value.HasValue)
+            .Select(value => value.Value)
+            .Distinct()
+            .ToList();
+
+        [Browsable(false)]
+        public bool IsMdbListProviderRatingEnabled =>
+            EnableMdbListProviderRatings && HasMdbListApiKey && ParsedProviderRatingSources.Count > 0;
+
+        /// <summary>TMDB 票数低于该值视为分数不可信（冷门片 1 票也能算出 10.0）。0 表示不限制。</summary>
+        [DisplayNameL("MetadataEnhanceOptions_CommunityRatingMinVotes_Minimum_Votes", typeof(Resources))]
+        [DescriptionL("MetadataEnhanceOptions_CommunityRatingMinVotes_Description", typeof(Resources))]
+        [Required, MinValue(0), MaxValue(1000000)]
+        [VisibleCondition(nameof(IsTmdbSource), SimpleCondition.IsTrue)]
+        public int CommunityRatingMinVotes { get; set; } = 5;
+
+        /// <summary>所选来源没有评分时，是否清空原有社区评分（多半来自其它来源）。</summary>
+        [DisplayNameL("MetadataEnhanceOptions_CommunityRatingClearWhenMissing_Clear_When_No_Rating", typeof(Resources))]
+        [DescriptionL("MetadataEnhanceOptions_CommunityRatingClearWhenMissing_Description", typeof(Resources))]
+        [VisibleCondition(nameof(HasCommunityRatingSource), SimpleCondition.IsTrue)]
+        public bool CommunityRatingClearWhenMissing { get; set; } = false;
+
+        [DisplayNameL("MetadataEnhanceOptions_UnifyCommunityRatingButton_Unify_Now", typeof(Resources))]
+        [DescriptionL("MetadataEnhanceOptions_UnifyCommunityRatingButton_Description", typeof(Resources))]
+        [VisibleCondition(nameof(HasCommunityRatingSource), SimpleCondition.IsTrue)]
+        public ButtonItem UnifyCommunityRatingButton =>
+            new ButtonItem(Resources.MetadataEnhanceOptions_UnifyCommunityRatingButton_Unify_Now)
+            {
+                Icon = IconNames.refresh, Data1 = "UnifyCommunityRating",
+                ConfirmationPrompt = ParsedSource == CommunityRatingSourceOption.Douban
+                    ? Resources.MetadataEnhanceOptions_UnifyCommunityRatingButton_Douban_Confirmation
+                    : Resources.AreYouSureToContinue
+            };
+
+        [Browsable(false)]
+        public CommunityRatingSourceOption ParsedSource =>
+            Enum.TryParse<CommunityRatingSourceOption>(CommunityRatingSource, true, out var source)
+                ? source
+                : CommunityRatingSourceOption.None;
+
+        [Browsable(false)]
+        public bool IsTmdbSource => ParsedSource == CommunityRatingSourceOption.Tmdb;
+
+        [Browsable(false)]
+        public bool HasCommunityRatingSource => ParsedSource != CommunityRatingSourceOption.None;
+
+        /// <summary>是否由本分组接管 CommunityRating（TMDB / IMDb）；豆瓣由 DoubanAssist 的评分流程接管。</summary>
+        [Browsable(false)]
+        public bool IsUnificationEnabled =>
+            ParsedSource == CommunityRatingSourceOption.Tmdb || ParsedSource == CommunityRatingSourceOption.Imdb;
+
+        public void Initialize()
+        {
+            CommunityRatingSourceList.Clear();
+
+            foreach (Enum item in Enum.GetValues(typeof(CommunityRatingSourceOption)))
+            {
+                CommunityRatingSourceList.Add(new EditorSelectOption
+                {
+                    Value = item.ToString(),
+                    Name = Utility.GetEnumDescription(item),
+                    IsEnabled = true,
+                });
+            }
+
+            MdbListProviderRatingSourceList.Clear();
+
+            foreach (Enum item in Enum.GetValues(typeof(MdbListProviderRatingSourceOption)))
+            {
+                MdbListProviderRatingSourceList.Add(new EditorSelectOption
+                {
+                    Value = item.ToString(),
+                    Name = Utility.GetEnumDescription(item),
+                    IsEnabled = true,
+                });
+            }
+        }
+    }
+}

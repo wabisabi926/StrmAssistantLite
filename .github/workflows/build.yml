@@ -1,0 +1,139 @@
+name: Build Plugin
+
+on:
+  workflow_dispatch:  # 手动触发（可重复构建任意提交）
+  push:
+    tags:
+      - 'v*'  # 推送版本标签（如 v3.0.0.65）时自动打包并发布
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1  # 只获取最新提交，加快克隆速度
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.x'
+
+      # 缓存NuGet包，大幅提升构建速度
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Restore dependencies
+        run: dotnet restore StrmAssistant/StrmAssistant.csproj
+
+      - name: Build the project
+        run: dotnet build StrmAssistant/StrmAssistant.csproj --no-restore --configuration Release -p:UseSharedCompilation=false -p:StrmAssistantPluginOutputDir=
+
+      # 测试工程是 net8.0，且直接引用上面构建出的插件 DLL（无 ProjectReference），
+      # 所以顺序必须是「先构建插件 → 再装 .NET 8 → 跑测试」，否则测的是旧产物。
+      - name: Setup .NET 8 for tests
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run unit tests
+        run: dotnet test StrmAssistant.Tests/StrmAssistant.Tests.csproj --configuration Release --logger "trx;LogFileName=test-results.trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/*.trx
+          retention-days: 7
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$csproj = Get-Content "StrmAssistant/StrmAssistant.csproj"
+          $version = ($csproj.Project.PropertyGroup.Version | Where-Object { $_ }) | Select-Object -First 1
+          if (-not $version) { throw "Version not found in csproj" }
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Prepare Chinese release notes
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.value }}"
+          $content = Get-Content "CHANGELOG.md" -Raw -Encoding UTF8
+          $escaped = [regex]::Escape($version)
+          # Accept both the legacy "## [x.y.z] - date" heading and the new
+          # "## StrmAssistantLite vx.y.z（date）" heading.
+          $pattern = "(?ms)^## (?:\[$escaped\]|StrmAssistantLite v$escaped（).*?(?=^## |\z)"
+          $match = [regex]::Match($content, $pattern)
+          if (-not $match.Success) { throw "CHANGELOG section for $version not found" }
+          $section = $match.Value.Trim()
+          $title = "# StrmAssistantLite v$version"
+          # New-style heading carries the release date; use it as the title
+          # instead of leaving a duplicate heading inside the release notes.
+          if ($section -match '^## StrmAssistantLite v[^\r\n]+（[^\r\n]+）') {
+            $title = '#' + $Matches[0].Substring(2)
+            $section = $section.Substring($Matches[0].Length).Trim()
+          }
+          $lines = @(
+            $title,
+            "",
+            $section,
+            "",
+            "## 安装",
+            '下载下方 DLL，重命名为 `StrmAssistantLite.dll`，覆盖到 `config/plugins/StrmAssistantLite.dll` 后重启 Emby。',
+            "",
+            "Auto-build from commit ${{ github.sha }}"
+          )
+          $lines -join "`n" | Out-File -FilePath "release-notes.md" -Encoding utf8
+
+      # 标签触发时校验「标签名 == v + csproj 版本」，避免打错标签后发出内容不符的包
+      - name: Verify tag matches csproj version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $expected = "v${{ steps.version.outputs.value }}"
+          if ($tag -ne $expected) {
+            throw "Tag '$tag' does not match csproj version '$expected'. Bump the version or re-tag."
+          }
+          Write-Host "Tag '$tag' matches csproj version."
+
+      # 收集编译产物（ILRepack 打包后的版本化 DLL）
+      - name: Collect artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifact | Out-Null
+          $dll = Get-ChildItem "StrmAssistant/bin/Release/net6.0/StrmAssistantLite_v*.dll" | Select-Object -First 1
+          if (-not $dll) { throw "Versioned DLL not found" }
+          Copy-Item $dll.FullName -Destination artifact/
+          Get-ChildItem artifact/ | Select-Object Name, Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StrmAssistantLite_v${{ steps.version.outputs.value }}
+          path: artifact/*
+          compression-level: 0  # DLL已经是二进制，不需要压缩
+          retention-days: 30
+
+      # 发布到 Release（资产无需认证即可下载，便于 DSM 部署）
+      - name: Create Release
+        id: release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.value }}
+          name: StrmAssistantLite v${{ steps.version.outputs.value }}
+          body_path: release-notes.md
+          files: artifact/*.dll
+          fail_on_unmatched_files: true

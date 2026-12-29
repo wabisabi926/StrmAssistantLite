@@ -1,0 +1,2212 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+		Microsoft ResX Schema
+
+		Version 1.3
+
+		The primary goals of this format is to allow a simple XML format 
+		that is mostly human readable. The generation and parsing of the 
+		various data types are done through the TypeConverter classes 
+		associated with the data types.
+
+		Example:
+
+		... ado.net/XML headers & schema ...
+		<resheader name="resmimetype">text/microsoft-resx</resheader>
+		<resheader name="version">1.3</resheader>
+		<resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+		<resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+		<data name="Name1">this is my long string</data>
+		<data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+		<data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+			[base64 mime encoded serialized .NET Framework object]
+		</data>
+		<data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+			[base64 mime encoded string representing a byte array form of the .NET Framework object]
+		</data>
+
+		There are any number of "resheader" rows that contain simple 
+		name/value pairs.
+
+		Each data row contains a name, and value. The row also contains a 
+		type or mimetype. Type corresponds to a .NET class that support 
+		text/value conversion through the TypeConverter architecture. 
+		Classes that don't support this are serialized and stored with the 
+		mimetype set.
+
+		The mimetype is used for serialized objects, and tells the 
+		ResXResourceReader how to depersist the object. This is currently not 
+		extensible. For a given mimetype the value must be set accordingly:
+
+		Note - application/x-microsoft.net.object.binary.base64 is the format 
+		that the ResXResourceWriter will generate, however the reader can 
+		read any of the formats listed below.
+
+		mimetype: application/x-microsoft.net.object.binary.base64
+		value   : The object must be serialized with 
+			: System.Serialization.Formatters.Binary.BinaryFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.soap.base64
+		value   : The object must be serialized with 
+			: System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+			: and then encoded with base64 encoding.
+
+		mimetype: application/x-microsoft.net.object.bytearray.base64
+		value   : The object must be serialized into a byte array 
+			: using a System.ComponentModel.TypeConverter
+			: and then encoded with base64 encoding.
+	-->
+	
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+  <data name="LegacyConfigWarning" xml:space="preserve">
+    <value>Legacy configuration detected ({0}). Version 4.0 no longer includes migration. Start version 3.0.0.78 once to migrate, then upgrade to 4.0.</value>
+  </data>
+  <data name="Plugin_Description" xml:space="preserve">
+    <value>Extract media info and enable intro/credits skipping</value>
+  </data>
+  <data name="Operation_Failed" xml:space="preserve">
+    <value>Operation failed. Review the server log.</value>
+  </data>
+  <data name="ScheduledTask_StartFailed" xml:space="preserve">
+    <value>Failed to start the task. Review the server log.</value>
+  </data>
+  <data name="MetadataCacheVerify_Failed" xml:space="preserve">
+    <value>Metadata cache verification failed. Review the server log.</value>
+  </data>
+  <data name="PluginUpdate_Error_Unknown" xml:space="preserve">
+    <value>Check or update failed. Review the server log.</value>
+  </data>
+  <data name="PluginUpdate_Error_NoVersion" xml:space="preserve">
+    <value>The GitHub release has no recognizable version number.</value>
+  </data>
+  <data name="PluginUpdate_Error_NoAsset" xml:space="preserve">
+    <value>Release {0} has no matching DLL asset.</value>
+  </data>
+  <data name="PluginUpdate_Error_CurrentDllNotFound" xml:space="preserve">
+    <value>Cannot locate the current plugin DLL.</value>
+  </data>
+  <data name="PluginUpdate_Error_ReplaceFailed" xml:space="preserve">
+    <value>Failed to replace the plugin file. The downloaded file was kept.</value>
+  </data>
+  <data name="PluginUpdate_Error_Prerelease" xml:space="preserve">
+    <value>The latest release is a draft or prerelease.</value>
+  </data>
+  <data name="PluginUpdate_Error_SizeMismatch" xml:space="preserve">
+    <value>The downloaded file size does not match the release asset.</value>
+  </data>
+  <data name="PluginUpdate_Error_DigestMismatch" xml:space="preserve">
+    <value>The downloaded file failed SHA-256 verification.</value>
+  </data>
+  <data name="PluginUpdate_Error_AssemblyMismatch" xml:space="preserve">
+    <value>The downloaded file is not the current plugin assembly.</value>
+  </data>
+  <data name="PluginUpdate_Error_VersionMismatch" xml:space="preserve">
+    <value>The downloaded file version does not match the release.</value>
+  </data>
+  <data name="PluginOptions_CatchupMode_Catch_up_Mode__Experimental_" xml:space="preserve">
+    <value>Catch-up Mode</value>
+  </data>
+  <data name="PluginOptions_CatchupMode_Catch_up_users_favorites__exclusive_to_Strm___Default_is_False_" xml:space="preserve">
+    <value>Process newly added media; favorite changes can trigger selected tasks. Default is off.</value>
+  </data>
+  <data name="PluginOptions_IncludeExtra_Include_Extra" xml:space="preserve">
+    <value>Include Parts &amp; Extras</value>
+  </data>
+  <data name="PluginOptions_IncludeExtra_Include_media_extras_to_extract__Default_is_False_" xml:space="preserve">
+    <value>Include parts and extras. Default is off.</value>
+  </data>
+  <data name="PluginOptions_MaxConcurrentCount_Max_Concurrent_Count" xml:space="preserve">
+    <value>Primary Task Concurrency</value>
+  </data>
+  <data name="PluginOptions_MaxConcurrentCount_Max_Concurrent_Count_must_be_between_1_to_10__Default_is_1_" xml:space="preserve">
+    <value>Shared by media info, screenshots, thumbnails, and fingerprint tasks; range 1–20, default 1.</value>
+  </data>
+  <data name="PluginOptions_EditorTitle_Strm_Extract" xml:space="preserve">
+    <value>Media Info</value>
+  </data>
+  <data name="PluginOptions_LibraryScope_Library_Scope" xml:space="preserve">
+    <value>Library Scope</value>
+  </data>
+  <data name="PluginOptions_LibraryScope_Library_scope_to_extract__Blank_includes_all_" xml:space="preserve">
+    <value>Leave blank to include all libraries. Video thumbnails require "Generate video preview thumbnails" in the Emby library settings.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CustomProbePath_Custom_Probe_Path" xml:space="preserve">
+    <value>Custom ffprobe</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CustomProbePath_Custom_ffprobe_binary_used_for_media_info_extraction__leave_empty_to_use_the_Emby_builtin__supports_rffmpeg_wrapper_for_distributed_extraction_" xml:space="preserve">
+    <value>Blank uses Emby built-in; supports rffmpeg.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CustomEncoderPath_Custom_Encoder_Path" xml:space="preserve">
+    <value>Custom ffmpeg</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CustomEncoderPath_Custom_ffmpeg_binary_used_for_image_capture_and_thumbnails__leave_empty_to_use_the_Emby_builtin__a_build_with_libplacebo_fixes_DV_P5_green_tint_" xml:space="preserve">
+    <value>Used for image capture and thumbnails; blank uses the built-in.</value>
+  </data>
+  <data name="PluginOptions_EnableImageCapture_Enable_Image_Capture" xml:space="preserve">
+    <value>Video Capture</value>
+  </data>
+  <data name="PluginOptions_EnableImageCapture_Perform_image_capture_for_videos_without_primary_image__Default_is_False_" xml:space="preserve">
+    <value>Captures primary images for videos without one; supports STRM and BIF previews, with optional poster cropping and backdrop generation. FFmpeg concurrency is managed by the plugin; ISO capture does not use keyframe-only filtering. Default is off.</value>
+  </data>
+  <data name="PluginOptions_EnableIntroSkip_Enable_Intro_Skip__Experimental_" xml:space="preserve">
+    <value>Enable Playback Detection</value>
+  </data>
+  <data name="PluginOptions_EnableIntroSkip_Enable_intro_skip_and_credits_skip_for_episodes__Default_is_False_" xml:space="preserve">
+    <value>Detect intro and credits in real time from playback behavior; there is no separate scheduled task. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_MaxIntroDurationSeconds" xml:space="preserve">
+    <value>Max Intro Duration (Seconds)</value>
+  </data>
+  <data name="IntroSkipOptions_MaxCreditsDurationSeconds" xml:space="preserve">
+    <value>Max Credits Duration (Seconds)</value>
+  </data>
+  <data name="PluginOptions_IntroSkipOptions_Intro_Credits_Detection" xml:space="preserve">
+    <value>Intro &amp; Credits</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryScope_Library_Scope" xml:space="preserve">
+    <value>Playback Detection Libraries</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryScope_TV_shows_library_scope_to_detect__Blank_includes_all_" xml:space="preserve">
+    <value>TV and mixed libraries; leave blank to include all.</value>
+  </data>
+  <data name="BrandOptions_PluginVersion" xml:space="preserve">
+    <value>Plugin: v{0}; Emby compatibility baseline: {1}</value>
+  </data>
+  <data name="PluginOptions_EditorTitle_Strm_Assistant" xml:space="preserve">
+    <value>StrmAssistant Lite</value>
+  </data>
+  <data name="PluginOptions_IncompatibleMessage_Please_uninstall_the_conflict_plugin_Strm_Extract" xml:space="preserve">
+    <value>Please uninstall the StrmExtract.dll plugin that duplicates functionality and/or the InfuseSync.dll plugin that has thread-safe issues, and then restart Emby.</value>
+  </data>
+  <data name="Notification_CatchupUpdate_EventName" xml:space="preserve">
+    <value>Favorites Updated</value>
+  </data>
+  <data name="Notification_IntroSkipUpdate_EventName" xml:space="preserve">
+    <value>IntroSkip Updated</value>
+  </data>
+  <data name="Notification_CatchupUpdate_EventDescription" xml:space="preserve">
+    <value>Catch-up update: {0}
+
+{1} favorites</value>
+  </data>
+  <data name="Notification_IntroUpdate_Description" xml:space="preserve">
+    <value>{0} - {1} - Intro marker updated\n\nIntro start time: {2}\nIntro end time: {3}\n\nby {4}</value>
+  </data>
+  <data name="Notification_CreditsUpdate_Description" xml:space="preserve">
+    <value>{0} - {1} - Credits marker updated\n\nCredits duration: {2}\n\nby {3}</value>
+  </data>
+  <data name="Notification_IntroUpdate_Message" xml:space="preserve">
+    <value>{0} - {1} - Intro marker updated</value>
+  </data>
+  <data name="Notification_CreditsUpdate_Message" xml:space="preserve">
+    <value>{0} - {1} - Credits marker updated</value>
+  </data>
+  <data name="GeneralOptions_EditorTitle_General_Options" xml:space="preserve">
+    <value>Tasks &amp; Memory</value>
+  </data>
+  <data name="GeneralOptions_MergeMultiVersion_Merge_Multiple_Versions" xml:space="preserve">
+    <value>Automatically Merge Multiple Versions</value>
+  </data>
+  <data name="GeneralOptions_MergeMultiVersion_Auto_merge_multiple_versions_if_in_the_same_folder_" xml:space="preserve">
+    <value>During a library scan, automatically merge movies and series into multiple versions without requiring naming conventions. Default is off.</value>
+  </data>
+  <data name="PluginOptions_ModOptions_Mod_Features" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="ModOptions_ChineseMovieDb_Chinese_MovieDb" xml:space="preserve">
+    <value>Chinese Metadata from TMDb</value>
+  </data>
+  <data name="ModOptions_ChineseMovieDb_Optimize_MovieDb_for_Chinese_metadata__Default_is_OFF_" xml:space="preserve">
+    <value>Prefer Chinese or Japanese metadata. Default is off.</value>
+  </data>
+  <data name="ModOptions_TvdbFallbackLanguages_TVDB_Fallback_Languages" xml:space="preserve">
+    <value>TVDB Fallback Languages</value>
+  </data>
+  <data name="ModOptions_FallbackLanguages_Fallback_Languages" xml:space="preserve">
+    <value>TMDb Fallback Languages</value>
+  </data>
+  <data name="ModOptions_FallbackLanguages_Fallback_languages__Default_is_zh_SG_" xml:space="preserve">
+    <value>Fallback metadata languages, in priority order. Default is zh-SG.</value>
+  </data>
+  <data name="Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="ModOptions_ExclusiveExtract_Exclusive_Extract" xml:space="preserve">
+    <value>Exclusive Extract</value>
+  </data>
+  <data name="ModOptions_ExclusiveExtract_Only_allow_this_plugin_to_extract_media_info__ffprobe__and_capture_image__ffmpeg___Default_is_OFF_" xml:space="preserve">
+    <value>Prefer plugin-managed media-info and image extraction to avoid repeated native probes. Default is off.</value>
+  </data>
+  <data name="Repo_Link" xml:space="preserve">
+    <value>Repository Link</value>
+  </data>
+  <data name="Wiki_Link" xml:space="preserve">
+    <value>Wiki Link</value>
+  </data>
+  <data name="AboutOptions_EditorTitle_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="IntroSkipOptions_UserScope_User_Scope" xml:space="preserve">
+    <value>User Scope</value>
+  </data>
+  <data name="IntroSkipOptions_UserScope_Users_allowed_to_detect__Blank_includes_all" xml:space="preserve">
+    <value>Leave blank to include all users.</value>
+  </data>
+  <data name="ModOptions_OriginalPoster_Original_Poster" xml:space="preserve">
+    <value>Original Language Poster</value>
+  </data>
+  <data name="ModOptions_OriginalPoster_Show_original_poster_based_on_original_language__Default_is_OFF_" xml:space="preserve">
+    <value>Prefer original poster based on the original language. Support TMDb, TVDB and FANART. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Built_in_Intro_Skip_Enhanced" xml:space="preserve">
+    <value>Enable Native Intro Detection</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
+    <value>Enables intro-detection scope controls and STRM support. Default is off.</value>
+  </data>
+  <data name="ModOptions_EnhanceChineseSearch_Enhance_Chinese_Search" xml:space="preserve">
+    <value>Chinese Search Enhanced</value>
+  </data>
+  <data name="ModOptions_EnhanceChineseSearch_Support_Chinese_fuzzy_search_and_Pinyin_search__Default_is_OFF_" xml:space="preserve">
+    <value>Enables Chinese fuzzy matching, Pinyin search, and Simplified/Traditional plus punctuation normalization. Falls back to native search when the Emby SQLite tokenizer is unavailable. Default is off.</value>
+  </data>
+  <data name="ItemType_Movie_Movie" xml:space="preserve">
+    <value>Movie</value>
+  </data>
+  <data name="ItemType_Book_Book" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="ItemType_Collection_Collection" xml:space="preserve">
+    <value>Collection</value>
+  </data>
+  <data name="ItemType_Episode_Episode" xml:space="preserve">
+    <value>Episode</value>
+  </data>
+  <data name="ItemType_Game_Game" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="ItemType_Genre_Genre" xml:space="preserve">
+    <value>Genre</value>
+  </data>
+  <data name="ItemType_LiveTv_LiveTv" xml:space="preserve">
+    <value>LiveTv</value>
+  </data>
+  <data name="ItemType_Music_Music" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="ItemType_MusicAlbum_MusicAlbum" xml:space="preserve">
+    <value>Music Album</value>
+  </data>
+  <data name="ItemType_Person_Person" xml:space="preserve">
+    <value>Person</value>
+  </data>
+  <data name="ItemType_Photo_Photo" xml:space="preserve">
+    <value>Photo</value>
+  </data>
+  <data name="ItemType_PhotoAlbum_PhotoAlbum" xml:space="preserve">
+    <value>Photo Album</value>
+  </data>
+  <data name="ItemType_Playlist_Playlist" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="ItemType_Series_Series" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="ItemType_Studio_Studio" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="ItemType_Tag_Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="ItemType_Trailer_Trailer" xml:space="preserve">
+    <value>Trailer</value>
+  </data>
+  <data name="ModOptions_SearchScope_Search_Scope" xml:space="preserve">
+    <value>Search Scope</value>
+  </data>
+  <data name="ModOptions_SearchScope_Include_item_types__Blank_includes_all_" xml:space="preserve">
+    <value>Include search item types. Default is Movie, Collection, Series. Blank includes all.</value>
+  </data>
+  <data name="DirectLinkOptions_EditorTitle_Direct_Link" xml:space="preserve">
+    <value>Direct Link</value>
+  </data>
+  <data name="ModOptions_EnableStrmDirectRedirect_Strm_302_Direct_Link" xml:space="preserve">
+    <value>STRM 302 Direct Link</value>
+  </data>
+  <data name="ModOptions_EnableStrmDirectRedirect_Smart_direct_link_for_video_and_music_Strm_urls_without_server_relay__Default_is_OFF_" xml:space="preserve">
+    <value>Redirect video and music STRM URLs without server relay. Default is off.</value>
+  </data>
+  <data name="ModOptions_EnableLiveTvDirectRedirect_LiveTV_Direct_Link" xml:space="preserve">
+    <value>Live TV Direct Link</value>
+  </data>
+  <data name="ModOptions_EnableLiveTvDirectRedirect_Smart_direct_link_for_LiveTV_source_urls_without_server_relay__Default_is_OFF_" xml:space="preserve">
+    <value>Redirect Live TV source URLs without server relay. Default is off.</value>
+  </data>
+  <data name="ModOptions_StrmDirectRedirectFollow302_Follow_302_Redirect" xml:space="preserve">
+    <value>Follow 302 Redirect</value>
+  </data>
+  <data name="ModOptions_StrmDirectRedirectFollow302_Auto_resolve_the_real_302_url_of_cloud_drives__OFF_uses_the_original_url_in_the_strm_file__Default_is_OFF_" xml:space="preserve">
+    <value>Automatically follow real 302 direct links from cloud drives; when off, use the original URL in the STRM file. Default is off.</value>
+  </data>
+  <data name="ModOptions_StrmVideoDirectRedirectClientBlacklist_Video_Direct_Link_Client_Blacklist" xml:space="preserve">
+    <value>Video Direct Link Client Blacklist</value>
+  </data>
+  <data name="ModOptions_StrmVideoDirectRedirectClientBlacklist_Client_name_keyword_match__matched_clients_are_blocked_from_video_strm_direct_link__Separated_by_comma__semicolon_or_newline" xml:space="preserve">
+    <value>Client name keyword match, matched clients are blocked from video STRM direct link. Separated by comma, semicolon or newline. Default is empty.</value>
+  </data>
+  <data name="ModOptions_StrmAudioDirectRedirectClientBlacklist_Music_Direct_Link_Client_Blacklist" xml:space="preserve">
+    <value>Music Direct Link Client Blacklist</value>
+  </data>
+  <data name="ModOptions_StrmAudioDirectRedirectClientBlacklist_Client_name_keyword_match__matched_clients_are_blocked_from_music_strm_direct_link__Separated_by_comma__semicolon_or_newline" xml:space="preserve">
+    <value>Client name keyword match, matched clients are blocked from music STRM direct link. Separated by comma, semicolon or newline. Default is empty.</value>
+  </data>
+  <data name="ModOptions_PinyinSortName_Pinyin_Sort_Title" xml:space="preserve">
+    <value>Pinyin Initials Sort Title</value>
+  </data>
+  <data name="ModOptions_PinyinSortName_Auto_generate_pinyin_initials_as_sort_title" xml:space="preserve">
+    <value>Generate pinyin initials as the sort title. Default is off.</value>
+  </data>
+  <data name="PluginOptions_MetadataEnhanceOptions_Metadata_Enhance" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnhanceNfoMetadata_Nfo_Metadata_Import_Enhanced" xml:space="preserve">
+    <value>Enhanced NFO Metadata Import</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnhanceNfoMetadata_Add_support_to_import_actor_image_url__Default_is_OFF_" xml:space="preserve">
+    <value>Import actor image URLs from NFO files. Default is off.</value>
+  </data>
+  <data name="ModOptions_HidePersonNoImage_Hide_Person_without_Image" xml:space="preserve">
+    <value>Hide Cast and Crew by Preference</value>
+  </data>
+  <data name="ModOptions_HidePersonNoImage_Hide_person_without_image__Default_is_OFF_" xml:space="preserve">
+    <value>Hide cast/crew on movie and series pages by preference; hidden only, not deleted, still searchable. Default is off.</value>
+  </data>
+  <data name="ItemType_MusicArtist_MusicArtist" xml:space="preserve">
+    <value>Music Artist</value>
+  </data>
+  <data name="ItemDisplayOptions_EditorTitle_Item_Display" xml:space="preserve">
+    <value>UI Display</value>
+  </data>
+  <data name="LibraryOrderOptions_EditorTitle_Library_and_Order" xml:space="preserve">
+    <value>Libraries &amp; Sorting</value>
+  </data>
+  <data name="SearchLogOptions_EditorTitle_Search_and_Logs" xml:space="preserve">
+    <value>Search &amp; Logs</value>
+  </data>
+  <data name="UIFunctionOptions_BeautifyMissingMetadata_Beautify_Missing_Metadata" xml:space="preserve">
+    <value>Beautify Title Display</value>
+  </data>
+  <data name="UIFunctionOptions_BeautifyMissingMetadata_Beautify_missing_metadata_for_episode_display__Default_is_OFF_" xml:space="preserve">
+    <value>Show “Episode N” when a Chinese episode name matches its file name, and normalize additional-part titles. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_EnforceLibraryOrder_Enforce_Library_Order" xml:space="preserve">
+    <value>Enforce User Display Preferences</value>
+  </data>
+  <data name="UIFunctionOptions_EnforceLibraryOrder_Enforce_library_order_per_the_first_admin__Default_if_OFF_" xml:space="preserve">
+    <value>Apply the first administrator’s display preferences to all users. Default is off.</value>
+  </data>
+  <data name="EnforceUserDisplayOption_LibraryOrder_LibraryOrder" xml:space="preserve">
+    <value>Library order</value>
+  </data>
+  <data name="EnforceUserDisplayOption_SeriesDisplay_SeriesDisplay" xml:space="preserve">
+    <value>Season/Episode display style</value>
+  </data>
+  <data name="UIFunctionOptions_EnforceUserPreferencesScope_Enforce_User_Preferences_Scope" xml:space="preserve">
+    <value>Enforce User Preferences Scope</value>
+  </data>
+  <data name="UIFunctionOptions_EnforceUserPreferencesScope_Which_of_the_first_admin_s_preferences_are_enforced_for_all_users__Default_is_LibraryOrder_" xml:space="preserve">
+    <value>Select which first-administrator display preferences apply to all users. Default: Library order.</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDetectionFingerprintMinutes_Intro_Detection_Fingerprint_Minutes" xml:space="preserve">
+    <value>Fingerprint Detection Duration (Minutes)</value>
+  </data>
+  <data name="IntroSkipOptions_MarkerEnabledLibraryScope_Library_Scope" xml:space="preserve">
+    <value>Fingerprint Detection Libraries</value>
+  </data>
+  <data name="IntroSkipOptions_MarkerEnabledLibraryScope_Intro_detection_enabled_library_scope__Blank_includes_all_" xml:space="preserve">
+    <value>TV and mixed libraries; only libraries with intro detection enabled are listed; leave blank to include all.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableAltMovieDbUrl" xml:space="preserve">
+    <value>Use Alternative MovieDb Config</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnhanceMovieDbPerson_Enhance_MovieDb_Person" xml:space="preserve">
+    <value>Enhance People with TMDb</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnhanceMovieDbPerson_Import_season_cast_and_update_series_people__Default_is_OFF_" xml:space="preserve">
+    <value>Extract aliases during people refresh, import season cast, and merge series people across seasons. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds" xml:space="preserve">
+    <value>Main Feature Threshold (Seconds)</value>
+  </data>
+  <data name="InvalidAltMovieDbApiUrl" xml:space="preserve">
+    <value>Alternative MovieDb API URL is invalid</value>
+  </data>
+  <data name="InvalidAltMovieDbImageUrl" xml:space="preserve">
+    <value>Alternative TMDb image URL is invalid</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbApiUrl_Alternative_MovieDb_Api_Url" xml:space="preserve">
+    <value>Alternative MovieDb API URL</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbImageUrl_Alternative_MovieDb_Image_Url" xml:space="preserve">
+    <value>Alternative TMDb Image URL</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbApiUrl_Default_alternative_is_https___api_tmdb_org" xml:space="preserve">
+    <value>Blank uses the system default; set an alternative such as https://api.tmdb.org.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbImageUrl_No_default_alternative__Provide_by_yourself_" xml:space="preserve">
+    <value>Leave blank to use https://image.tmdb.org, or enter a mirror URL.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbApiKey_Alternative_MovieDb_Api_Key" xml:space="preserve">
+    <value>Alternative MovieDb API Key</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbApiKey_Provide_your_own_MovieDb_Api_Key__Blank_uses_system_default_" xml:space="preserve">
+    <value>Provide your own API Key. Blank uses system default.</value>
+  </data>
+  <data name="InvalidAltMovieDbApiKey" xml:space="preserve">
+    <value>Alternative MovieDb API Key is invalid</value>
+  </data>
+  <data name="MediaInfoExtractOptions_PersistMediaInfo_Persist_MediaInfo" xml:space="preserve">
+    <value>Persist</value>
+  </data>
+  <data name="MediaInfoExtractOptions_PersistMediaInfo_Persist_media_info_in_JSON_file__Default_is_OFF_" xml:space="preserve">
+    <value>Restore from JSON first; probe and write when missing. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_EnhanceMissingEpisodes_Missing_Episodes_Enhanced" xml:space="preserve">
+    <value>Enhanced Missing Episodes View</value>
+  </data>
+  <data name="UIFunctionOptions_EnhanceMissingEpisodes_Add_MovieDb_support_for_the_missing_episodes_function__Default_is_OFF_" xml:space="preserve">
+    <value>Add TMDb and Episode Group support to the missing episodes view. Default is off.</value>
+  </data>
+  <data name="MediaInfoPersistOptions_EnableAudioMetadataSnapshot_Music_Metadata_Snapshot" xml:space="preserve">
+    <value>Music Metadata Snapshot</value>
+  </data>
+  <data name="MediaInfoPersistOptions_EnableAudioMetadataSnapshot_Save_and_restore_song_metadata_and_enable_audio_catchup__Default_is_OFF_" xml:space="preserve">
+    <value>Saves and restores track name, album, artists, genres, track and disc numbers, year, and provider IDs; enables audio catch-up when turned on. Default is off.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoJsonRootFolder_MediaInfo_Json_Root_Folder" xml:space="preserve">
+    <value>MediaInfo JSON Folder</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoJsonRootFolder_Store_or_load_media_info_JSON_files_under_this_root_folder__Default_is_EMPTY_" xml:space="preserve">
+    <value>Shared by extraction, backup and restore; blank uses the media folder.</value>
+  </data>
+  <data name="IntroSkipOptions_ClearIntro_Confirmation" xml:space="preserve">
+    <value>Clear intro/credits markers in the selected scopes? If all scopes are blank, TV and mixed libraries are processed. Movies are not affected. Continue?</value>
+  </data>
+  <data name="ClearChapterMarkersTask_Description_Clears_behavior_based_intro_and_credits_markers" xml:space="preserve">
+    <value>Clear Intro &amp; Credits Markers</value>
+  </data>
+  <data name="ExtractIntroFingerprintTask_Name_Extract_Intro_Fingerprint" xml:space="preserve">
+    <value>Detect Intro Fingerprints</value>
+  </data>
+  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
+    <value>Generate audio fingerprints and update intro markers for episodes that lack them; credits are not processed. Skipped when the fingerprint API is unavailable or intro detection enhancement is disabled.</value>
+  </data>
+  <data name="ExtractMediaInfoTask_Name_Extract_MediaInfo" xml:space="preserve">
+    <value>Extract Media Info</value>
+  </data>
+  <data name="ExtractMediaInfoTask_Description_Extracts_media_info_from_videos_and_audios" xml:space="preserve">
+    <value>Extract media info from videos and audio. When image capture is enabled, also capture images for eligible videos without a primary image.</value>
+  </data>
+  <data name="PersistMediaInfoTask_Name_Persist_MediaInfo" xml:space="preserve">
+    <value>Export Media Info</value>
+  </data>
+  <data name="PersistMediaInfoTask_Description_Persists_media_info_to_json_file" xml:space="preserve">
+    <value>Export or refresh JSON files for items that already have media info. Includes metadata only; does not probe or copy media files.</value>
+  </data>
+  <data name="RestoreMediaInfoTask_Name_Restore_MediaInfo" xml:space="preserve">
+    <value>Restore Media Info</value>
+  </data>
+  <data name="RestoreMediaInfoTask_Description_Restores_media_info_from_JSON_file" xml:space="preserve">
+    <value>Restore media info, chapters and thumbnails from JSON for items missing database media info; never overwrite existing media info.</value>
+  </data>
+  <data name="RefreshPersonTask_Name_Refresh_Chinese_Actor" xml:space="preserve">
+    <value>Refresh People</value>
+  </data>
+  <data name="RefreshPersonTask_Description_Refreshes_and_repairs_Chinese_actors" xml:space="preserve">
+    <value>Refresh people metadata and images, and remove duplicate Person items. Requires Chinese as the server’s preferred metadata language.</value>
+  </data>
+  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
+    <value>Scan External Subtitles &amp; Audio</value>
+  </data>
+  <data name="ScanExternalSubtitleTask_Description_Scans_external_subtitles_for_videos" xml:space="preserve">
+    <value>Scan external subtitle and audio tracks for videos and update changed tracks in media info.</value>
+  </data>
+  <data name="Uninstall_Warning" xml:space="preserve">
+    <value>Chinese Search Enhanced is enabled and may affect search after uninstalling. Disable it and restart Emby first.</value>
+  </data>
+  <data name="InvalidProxyServer" xml:space="preserve">
+    <value>Invalid proxy server. Format: http[s]://[&amp;lt;username&amp;gt;:&amp;lt;password&amp;gt;@]&amp;lt;host&amp;gt;[:&amp;lt;port&amp;gt;]</value>
+  </data>
+  <data name="InvalidDiscoveryUrl" xml:space="preserve">
+    <value>Discovery URL is invalid. It must be an absolute http/https URL, e.g. http://media.example.com:8096</value>
+  </data>
+  <data name="NetworkOptions_LocalDiscoveryUrl_Customize_Local_Discovery_Url" xml:space="preserve">
+    <value>Custom Local Discovery URL</value>
+  </data>
+  <data name="NetworkOptions_LocalDiscoveryUrl_Discover_local_reverse_proxy__Default_is_OFF_" xml:space="preserve">
+    <value>Address returned by local UDP discovery; leave blank to use the default local address.</value>
+  </data>
+  <data name="ModOptions_ProxyServer_Proxy_Server" xml:space="preserve">
+    <value>Proxy Server</value>
+  </data>
+  <data name="ModOptions_ProxyServer_Enable_http_proxy_server__Blank_is_OFF_" xml:space="preserve">
+    <value>HTTP(S) proxy; enabled after a successful connectivity test. Blank or failed test disables it; restart after changes.</value>
+  </data>
+  <data name="NetworkOptions_ProxyMode_Proxy_Mode" xml:space="preserve">
+    <value>Proxy Mode</value>
+  </data>
+  <data name="NetworkOptions_ProxyMode_Global_proxies_all_outbound_requests__ScrapeOnly_proxies_only_the_scraping_whitelist_hosts__Default_is_Global_" xml:space="preserve">
+    <value>Global proxies outbound requests; loopback and private IPv4 addresses connect directly. Scrape Only proxies only scraping whitelist hosts. Default is Global.</value>
+  </data>
+  <data name="ProxyMode_Global_Global" xml:space="preserve">
+    <value>Global</value>
+  </data>
+  <data name="ProxyMode_ScrapeOnly_ScrapeOnly" xml:space="preserve">
+    <value>Scrape Only</value>
+  </data>
+  <data name="NetworkOptions_ScrapeProxyWhitelist_Scrape_Proxy_Whitelist" xml:space="preserve">
+    <value>Scrape Proxy Whitelist</value>
+  </data>
+  <data name="NetworkOptions_ScrapeProxyWhitelist_Comma_separated_host_suffixes_that_go_through_the_proxy_in_ScrapeOnly_mode__Default_covers_TMDB_and_TVDB_" xml:space="preserve">
+    <value>Comma-separated host suffixes that go through the proxy in Scrape Only mode. Default covers TMDb and TVDB.</value>
+  </data>
+  <data name="ProxyServer_Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="ProxyServer_Unavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="InvalidMarkerEnabledLibraryScope" xml:space="preserve">
+    <value>No eligible library has intro detection enabled. Enable it or remove Favorites from the scope.</value>
+  </data>
+  <data name="NetworkOptions_EditorTitle_Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="NetworkOptions_EnableProxyServer_Enable_Proxy_Server" xml:space="preserve">
+    <value>Enable Proxy Server</value>
+  </data>
+  <data name="NetworkOptions_EnableProxyServer_Enable_Proxy_Server__Default_is_OFF_" xml:space="preserve">
+    <value>Enable proxy for server outgoing HTTP requests. Default is off.</value>
+  </data>
+  <data name="ItemType_Season_Season" xml:space="preserve">
+    <value>Season</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_AltMovieDb" xml:space="preserve">
+    <value>TMDb API</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_ChineseMetadata" xml:space="preserve">
+    <value>Chinese Metadata</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_CommunityRating" xml:space="preserve">
+    <value>Community Rating</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingSource_Community_Rating_Source" xml:space="preserve">
+    <value>Community rating source</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingSource_Description" xml:space="preserve">
+    <value>Unify CommunityRating using the selected source. The plugin writes the selected TMDb or IMDb rating; Douban uses its own rating workflow. Default: Do not interfere.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingWorkflowNote" xml:space="preserve">
+    <value>The selected source is the only writer of CommunityRating. Douban uses different lookup rules but shares this entry point. Run 'Sync Rating Data' first to fill IDs and cache, then 'Unify Community Rating'.</value>
+  </data>
+  <data name="CommunityRatingSourceOption_None_Do_Not_Interfere" xml:space="preserve">
+    <value>Do not interfere (keep as is)</value>
+  </data>
+  <data name="CommunityRatingSourceOption_Tmdb_TMDb" xml:space="preserve">
+    <value>TMDb</value>
+  </data>
+  <data name="CommunityRatingSourceOption_Imdb_IMDb_via_MdbList" xml:space="preserve">
+    <value>IMDb (via MdbList)</value>
+  </data>
+  <data name="CommunityRatingSourceOption_Douban_Douban" xml:space="preserve">
+    <value>Douban</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingMinVotes_Minimum_Votes" xml:space="preserve">
+    <value>Minimum votes</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingMinVotes_Description" xml:space="preserve">
+    <value>Skips items whose TMDb vote count is below this value to avoid inflated scores. 0 disables the check. Applies to TMDb only. Default is 5.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingClearWhenMissing_Clear_When_No_Rating" xml:space="preserve">
+    <value>Clear when no rating</value>
+  </data>
+  <data name="MetadataEnhanceOptions_CommunityRatingClearWhenMissing_Description" xml:space="preserve">
+    <value>Clears the existing community rating when the selected source has none, leaving the item unrated. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Unify_Now" xml:space="preserve">
+    <value>Unify Ratings Now</value>
+  </data>
+  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Description" xml:space="preserve">
+    <value>Unify CommunityRating across the library using the selected source; the Douban source is not limited by the rating lookback. Save settings first; add a recurring trigger in Scheduled Tasks if needed.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Douban_Confirmation" xml:space="preserve">
+    <value>Douban ratings come from matched subjects first, then fall back to a third-party lookup by IMDb ID. The whole library is processed regardless of the rating lookback; existing ratings are kept if the lookup fails. Continue?</value>
+  </data>
+  <data name="UnifyCommunityRatingTask_Name_Unify_Community_Rating" xml:space="preserve">
+    <value>Unify Community Rating</value>
+  </data>
+  <data name="UnifyCommunityRatingTask_Description_Unify_CommunityRating_to_the_configured_source" xml:space="preserve">
+    <value>Unify CommunityRating for all movies and series. TMDb and IMDb use the community rating service; Douban uses subject cache, IMDb snapshot, then a lightweight lookup, and processes the full library regardless of lookback. No trigger is configured by default.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_DoubanAssist" xml:space="preserve">
+    <value>Douban</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanAssistWorkflowNote" xml:space="preserve">
+    <value>Each capability is an independent switch, but they share one subject match, cache, and throttle. MdbList critic ratings use MdbList and do not trigger Douban requests.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_EpisodeGroup" xml:space="preserve">
+    <value>Episode Group</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_MetadataCache" xml:space="preserve">
+    <value>Metadata Cache</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_MetadataRefresh" xml:space="preserve">
+    <value>Metadata Refresh</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_PersonEnhance" xml:space="preserve">
+    <value>Person Enhancement</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_PosterSort" xml:space="preserve">
+    <value>Poster &amp; Sorting</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_ScrapeOptimize" xml:space="preserve">
+    <value>Scrape Optimization</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MovieDbEpisodeGroup_Support_MovieDb_Episode_Group" xml:space="preserve">
+    <value>Support TMDb Episode Groups</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MovieDbEpisodeGroup_Support_MovieDb_episode_group_scrapping_for_TV_shows__Default_is_OFF_" xml:space="preserve">
+    <value>Scrape TV shows by the selected episode group from an external source. Default is off.</value>
+  </data>
+  <data name="ExclusiveControl_IgnoreFileChange_IgnoreFileChange" xml:space="preserve">
+    <value>Ignore File Change</value>
+  </data>
+  <data name="ExclusiveControl_CatchAllBlock_CatchAllBlock" xml:space="preserve">
+    <value>Block All Probing</value>
+  </data>
+  <data name="ExclusiveControl_CatchAllAllow_CatchAllAllow" xml:space="preserve">
+    <value>Allow All Probing</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ExclusiveExtractFeatureControl_Exclusive_Extract_Feature_Control" xml:space="preserve">
+    <value>Exclusive Feature Control</value>
+  </data>
+  <data name="MetadataEnhanceOptions_LocalEpisodeGroup_Store_or_load_episode_group_info_to_from_JSON_file__Default_is_OFF_" xml:space="preserve">
+    <value>Save episode groups to JSON or load them from JSON. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMovieDbEpisodeGroupExtendedInfo_Episode_Group_Extended_Info" xml:space="preserve">
+    <value>Episode Group Extended Info</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMovieDbEpisodeGroupExtendedInfo_Apply_custom_season_overview_and_air_date_fields_from_the_episode_group_json__Default_is_OFF_" xml:space="preserve">
+    <value>Apply custom season overview and air_date fields from the episode group JSON. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_LocalEpisodeGroup_Local_Episode_Group" xml:space="preserve">
+    <value>Enable Local Episode Groups</value>
+  </data>
+  <data name="MetadataEnhanceOptions_OptimizeMovieDbEpisodeScraping_Optimize_MovieDb_Episode_Scraping" xml:space="preserve">
+    <value>Optimize MovieDb Episode Scraping</value>
+  </data>
+  <data name="MetadataEnhanceOptions_OptimizeMovieDbEpisodeScraping_Fetch_episode_metadata_by_season_to_reduce_TMDB_requests__Default_is_OFF_" xml:space="preserve">
+    <value>Fetch episode metadata by season to reduce TMDb requests. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DisableMovieDbEpisodeScrapingFallback_Disable_Per_Episode_Fallback" xml:space="preserve">
+    <value>Disable Per-Episode Fallback</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DisableMovieDbEpisodeScrapingFallback_Skip_per_episode_requests_when_season_data_is_empty__Default_is_OFF_" xml:space="preserve">
+    <value>Skip per-episode fallback when season data was fetched successfully but the episode is missing or empty. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DisableEpisodeImageScraping_Disable_Episode_Image_Scraping" xml:space="preserve">
+    <value>Disable Episode Image Scraping</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DisableEpisodeImageScraping_Skip_all_episode_image_requests_to_speed_up_library_import__Default_is_OFF_" xml:space="preserve">
+    <value>Skip all episode image requests to speed up library import. Default is off.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EditorTitle_Experience_Enhance" xml:space="preserve">
+    <value>Advanced Features</value>
+  </data>
+  <data name="CatchupTask_MediaInfo_MediaInfo" xml:space="preserve">
+    <value>MediaInfo Extract</value>
+  </data>
+  <data name="CatchupTask_IntroSkip_IntroSkip" xml:space="preserve">
+    <value>Behavior-based Marker Sync</value>
+  </data>
+  <data name="CatchupTask_Fingerprint_Fingerprint" xml:space="preserve">
+    <value>Built-in Intro Detection</value>
+  </data>
+  <data name="GeneralOptions_CatchupScope_Catchup_Scope" xml:space="preserve">
+    <value>Catchup Task Scope</value>
+  </data>
+  <data name="IntroSkipOptions_ClientScope_Client_Scope" xml:space="preserve">
+    <value>Client Scope</value>
+  </data>
+  <data name="IntroSkipOptions_ClientScope_Allowed_clients__Default_is_Emby_Infuse_SenPlayer" xml:space="preserve">
+    <value>Client name keywords, comma-separated; default Emby, Infuse, SenPlayer. Third-party clients may not detect reliably.</value>
+  </data>
+  <data name="GeneralOptions_CooldownSeconds_Cooldown_Time__Seconds___Default_is_0" xml:space="preserve">
+    <value>Primary Task Cooldown (Seconds)</value>
+  </data>
+  <data name="InvalidShowSeasonIds" xml:space="preserve">
+    <value>Invalid series or season ID: {0}</value>
+  </data>
+  <data name="IntroSkipOptions_BlacklistShows_Optional_Blacklist_Shows" xml:space="preserve">
+    <value>Exclude Series/Seasons</value>
+  </data>
+  <data name="IntroSkipOptions_BlacklistKeywords_Optional_Blacklist_Keywords" xml:space="preserve">
+    <value>Exclude Keywords</value>
+  </data>
+  <data name="IntroSkipOptions_BlacklistKeywords_Skip_episodes_whose_name_contains_any_keyword_separated_by_comma_or_semicolon__Default_is_EMPTY" xml:space="preserve">
+    <value>Skip episodes whose name contains a keyword (e.g. NCOP, Menu). Default is empty.</value>
+  </data>
+  <data name="GeneralOptions_Tier2MaxConcurrentCount_Tier_2_Max_Concurrent_Count" xml:space="preserve">
+    <value>Secondary Task Concurrency</value>
+  </data>
+  <data name="GeneralOptions_Tier2MaxConcurrentCount_Refresh_metadata__subtitle__local_tasks__Default_is_1_" xml:space="preserve">
+    <value>Shared by people refresh, episode metadata, subtitle scans, and local tasks; range 1–20, default 1.</value>
+  </data>
+  <data name="GeneralOptions_EnableMemoryCleanup_Title" xml:space="preserve">
+    <value>Enable Periodic Memory Cleanup</value>
+  </data>
+  <data name="GeneralOptions_EnableMemoryCleanup_Description" xml:space="preserve">
+    <value>Periodically reclaim memory and trim the working set on Windows. Default is on.</value>
+  </data>
+  <data name="GeneralOptions_MemoryCleanupInterval_Title" xml:space="preserve">
+    <value>Memory Cleanup Interval (Minutes)</value>
+  </data>
+  <data name="GeneralOptions_MemoryCleanupInterval_Description" xml:space="preserve">
+    <value>Memory cleanup interval. Must be between 1 and 120. Default is 5.</value>
+  </data>
+  <data name="GeneralOptions_CooldownDurationSeconds_Applicable_to_single_thread_mode__Default_is_0_" xml:space="preserve">
+    <value>Only applies in single-thread mode; range 0–60, default 0.</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDetectionFingerprintMinutes_It_must_be_between_2_and_20__Default_is_10_" xml:space="preserve">
+    <value>Range 2–20. Default is 10.</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryFingerprintMinutes_Per_Library_Fingerprint_Minutes" xml:space="preserve">
+    <value>Per-Library Fingerprint Duration</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryFingerprintMinutes_Overrides_for_specific_libraries_in_libraryId_minutes_format_separated_by_comma__falls_back_to_the_global_value__Default_is_EMPTY_" xml:space="preserve">
+    <value>Format: libraryId:minutes, comma-separated; leave blank to use the global value.</value>
+  </data>
+  <data name="IntroSkipOptions_ParallelMarkerComputation_Parallel_Marker_Computation" xml:space="preserve">
+    <value>Parallel Fingerprint Computation</value>
+  </data>
+  <data name="IntroSkipOptions_ParallelMarkerComputation_Bypass_the_master_concurrency_limit_for_fingerprint_extraction_and_parallelize_across_all_CPU_cores__Default_is_OFF_" xml:space="preserve">
+    <value>Extract fingerprints across CPU cores, bypassing Primary Task Concurrency. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_NoBoxsetsAutoCreation_Prevent_Boxsets_Auto_Creation" xml:space="preserve">
+    <value>Hide Box Sets and Block Auto-Creation</value>
+  </data>
+  <data name="UIFunctionOptions_NoBoxsetsAutoCreation_Prevent_automatic_boxset_library_creation__Default_is_OFF_" xml:space="preserve">
+    <value>Hides the Box Sets library from user views and blocks auto-creation where Emby allows interception. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_OptimizeMediaItemOrder_Optimize_Media_Item_Display_Order" xml:space="preserve">
+    <value>Optimize Media Item Display Order</value>
+  </data>
+  <data name="UIFunctionOptions_OptimizeMediaItemOrder_Optimize_natural_sort__in_library_collection_order__Default_is_OFF_" xml:space="preserve">
+    <value>Enable natural sort, reversed season/episode order, or collections by creation date. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_ReplaceUnplayedWithTotal_Show_Total_Episodes" xml:space="preserve">
+    <value>Show Total Episodes</value>
+  </data>
+  <data name="UIFunctionOptions_ReplaceUnplayedWithTotal_Show_total_episode_count_instead_of_unplayed_count_on_series_cards__Default_is_OFF_" xml:space="preserve">
+    <value>Show total episode count instead of unplayed count on series cards. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_ShowLibraryItemCount_Show_Library_Item_Count" xml:space="preserve">
+    <value>Show Library Item Count</value>
+  </data>
+  <data name="UIFunctionOptions_ShowLibraryItemCount_Show_item_count_badge_on_library_cards_on_the_home_screen__Default_is_OFF_" xml:space="preserve">
+    <value>Show item count badge on library cards on the home screen. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_ReverseLogLines_Logs_Newest_First" xml:space="preserve">
+    <value>Logs Newest First</value>
+  </data>
+  <data name="UIFunctionOptions_ReverseLogLines_List_server_log_files_from_newest_to_oldest__Default_is_OFF_" xml:space="preserve">
+    <value>List server log files from newest to oldest. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_BlockSearchRecommend_Block_Search_Recommendations" xml:space="preserve">
+    <value>Block Search Recommendations</value>
+  </data>
+  <data name="UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_" xml:space="preserve">
+    <value>Hide the recommendations section on the search page. Default is off.</value>
+  </data>
+  <data name="UIFunctionOptions_ShowCollectionsFromSeasons_Show_Collections_from_Seasons" xml:space="preserve">
+    <value>Show Collections from Seasons</value>
+  </data>
+  <data name="UIFunctionOptions_ShowCollectionsFromSeasons_Show_collections_for_TV_show_considering_its_seasons__Default_is_OFF_" xml:space="preserve">
+    <value>Show collections for a TV show, taking its seasons into account. Default is off.</value>
+  </data>
+  <data name="ServerPreferredMetadataLanguageIsNotZh" xml:space="preserve">
+    <value>Server Preferred Metadata Language is not set to Chinese. The Refresh People task was canceled.</value>
+  </data>
+  <data name="IntroDetectionEnhancedNotEnabled" xml:space="preserve">
+    <value>Built-in intro detection is not enabled. Intro fingerprint detection task aborted.</value>
+  </data>
+  <data name="ExclusiveControl_IgnoreExtSubChange_IgnoreExtSubChange" xml:space="preserve">
+    <value>Ignore External Subtitle Change</value>
+  </data>
+  <data name="ExclusiveControl_NoPersistIntegration_NoPersistIntegration" xml:space="preserve">
+    <value>Skip Persistence Integration</value>
+  </data>
+  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
+    <value>Reset overwrites native intro and credits markers</value>
+  </data>
+  <data name="IntroSkipOptions_IntroSkipPreferences_IntroSkip_Preferences" xml:space="preserve">
+    <value>Detection Preferences</value>
+  </data>
+  <data name="IntroSkipOptions_IntroSkipPreferences_Description" xml:space="preserve">
+    <value>Leave blank for default behavior; multiple selections allowed.</value>
+  </data>
+  <data name="InvalidFingerprintCatchup" xml:space="preserve">
+    <value>Enable Native Intro Detection before adding fingerprint extraction to catch-up.</value>
+  </data>
+  <data name="ExclusiveControl_ExtractOnFileChange_ExtractOnFileChange" xml:space="preserve">
+    <value>Re-extract on File Change</value>
+  </data>
+  <data name="ModOptions_ExcludeOriginalTitle_Exclude_Original_Title" xml:space="preserve">
+    <value>Exclude Original Title</value>
+  </data>
+  <data name="ModOptions_ExcludeOriginalTitle_Exclude_original_title_from_search__Default_is_OFF_" xml:space="preserve">
+    <value>Exclude original title from search. Default is off.</value>
+  </data>
+  <data name="ModOptions_DigitsAsTmdbId_Digits_As_Tmdb_Id" xml:space="preserve">
+    <value>Digits As TMDb Id</value>
+  </data>
+  <data name="ModOptions_DigitsAsTmdbId_Treat_a_pure_numeric_search_term_as_a_TMDB_id__Default_is_OFF_" xml:space="preserve">
+    <value>Treat a pure numeric search term (e.g. 550) as a TMDb ID for an exact match. Default is off.</value>
+  </data>
+  <data name="ModOptions_MixedChineseVariants_Mixed_Chinese_Variants" xml:space="preserve">
+    <value>Simplified/Traditional Chinese Variants</value>
+  </data>
+  <data name="ModOptions_MixedChineseVariants_Match_traditional_simplified_and_variant_Chinese_characters_interchangeably__Default_is_OFF_" xml:space="preserve">
+    <value>Match traditional, simplified and variant Chinese characters interchangeably in search. Default is off.</value>
+  </data>
+  <data name="ModOptions_ShowMediaInfo_Show_Media_Info" xml:space="preserve">
+    <value>Show Media Info</value>
+  </data>
+  <data name="ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_" xml:space="preserve">
+    <value>Show media info on search result items. Default is off.</value>
+  </data>
+  <data name="IntroSkipPreference_NoDetectionButReset_NoDetectionButReset" xml:space="preserve">
+    <value>Manual pause creates markers; no automatic detection</value>
+  </data>
+  <data name="PluginOptions_IsHarmonyModFailed_Harmony_Mod_Failed" xml:space="preserve">
+    <value>Harmony patch failed. Enable debug logging and restart to troubleshoot.</value>
+  </data>
+  <data name="HidePersonOption_NoImage_NoImage" xml:space="preserve">
+    <value>No Image Person</value>
+  </data>
+  <data name="HidePersonOption_ActorOnly_ActorOnly" xml:space="preserve">
+    <value>Cast and Guest Stars Only</value>
+  </data>
+  <data name="HidePersonOption_NonChinese_NonChinese" xml:space="preserve">
+    <value>Non-Chinese</value>
+  </data>
+  <data name="ItemOrderOption_NaturalSort_NaturalSort" xml:space="preserve">
+    <value>Natural sort</value>
+  </data>
+  <data name="ItemOrderOption_ReverseSeasonOrder_ReverseSeasonOrder" xml:space="preserve">
+    <value>Reverse season order</value>
+  </data>
+  <data name="ItemOrderOption_ReverseEpisodeOrder_ReverseEpisodeOrder" xml:space="preserve">
+    <value>Reverse episode order</value>
+  </data>
+  <data name="ItemOrderOption_CollectionPerItemDateCreated_CollectionPerItemDateCreated" xml:space="preserve">
+    <value>Sort Collections by Item Creation Date</value>
+  </data>
+  <data name="ExclusiveControl_NoIntroProtect_NoIntroProtect" xml:space="preserve">
+    <value>Allow Intro Marker Overwrite</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageCaptureOffset_Image_Capture_Offset" xml:space="preserve">
+    <value>Capture Position (%)</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageCaptureOffset_Image_capture_position_as_a_percentage_of_runtime__Default_is_10_" xml:space="preserve">
+    <value>Position as a percentage of runtime; range 10–90, default 10.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExcludeKeywords_Media_Info_Exclude_Keywords" xml:space="preserve">
+    <value>Media Info Exclusion Keywords</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExcludeKeywords_Comma_separated_keywords_matched_against_the_file_path_to_skip_media_info_extraction__Default_is_EMPTY_" xml:space="preserve">
+    <value>Matched against the file path; matching items skip extraction. Default is blank.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExcludeMediaContainers_Media_Info_Exclude_Media_Containers" xml:space="preserve">
+    <value>Media Info Excluded Containers</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExcludeMediaContainers_Comma_separated_container_names_or_extensions_to_skip_media_info_extraction__Default_is_EMPTY_" xml:space="preserve">
+    <value>Matched against container name or extension; matching items skip extraction. Default is blank.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableIsoExtraction_Enable_ISO_Extraction" xml:space="preserve">
+    <value>ISO Extraction</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableIsoExtraction_Include_ISO_images_in_media_info_extraction__Windows_native_OS_mount__Linux_Docker_in_process_UDF_read_with_custom_ffprobe__Default_is_OFF_" xml:space="preserve">
+    <value>Include local and remote ISOs. Windows mounts them; Linux/Docker reads UDF and samples titles. Remote ISO screenshots use a sampled file and may fail. Default is off.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Clear_Embedded_Metadata" xml:space="preserve">
+    <value>Clear Embedded Metadata</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Strip_embedded_metadata_from_movie_and_episode_probe_results__Default_is_ON_" xml:space="preserve">
+    <value>Clears embedded metadata fields and images from movie and episode probe results; applies only when Exclusive Extract is active. Default is on.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeKeywords_Video_Thumbnail_Exclude_Keywords" xml:space="preserve">
+    <value>Thumbnail Exclusion Keywords</value>
+  </data>
+  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeKeywords_Comma_separated_keywords_matched_against_the_file_path_to_skip_video_thumbnail_extraction__Default_is_EMPTY_" xml:space="preserve">
+    <value>Matched against the file path; matching items skip thumbnail extraction. Default is blank.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeMediaContainers_Video_Thumbnail_Exclude_Media_Containers" xml:space="preserve">
+    <value>Thumbnail Excluded Containers</value>
+  </data>
+  <data name="MediaInfoExtractOptions_VideoThumbnailExcludeMediaContainers_Comma_separated_container_names_or_extensions_to_skip_video_thumbnail_extraction__Default_is_EMPTY_" xml:space="preserve">
+    <value>Matched against container name or extension; matching items skip thumbnail extraction. Default is blank.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExtractionTimeoutMs_Media_Info_Extraction_Timeout" xml:space="preserve">
+    <value>Extraction Timeout</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoExtractionTimeoutMs_Per_item_extraction_timeout_in_milliseconds__0_disables_the_timeout__Default_is_0_" xml:space="preserve">
+    <value>Per-item timeout in ms; 0 means unlimited. Default is 0.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageExtractionTimeoutMultiplier_Image_Extraction_Timeout_Multiplier" xml:space="preserve">
+    <value>Image Timeout Multiplier</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageExtractionTimeoutMultiplier_Multiplier_applied_to_the_extraction_timeout_when_image_capture_runs_for_the_item__Default_is_1_" xml:space="preserve">
+    <value>Multiplier applied to the timeout during image capture. Default is 1.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnhanceNotification_Enhance_Notification" xml:space="preserve">
+    <value>Enhanced Notifications</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnhanceNotification_Show_episode_details_in_series_notification__Default_is_OFF_" xml:space="preserve">
+    <value>Provides deep delete, metadata, image, and box set change notifications. Episode updates are grouped into an independent series summary. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ChineseTvdb_Try_to_get_Chinese_or_Japanese_metadata_from_Tvdb__Default_is_OFF_" xml:space="preserve">
+    <value>Prefer Chinese or Japanese metadata. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ChineseTvdb_Customize_Tvdb_Fallback_Language" xml:space="preserve">
+    <value>Chinese Metadata from TVDB</value>
+  </data>
+  <data name="MetadataEnhanceOptions_BlockNonFallbackLanguage_Block_Non_Fallback_Language" xml:space="preserve">
+    <value>Block Non-Fallback Names and Overviews</value>
+  </data>
+  <data name="MetadataEnhanceOptions_BlockNonFallbackLanguage_Block_English_such_non_fallback_language_in_overview__Default_is_OFF_" xml:space="preserve">
+    <value>Block non-Chinese names and overviews; keep Japanese when Japanese fallback is enabled. Default is off.</value>
+  </data>
+  <data name="Operation_Success" xml:space="preserve">
+    <value>Operation successful</value>
+  </data>
+  <data name="MergeScopeOption_LibraryScope_LibraryScope" xml:space="preserve">
+    <value>Library Scope</value>
+  </data>
+  <data name="MergeScopeOption_GlobalScope_GlobalScope" xml:space="preserve">
+    <value>Global Scope</value>
+  </data>
+  <data name="MergeMovieTask_Description_Merge_movies_per_library_or_across_libraries_per_preference" xml:space="preserve">
+    <value>Merge multiple versions of movies and series within the configured scope. Run manually, or automatically after a library scan when multi-version merge is enabled.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_SplitMovieButton_Confirmation" xml:space="preserve">
+    <value>Split multi-version movies in all movie libraries. Continue?</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_SplitMovieButton_Split_multi_version_movies_in_all_libraries" xml:space="preserve">
+    <value>Split Multi-Version Movies</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableDeepDelete_Enable_Deep_Delete" xml:space="preserve">
+    <value>Enable Deep Delete</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableDeepDelete_Attempt_to_cascade_delete_the_underlying_file_of_strm_or_symlink__Default_is_OFF_" xml:space="preserve">
+    <value>Delete the target file and related sidecar files. Default is off.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableAutoMarkWatched_Auto_Mark_Previous_Episodes_Watched" xml:space="preserve">
+    <value>Auto Mark Previous Episodes Watched</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableAutoMarkWatched_Automatically_mark_previous_episodes_as_watched_when_current_episode_reaches_the_progress_threshold__Default_is_OFF_" xml:space="preserve">
+    <value>Automatically mark previous episodes of the same series as watched when the current episode reaches the progress threshold. Default is off.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableMultiVersionEnhance_Multi_Version_Quality_Badges" xml:space="preserve">
+    <value>Multi-Version Enhancement</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableMultiVersionEnhance_Show_quality_badges_and_sort_by_quality_on_multi_version_detail_pages__Default_is_OFF_" xml:space="preserve">
+    <value>Show version labels with configurable source and sorting. Default is off.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MultiVersionDisplayOption_Version_Display_Option" xml:space="preserve">
+    <value>Version Display Option</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MultiVersionDisplayOption_Version_label_source__SystemDefault_MediaInfo_or_FileNameWithoutExtension__Default_is_MediaInfo_" xml:space="preserve">
+    <value>Version label source: System Default / Quality / Quality &amp; File Info / File Name. Default is Quality.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MultiVersionSortOption_Version_Sort_Option" xml:space="preserve">
+    <value>Version Sort Option</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MultiVersionSortOption_Version_sort_order__SystemDefault_HighToLowQuality_LowToHighQuality_PathAscending_or_PathDescending__Default_is_SystemDefault_" xml:space="preserve">
+    <value>Version sort: System Default / Quality (High to Low) / Quality (Low to High) / Path (Ascending) / Path (Descending).</value>
+  </data>
+  <data name="MultiVersionDisplayOption_FileNameWithoutExtension_FileNameWithoutExtension" xml:space="preserve">
+    <value>File Name (No Extension)</value>
+  </data>
+  <data name="MultiVersionDisplayOption_MediaInfo_MediaInfo" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="MultiVersionDisplayOption_MediaInfoExtended_MediaInfoExtended" xml:space="preserve">
+    <value>Quality &amp; File Info</value>
+  </data>
+  <data name="MultiVersionDisplayOption_SystemDefault_SystemDefault" xml:space="preserve">
+    <value>System Default</value>
+  </data>
+  <data name="MultiVersionSortOption_HighToLowQuality_HighToLowQuality" xml:space="preserve">
+    <value>Quality (High to Low)</value>
+  </data>
+  <data name="MultiVersionSortOption_LowToHighQuality_LowToHighQuality" xml:space="preserve">
+    <value>Quality (Low to High)</value>
+  </data>
+  <data name="MultiVersionSortOption_PathAscending_PathAscending" xml:space="preserve">
+    <value>Path (Ascending)</value>
+  </data>
+  <data name="MultiVersionSortOption_PathDescending_PathDescending" xml:space="preserve">
+    <value>Path (Descending)</value>
+  </data>
+  <data name="MultiVersionSortOption_SystemDefault_SystemDefault" xml:space="preserve">
+    <value>System Default</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_OptimizeSubtitle_Optimize_Subtitle" xml:space="preserve">
+    <value>Optimize Subtitle Search</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_NormalizeTrackLanguage_Normalize_Track_Language" xml:space="preserve">
+    <value>Normalize Track Language</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_NormalizeTrackLanguage_Fix_undetermined_language_tags_on_external_audio_and_subtitles__Simplified_and_Traditional_Chinese_are_shown_in_titles__Default_is_OFF_" xml:space="preserve">
+    <value>Fix undetermined language tags on external audio and subtitles so Emby's built-in language preferences can match. Simplified and Traditional Chinese are shown in track titles. Default is off.</value>
+  </data>
+  <data name="NormalizeTrackLanguageTask_Name_Normalize_Track_Language" xml:space="preserve">
+    <value>Normalize Track Language</value>
+  </data>
+  <data name="NormalizeTrackLanguageTask_Description_Fix_language_tags_on_external_audio_and_subtitles" xml:space="preserve">
+    <value>Correct unrecognized language tags on external audio and subtitle tracks. The task is skipped when language normalization is disabled.</value>
+  </data>
+  <data name="NormalizeTrackLanguageTask_Notify_Completed" xml:space="preserve">
+    <value>Language tag normalization complete: {0} item(s) checked, {1} item(s) / {2} track(s) updated</value>
+  </data>
+  <data name="Health_Button_Run" xml:space="preserve">
+    <value>Check Media Info</value>
+  </data>
+  <data name="Health_Button_Export" xml:space="preserve">
+    <value>Export Check Report</value>
+  </data>
+  <data name="Health_Status_Caption" xml:space="preserve">
+    <value>Media Check</value>
+  </data>
+  <data name="Health_Status_Empty" xml:space="preserve">
+    <value>Not checked yet</value>
+  </data>
+  <data name="Health_Status_Summary" xml:space="preserve">
+    <value>Last check {0} · Critical {1} / Warning {2} / Info {3}</value>
+  </data>
+  <data name="Health_Severity_Critical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="Health_Severity_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Health_Severity_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Health_Notify_Completed" xml:space="preserve">
+    <value>Check complete: {0} critical / {1} warning / {2} info, {3} skipped (not evaluable). Report: {4}</value>
+  </data>
+  <data name="Health_Notify_NoData" xml:space="preserve">
+    <value>No media info found. Run "Extract Media Info" first.</value>
+  </data>
+  <data name="Health_Notify_WriteFailed" xml:space="preserve">
+    <value>Failed to write check report. See log.</value>
+  </data>
+  <data name="Health_Notify_Exported" xml:space="preserve">
+    <value>Report: {0}</value>
+  </data>
+  <data name="Health_Markdown_Meta" xml:space="preserve">
+    <value>Generated {0} · {1} item(s) checked · {2} skipped (not evaluable) · {3} with issues</value>
+  </data>
+  <data name="Health_Markdown_Header" xml:space="preserve">
+    <value>Severity | Item | File | Issue</value>
+  </data>
+  <data name="Health_Markdown_Diff" xml:space="preserve">
+    <value>Since last check ({0}): {1} new · {2} resolved</value>
+  </data>
+  <data name="Health_Markdown_InfoNote" xml:space="preserve">
+    <value>Info items are counted only and not listed in detail.</value>
+  </data>
+  <data name="Health_Markdown_Truncated" xml:space="preserve">
+    <value>Only the first {0} of {1} issues are listed; see the JSON report for full details.</value>
+  </data>
+  <data name="Health_Issue_Fake4K" xml:space="preserve">
+    <value>File name claims 4K, long edge is only {0}</value>
+  </data>
+  <data name="Health_Issue_FakeHdr" xml:space="preserve">
+    <value>File name claims HDR, actual SDR ({0})</value>
+  </data>
+  <data name="Health_Issue_FakeAtmos" xml:space="preserve">
+    <value>File name contains Atmos, DTS:X, or TrueHD; audio codec is {0}</value>
+  </data>
+  <data name="Health_Issue_NoAudio" xml:space="preserve">
+    <value>No audio stream</value>
+  </data>
+  <data name="Health_Issue_NoSubtitle" xml:space="preserve">
+    <value>No subtitle stream</value>
+  </data>
+  <data name="Health_Issue_ZeroDuration" xml:space="preserve">
+    <value>Duration is zero or negative</value>
+  </data>
+  <data name="Health_Issue_UndSubtitle" xml:space="preserve">
+    <value>{0} external subtitle(s) with unrecognized language</value>
+  </data>
+  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
+    <value>Check Media Info</value>
+  </data>
+  <data name="MediaHealthCheckTask_Description_Scan_media_info_for_declaration_mismatches" xml:space="preserve">
+    <value>Read-only comparison of file-name labels with extracted media info; writes a report without probing media files.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_OptimizeSubtitle_Resolve_strm_media_path_to_local_mount_for_open_subtitles_hash_and_filename_search__requires_open_subtitles_plugin__Default_is_OFF_" xml:space="preserve">
+    <value>Optimize STRM subtitle search; requires the OpenSubtitles plugin. Default is off.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_FolderVideoGroupingLimit_Folder_Video_Grouping_Limit" xml:space="preserve">
+    <value>Folder Video Grouping Limit</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_FolderVideoGroupingLimit_Maximum_number_of_videos_in_the_same_folder_eligible_for_multi_version_merge__8_is_the_Emby_default__Default_is_8_" xml:space="preserve">
+    <value>Maximum number of videos in the same folder eligible for multi-version merge. The Emby default is 8.</value>
+  </data>
+  <data name="PluginOptions_CatchupMinWaitSeconds_Min_Wait_After_Library_Insert__Seconds_" xml:space="preserve">
+    <value>Min Wait After Library Insert (Seconds)</value>
+  </data>
+  <data name="PluginOptions_CatchupMinWaitSeconds_Seconds_to_wait_after_an_item_enters_the_library_before_catch_up_processes_it__letting_initial_scraping_finish__Default_is_0_" xml:space="preserve">
+    <value>Seconds to wait after insertion to avoid initial scraping; 0–7200, default 0.</value>
+  </data>
+  <data name="PluginOptions_EnableMemoryAutoRestart_Auto_Restart_On_Memory_Limit" xml:space="preserve">
+    <value>Auto Restart On Memory Limit</value>
+  </data>
+  <data name="PluginOptions_EnableMemoryAutoRestart_Automatically_restart_the_server_after_working_set_exceeds_the_limit_sustained__Admins_get_a_countdown_notification__Default_is_OFF_" xml:space="preserve">
+    <value>Automatically restart the server when the working set remains above the limit. Admins get a countdown notification. Default is off.</value>
+  </data>
+  <data name="PluginOptions_MemoryAutoRestartThresholdMB_Memory_Limit" xml:space="preserve">
+    <value>Memory Limit (MB)</value>
+  </data>
+  <data name="PluginOptions_MemoryAutoRestartThresholdMB_Working_set_limit_in_MB_before_restart_countdown_starts__Default_is_4096_" xml:space="preserve">
+    <value>Working set limit in MB before restart countdown starts. Default is 4096.</value>
+  </data>
+  <data name="GeneralOptions_CleanMemoryNow_Clean_Memory_Now" xml:space="preserve">
+    <value>Reclaim Memory Now</value>
+  </data>
+  <data name="GeneralOptions_ScheduleIndexRebuild_Schedule_Search_Index_Rebuild" xml:space="preserve">
+    <value>Schedule Search Index Rebuild</value>
+  </data>
+  <data name="GeneralOptions_OptimizeSearchIndex_Optimize_Search_Index" xml:space="preserve">
+    <value>Optimize Search Index</value>
+  </data>
+  <data name="GeneralOptions_OptimizeSearchIndex_Reclaimed" xml:space="preserve">
+    <value>Search index optimized. Reclaimed {0} pages ({1} bytes).</value>
+  </data>
+  <data name="GeneralOptions_OptimizeSearchIndex_Failed" xml:space="preserve">
+    <value>Failed to optimize the search index. Review the server log.</value>
+  </data>
+  <data name="GeneralOptions_RestartServer_Restart_Server" xml:space="preserve">
+    <value>Restart Server</value>
+  </data>
+  <data name="RuntimeStatus_ServerRestarting" xml:space="preserve">
+    <value>The server is restarting.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_AutoMarkWatchedThreshold_Marked_Progress_Threshold" xml:space="preserve">
+    <value>Marked Progress Threshold (%)</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_AutoMarkWatchedThreshold_Playback_progress_percentage_of_current_episode_required_to_mark_previous_episodes_as_watched__5_to_100__Default_is_90_" xml:space="preserve">
+    <value>Playback progress percentage of the current episode required to mark previous episodes as watched (5 to 100). Default is 90.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_AutoMarkWatchedExcludeFavorites_Exclude_Favorite_Episodes" xml:space="preserve">
+    <value>Exclude Favorite Episodes</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_AutoMarkWatchedExcludeFavorites_Favorite_episodes_will_not_be_automatically_marked_as_watched__Default_is_OFF_" xml:space="preserve">
+    <value>Favorite episodes will not be automatically marked as watched. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Enable_Automatic_Scraping" xml:space="preserve">
+    <value>Automatic Scraping</value>
+  </data>
+  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Scrape_intro_credits_markers_for_new_content__May_slow_down_library_scans__Default_is_OFF_" xml:space="preserve">
+    <value>Automatically scrape missing markers after refresh; may slow library scans. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_EnableIntroDbScrape_IntroDb_Intro_Credits_Scraper" xml:space="preserve">
+    <value>Enable Online Scraping</value>
+  </data>
+  <data name="IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_" xml:space="preserve">
+    <value>Fill missing markers from IntroDB and TheIntroDB. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_ScrapeLibraryScope_Scrape_Library_Scope" xml:space="preserve">
+    <value>Scrape Libraries</value>
+  </data>
+  <data name="IntroSkipOptions_ScrapeLibraryScope_TV_and_mixed_libraries_to_scrape__Blank_includes_all_" xml:space="preserve">
+    <value>TV and mixed libraries; leave blank to include all.</value>
+  </data>
+  <data name="IntroSkipOptions_IncludeMovies_Include_Movies" xml:space="preserve">
+    <value>Include Movies</value>
+  </data>
+  <data name="IntroSkipOptions_IncludeMovies_Also_scrape_movies__movies_only_get_chapter_markers_and_do_not_participate_in_skip__Default_is_OFF_" xml:space="preserve">
+    <value>Also scrape movies; movie markers only add chapters and do not participate in skip. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDbApiKey_Api_Key" xml:space="preserve">
+    <value>introdb.app API Key</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDbApiKey_Optional_TheIntroDB_API_key_sent_via_Bearer_auth_to_raise_the_daily_request_limit__Default_is_empty_" xml:space="preserve">
+    <value>IntroDb (introdb.app) API key. Lookups use IMDb ID; leave empty for the public limit.</value>
+  </data>
+  <data name="IntroSkipOptions_TidbApiKey_TIDB_API_Key" xml:space="preserve">
+    <value>TheIntroDB API Key</value>
+  </data>
+  <data name="IntroSkipOptions_TidbApiKey_API_key_increases_daily_usage_limits__Default_is_empty_" xml:space="preserve">
+    <value>TheIntroDB (TIDB) API key. Lookups use TMDb ID; leave empty for the public limit.</value>
+  </data>
+  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers" xml:space="preserve">
+    <value>Provider Order</value>
+  </data>
+  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Tried_in_order_until_one_succeeds__Default_is_IntroDb_Tidb_" xml:space="preserve">
+    <value>Query order. The first source that returns both intro and credits is used as a whole; if neither is complete, fields are merged. Empty = IntroDb,Tidb (movies always try TheIntroDB first).</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
+    <value>Scrape Intro &amp; Credits Markers</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB" xml:space="preserve">
+    <value>Fill missing intro and credits markers from the configured online sources within the selected library scope, without overwriting markers from other sources. Movies are excluded by default.</value>
+  </data>
+  <data name="ImageCapturePostProcess_EnsureAspect16By9_Ensure_Aspect_16x9" xml:space="preserve">
+    <value>Crop Episode Images to 16:9</value>
+  </data>
+  <data name="ImageCapturePostProcess_GenerateBackdrop_Generate_Backdrop" xml:space="preserve">
+    <value>Generate Missing Backdrops</value>
+  </data>
+  <data name="ImageCapturePostProcess_EnsureAspect2By3_Ensure_Aspect_2x3" xml:space="preserve">
+    <value>Crop Non-Episode Primary Images to 2:3</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageCapturePostProcessMode_Image_Capture_Post_Processing" xml:space="preserve">
+    <value>Image Capture Post Processing</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ImageCapturePostProcessMode_Generate_additional_images_after_capture__Default_is_OFF_" xml:space="preserve">
+    <value>Only images in Emby’s internal metadata folder are processed; leave blank for none.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanFetchRating_Fetch_Douban_Rating" xml:space="preserve">
+    <value>Douban Rating on Web</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanFetchRating_Description" xml:space="preserve">
+    <value>Fetch and cache Douban ratings. This setting is ignored when the community rating source is Douban. Default is on.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanFillOverview_Fill_Overview_Genres_Productions" xml:space="preserve">
+    <value>Fill Overview and Genres</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanFillOverview_Description" xml:space="preserve">
+    <value>Fills missing overview, genres and production countries without overwriting existing values. Chinese items only. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMdbListCriticRating_Update_Critic_Ratings" xml:space="preserve">
+    <value>Update Critic Ratings</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMdbListCriticRating_Description" xml:space="preserve">
+    <value>Writes the Rotten Tomatoes score to the critic rating (CriticRating) without touching the community rating. Requires an MdbList API key; does nothing when the key is empty. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanRatingToKodi_Description" xml:space="preserve">
+    <value>Writes the Douban rating to ProviderIds (DoubanRating) for Kodi skins, skin helpers, or other tools that read Emby metadata, without touching the community rating. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMdbListProviderRatings_Write_MdbList_Ratings_to_ProviderIds" xml:space="preserve">
+    <value>Write MdbList Ratings to ProviderIds</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EnableMdbListProviderRatings_Description" xml:space="preserve">
+    <value>Writes the selected MdbList ratings to ProviderIds for Kodi skins, skin helpers, or other tools that read Emby metadata, without touching the community rating. Requires an MdbList API key. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSources_Sources" xml:space="preserve">
+    <value>MdbList rating sources</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSources_Description" xml:space="preserve">
+    <value>Select the MdbList ratings to write to ProviderIds. Unselected sources are not written.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Imdb_IMDb" xml:space="preserve">
+    <value>IMDb</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Metacritic_Metacritic" xml:space="preserve">
+    <value>Metacritic</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_MetacriticUser_Metacritic_User" xml:space="preserve">
+    <value>Metacritic User</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Tomatoes_Rotten_Tomatoes" xml:space="preserve">
+    <value>Rotten Tomatoes</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Popcorn_Rotten_Tomatoes_Audience" xml:space="preserve">
+    <value>Rotten Tomatoes Audience</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Trakt_Trakt" xml:space="preserve">
+    <value>Trakt</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_Letterboxd_Letterboxd" xml:space="preserve">
+    <value>Letterboxd</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_RogerEbert_RogerEbert" xml:space="preserve">
+    <value>RogerEbert</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListProviderRatingSource_MyAnimeList_MyAnimeList" xml:space="preserve">
+    <value>MyAnimeList</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanCastChinese_Description" xml:space="preserve">
+    <value>Replaces English-only cast names with Douban Chinese names. Chinese items only. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanPosterFallback_Description" xml:space="preserve">
+    <value>Uses the Douban poster when a movie has no primary image and its preferred metadata language is Chinese. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanRefreshIntervalDays_Description" xml:space="preserve">
+    <value>Refreshes when an item is viewed or played and the last check is older than this many days. 0 disables it. Default is 7 days.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_RatingUpdateLookbackDays_Description" xml:space="preserve">
+    <value>Only updates items whose premiere date falls within this many days. First-time writes and manual full syncs are not limited. 0 disables the limit. Default is 365 days.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanCookie_Description" xml:space="preserve">
+    <value>Used for Douban web, cast, and image requests; the Access Token does not cover them. Leave blank for anonymous access, or set it when access is restricted.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanAccessToken_Description" xml:space="preserve">
+    <value>Douban open-platform V2 token. The official API is preferred when set and covers overview, rating, genres, regions, and languages. Cast and posters still come from web pages / search suggestions, so a Cookie may still be needed. Default is empty.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListApiKey_Description" xml:space="preserve">
+    <value>Fetches ratings by IMDb ID: IMDb for the community rating, Rotten Tomatoes for the critic rating, and selected sources for ProviderIds output. Required when the source is IMDb, critic ratings are enabled, or ProviderIds output is enabled; when empty, the MdbList switches stay visible but are disabled.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearSeasonMapButton_Description" xml:space="preserve">
+    <value>Clears cached season mappings so season items are matched again.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanCookie_Douban_Cookie" xml:space="preserve">
+    <value>Douban Cookie</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanAccessToken_Douban_Access_Token" xml:space="preserve">
+    <value>Douban Access Token</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanRatingToKodi_Sync_Douban_Rating_to_Kodi" xml:space="preserve">
+    <value>Write Douban Rating to ProviderIds</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanRefreshIntervalDays_On_Demand_Refresh_Interval_Days" xml:space="preserve">
+    <value>On-Demand Refresh Interval (Days)</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MdbListApiKey_MdbList_Api_Key" xml:space="preserve">
+    <value>MdbList API Key</value>
+  </data>
+  <data name="MetadataEnhanceOptions_RatingUpdateLookbackDays_Rating_Update_Lookback_Days" xml:space="preserve">
+    <value>Rating Update Lookback Days</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearTagline_Clear_Tagline" xml:space="preserve">
+    <value>Clear Tagline</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearTagline_Clear_taglines_populated_by_the_MovieDb_provider_on_refresh__Default_is_OFF_" xml:space="preserve">
+    <value>Clear taglines populated by the MovieDb provider on refresh. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_PreferTraditionalChinese_Prefer_Traditional_Chinese" xml:space="preserve">
+    <value>Prefer Traditional Chinese</value>
+  </data>
+  <data name="MetadataEnhanceOptions_PreferTraditionalChinese_Convert_simplified_Chinese_overviews_from_the_MovieDb_provider_to_traditional_on_refresh__Default_is_OFF_" xml:space="preserve">
+    <value>Convert simplified Chinese overviews from the MovieDb provider to traditional on refresh. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DefaultNewLibraryTmdb_Default_New_Library_Tmdb" xml:space="preserve">
+    <value>Default New Library TMDb</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DefaultNewLibraryTmdb_Prefer_TheMovieDb_over_Tvdb_as_the_default_fetcher_when_creating_new_libraries__Default_is_OFF_" xml:space="preserve">
+    <value>Prefer TMDb over TVDB as the default fetcher when creating new libraries. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanCastChinese_Douban_Cast_Chinese_Names" xml:space="preserve">
+    <value>Cast Chinese Names</value>
+  </data>
+  <data name="MetadataEnhanceOptions_DoubanPosterFallback_Douban_Poster_Fallback" xml:space="preserve">
+    <value>Poster Fallback</value>
+  </data>
+  <data name="AreYouSureToContinue" xml:space="preserve">
+    <value>Are you sure you wish to continue?</value>
+  </data>
+  <data name="ExclusiveControl_ExtractAlternative_ExtractAlternative" xml:space="preserve">
+    <value>Extract Alternate Versions on Refresh</value>
+  </data>
+  <data name="ExclusiveControl_StrictProbeBlock_StrictProbeBlock" xml:space="preserve">
+    <value>Block Native Probes (Experimental)</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MergeMoviePreferences_Movie_Merge_Preference" xml:space="preserve">
+    <value>Movie Merge Preference</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MergeSeriesPreferences_Series_Merge_Preference" xml:space="preserve">
+    <value>Series Merge Preference</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MergeSeriesPreferences_Series_merge_works_across_libraries_only_in_GlobalScope" xml:space="preserve">
+    <value>Merging the same series across libraries works only in Global Scope.</value>
+  </data>
+  <data name="ExtractVideoThumbnailTask_Description_Extract_video_thumbnail_preview" xml:space="preserve">
+    <value>Generate video thumbnails and chapter images for eligible videos without chapter images in libraries where chapter image extraction is enabled.</value>
+  </data>
+  <data name="EpisodeRefreshTask_Description_Refresh_metadata_for_episodes_missing_overview" xml:space="preserve">
+    <value>Refresh episode metadata and images that match the configured refresh rules, lookback period, and library scope.</value>
+  </data>
+  <data name="CatchupTask_EpisodeRefresh_EpisodeRefresh" xml:space="preserve">
+    <value>Episode Refresh</value>
+  </data>
+  <data name="ItemType_Video_Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoRestoreMode_Only_restore_media_info__chapters__and_video_thumbnails_from_JSON_or_BIF__skipping_extraction__Default_is_OFF_" xml:space="preserve">
+    <value>Restore only from JSON/BIF; no probing.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MediaInfoRestoreMode_MediaInfo_Restore_Mode" xml:space="preserve">
+    <value>Restore Only</value>
+  </data>
+  <data name="DisclaimerButtonText" xml:space="preserve">
+    <value>Click to view the disclaimer. Do not send logs to the official team before uninstalling the plugin. Please remember this!</value>
+  </data>
+  <data name="IntroSkipOptions_BlacklistShows_List_of_Series_Id_or_Season_Id_separated_by_comma_or_semicolon__Default_is_EMPTY" xml:space="preserve">
+    <value>Series/season IDs, comma-separated. Default is empty.</value>
+  </data>
+  <data name="Notification_DeepDelete_EventName" xml:space="preserve">
+    <value>Media Deep Delete</value>
+  </data>
+  <data name="Notification_MetadataUpdate_EventName" xml:space="preserve">
+    <value>Media Metadata Updated</value>
+  </data>
+  <data name="Notification_MetadataUpdate_EventDescription" xml:space="preserve">
+    <value>{0}\nPath: {1}\nReason: {2}</value>
+  </data>
+  <data name="Notification_ImageUpdate_EventName" xml:space="preserve">
+    <value>Media Images Updated</value>
+  </data>
+  <data name="Notification_ImageUpdate_EventDescription" xml:space="preserve">
+    <value>{0}\nPath: {1}</value>
+  </data>
+  <data name="Notification_BoxsetUpdate_EventName" xml:space="preserve">
+    <value>Boxset Updated</value>
+  </data>
+  <data name="Notification_BoxsetUpdate_EventDescription" xml:space="preserve">
+    <value>Boxset: {0}\nItem: {1}\nAction: {2}</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MetadataUpdateTrackedFields_Metadata_Update_Tracked_Fields" xml:space="preserve">
+    <value>Metadata Update Tracked Fields</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_MetadataUpdateTrackedFields_Comma_separated_metadata_fields_that_trigger_the_metadata_update_notification__blank_notifies_all__Default_is_EMPTY_" xml:space="preserve">
+    <value>Comma-separated fields that trigger notifications; blank notifies all. Filtering is skipped when change fields are unavailable.</value>
+  </data>
+  <data name="Notification_DeepDelete_EventDescription" xml:space="preserve">
+    <value>Item Name:\n{0}\n\nItem Path:\n{1}\n\nMount Paths:\n{2}</value>
+  </data>
+  <data name="DeletePersonTask_Description_Deletes_all_persons" xml:space="preserve">
+    <value>Delete all Person items from the library. Available only in debug mode.</value>
+  </data>
+  <data name="PersistMediaInfoOption_None_None" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="Disclaimer" xml:space="preserve">
+    <value>Disclaimer</value>
+  </data>
+  <data name="OKButtonCaption" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshScope_Episode_Metadata_Refresh_Scope" xml:space="preserve">
+    <value>Episode Refresh Scope</value>
+  </data>
+  <data name="EpisodeRefreshOption_NoOverview_No_Overview" xml:space="preserve">
+    <value>No Overview</value>
+  </data>
+  <data name="EpisodeRefreshOption_NoImage_No_Image" xml:space="preserve">
+    <value>No Image</value>
+  </data>
+  <data name="EpisodeRefreshOption_NonChineseOverview_Non_Chinese_Overview" xml:space="preserve">
+    <value>Non Chinese Overview</value>
+  </data>
+  <data name="EpisodeRefreshOption_DefaultEpisodeName_Default_Episode_Name" xml:space="preserve">
+    <value>Default Episode Name</value>
+  </data>
+  <data name="EpisodeRefreshOption_DefaultSeasonName_Default_Season_Name" xml:space="preserve">
+    <value>Default Season Name</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshScope_Episode_refresh_scope_for_scheduled_task_and_catch_up__Default_is_no_overview_and_no_image_" xml:space="preserve">
+    <value>Episode refresh conditions for scheduled tasks and catch-up; library scope is set separately.</value>
+  </data>
+  <data name="EpisodeRefreshOption_ReplaceCapturedImage_Replace_Captured_Image" xml:space="preserve">
+    <value>Replace Captured Image</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshLookBackDays_Episode_Refresh_Lookback_Days" xml:space="preserve">
+    <value>Episode Refresh Lookback Days</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshLookbackDays_Episode_metadata_refresh_lookback_days__Default_is_365_" xml:space="preserve">
+    <value>Episode metadata refresh lookback days for scheduled task. Default is 365 days.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshLibraryScope_Episode_Refresh_Library_Scope" xml:space="preserve">
+    <value>Episode Refresh Library Scope</value>
+  </data>
+  <data name="MetadataEnhanceOptions_EpisodeRefreshLibraryScope_Episode_refresh_library_scope__Blank_includes_all_TV_shows_libraries_" xml:space="preserve">
+    <value>Library scope for scheduled episode refresh; blank includes all eligible libraries. Does not apply to catch-up.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheMode_Build_Local_Metadata_Cache" xml:space="preserve">
+    <value>Cache Mode</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheMode_Description" xml:space="preserve">
+    <value>Set how the local metadata cache is read and written. Default is off.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheRootFolder_Metadata_Cache_Root_Folder" xml:space="preserve">
+    <value>Metadata Cache Root Folder</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheRootFolder_Description" xml:space="preserve">
+    <value>Root folder for the local TMDb cache/override directories. Required when the mode is not OFF. Default is empty.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheTtlDays_Cache_TTL_Days" xml:space="preserve">
+    <value>Cache TTL (Days)</value>
+  </data>
+  <data name="MetadataEnhanceOptions_MetadataCacheTtlDays_Description" xml:space="preserve">
+    <value>Passive cache entries older than this are ignored; 0 means never expire. Override and patches are unaffected. Default is 30.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearRecentTmdbCacheOnStartup_Clear_TMDB_Cache_On_Startup" xml:space="preserve">
+    <value>Clear TMDb cache on startup</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearRecentTmdbCacheOnStartup_Description" xml:space="preserve">
+    <value>Clear the passive TMDb cache at startup; overrides and merge patches are kept. Default is off.</value>
+  </data>
+  <data name="MetadataCacheOption_None_None" xml:space="preserve">
+    <value>OFF</value>
+  </data>
+  <data name="MetadataCacheOption_PreferCacheThenOnline_PreferCacheThenOnline" xml:space="preserve">
+    <value>Prefer Cache Then Online</value>
+  </data>
+  <data name="MetadataCacheOption_PreferOnlineWithCache_PreferOnlineWithCache" xml:space="preserve">
+    <value>Prefer Online With Cache</value>
+  </data>
+  <data name="MetadataCacheOption_UseOverrideCacheOnly_UseOverrideCacheOnly" xml:space="preserve">
+    <value>Use Override Cache Only</value>
+  </data>
+  <data name="MetadataCacheRootFolderNotExist" xml:space="preserve">
+    <value>Metadata cache root folder is not usable (drive/parent folder missing or not writable).</value>
+  </data>
+  <data name="MetadataCacheRootFolderRequired" xml:space="preserve">
+    <value>Please specify a metadata cache root folder before enabling a cache mode.</value>
+  </data>
+  <data name="MetadataCacheRootFolderNotAllowed" xml:space="preserve">
+    <value>The folder cannot be a drive root, system folder, or Emby data directory.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_RefreshPersonMode_Refresh_Person_Preferences" xml:space="preserve">
+    <value>Refresh Person Preferences</value>
+  </data>
+  <data name="MetadataEnhanceOptions_RefreshPersonMode_By_default__refresh_metadata__30_days_old__excluding_adults_and_those_with_an_avatar_" xml:space="preserve">
+    <value>By default, skip people updated within 30 days whose name and overview are Chinese; skip images for people with an avatar.</value>
+  </data>
+  <data name="RefreshPersonOption_Default_Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="RefreshPersonOption_FullRefresh_FullRefresh" xml:space="preserve">
+    <value>Refresh All Person Metadata</value>
+  </data>
+  <data name="RefreshPersonOption_NoAdult_NoAdult" xml:space="preserve">
+    <value>Exclude adult persons</value>
+  </data>
+  <data name="RefreshPersonOption_ExcludeIfChinese_ExcludeIfChinese" xml:space="preserve">
+    <value>Exclude if Chinese metadata</value>
+  </data>
+  <data name="RefreshPersonOption_DownloadImagesInAdvance_DownloadImagesInAdvance" xml:space="preserve">
+    <value>Download images in advance</value>
+  </data>
+  <data name="RefreshPersonOption_DefaultImageRefresh_DefaultImageRefresh" xml:space="preserve">
+    <value>Skip Existing Avatars</value>
+  </data>
+  <data name="RefreshPersonOption_FullImageRefresh_FullImageRefresh" xml:space="preserve">
+    <value>Refresh All Person Images</value>
+  </data>
+  <data name="MergeScopeOption_FolderScope_FolderScope" xml:space="preserve">
+    <value>Folder Scope</value>
+  </data>
+  <data name="ExclusiveControl_NoNfoSaverOptimization_No_Nfo_Saver_Optimization" xml:space="preserve">
+    <value>Disable NFO Saver Optimization</value>
+  </data>
+  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
+    <value>Delete All People</value>
+  </data>
+  <data name="ExtractVideoThumbnailTask_Name_Extract_Video_Thumbnail" xml:space="preserve">
+    <value>Extract Video Thumbnails</value>
+  </data>
+  <data name="MergeMultiVersionTask_Name_Merge_Multi_Versions" xml:space="preserve">
+    <value>Merge Multiple Versions</value>
+  </data>
+  <data name="BuildDoubanCacheTask_Name_Build_Douban_Cache" xml:space="preserve">
+    <value>Sync Rating Data</value>
+  </data>
+  <data name="BuildDoubanCacheTask_Description_Pre_fetches_Douban_subject_data_for_movies_and_series_into_the_local_cache__Cached_items_are_skipped" xml:space="preserve">
+    <value>Sync Douban IDs, subject data, and selected rating outputs for movies, series, and seasons; write the rating badge, DoubanRating, overview, cast, poster, and MdbList ratings as configured. Updates CommunityRating only when its source is Douban; leaves it untouched for other sources. No trigger is configured by default.</value>
+  </data>
+  <data name="RefreshEpisodeTask_Name_Refresh_Episode" xml:space="preserve">
+    <value>Refresh Episode Metadata</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_ExtractionScope" xml:space="preserve">
+    <value>Extraction Scope</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_ImageCapture" xml:space="preserve">
+    <value>Image Capture</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_IsoTool" xml:space="preserve">
+    <value>ISO Extraction</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_HdrTagging" xml:space="preserve">
+    <value>HDR Tagging</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableHdrTagging_Enable_HDR_tagging" xml:space="preserve">
+    <value>HDR Tagging</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableHdrTagging_Tag_HDR_Vivid_and_dual_layer_Dolby_Vision_Profile_7__Requires_a_server_restart__Default_is_OFF_" xml:space="preserve">
+    <value>Add quality labels for HDR Vivid and dual-layer Dolby Vision; restart required. Default is off.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableDolbyVisionProfileTagging_Tag_dual_layer_Dolby_Vision_as_Profile_7" xml:space="preserve">
+    <value>Tag dual-layer Dolby Vision as Profile 7</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableDolbyVisionProfileTagging_Marks_the_1080p_enhancement_layer_as_Profile_7_6__Keep_ON_unless_your_player_mishandles_it_" xml:space="preserve">
+    <value>Mark the 1080p enhancement layer as Profile 7.6; Emby does not distinguish FEL/MEL. Disable if playback fails. Default is on.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableHdrVividTagging_Show_HDR_Vivid_label" xml:space="preserve">
+    <value>Show HDR Vivid label</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CaptureHdrStaticMetadata_Capture_HDR_static_metadata" xml:space="preserve">
+    <value>Capture HDR Static Metadata</value>
+  </data>
+  <data name="MediaInfoExtractOptions_CaptureHdrStaticMetadata_Read_MaxCLL_MaxFALL_and_mastering_display_from_probe_side_data_and_write_them_to_the_video_track_title__Default_is_OFF_" xml:space="preserve">
+    <value>Read HDR static metadata (MaxCLL / MaxFALL and mastering display info) and write it to the video track title; informational only, does not affect playback or quality decisions. Default is off.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableHdrVividTagging_Detects_CUVA_dynamic_metadata_and_shows_the_video_range_label_as_HDR_Vivid_" xml:space="preserve">
+    <value>Detect CUVA metadata; HDR sources read one extra frame. Default is on.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_MediaInfoPersist" xml:space="preserve">
+    <value>Persistence</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_AutoCatchup" xml:space="preserve">
+    <value>Auto Catch-up</value>
+  </data>
+  <data name="MediaInfoExtractOptions_AutoExtractOnScan_Auto_Extract_After_Library_Scan" xml:space="preserve">
+    <value>Fill After Scan</value>
+  </data>
+  <data name="MediaInfoExtractOptions_AutoExtractOnScan_When_enabled__items_missing_media_info_are_extracted_automatically_after_each_library_scan__Default_is_ON_" xml:space="preserve">
+    <value>Extract missing media info after scanning. Default is on.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_AutoRetryFailed_Auto_Retry_Failed_Items" xml:space="preserve">
+    <value>Retry Failures</value>
+  </data>
+  <data name="MediaInfoExtractOptions_AutoRetryFailed_Failed_or_unreachable_items_are_recorded_and_retried_on_the_next_scan__Default_is_ON_" xml:space="preserve">
+    <value>Retry failed items on the next scan. Default is on.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MaxRetryAttempts_Max_Retry_Attempts" xml:space="preserve">
+    <value>Max retry attempts</value>
+  </data>
+  <data name="MediaInfoExtractOptions_MaxRetryAttempts_Maximum_retry_attempts_per_item__items_exceeding_this_limit_are_removed_from_the_queue__Default_is_3_" xml:space="preserve">
+    <value>Items exceeding this limit leave the retry queue. Default is 3.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_OnDemand" xml:space="preserve">
+    <value>On-Demand Extraction</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ExtractOnBrowse_Extract_When_Opening_Details" xml:space="preserve">
+    <value>Extract When Opening Details</value>
+  </data>
+  <data name="MediaInfoExtractOptions_ExtractOnBrowse_Extract_in_the_background_when_opening_a_detail_page_for_an_item_without_media_info__Default_is_OFF_" xml:space="preserve">
+    <value>Extract in the background when a detail page finds missing media info. Default is off.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableMediaInfoPreload_Preload_Next_Episode_During_Playback" xml:space="preserve">
+    <value>Preload Next Episode During Playback</value>
+  </data>
+  <data name="MediaInfoExtractOptions_EnableMediaInfoPreload_Extract_media_info_for_the_next_episode_in_the_background_while_playing__Default_is_OFF_" xml:space="preserve">
+    <value>Extract the next episode's media info in the background during playback. Default is off.</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
+    <value>Extraction Control &amp; Performance</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Fingerprint" xml:space="preserve">
+    <value>Fingerprint Detection</value>
+  </data>
+  <data name="IntroSkipOptions_Group_IntroCreditsDetection" xml:space="preserve">
+    <value>Intro &amp; Credits Detection</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Enhanced" xml:space="preserve">
+    <value>Enable Native Intro &amp; Credits Detection</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Description" xml:space="preserve">
+    <value>Adds scope controls and STRM support for native intro and credits detection. Credits detection must also be enabled in the library settings. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Scrape" xml:space="preserve">
+    <value>Online Scraping</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
+    <value>Playback Detection</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_VersionMerge" xml:space="preserve">
+    <value>Merge</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_VersionDisplay" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_Playback" xml:space="preserve">
+    <value>Playback, Cleanup &amp; Safety</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_Safety" xml:space="preserve">
+    <value>Safety</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_DryRun_Dry_Run" xml:space="preserve">
+    <value>Dry Run</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_DryRun_Description" xml:space="preserve">
+    <value>Destructive operations such as clearing intro/credits markers, clearing media info, or deleting versions only write logs; nothing is saved or deleted. Re-runnable metadata overwrites such as community rating unification are not affected. Default is off.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_Notification" xml:space="preserve">
+    <value>Notification</value>
+  </data>
+  <data name="GeneralOptions_Group_TaskConcurrency" xml:space="preserve">
+    <value>Task Concurrency</value>
+  </data>
+  <data name="GeneralOptions_Group_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="GeneralOptions_Group_ConfigTransfer" xml:space="preserve">
+    <value>Configuration Backup &amp; Restore</value>
+  </data>
+  <data name="GeneralOptions_Group_RuntimeStatus" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="Options_Group_Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Options_Group_DiagnosticsMaintenance" xml:space="preserve">
+    <value>Diagnostics and Maintenance</value>
+  </data>
+  <data name="ModOptions_Group_ChineseSearch" xml:space="preserve">
+    <value>Chinese Search</value>
+  </data>
+  <data name="PluginOptions_EditorTitle_Basic_Settings" xml:space="preserve">
+    <value>Basic Settings</value>
+  </data>
+  <data name="PluginOptions_EnablePlugin_Enable_Plugin" xml:space="preserve">
+    <value>Enable Plugin</value>
+  </data>
+  <data name="PluginOptions_EnablePlugin_Description" xml:space="preserve">
+    <value>Stop plugin features but keep settings read/write. Restart the server to apply. Default is on.</value>
+  </data>
+  <data name="NetworkProxyOptions_EditorTitle_Network_Direct_Link" xml:space="preserve">
+    <value>Network &amp; API</value>
+  </data>
+  <data name="MetadataEnhanceOptions_ClearSeasonMapButton_Clear_Season_Map" xml:space="preserve">
+    <value>Clear Season Map</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_MultipleVersions" xml:space="preserve">
+    <value>Multiple Versions</value>
+  </data>
+  <data name="DisclaimerDialog_EditorTitle_Disclaimer" xml:space="preserve">
+    <value>Disclaimer</value>
+  </data>
+  <data name="DisclaimerDialog_Statement_Disclaimer" xml:space="preserve">
+    <value>This project is a GPL-3.0 open-source project not affiliated with, authorized, or endorsed by Emby LLC. It is intended to provide extra enhancements and convenience for users who have legally purchased and installed Emby. Do not submit logs to the official team before uninstalling the plugin.</value>
+  </data>
+  <data name="DisclaimerDialog_UsageNoticeCaption_TermsOfUse" xml:space="preserve">
+    <value>Terms of Use</value>
+  </data>
+  <data name="DisclaimerDialog_LegalUse_Title" xml:space="preserve">
+    <value>Legal use</value>
+  </data>
+  <data name="DisclaimerDialog_LegalUse_Description" xml:space="preserve">
+    <value>This project applies only to users with a legally installed and licensed Emby.&#10;Users must ensure they comply with Emby's terms of service and license agreement.</value>
+  </data>
+  <data name="DisclaimerDialog_License_Title" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="DisclaimerDialog_License_Description" xml:space="preserve">
+    <value>This project is free of charge and has no paid edition; it is released under GPL-3.0.&#10;Use, modification and redistribution must follow GPL-3.0; derivative works must also be released under GPL-3.0 with copyright notices retained.</value>
+  </data>
+  <data name="DisclaimerDialog_NoProprietaryComponents_Title" xml:space="preserve">
+    <value>No proprietary Emby components</value>
+  </data>
+  <data name="DisclaimerDialog_NoProprietaryComponents_Description" xml:space="preserve">
+    <value>This project contains no proprietary Emby components (DLLs, code, icons or other copyrighted assets).&#10;Using this project does not directly modify or redistribute Emby itself.</value>
+  </data>
+  <data name="DisclaimerDialog_FeatureLimits_Title" xml:space="preserve">
+    <value>Feature limits</value>
+  </data>
+  <data name="DisclaimerDialog_FeatureLimits_Description" xml:space="preserve">
+    <value>This project does not bypass Emby's licensing, DRM, or unlock any paid features.&#10;It injects code only at runtime and does not alter Emby's core functionality.</value>
+  </data>
+  <data name="DisclaimerDialog_UserResponsibility_Title" xml:space="preserve">
+    <value>User responsibility</value>
+  </data>
+  <data name="DisclaimerDialog_UserResponsibility_Description" xml:space="preserve">
+    <value>Users are responsible for complying with applicable laws and regulations.&#10;The developers are not responsible if use of this project violates Emby's terms of service or applicable laws.</value>
+  </data>
+  <data name="DisclaimerDialog_DisclaimerCaption_LimitationOfLiability" xml:space="preserve">
+    <value>Limitation of Liability</value>
+  </data>
+  <data name="DisclaimerDialog_Liability_Description" xml:space="preserve">
+    <value>The developers are not liable for any direct or indirect consequences arising from the use of this project,&#10;including but not limited to data loss, software failure, or legal disputes.</value>
+  </data>
+  <data name="DisclaimerDialog_Contact_Description" xml:space="preserve">
+    <value>If you believe this project may infringe any rights, please contact the developer.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_LibraryScopePlayProgress_Title" xml:space="preserve">
+    <value>Track Play Progress per Library</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_LibraryScopePlayProgress_Description" xml:space="preserve">
+    <value>Track progress and favorites separately for duplicate items across libraries. After toggling, restart Emby and run "Rebuild Progress Index". Progress is not shared between modes. Default is off.</value>
+  </data>
+  <data name="RebuildUserDataKeysTask_Name_Rebuild_Play_Progress_Keys" xml:space="preserve">
+    <value>Rebuild Progress Index</value>
+  </data>
+  <data name="RebuildUserDataKeysTask_Description_Recompute_and_persist_the_per_library_user_data_key_for_every_movie_and_episode__Run_once_after_toggling_Track_Play_Progress_per_Library_and_restarting" xml:space="preserve">
+    <value>Recompute the per-library playback progress index for movies, series, seasons, and episodes. Run once after changing “Track Play Progress per Library” and restarting Emby; run again with the option off to restore the original index.</value>
+  </data>
+  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
+    <value>Clean Expired Metadata Cache</value>
+  </data>
+  <data name="CleanupMetadataCacheTask_Description_Delete_expired_passive_cache_files__override_and_patches_are_kept" xml:space="preserve">
+    <value>Delete expired local metadata cache files; keep override files and patches. Does nothing when caching is disabled or Cache TTL is 0.</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Server_Side_Version_Label" xml:space="preserve">
+    <value>Server-side Version Label</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Write_the_same_label_into_MediaSourceInfo_Name_so_Kodi_Apple_TV_and_mobile_apps_see_it_too__Only_applies_when_a_title_has_multiple_versions__Default_is_OFF_" xml:space="preserve">
+    <value>Write version labels to server-side media source names; multiple versions only, with a non-system label source. Default is off.</value>
+  </data>
+  <data name="ScheduledTasks_EditorTitle_Scheduled_Tasks" xml:space="preserve">
+    <value>Common Tasks</value>
+  </data>
+  <data name="ScheduledTasks_Started" xml:space="preserve">
+    <value>Started: {0}</value>
+  </data>
+  <data name="ScheduledTasks_AlreadyRunning" xml:space="preserve">
+    <value>Task is already running: {0}</value>
+  </data>
+  <data name="ScheduledTasks_NotFound" xml:space="preserve">
+    <value>Task not found: {0}</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransferFolder_Config_Transfer_Folder" xml:space="preserve">
+    <value>Config Transfer Folder</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransferFolder_Description" xml:space="preserve">
+    <value>Leave empty to use the plugin configuration folder. Export writes StrmAssistant-Config.json; import reads the same file.</value>
+  </data>
+  <data name="GeneralOptions_ExportConfig_Export_Config" xml:space="preserve">
+    <value>Export Config</value>
+  </data>
+  <data name="GeneralOptions_ImportConfig_Import_Config" xml:space="preserve">
+    <value>Import Config</value>
+  </data>
+  <data name="GeneralOptions_ImportConfig_Confirm" xml:space="preserve">
+    <value>Overwrite the current settings with this file?</value>
+  </data>
+  <data name="GeneralOptions_VerifyMetadataCache_Verify_Metadata_Cache" xml:space="preserve">
+    <value>Verify Metadata Cache</value>
+  </data>
+  <data name="GeneralOptions_VerifyMetadataCache_NotEnabled" xml:space="preserve">
+    <value>Metadata cache is not enabled or the folder is missing.</value>
+  </data>
+  <data name="GeneralOptions_VerifyMetadataCache_Result" xml:space="preserve">
+    <value>Cache: {0} files, {1} expired; override: {2}, patches: {3}; orphans: {4}, missing: {5}</value>
+  </data>
+  <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
+    <value>The plugin is disabled. Enable it in Basic Settings before extracting media info.</value>
+  </data>
+  <data name="MediaInfoMenu_NoSupportedItems" xml:space="preserve">
+    <value>The selection contains no supported videos.</value>
+  </data>
+  <data name="MediaInfoMenu_DryRun" xml:space="preserve">
+    <value>Dry run: no media info was deleted.</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransfer_Exported" xml:space="preserve">
+    <value>Config exported to: {0}</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransfer_FileMissing" xml:space="preserve">
+    <value>Config file not found: {0}</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransfer_Imported" xml:space="preserve">
+    <value>Config imported: {0} restored, {1} rejected, {2} failed, {3} mismatched</value>
+  </data>
+  <data name="GeneralOptions_ConfigTransfer_Failed" xml:space="preserve">
+    <value>Config operation failed: {0}</value>
+  </data>
+  <data name="ConfigImport_EmptyBody" xml:space="preserve">
+    <value>The request body is empty. Select a configuration file.</value>
+  </data>
+  <data name="ConfigImport_TooLarge" xml:space="preserve">
+    <value>The configuration file exceeds the 1 MB limit.</value>
+  </data>
+  <data name="ConfigImport_MissingValues" xml:space="preserve">
+    <value>The configuration file is missing the values field.</value>
+  </data>
+  <data name="ConfigImport_InvalidJson" xml:space="preserve">
+    <value>Invalid configuration JSON: {0}.</value>
+  </data>
+  <data name="ConfigImport_Failed" xml:space="preserve">
+    <value>Import failed: {0}. Review the server log.</value>
+  </data>
+  <data name="PluginConfigurationCorrupt" xml:space="preserve">
+    <value>The configuration is corrupt. Repair or delete it, then restart Emby.</value>
+  </data>
+  <data name="GeneralOptions_ClearMetadataCache_Clear_Metadata_Cache" xml:space="preserve">
+    <value>Clear Metadata Cache</value>
+  </data>
+  <data name="GeneralOptions_ClearMetadataCacheResult_Cleared" xml:space="preserve">
+    <value>Passive metadata cache cleared ({0} file(s)).</value>
+  </data>
+  <data name="GeneralOptions_ClearMetadataCacheResult_NotInitialized" xml:space="preserve">
+    <value>Metadata cache root is not initialized; nothing was cleared.</value>
+  </data>
+  <data name="ScheduledTasks_EditorTitle_Common_Tasks" xml:space="preserve">
+    <value>Common Tasks</value>
+  </data>
+  <data name="ScheduledTasks_Button_Rebuild_Keys" xml:space="preserve">
+    <value>Rebuild Progress Index</value>
+  </data>
+  <data name="ScheduledTasks_Button_Extract_MediaInfo" xml:space="preserve">
+    <value>Extract Media Info</value>
+  </data>
+  <data name="ScheduledTasks_Button_Merge_MultiVersion" xml:space="preserve">
+    <value>Merge Multiple Versions</value>
+  </data>
+  <data name="ScheduledTasks_Button_Refresh_Episodes" xml:space="preserve">
+    <value>Refresh Episode Metadata</value>
+  </data>
+  <data name="Overview_Status_Caption" xml:space="preserve">
+    <value>Runtime Overview</value>
+  </data>
+  <data name="Health_Status_Normal" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Overview_Status_Health" xml:space="preserve">
+    <value> · Media: {0}</value>
+  </data>
+  <data name="Overview_Status_HealthCritical" xml:space="preserve">
+    <value>{0} critical</value>
+  </data>
+  <data name="Overview_Status_HealthWarning" xml:space="preserve">
+    <value>{0} warning</value>
+  </data>
+  <data name="Overview_Status_Text" xml:space="preserve">
+    <value>Memory {0}/{1} MB ({2}%) · tasks {3} · queue {4} · index {5} · last scan {6}</value>
+  </data>
+  <data name="Overview_Status_QueueBreakdown" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="Overview_Status_QueueMedia" xml:space="preserve">
+    <value>media {0}</value>
+  </data>
+  <data name="Overview_Status_QueueIntro" xml:space="preserve">
+    <value>intro {0}</value>
+  </data>
+  <data name="Overview_Status_QueueEpisode" xml:space="preserve">
+    <value>episodes {0}</value>
+  </data>
+  <data name="Overview_Status_IndexPending" xml:space="preserve">
+    <value>rebuild pending</value>
+  </data>
+  <data name="Overview_Status_None" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="Overview_Status_DryRun" xml:space="preserve">
+    <value> · dry run</value>
+  </data>
+  <data name="Overview_Status_Conflict" xml:space="preserve">
+    <value>  · conflicting plugins: {0}</value>
+  </data>
+  <data name="Overview_Status_Restart" xml:space="preserve">
+    <value>  · memory over limit, restarting in {0}s</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_AutoOnDemand" xml:space="preserve">
+    <value>Extraction Policy</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_StorageCapture" xml:space="preserve">
+    <value>Storage &amp; Capture</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_IsoHdr" xml:space="preserve">
+    <value>ISO &amp; HDR</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_PosterPerson" xml:space="preserve">
+    <value>Posters &amp; People</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_ScrapeEpisodeGroup" xml:space="preserve">
+    <value>Episode Scraping &amp; Grouping</value>
+  </data>
+<data name="NetworkProxyOptions_Group_NetworkDirectLink" xml:space="preserve">
+    <value>Network &amp; Direct Link</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_NotificationAndLogs" xml:space="preserve">
+    <value>Notifications &amp; Logs</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_Group_Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="IntroSkipOptions_MaxIntroDurationSeconds_Description" xml:space="preserve">
+    <value>Range 10–600, default 150.</value>
+  </data>
+  <data name="IntroSkipOptions_MaxCreditsDurationSeconds_Description" xml:space="preserve">
+    <value>Range 10–600, default 360.</value>
+  </data>
+  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds_Description" xml:space="preserve">
+    <value>Set the intro start to 0 when the first skip point exceeds this value; 30–120, default 60.</value>
+  </data>
+  <data name="PluginUpdateOptions_EditorTitle_Plugin_Update" xml:space="preserve">
+    <value>Plugin Update</value>
+  </data>
+  <data name="PluginUpdateOptions_CheckUpdate_Check_for_Updates" xml:space="preserve">
+    <value>Check for Updates</value>
+  </data>
+  <data name="PluginUpdateOptions_AutoDownloadUpdate_Auto_Download_Updates" xml:space="preserve">
+    <value>Auto Download Updates</value>
+  </data>
+  <data name="PluginUpdateOptions_AutoDownloadUpdate_Description" xml:space="preserve">
+    <value>Install updates within the current major version; major upgrades require a manual update. Default is off.</value>
+  </data>
+  <data name="PluginUpdateOptions_GitHubToken_GitHub_Token" xml:space="preserve">
+    <value>GitHub Token</value>
+  </data>
+  <data name="PluginUpdateOptions_GitHubToken_Description" xml:space="preserve">
+    <value>Optional. Raises the GitHub API limit (60/hour/IP unauthenticated, 5000/hour with a token). Sent only when connecting directly, never through a proxy.</value>
+  </data>
+  <data name="PluginUpdateOptions_GitHubProxy_GitHub_Proxy" xml:space="preserve">
+    <value>GitHub Proxy</value>
+  </data>
+  <data name="PluginUpdateOptions_GitHubProxy_Description" xml:space="preserve">
+    <value>Optional URL prefix for GitHub access, such as a mirror. Leave blank to connect directly. If the API limit is exhausted, the releases page is used as a fallback.</value>
+  </data>
+  <data name="PluginUpdateTask_Name_Check_Plugin_Updates" xml:space="preserve">
+    <value>Check Plugin Updates</value>
+  </data>
+  <data name="PluginUpdateTask_Description_Checks_GitHub_Releases_and_optionally_updates" xml:space="preserve">
+    <value>Check official GitHub Releases weekly. When automatic download is enabled, install same-major updates; restart Emby afterward.</value>
+  </data>
+  <data name="PluginUpdate_Status_NeverChecked" xml:space="preserve">
+    <value>Not checked yet</value>
+  </data>
+  <data name="PluginUpdate_Status_Summary" xml:space="preserve">
+    <value>Current {0} · Latest {1} · Checked {2}</value>
+  </data>
+  <data name="PluginUpdate_Status_UpToDate" xml:space="preserve">
+    <value>Up to date</value>
+  </data>
+  <data name="PluginUpdate_Status_UpdateAvailable" xml:space="preserve">
+    <value>Update {0} available</value>
+  </data>
+  <data name="PluginUpdate_Status_Updated" xml:space="preserve">
+    <value>Updated to {0}; restart to apply</value>
+  </data>
+  <data name="PluginUpdate_Status_MajorAvailable" xml:space="preserve">
+    <value>A new major version {0} is available; update manually.</value>
+  </data>
+  <data name="PluginUpdate_Status_Failed" xml:space="preserve">
+    <value>Update check failed</value>
+  </data>
+  <data name="PluginUpdate_Notify_UpdateAvailable" xml:space="preserve">
+    <value>Plugin update {0} is available.</value>
+  </data>
+  <data name="PluginUpdate_Notify_Updated" xml:space="preserve">
+    <value>Plugin updated to {0}. Restart Emby to apply.</value>
+  </data>
+  <data name="PluginUpdate_Notify_MajorAvailable" xml:space="preserve">
+    <value>A new major version {0} is available. Review the release notes and update manually.</value>
+  </data>
+  <data name="PluginUpdate_Notify_Failed" xml:space="preserve">
+    <value>Plugin update failed: {0}</value>
+  </data>
+  <data name="PluginUpdate_Error_ApiForbidden" xml:space="preserve">
+    <value>GitHub refused the request or rate-limited it (403/429). Check the request limit or proxy.</value>
+  </data>
+  <data name="PluginUpdate_Error_DownloadForbidden" xml:space="preserve">
+    <value>Plugin download failed (403/429). Check the release asset or proxy.</value>
+  </data>
+  <data name="PluginUpdate_Error_Unauthorized" xml:space="preserve">
+    <value>GitHub authentication failed (401): the token is invalid or expired.</value>
+  </data>
+  <data name="PluginUpdate_Error_ApiNotFound" xml:space="preserve">
+    <value>The GitHub repository or release was not found (404).</value>
+  </data>
+  <data name="PluginUpdate_Error_DownloadNotFound" xml:space="preserve">
+    <value>Download URL not found (404): the release asset may have been deleted.</value>
+  </data>
+  <data name="PluginUpdate_Error_HttpStatus" xml:space="preserve">
+    <value>GitHub returned HTTP {0}.</value>
+  </data>
+  <data name="PluginUpdate_Error_Network" xml:space="preserve">
+    <value>Cannot reach GitHub. Check the network, proxy, or firewall.</value>
+  </data>
+  <data name="PluginUpdate_Error_FallbackFailed" xml:space="preserve">
+    <value>GitHub API is unavailable and the releases page fallback also failed: {0}</value>
+  </data>
+  <data name="PluginUpdate_Error_FallbackParse" xml:space="preserve">
+    <value>The releases page did not return a recognizable version tag.</value>
+  </data>
+  <data name="PluginUpdate_Error_MissingDigest" xml:space="preserve">
+    <value>The release asset has no valid SHA-256; automatic installation was skipped. Check the asset or retry.</value>
+  </data>
+  <data name="PluginUpdate_Activity_UpdateAvailable" xml:space="preserve">
+    <value>Plugin update available</value>
+  </data>
+  <data name="PluginUpdate_Activity_Updated" xml:space="preserve">
+    <value>Plugin updated</value>
+  </data>
+  <data name="PluginUpdate_Activity_Failed" xml:space="preserve">
+    <value>Plugin update failed</value>
+  </data>
+  <data name="MetadataEnhanceOptions_Group_EpisodeRefresh" xml:space="preserve">
+    <value>Episode Metadata Refresh</value>
+  </data>
+  <data name="ModOptions_TvdbFallbackLanguages_TVDB_Fallback_Languages_Description" xml:space="preserve">
+    <value>TVDB fallback metadata languages, priority left to right. Default is zhtw,yue.</value>
+  </data>
+  <data name="CommunityRating_Notify_Apply" xml:space="preserve">
+    <value>Community rating unification completed: source {0}, {1} items; updated {2}, unchanged {3}, cleared {4}, locked {5}, no ID {6}, no rating {7}, low votes {8}, failed {9}.</value>
+  </data>
+  <data name="DoubanUnify_Notify_Summary" xml:space="preserve">
+    <value>Douban rating unification completed: {0} items; updated {1}, unchanged {2}, cleared {3}, locked {4}, no ID {5}, no rating {6}, failed {7}.</value>
+  </data>
+  <data name="MemoryGuard_Notify_Restart" xml:space="preserve">
+    <value>Memory usage {0} MB exceeds the {1} MB limit; the server will restart automatically in {2} seconds.</value>
+  </data>
+  <data name="MetadataEnhanceOptions_AltMovieDbConfig_Description" xml:space="preserve">
+    <value>Optional. Replaces the MovieDb TMDb API URL, image URL, and key; this is not a network proxy. When off, MovieDb defaults are used. Does not affect IMDb, MdbList, or Douban.</value>
+  </data>
+  <data name="ScheduledTask_Category_MediaInfo" xml:space="preserve">
+    <value>Media Info</value>
+  </data>
+  <data name="ScheduledTask_Category_Metadata" xml:space="preserve">
+    <value>Metadata</value>
+  </data>
+  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
+    <value>Intro &amp; Credits</value>
+  </data>
+  <data name="ScheduledTask_Category_MultiVersion" xml:space="preserve">
+    <value>Multiple Versions</value>
+  </data>
+  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="ScheduledTask_Category_PluginUpdate" xml:space="preserve">
+    <value>Plugin Update</value>
+  </data>
+  <data name="ExperienceEnhanceOptions_DryRunPreview" xml:space="preserve">
+    <value>Dry run: {0} group(s) would be split.</value>
+  </data>
+</root>

@@ -1,0 +1,25 @@
+.vs
+*.suo
+*.user
+*.sln.docstates
+
+[Dd]ebug/
+[Rr]elease/
+x64/
+build/
+[Bb]in/
+[Oo]bj/
+
+# local runtime/agent artifacts
+memory/
+.decomp/
+.tools/
+.tmp_probe/
+.workbuddy-ai/
+.workbuddy/
+.vscode/
+TestResults/
+artifacts/
+
+# 本地内部文档（不发布到仓库）
+docs/
