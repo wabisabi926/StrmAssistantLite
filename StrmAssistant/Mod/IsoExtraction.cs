@@ -134,7 +134,7 @@ namespace StrmAssistant.Mod
             {
                 if (Plugin.Instance.MediaInfoExtractStore.GetOptions().IsoTool.EnableIsoExtraction &&
                     !string.IsNullOrWhiteSpace(__0) &&
-                    IsoMounter.LooksLikeIsoPath(__0))
+                    IsoMounter.LooksLikeDiscPath(__0))
                 {
                     __result = true;
                     return false;
@@ -212,7 +212,25 @@ namespace StrmAssistant.Mod
                     return;
                 }
 
-                // ② 本地 .iso 文件：挂载取正片，失败退回进程内 UDF（不改探测输入）
+                // ② BDMV / VIDEO_TS 目录：本地目录直接选正片，无需挂载与临时样本
+                if (!IsoMounter.LooksLikeIsoPath(inputPath) &&
+                    (IsoMounter.LooksLikeBdmvPath(inputPath) || IsoMounter.LooksLikeVideoTsPath(inputPath)))
+                {
+                    var discProbePath = IsoMounter.GetProbePath(inputPath);
+                    if (!string.IsNullOrEmpty(discProbePath))
+                    {
+                        inputPath = '"' + discProbePath + '"';
+                        protocol = MediaProtocol.File;
+                        logger.Info($"IsoExtraction - probing disc title for {inputPath} -> {discProbePath}");
+                    }
+
+                    var discRoot = IsoMounter.ResolveDiscRoot(inputPath);
+                    __state = discRoot != null ? BuildLocalHint(discRoot) : null;
+
+                    return;
+                }
+
+                // ③ 本地 .iso 文件：挂载取正片，失败退回进程内 UDF（不改探测输入）
                 if (IsoMounter.TryNormalizeIsoPath(inputPath, out var isoPath))
                 {
                     var probePath = IsoMounter.GetProbePath(isoPath);

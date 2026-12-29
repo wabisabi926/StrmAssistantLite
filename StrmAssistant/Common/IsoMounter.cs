@@ -325,6 +325,125 @@ namespace StrmAssistant.Common
         }
 
         /// <summary>
+        /// 是否为「未封装成 ISO」的蓝光目录：BDMV 文件夹本身、index.bdmv、或 BDMV/STREAM 下的 m2ts。
+        /// </summary>
+        public static bool LooksLikeBdmvPath(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return false;
+
+            var candidate = NormalizePathSeparators(UnwrapPath(raw));
+            if (candidate.Length == 0) return false;
+
+            if (candidate.EndsWith("/index.bdmv", StringComparison.OrdinalIgnoreCase)) return true;
+            if (candidate.EndsWith("/BDMV", StringComparison.OrdinalIgnoreCase)) return true;
+            if (candidate.IndexOf("/BDMV/", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+
+            return false;
+        }
+
+        /// <summary>是否为 DVD 目录（VIDEO_TS 文件夹 / video_ts.ifo / 目录下的 .vob）。</summary>
+        public static bool LooksLikeVideoTsPath(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return false;
+
+            var candidate = NormalizePathSeparators(UnwrapPath(raw));
+            if (candidate.Length == 0) return false;
+
+            if (candidate.EndsWith("/video_ts.ifo", StringComparison.OrdinalIgnoreCase)) return true;
+            if (candidate.EndsWith("/VIDEO_TS", StringComparison.OrdinalIgnoreCase)) return true;
+            if (candidate.IndexOf("/VIDEO_TS/", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+
+            return false;
+        }
+
+        /// <summary>ISO / BDMV / VIDEO_TS 三类碟片来源的统一判定。</summary>
+        public static bool LooksLikeDiscPath(string raw) =>
+            LooksLikeIsoPath(raw) || LooksLikeBdmvPath(raw) || LooksLikeVideoTsPath(raw);
+
+        private static string UnwrapPath(string raw)
+        {
+            var candidate = raw.Trim().Trim('"', '\'').Trim();
+
+            if (candidate.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
+                candidate = candidate.Substring(5).Trim().Trim('"', '\'').Trim();
+
+            var q = candidate.IndexOf('?');
+            if (q >= 0) candidate = candidate.Substring(0, q);
+
+            return candidate;
+        }
+
+        private static string NormalizePathSeparators(string path) => path.Replace('\\', '/');
+
+        /// <summary>
+        /// 求出碟片目录的根：传入 BDMV/、BDMV/STREAM/x.m2ts、index.bdmv、VIDEO_TS/ 等都能回到根目录。
+        /// 找不到碟片目录标记时返回 null。
+        /// </summary>
+        public static string ResolveDiscRoot(string raw)
+        {
+            var normalized = NormalizePathSeparators(UnwrapPath(raw));
+            if (normalized.Length == 0) return null;
+
+            var markers = new[] { "/BDMV/", "/VIDEO_TS/" };
+
+            foreach (var marker in markers)
+            {
+                var index = normalized.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+                if (index > 0) return normalized.Substring(0, index);
+            }
+
+            if (normalized.EndsWith("/BDMV", StringComparison.OrdinalIgnoreCase) ||
+                normalized.EndsWith("/VIDEO_TS", StringComparison.OrdinalIgnoreCase))
+            {
+                var index = normalized.LastIndexOf('/');
+                return index > 0 ? normalized.Substring(0, index) : null;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// BDMV / VIDEO_TS 目录的探测输入：用同一个碟片解析器选正片，直接返回目录内的 m2ts / VOB 全路径。
+        /// 不走挂载、不产生临时样本：碟片目录本身就在本地文件系统上。
+        /// </summary>
+        public static string GetDiscDirProbePath(string discPath)
+        {
+            var root = ResolveDiscRoot(discPath);
+            if (string.IsNullOrEmpty(root))
+            {
+                Plugin.Instance?.Logger?.Info($"IsoExtraction - disc root not resolved for {discPath}");
+                return null;
+            }
+
+            var info = UdfTitleResolver.ResolveFromDirectory(root);
+            if (info == null)
+            {
+                Plugin.Instance?.Logger?.Info($"IsoExtraction - disc structure not resolvable: {root}");
+                return null;
+            }
+
+            RememberTitle(root, info, false);
+
+            if (!string.IsNullOrEmpty(info.UnsupportedReason))
+            {
+                Plugin.Instance?.Logger?.Info(
+                    $"IsoExtraction - disc title unsupported ({info.UnsupportedReason}): {root}");
+                return null;
+            }
+
+            if (string.IsNullOrEmpty(info.RelativePath)) return null;
+
+            var titlePath = Path.Combine(root,
+                info.RelativePath.Replace('\\', Path.DirectorySeparatorChar)
+                    .Replace('/', Path.DirectorySeparatorChar));
+
+            Plugin.Instance?.Logger?.Info(
+                $"IsoExtraction - disc title resolved: {root} -> {titlePath} (playlist={info.SourceName})");
+
+            return titlePath;
+        }
+
+        /// <summary>
         /// 判断是否为本地 ISO 文件路径。
         /// 兼容 ffmpeg 输入串的两种包裹：<c>file:"D:\a.iso"</c>（本地文件）与 <c>"D:\a.iso"</c>。
         /// </summary>
@@ -625,6 +744,12 @@ namespace StrmAssistant.Common
         public static string GetProbePath(string isoPath)
         {
             if (string.IsNullOrEmpty(isoPath)) return null;
+
+            // BDMV / VIDEO_TS 目录：本身就是本地目录，不需要挂载，直接选正片。
+            if (!LooksLikeIsoPath(isoPath) && (LooksLikeBdmvPath(isoPath) || LooksLikeVideoTsPath(isoPath)))
+            {
+                return GetDiscDirProbePath(isoPath);
+            }
 
             if (IsSupported)
             {

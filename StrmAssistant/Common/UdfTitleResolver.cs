@@ -1160,6 +1160,25 @@ namespace StrmAssistant.Common
             byte[] ReadAllBytes(string relativePath);
         }
 
+        /// <summary>
+        /// 解析「未封装成 ISO」的碟片目录（BDMV / VIDEO_TS 文件夹）。
+        /// 与 ISO 路径共用同一套选片逻辑，只是文件访问换成真实文件系统。
+        /// </summary>
+        public static TitleInfo ResolveFromDirectory(string root)
+        {
+            if (string.IsNullOrWhiteSpace(root) || !Directory.Exists(root)) return null;
+
+            try
+            {
+                return Resolve(new LocalDiscFs(root));
+            }
+            catch (Exception e)
+            {
+                Log($"resolve directory {root} failed: {e.Message}");
+                return null;
+            }
+        }
+
         private sealed class UdfDiscFs : IDiscFs
         {
             private readonly DiscFileSystem _udf;
