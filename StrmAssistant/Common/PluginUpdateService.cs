@@ -1,10 +1,8 @@
-using StrmAssistant.Properties;
+﻿using StrmAssistant.Properties;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
@@ -30,17 +28,9 @@ namespace StrmAssistant.Common
         public string Message { get; set; }
     }
 
-    internal sealed class PluginReleaseAsset
-    {
-        public string Name { get; set; }
-        public string DownloadUrl { get; set; }
-        public string Digest { get; set; }
-        public long? Size { get; set; }
-    }
-
     /// <summary>
-    /// 插件在线更新：固定更新源、版本/资产匹配、状态落盘。
-    /// 只做纯逻辑与状态读写；网络下载与文件替换在 PluginUpdateTask 中。
+    /// 插件更新检查的纯逻辑：固定更新源、版本比较、状态落盘。
+    /// 只做检查与状态读写，不下载、不替换文件（安装由用户手动完成）。
     /// </summary>
     internal static class PluginUpdateService
     {
@@ -54,9 +44,6 @@ namespace StrmAssistant.Common
         private const string ReleaseTagPathMarker = "/releases/tag/";
 
         private const string StatusFileName = "StrmAssistantLite_plugin_update_status.json";
-        private static readonly Regex AssetPattern = new Regex(
-            @"^StrmAssistantLite_v(?<version>\d+(?:\.\d+){1,3})\.dll$",
-            RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
         {
@@ -158,26 +145,6 @@ namespace StrmAssistant.Common
         internal static bool IsSameMajor(Version current, Version latest) =>
             current != null && latest != null && current.Major == latest.Major;
 
-        internal static PluginReleaseAsset SelectAsset(IEnumerable<PluginReleaseAsset> assets, Version version)
-        {
-            if (assets == null || version == null) return null;
-
-            return assets.FirstOrDefault(asset =>
-            {
-                if (asset == null || string.IsNullOrWhiteSpace(asset.DownloadUrl)) return false;
-
-                var match = AssetPattern.Match(asset.Name ?? string.Empty);
-                if (!match.Success) return false;
-
-                var assetVersion = ParseVersion(match.Groups["version"].Value);
-                return assetVersion != null && assetVersion == version &&
-                       Uri.IsWellFormedUriString(asset.DownloadUrl, UriKind.Absolute);
-            });
-        }
-
-        /// <summary>
-        /// 从 releases/tag/&lt;tag&gt; 的最终 URL 解析版本标签；releases/latest 的 302 不占 API 额度。
-        /// </summary>
         internal static bool TryParseTagFromReleaseUrl(string url, out string tag)
         {
             tag = null;
@@ -196,15 +163,6 @@ namespace StrmAssistant.Common
             return true;
         }
 
-        internal static string BuildReleaseAssetUrl(string tag, Version version)
-        {
-            if (string.IsNullOrWhiteSpace(tag) || version == null) return null;
-
-            return RepoWebUrl + "/releases/download/" + Uri.EscapeDataString(tag) +
-                   "/StrmAssistantLite_v" + version + ".dll";
-        }
-
-        /// <summary>把 GitHub/网络失败翻译成可直接展示的说明；403 区分检查与下载两个阶段。</summary>
         internal static string DescribeGitHubHttpError(HttpStatusCode? status, bool downloading)
         {
             switch (status)
@@ -227,83 +185,5 @@ namespace StrmAssistant.Common
             }
         }
 
-        internal static string Summarize(PluginUpdateStatus status)
-        {
-            if (status == null || status.State == PluginUpdateState.NeverChecked)
-            {
-                return Resources.PluginUpdate_Status_NeverChecked;
-            }
-
-            var checkedAt = status.LastCheckUtc.HasValue
-                ? status.LastCheckUtc.Value.ToLocalTime().ToString("MM-dd HH:mm")
-                : "-";
-
-            var summary = string.Format(Resources.PluginUpdate_Status_Summary,
-                status.CurrentVersion ?? "-", status.LatestVersion ?? "-", checkedAt);
-
-            string stateText;
-            switch (status.State)
-            {
-                case PluginUpdateState.UpToDate:
-                    stateText = Resources.PluginUpdate_Status_UpToDate;
-                    break;
-                case PluginUpdateState.UpdateAvailable:
-                    stateText = string.Format(Resources.PluginUpdate_Status_UpdateAvailable,
-                        status.LatestVersion ?? "-");
-                    break;
-                case PluginUpdateState.Updated:
-                    stateText = string.Format(Resources.PluginUpdate_Status_Updated,
-                        status.LatestVersion ?? "-");
-                    break;
-                case PluginUpdateState.MajorAvailable:
-                    stateText = string.Format(Resources.PluginUpdate_Status_MajorAvailable,
-                        status.LatestVersion ?? "-");
-                    break;
-                case PluginUpdateState.Failed:
-                    stateText = string.IsNullOrWhiteSpace(status.Message)
-                        ? Resources.PluginUpdate_Status_Failed
-                        : Resources.PluginUpdate_Status_Failed + " · " + status.Message;
-                    break;
-                default:
-                    stateText = status.Message ?? string.Empty;
-                    break;
-            }
-
-            return string.IsNullOrEmpty(stateText) ? summary : summary + " · " + stateText;
-        }
-
-        internal static string ComputeSha256(string filePath)
-        {
-            using var stream = File.OpenRead(filePath);
-            using var sha = SHA256.Create();
-            return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", string.Empty).ToLowerInvariant();
-        }
-
-        internal static string RequireSha256Digest(PluginReleaseAsset asset)
-        {
-            var expected = asset == null ? null : GetDigestHex(asset.Digest);
-            if (string.IsNullOrEmpty(expected))
-            {
-                throw new InvalidOperationException(Resources.PluginUpdate_Error_MissingDigest);
-            }
-
-            return expected;
-        }
-
-        internal static string GetDigestHex(string digest)
-        {
-            if (string.IsNullOrWhiteSpace(digest)) return null;
-
-            var text = digest.Trim();
-            var separator = text.IndexOf(':');
-            if (separator >= 0)
-            {
-                var algorithm = text.Substring(0, separator);
-                if (!string.Equals(algorithm, "sha256", StringComparison.OrdinalIgnoreCase)) return null;
-                text = text.Substring(separator + 1);
-            }
-
-            return Regex.IsMatch(text, "^[0-9a-fA-F]{64}$") ? text.ToLowerInvariant() : null;
-        }
     }
 }

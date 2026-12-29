@@ -23,5 +23,10 @@ namespace StrmAssistant.Options
         [DescriptionL("UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_", typeof(Resources))]
         [Required]
         public bool BlockSearchRecommend { get; set; } = false;
+
+        [DisplayNameL("UIFunctionOptions_ReverseLogLines_Logs_Newest_First", typeof(Resources))]
+        [DescriptionL("UIFunctionOptions_ReverseLogLines_List_server_log_files_from_newest_to_oldest__Default_is_OFF_", typeof(Resources))]
+        [Required]
+        public bool ReverseLogLines { get; set; } = false;
     }
 }

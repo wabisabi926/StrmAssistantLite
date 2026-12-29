@@ -42,6 +42,7 @@ namespace StrmAssistant.Mod
         public static LiveTvDirectRedirect LiveTvDirectRedirect;
         public static OptimizeItemOrder OptimizeItemOrder;
         public static ShowCollectionsFromSeasons ShowCollectionsFromSeasons;
+        public static ReverseLogLines ReverseLogLines;
         public static EnforceUserPreferences EnforceUserPreferences;
         public static CustomLocalDiscovery CustomLocalDiscovery;
         public static IsoExtraction IsoExtraction;
@@ -127,6 +128,7 @@ namespace StrmAssistant.Mod
             LiveTvDirectRedirect = new LiveTvDirectRedirect();
             OptimizeItemOrder = new OptimizeItemOrder();
             ShowCollectionsFromSeasons = new ShowCollectionsFromSeasons();
+            ReverseLogLines = new ReverseLogLines();
             EnforceUserPreferences = new EnforceUserPreferences();
             CustomLocalDiscovery = new CustomLocalDiscovery();
             IsoExtraction = new IsoExtraction();

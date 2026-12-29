@@ -17,9 +17,6 @@
   <data name="Plugin_Description" xml:space="preserve">
     <value>擷取媒體資訊並啟用片頭片尾跳過</value>
   </data>
-  <data name="Operation_Failed" xml:space="preserve">
-    <value>操作失敗，請查看伺服器日誌。</value>
-  </data>
   <data name="ScheduledTask_StartFailed" xml:space="preserve">
     <value>任務啟動失敗，請查看伺服器日誌。</value>
   </data>
@@ -29,29 +26,8 @@
   <data name="PluginUpdate_Error_NoVersion" xml:space="preserve">
     <value>發布版本中沒有可識別的版本號。</value>
   </data>
-  <data name="PluginUpdate_Error_NoAsset" xml:space="preserve">
-    <value>發布版本 {0} 中沒有符合的 DLL 資產。</value>
-  </data>
-  <data name="PluginUpdate_Error_CurrentDllNotFound" xml:space="preserve">
-    <value>無法定位目前外掛 DLL。</value>
-  </data>
-  <data name="PluginUpdate_Error_ReplaceFailed" xml:space="preserve">
-    <value>取代外掛檔案失敗，下載檔案已保留。</value>
-  </data>
   <data name="PluginUpdate_Error_Prerelease" xml:space="preserve">
     <value>最新發布版本為草稿或預發布版本。</value>
-  </data>
-  <data name="PluginUpdate_Error_SizeMismatch" xml:space="preserve">
-    <value>下載檔案大小與發布資產不一致。</value>
-  </data>
-  <data name="PluginUpdate_Error_DigestMismatch" xml:space="preserve">
-    <value>下載檔案 SHA-256 校驗失敗。</value>
-  </data>
-  <data name="PluginUpdate_Error_AssemblyMismatch" xml:space="preserve">
-    <value>下載檔案不是目前外掛程式集。</value>
-  </data>
-  <data name="PluginUpdate_Error_VersionMismatch" xml:space="preserve">
-    <value>下載檔案版本與發布版本不一致。</value>
   </data>
   <data name="PluginOptions_EditorTitle_Strm_Extract" xml:space="preserve">
     <value>媒體資訊</value>
@@ -153,9 +129,6 @@
   </data>
   <data name="ModOptions_OriginalPoster_Show_original_poster_based_on_original_language__Default_is_OFF_" xml:space="preserve">
     <value>優先使用原語言海報，支援 TMDb, TVDB, Fanart，預設為關閉。</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
-    <value>啟用片頭偵測範圍控制並支援 STRM。預設關閉。</value>
   </data>
   <data name="ModOptions_EnhanceChineseSearch_Support_Chinese_fuzzy_search_and_Pinyin_search__Default_is_OFF_" xml:space="preserve">
     <value>啟用中文模糊比對、拼音搜尋，並支援簡繁與常用標點正規化。依賴 Emby SQLite 分詞元件，元件不可用時回退原生搜尋。預設關閉。</value>
@@ -370,9 +343,6 @@
   <data name="MediaInfoExtractOptions_MediaInfoJsonRootFolder_Store_or_load_media_info_JSON_files_under_this_root_folder__Default_is_EMPTY_" xml:space="preserve">
     <value>擷取、備份、還原共用；留空與媒體檔案同目錄。</value>
   </data>
-  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
-    <value>為缺少片頭標記的單集產生音訊指紋並更新片頭標記，不處理片尾。指紋介面不可用或未啟用片頭偵測增強時不執行。</value>
-  </data>
   <data name="ExtractMediaInfoTask_Name_Extract_MediaInfo" xml:space="preserve">
     <value>擷取媒體資訊</value>
   </data>
@@ -396,9 +366,6 @@
   </data>
   <data name="RefreshPersonTask_Description_Refreshes_and_repairs_Chinese_actors" xml:space="preserve">
     <value>重新整理人物資訊與頭像，並清理重複人物項目。伺服器偏好元資料語言必須為中文。</value>
-  </data>
-  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
-    <value>掃描外掛字幕與音軌</value>
   </data>
   <data name="Uninstall_Warning" xml:space="preserve">
     <value>中文搜尋增強已啟用，卸載後可能影響搜尋。請先關閉並重新啟動 Emby。</value>
@@ -634,6 +601,12 @@
   <data name="UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_" xml:space="preserve">
     <value>隱藏搜尋頁的推薦區塊。預設為關閉。</value>
   </data>
+  <data name="UIFunctionOptions_ReverseLogLines_Logs_Newest_First" xml:space="preserve">
+    <value>日誌最新在前</value>
+  </data>
+  <data name="UIFunctionOptions_ReverseLogLines_List_server_log_files_from_newest_to_oldest__Default_is_OFF_" xml:space="preserve">
+    <value>伺服器日誌按從新到舊排列。預設為關閉。</value>
+  </data>
   <data name="UIFunctionOptions_ShowCollectionsFromSeasons_Show_Collections_from_Seasons" xml:space="preserve">
     <value>顯示季的合集歸屬</value>
   </data>
@@ -666,9 +639,6 @@
   </data>
   <data name="ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_" xml:space="preserve">
     <value>在搜尋結果項上顯示媒體資訊，預設為關閉。</value>
-  </data>
-  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
-    <value>重設時覆蓋原生片頭片尾標記</value>
   </data>
   <data name="PluginOptions_IsHarmonyModFailed_Harmony_Mod_Failed" xml:space="preserve">
     <value>Harmony 補丁套用失敗。請啟用偵錯日誌並重新啟動後排查。</value>
@@ -808,9 +778,6 @@
   <data name="NormalizeTrackLanguageTask_Notify_Completed" xml:space="preserve">
     <value>語言標記規範完成：檢查 {0} 個項目，修正 {1} 個項目 / {2} 條軌道</value>
   </data>
-  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
-    <value>檢查媒體資訊</value>
-  </data>
   <data name="ExperienceEnhanceOptions_FolderVideoGroupingLimit_Folder_Video_Grouping_Limit" xml:space="preserve">
     <value>同目錄版本合併上限</value>
   </data>
@@ -855,9 +822,6 @@
   </data>
   <data name="RuntimeStatus_ServerRestarting" xml:space="preserve">
     <value>伺服器正在重新啟動。</value>
-  </data>
-  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
-    <value>刮削片頭片尾標記</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFetchRating_Fetch_Douban_Rating" xml:space="preserve">
     <value>Web 詳細頁豆瓣評分</value>
@@ -1090,9 +1054,6 @@
   <data name="MergeScopeOption_FolderScope_FolderScope" xml:space="preserve">
     <value>同目錄合併</value>
   </data>
-  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
-    <value>刪除所有人物項目</value>
-  </data>
   <data name="MergeMultiVersionTask_Name_Merge_Multi_Versions" xml:space="preserve">
     <value>合併多版本</value>
   </data>
@@ -1177,12 +1138,6 @@
   <data name="MediaInfoExtractOptions_EnableMediaInfoPreload_Extract_media_info_for_the_next_episode_in_the_background_while_playing__Default_is_OFF_" xml:space="preserve">
     <value>播放時背景擷取下一集媒體資訊。預設關閉。</value>
   </data>
-  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
-    <value>擷取控制與效能</value>
-  </data>
-  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
-    <value>播放偵測</value>
-  </data>
   <data name="ExperienceEnhanceOptions_Group_VersionMerge" xml:space="preserve">
     <value>合併</value>
   </data>
@@ -1206,9 +1161,6 @@
   </data>
   <data name="GeneralOptions_Group_Memory" xml:space="preserve">
     <value>記憶體管理</value>
-  </data>
-  <data name="GeneralOptions_Group_ConfigTransfer" xml:space="preserve">
-    <value>設定備份與還原</value>
   </data>
   <data name="GeneralOptions_Group_RuntimeStatus" xml:space="preserve">
     <value>維護工具</value>
@@ -1285,9 +1237,6 @@
   <data name="DisclaimerDialog_Contact_Description" xml:space="preserve">
     <value>如果認為本專案可能侵犯相關方的合法權益，請與開發者取得聯絡。</value>
   </data>
-  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
-    <value>清理過期元資料快取</value>
-  </data>
   <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Server_Side_Version_Label" xml:space="preserve">
     <value>伺服器端版本標籤</value>
   </data>
@@ -1306,21 +1255,6 @@
   <data name="ScheduledTasks_NotFound" xml:space="preserve">
     <value>任務不存在：{0}</value>
   </data>
-  <data name="GeneralOptions_ConfigTransferFolder_Config_Transfer_Folder" xml:space="preserve">
-    <value>設定匯出/匯入目錄</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransferFolder_Description" xml:space="preserve">
-    <value>留空使用外掛設定目錄。匯出寫入 StrmAssistant-Config.json，匯入讀取同名檔案。</value>
-  </data>
-  <data name="GeneralOptions_ExportConfig_Export_Config" xml:space="preserve">
-    <value>匯出設定</value>
-  </data>
-  <data name="GeneralOptions_ImportConfig_Import_Config" xml:space="preserve">
-    <value>匯入設定</value>
-  </data>
-  <data name="GeneralOptions_ImportConfig_Confirm" xml:space="preserve">
-    <value>將用此檔案覆蓋目前設定，確定繼續？</value>
-  </data>
   <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
     <value>外掛已停用，無法擷取媒體資訊。請先在基礎設定中啟用外掛。</value>
   </data>
@@ -1329,30 +1263,6 @@
   </data>
   <data name="MediaInfoMenu_DryRun" xml:space="preserve">
     <value>演練模式：未刪除任何媒體資訊。</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransfer_Exported" xml:space="preserve">
-    <value>設定已匯出至：{0}</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransfer_FileMissing" xml:space="preserve">
-    <value>找不到設定檔：{0}</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransfer_Imported" xml:space="preserve">
-    <value>設定匯入：成功 {0} 項，拒絕 {1} 項，失敗 {2} 項，回讀不一致 {3} 項</value>
-  </data>
-  <data name="ConfigImport_EmptyBody" xml:space="preserve">
-    <value>請求內容為空，請選擇設定檔。</value>
-  </data>
-  <data name="ConfigImport_TooLarge" xml:space="preserve">
-    <value>設定檔超過 1 MB 上限。</value>
-  </data>
-  <data name="ConfigImport_MissingValues" xml:space="preserve">
-    <value>設定檔缺少 values 欄位。</value>
-  </data>
-  <data name="ConfigImport_InvalidJson" xml:space="preserve">
-    <value>設定檔 JSON 無效：{0}。</value>
-  </data>
-  <data name="ConfigImport_Failed" xml:space="preserve">
-    <value>匯入失敗：{0}。請查看伺服器日誌。</value>
   </data>
   <data name="PluginConfigurationCorrupt" xml:space="preserve">
     <value>設定已損毀。請修復或刪除後重新啟動 Emby。</value>
@@ -1411,62 +1321,14 @@
 <data name="NetworkProxyOptions_Group_NetworkDirectLink" xml:space="preserve">
     <value>網路與直接連結</value>
   </data>
-  <data name="PluginUpdateOptions_EditorTitle_Plugin_Update" xml:space="preserve">
-    <value>外掛更新</value>
-  </data>
-  <data name="PluginUpdateOptions_CheckUpdate_Check_for_Updates" xml:space="preserve">
-    <value>檢查更新</value>
-  </data>
-  <data name="PluginUpdateOptions_AutoDownloadUpdate_Auto_Download_Updates" xml:space="preserve">
-    <value>自動下載更新</value>
-  </data>
-  <data name="PluginUpdateOptions_AutoDownloadUpdate_Description" xml:space="preserve">
-    <value>自動安裝同一主版本更新；主版本升級需手動處理。預設關閉。</value>
-  </data>
-  <data name="PluginUpdateOptions_GitHubToken_GitHub_Token" xml:space="preserve">
-    <value>GitHub Token</value>
-  </data>
-  <data name="PluginUpdateOptions_GitHubToken_Description" xml:space="preserve">
-    <value>可選。提高 GitHub API 限額（未登入 60 次/小時/IP，登入後 5000 次/小時）。僅在直連時傳送，不經過代理。</value>
-  </data>
-  <data name="PluginUpdateOptions_GitHubProxy_GitHub_Proxy" xml:space="preserve">
-    <value>GitHub 代理</value>
-  </data>
-  <data name="PluginUpdateOptions_GitHubProxy_Description" xml:space="preserve">
-    <value>可選。GitHub 存取加速前綴（如鏡像位址），留空直連。API 限額用盡時會嘗試 Releases 頁面回退。</value>
-  </data>
   <data name="PluginUpdateTask_Name_Check_Plugin_Updates" xml:space="preserve">
     <value>檢查外掛更新</value>
   </data>
   <data name="PluginUpdateTask_Description_Checks_GitHub_Releases_and_optionally_updates" xml:space="preserve">
     <value>每週檢查官方 GitHub Release；啟用自動下載後安裝同一主版本的更新，更新後需重新啟動 Emby。</value>
   </data>
-  <data name="PluginUpdate_Status_NeverChecked" xml:space="preserve">
-    <value>尚未檢查</value>
-  </data>
-  <data name="PluginUpdate_Status_Summary" xml:space="preserve">
-    <value>目前 {0} · 最新 {1} · 檢查於 {2}</value>
-  </data>
-  <data name="PluginUpdate_Status_UpToDate" xml:space="preserve">
-    <value>已是最新</value>
-  </data>
-  <data name="PluginUpdate_Status_UpdateAvailable" xml:space="preserve">
-    <value>可更新至 {0}</value>
-  </data>
-  <data name="PluginUpdate_Status_Updated" xml:space="preserve">
-    <value>已更新至 {0}，重新啟動後生效</value>
-  </data>
-  <data name="PluginUpdate_Status_MajorAvailable" xml:space="preserve">
-    <value>發現新的主版本 {0}，請手動升級。</value>
-  </data>
-  <data name="PluginUpdate_Status_Failed" xml:space="preserve">
-    <value>檢查失敗</value>
-  </data>
   <data name="PluginUpdate_Notify_UpdateAvailable" xml:space="preserve">
     <value>發現外掛更新 {0}。</value>
-  </data>
-  <data name="PluginUpdate_Notify_Updated" xml:space="preserve">
-    <value>外掛已更新至 {0}，請重新啟動 Emby 生效。</value>
   </data>
   <data name="PluginUpdate_Notify_MajorAvailable" xml:space="preserve">
     <value>發現新的主版本 {0}，請閱讀更新說明後手動升級。</value>
@@ -1498,14 +1360,8 @@
   <data name="PluginUpdate_Error_FallbackParse" xml:space="preserve">
     <value>Releases 頁面未傳回可辨識的版本標籤。</value>
   </data>
-  <data name="PluginUpdate_Error_MissingDigest" xml:space="preserve">
-    <value>發布資產缺少有效 SHA-256，自動安裝已跳過。請檢查資產或重試。</value>
-  </data>
   <data name="PluginUpdate_Activity_UpdateAvailable" xml:space="preserve">
     <value>發現外掛更新</value>
-  </data>
-  <data name="PluginUpdate_Activity_Updated" xml:space="preserve">
-    <value>外掛已更新</value>
   </data>
   <data name="PluginUpdate_Activity_Failed" xml:space="preserve">
     <value>外掛更新失敗</value>
@@ -1534,19 +1390,52 @@
   <data name="ScheduledTask_Category_Metadata" xml:space="preserve">
     <value>元資料</value>
   </data>
-  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
-    <value>片頭片尾</value>
-  </data>
   <data name="ScheduledTask_Category_MultiVersion" xml:space="preserve">
     <value>多版本</value>
-  </data>
-  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
-    <value>維護工具</value>
   </data>
   <data name="ScheduledTask_Category_PluginUpdate" xml:space="preserve">
     <value>外掛更新</value>
   </data>
   <data name="ExperienceEnhanceOptions_DryRunPreview" xml:space="preserve">
     <value>演練：將拆分 {0} 組</value>
+  </data>
+  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
+    <value>清理過期元資料快取</value>
+  </data>
+  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
+    <value>刪除所有人物項目</value>
+  </data>
+  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
+    <value>為缺少片頭標記的單集產生音訊指紋並更新片頭標記，不處理片尾。指紋介面不可用或未啟用片頭偵測增強時不執行。</value>
+  </data>
+  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
+    <value>重設時覆蓋原生片頭片尾標記</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
+    <value>播放偵測</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
+    <value>啟用片頭偵測範圍控制並支援 STRM。預設關閉。</value>
+  </data>
+  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
+    <value>檢查媒體資訊</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
+    <value>擷取控制與效能</value>
+  </data>
+  <data name="Operation_Failed" xml:space="preserve">
+    <value>操作失敗，請查看伺服器日誌。</value>
+  </data>
+  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
+    <value>掃描外掛字幕與音軌</value>
+  </data>
+  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
+    <value>片頭片尾</value>
+  </data>
+  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
+    <value>維護工具</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
+    <value>刮削片頭片尾標記</value>
   </data>
 </root>

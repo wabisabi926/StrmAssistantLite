@@ -59,15 +59,12 @@ namespace StrmAssistant.Tests
             var diagnostics = items.OfType<EditorGroup>()
                 .FirstOrDefault(g => NameOrId(g, "DiagnosticsMaintenance"));
             Assert.NotNull(diagnostics);
-            Assert.Contains(diagnostics.EditorItems, i => NameOrId(i, "ConfigTransferFolder"));
-            Assert.Contains(diagnostics.EditorItems, i => NameOrId(i, "CheckUpdateButton"));
             Assert.Contains(diagnostics.EditorItems.OfType<EditorButtonGroup>()
                 .SelectMany(group => group.EditorItems),
                 button => NameOrId(button, "RestartServerButton"));
-            var configButtons = diagnostics.EditorItems.OfType<EditorButtonGroup>()
-                .First(group => group.EditorItems.Any(button => NameOrId(button, "ExportConfigButton")));
-            Assert.Contains(configButtons.EditorItems, button => NameOrId(button, "ExportConfigButton"));
-            Assert.Contains(configButtons.EditorItems, button => NameOrId(button, "ImportConfigButton"));
+            // 配置导入导出与插件更新分组已移除，维护组只剩运行时操作
+            Assert.DoesNotContain(diagnostics.EditorItems, i => NameOrId(i, "ConfigTransferFolder"));
+            Assert.DoesNotContain(diagnostics.EditorItems, i => NameOrId(i, "CheckUpdateButton"));
         }
 
         [Fact]
@@ -239,8 +236,9 @@ namespace StrmAssistant.Tests
                 .Concat(diagnostics.EditorItems.OfType<EditorButtonGroup>()
                     .SelectMany(group => group.EditorItems))
                 .ToList();
-            Assert.Contains(buttons, item => NameOrId(item, "ExportConfigButton"));
-            Assert.Contains(buttons, item => NameOrId(item, "CheckUpdateButton"));
+            // 配置导入导出与插件更新入口已移除；维护组保留重启按钮并置于末尾
+            Assert.DoesNotContain(buttons, item => NameOrId(item, "ExportConfigButton"));
+            Assert.DoesNotContain(buttons, item => NameOrId(item, "CheckUpdateButton"));
             Assert.Equal("RuntimeStatus.RestartServerButton", buttons.Last().Id);
         }
 
@@ -259,8 +257,13 @@ namespace StrmAssistant.Tests
             var maintenance = groups.First(g => NameOrId(g, "DiagnosticsMaintenance"));
             var maintenanceButtons = maintenance.EditorItems.OfType<EditorButtonGroup>().First()
                 .EditorItems.ToList();
+            // 配置导入导出按钮组移除后，重启按钮归入同一组并保持在末尾
             Assert.Equal(
-                new[] { "CleanMemoryNowButton", "ScheduleIndexRebuildButton", "OptimizeSearchIndexButton" },
+                new[]
+                {
+                    "CleanMemoryNowButton", "ScheduleIndexRebuildButton", "OptimizeSearchIndexButton",
+                    "RestartServerButton"
+                },
                 maintenanceButtons.Select(b => b.Name).ToArray());
             Assert.Equal("RestartServerButton", maintenance.EditorItems.OfType<EditorButtonGroup>()
                 .SelectMany(group => group.EditorItems)

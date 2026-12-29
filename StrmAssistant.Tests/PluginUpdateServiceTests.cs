@@ -1,13 +1,14 @@
 using System;
-using System.Collections.Generic;
 using System.Net;
 using StrmAssistant.Common;
-using StrmAssistant.Properties;
-using StrmAssistant.ScheduledTask;
 using Xunit;
 
 namespace StrmAssistant.Tests
 {
+    /// <summary>
+    /// 插件更新检查的纯逻辑用例。
+    /// 下载与安装链路已移除（只提示不自动安装），这里只覆盖版本比较、标签解析与错误文案。
+    /// </summary>
     public class PluginUpdateServiceTests
     {
         [Theory]
@@ -46,151 +47,6 @@ namespace StrmAssistant.Tests
             Assert.False(PluginUpdateService.IsSameMajor(new Version(4, 0, 0, 1), new Version(5, 0, 0, 0)));
         }
 
-        [Fact]
-        public void SelectAsset_MatchesVersionedAsset()
-        {
-            var assets = new List<PluginReleaseAsset>
-            {
-                new PluginReleaseAsset
-                {
-                    Name = "StrmAssistantLite_v4.0.0.2.dll",
-                    DownloadUrl = "https://example.com/v4.0.0.2.dll"
-                },
-                new PluginReleaseAsset
-                {
-                    Name = "StrmAssistantLite_v4.0.0.1.dll",
-                    DownloadUrl = "https://example.com/v4.0.0.1.dll"
-                }
-            };
-
-            var asset = PluginUpdateService.SelectAsset(assets, new Version(4, 0, 0, 1));
-
-            Assert.NotNull(asset);
-            Assert.Equal("StrmAssistantLite_v4.0.0.1.dll", asset.Name);
-        }
-
-        [Fact]
-        public void SelectAsset_RejectsMismatchedOrInvalidAssets()
-        {
-            var assets = new List<PluginReleaseAsset>
-            {
-                new PluginReleaseAsset { Name = "StrmAssistant.dll", DownloadUrl = "https://example.com/a.dll" },
-                new PluginReleaseAsset
-                {
-                    Name = "StrmAssistantLite_v4.0.0.9.dll", DownloadUrl = "https://example.com/b.dll"
-                },
-                new PluginReleaseAsset
-                {
-                    Name = "StrmAssistantLite_v4.0.0.1.dll", DownloadUrl = "not-a-url"
-                }
-            };
-
-            Assert.Null(PluginUpdateService.SelectAsset(assets, new Version(4, 0, 0, 1)));
-        }
-
-        [Theory]
-        [InlineData("sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
-            "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")]
-        [InlineData("0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF",
-            "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")]
-        public void GetDigestHex_NormalizesSha256(string digest, string expected)
-        {
-            Assert.Equal(expected, PluginUpdateService.GetDigestHex(digest));
-        }
-
-        [Theory]
-        [InlineData(null)]
-        [InlineData("")]
-        [InlineData("sha1:abc")]
-        [InlineData("sha256:not-hex")]
-        public void GetDigestHex_RejectsInvalid(string digest)
-        {
-            Assert.Null(PluginUpdateService.GetDigestHex(digest));
-        }
-
-        [Theory]
-        [InlineData(null)]
-        [InlineData("")]
-        [InlineData(" ")]
-        [InlineData("sha1:0123456789abcdef0123456789abcdef0123456789")]
-        [InlineData("sha256:not-hex")]
-        public void AutomaticDownloadDigestGate_RejectsMissingOrInvalidDigest(string digest)
-        {
-            var asset = new PluginReleaseAsset
-            {
-                Name = "StrmAssistantLite_v4.0.0.2.dll",
-                DownloadUrl = "https://example.com/v4.0.0.2.dll",
-                Digest = digest
-            };
-
-            var error = Assert.Throws<InvalidOperationException>(
-                () => PluginUpdateService.RequireSha256Digest(asset));
-
-            Assert.Equal(Resources.PluginUpdate_Error_MissingDigest, error.Message);
-            Assert.Contains("SHA-256", error.Message);
-        }
-
-        [Fact]
-        public void AutomaticDownloadDigestGate_AcceptsValidSha256()
-        {
-            var asset = new PluginReleaseAsset
-            {
-                Digest = "sha256:0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF"
-            };
-
-            Assert.Equal(
-                "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
-                PluginUpdateService.RequireSha256Digest(asset));
-        }
-
-        [Fact]
-        public void VerifyDownload_WithoutDigest_RejectsAutomaticInstallation()
-        {
-            var assembly = typeof(PluginUpdateTask).Assembly;
-            var asset = new PluginReleaseAsset { Name = "StrmAssistantLite.dll" };
-
-            var error = Assert.Throws<InvalidOperationException>(() => PluginUpdateTask.VerifyDownload(
-                asset, assembly.Location, new Version(0, 0, 0, 0), assembly.GetName().Version));
-
-            Assert.Equal(Resources.PluginUpdate_Error_MissingDigest, error.Message);
-        }
-
-        [Fact]
-        public void VerifyDownload_WithMatchingDigest_AllowsInstallation()
-        {
-            var assembly = typeof(PluginUpdateTask).Assembly;
-            var asset = new PluginReleaseAsset
-            {
-                Name = "StrmAssistantLite.dll",
-                Digest = "sha256:" + PluginUpdateService.ComputeSha256(assembly.Location)
-            };
-
-            PluginUpdateTask.VerifyDownload(
-                asset, assembly.Location, new Version(0, 0, 0, 0), assembly.GetName().Version);
-        }
-
-        [Fact]
-        public void MissingDigestFailure_PreservesReasonAndDoesNotReportUpdated()
-        {
-            var asset = new PluginReleaseAsset { Name = "StrmAssistantLite.dll" };
-            var error = Assert.Throws<InvalidOperationException>(
-                () => PluginUpdateService.RequireSha256Digest(asset));
-            var status = new PluginUpdateStatus
-            {
-                State = PluginUpdateState.Failed,
-                CurrentVersion = "4.0.1.2",
-                LatestVersion = "4.0.1.3",
-                Message = error.Message
-            };
-
-            var summary = PluginUpdateService.Summarize(status);
-
-            Assert.Equal(PluginUpdateState.Failed, status.State);
-            Assert.Equal(Resources.PluginUpdate_Error_MissingDigest, status.Message);
-            Assert.Contains(status.Message, summary);
-            Assert.DoesNotContain(Resources.PluginUpdate_Status_Updated, summary);
-        }
-
         [Theory]
         [InlineData("https://github.com/wabisabi926/StrmAssistantLite/releases/tag/v4.0.0.3", "v4.0.0.3")]
         [InlineData("https://github.com/wabisabi926/StrmAssistantLite/releases/tag/4.0.0.3/", "4.0.0.3")]
@@ -214,34 +70,6 @@ namespace StrmAssistant.Tests
         {
             Assert.False(PluginUpdateService.TryParseTagFromReleaseUrl(url, out var tag));
             Assert.Null(tag);
-        }
-
-        [Fact]
-        public void BuildReleaseAssetUrl_UsesFixedAssetName()
-        {
-            Assert.Equal(
-                "https://github.com/wabisabi926/StrmAssistantLite/releases/download/v4.0.0.3/StrmAssistantLite_v4.0.0.3.dll",
-                PluginUpdateService.BuildReleaseAssetUrl("v4.0.0.3", new Version(4, 0, 0, 3)));
-            Assert.Null(PluginUpdateService.BuildReleaseAssetUrl(null, new Version(4, 0, 0, 3)));
-            Assert.Null(PluginUpdateService.BuildReleaseAssetUrl("v4.0.0.3", null));
-        }
-
-        [Fact]
-        public void Summarize_FailedStateIncludesServerMessage()
-        {
-            var status = new PluginUpdateStatus
-            {
-                State = PluginUpdateState.Failed,
-                CurrentVersion = "4.0.1.2",
-                LatestVersion = "4.0.1.2",
-                LastCheckUtc = DateTimeOffset.UtcNow,
-                Message = "GitHub API returned 403."
-            };
-
-            var summary = PluginUpdateService.Summarize(status);
-
-            Assert.Contains("403", summary);
-            Assert.Contains(status.Message, summary);
         }
 
         [Fact]

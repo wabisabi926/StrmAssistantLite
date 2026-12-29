@@ -179,30 +179,6 @@ namespace StrmAssistant.Options.View
                 // ignored
             }
 
-            PopulatePluginUpdate();
-        }
-
-        private void PopulatePluginUpdate()
-        {
-            try
-            {
-                var update = PluginUpdateService.Load();
-                var itemStatus = update?.State == PluginUpdateState.Failed
-                    ? ItemStatus.Failed
-                    : update?.State == PluginUpdateState.UpdateAvailable ||
-                      update?.State == PluginUpdateState.Updated ||
-                      update?.State == PluginUpdateState.MajorAvailable
-                        ? ItemStatus.Warning
-                        : ItemStatus.Succeeded;
-
-                PluginOptions.PluginUpdate.UpdateStatus = new StatusItem(
-                    Resources.PluginUpdateOptions_EditorTitle_Plugin_Update,
-                    PluginUpdateService.Summarize(update), itemStatus);
-            }
-            catch
-            {
-                // 状态读取失败不影响设置页
-            }
         }
 
         private static string FormatCount(long count) =>
@@ -243,18 +219,6 @@ namespace StrmAssistant.Options.View
                     RaiseUIViewInfoChanged();
                     return Task.FromResult<IPluginUIView>(this);
 
-                case "ExportConfig":
-                    HandleExportConfig();
-                    PopulateOverview();
-                    RaiseUIViewInfoChanged();
-                    return Task.FromResult<IPluginUIView>(this);
-
-                case "ImportConfig":
-                    HandleImportConfig();
-                    PopulateOverview();
-                    RaiseUIViewInfoChanged();
-                    return Task.FromResult<IPluginUIView>(this);
-
                 case "ScheduleIndexRebuild":
                     EnhanceChineseSearch.ScheduleIndexRebuild();
                     PopulateOverview();
@@ -287,73 +251,6 @@ namespace StrmAssistant.Options.View
             }
 
             return base.RunCommand(itemId, commandId, data);
-        }
-
-        private const string ConfigFileName = "StrmAssistant-Config.json";
-
-        private string ResolveConfigFolder()
-        {
-            var folder = Plugin.Instance.MainOptionsStore.GetOptions().ConfigTransfer.ConfigTransferFolder;
-            return string.IsNullOrWhiteSpace(folder)
-                ? Plugin.Instance.ApplicationPaths.PluginConfigurationsPath
-                : folder;
-        }
-
-        private void HandleExportConfig()
-        {
-            try
-            {
-                var folder = ResolveConfigFolder();
-                Directory.CreateDirectory(folder);
-                var path = Path.Combine(folder, ConfigFileName);
-                File.WriteAllText(path, ConfigTransferService.ExportJson(), new UTF8Encoding(false));
-
-                var message = string.Format(Resources.GeneralOptions_ConfigTransfer_Exported, path);
-                Plugin.Instance.Logger.Info("HomePage - " + message);
-                Plugin.NotificationApi?.SendMessageToAdmins(message, 12000);
-            }
-            catch (Exception e)
-            {
-                HandleConfigTransferError(e);
-            }
-        }
-
-        private void HandleImportConfig()
-        {
-            try
-            {
-                var path = Path.Combine(ResolveConfigFolder(), ConfigFileName);
-                if (!File.Exists(path))
-                {
-                    var missing = string.Format(Resources.GeneralOptions_ConfigTransfer_FileMissing, path);
-                    Plugin.NotificationApi?.SendMessageToAdmins(missing, 12000);
-                    return;
-                }
-
-                var result = ConfigTransferService.ImportJson(File.ReadAllText(path, Encoding.UTF8));
-                if (!string.IsNullOrEmpty(result.Error))
-                {
-                    HandleConfigTransferError(new InvalidOperationException(result.Error));
-                    return;
-                }
-
-                var message = string.Format(Resources.GeneralOptions_ConfigTransfer_Imported,
-                    result.ValuesRestored, result.Rejected.Count, result.Failed.Count, result.Mismatched.Count);
-                Plugin.Instance.Logger.Info("HomePage - " + message);
-                Plugin.NotificationApi?.SendMessageToAdmins(message, 12000);
-            }
-            catch (Exception e)
-            {
-                HandleConfigTransferError(e);
-            }
-        }
-
-        private void HandleConfigTransferError(Exception exception)
-        {
-            Plugin.Instance.Logger.Error("HomePage - 配置操作失败: " + exception.Message);
-            var message = Resources.Operation_Failed;
-            Plugin.Instance.Logger.Error("HomePage - " + message);
-            Plugin.NotificationApi?.SendMessageToAdmins(message, 12000);
         }
 
         public override Task<IPluginUIView> OnSaveCommand(string itemId, string commandId, string data)

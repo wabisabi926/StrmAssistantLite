@@ -104,9 +104,6 @@
   <data name="Plugin_Description" xml:space="preserve">
     <value>Extract media info and enable intro/credits skipping</value>
   </data>
-  <data name="Operation_Failed" xml:space="preserve">
-    <value>Operation failed. Review the server log.</value>
-  </data>
   <data name="ScheduledTask_StartFailed" xml:space="preserve">
     <value>Failed to start the task. Review the server log.</value>
   </data>
@@ -116,29 +113,8 @@
   <data name="PluginUpdate_Error_NoVersion" xml:space="preserve">
     <value>The GitHub release has no recognizable version number.</value>
   </data>
-  <data name="PluginUpdate_Error_NoAsset" xml:space="preserve">
-    <value>Release {0} has no matching DLL asset.</value>
-  </data>
-  <data name="PluginUpdate_Error_CurrentDllNotFound" xml:space="preserve">
-    <value>Cannot locate the current plugin DLL.</value>
-  </data>
-  <data name="PluginUpdate_Error_ReplaceFailed" xml:space="preserve">
-    <value>Failed to replace the plugin file. The downloaded file was kept.</value>
-  </data>
   <data name="PluginUpdate_Error_Prerelease" xml:space="preserve">
     <value>The latest release is a draft or prerelease.</value>
-  </data>
-  <data name="PluginUpdate_Error_SizeMismatch" xml:space="preserve">
-    <value>The downloaded file size does not match the release asset.</value>
-  </data>
-  <data name="PluginUpdate_Error_DigestMismatch" xml:space="preserve">
-    <value>The downloaded file failed SHA-256 verification.</value>
-  </data>
-  <data name="PluginUpdate_Error_AssemblyMismatch" xml:space="preserve">
-    <value>The downloaded file is not the current plugin assembly.</value>
-  </data>
-  <data name="PluginUpdate_Error_VersionMismatch" xml:space="preserve">
-    <value>The downloaded file version does not match the release.</value>
   </data>
   <data name="PluginOptions_CatchupMode_Catch_up_Mode__Experimental_" xml:space="preserve">
     <value>Catch-up Mode</value>
@@ -240,9 +216,6 @@
   </data>
   <data name="ModOptions_OriginalPoster_Show_original_poster_based_on_original_language__Default_is_OFF_" xml:space="preserve">
     <value>Prefer original poster based on the original language. Support TMDb, TVDB and FANART. Default is off.</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
-    <value>Enables intro-detection scope controls and STRM support. Default is off.</value>
   </data>
   <data name="ModOptions_EnhanceChineseSearch_Enhance_Chinese_Search" xml:space="preserve">
     <value>Chinese Search Enhanced</value>
@@ -457,9 +430,6 @@
   <data name="MediaInfoExtractOptions_MediaInfoJsonRootFolder_Store_or_load_media_info_JSON_files_under_this_root_folder__Default_is_EMPTY_" xml:space="preserve">
     <value>Shared by extraction, backup and restore; blank uses the media folder.</value>
   </data>
-  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
-    <value>Generate audio fingerprints and update intro markers for episodes that lack them; credits are not processed. Skipped when the fingerprint API is unavailable or intro detection enhancement is disabled.</value>
-  </data>
   <data name="ExtractMediaInfoTask_Name_Extract_MediaInfo" xml:space="preserve">
     <value>Extract Media Info</value>
   </data>
@@ -483,9 +453,6 @@
   </data>
   <data name="RefreshPersonTask_Description_Refreshes_and_repairs_Chinese_actors" xml:space="preserve">
     <value>Refresh people metadata and images, and remove duplicate Person items. Requires Chinese as the server’s preferred metadata language.</value>
-  </data>
-  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
-    <value>Scan External Subtitles &amp; Audio</value>
   </data>
   <data name="Uninstall_Warning" xml:space="preserve">
     <value>Chinese Search Enhanced is enabled and may affect search after uninstalling. Disable it and restart Emby first.</value>
@@ -721,6 +688,12 @@
   <data name="UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_" xml:space="preserve">
     <value>Hide the recommendations section on the search page. Default is off.</value>
   </data>
+  <data name="UIFunctionOptions_ReverseLogLines_Logs_Newest_First" xml:space="preserve">
+    <value>Logs Newest First</value>
+  </data>
+  <data name="UIFunctionOptions_ReverseLogLines_List_server_log_files_from_newest_to_oldest__Default_is_OFF_" xml:space="preserve">
+    <value>List server log entries from newest to oldest. Default is off.</value>
+  </data>
   <data name="UIFunctionOptions_ShowCollectionsFromSeasons_Show_Collections_from_Seasons" xml:space="preserve">
     <value>Show Collections from Seasons</value>
   </data>
@@ -729,9 +702,6 @@
   </data>
   <data name="ServerPreferredMetadataLanguageIsNotZh" xml:space="preserve">
     <value>Server Preferred Metadata Language is not set to Chinese. The Refresh People task was canceled.</value>
-  </data>
-  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
-    <value>Reset overwrites native intro and credits markers</value>
   </data>
   <data name="ModOptions_ExcludeOriginalTitle_Exclude_Original_Title" xml:space="preserve">
     <value>Exclude Original Title</value>
@@ -895,9 +865,6 @@
   <data name="NormalizeTrackLanguageTask_Notify_Completed" xml:space="preserve">
     <value>Language tag normalization complete: {0} item(s) checked, {1} item(s) / {2} track(s) updated</value>
   </data>
-  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
-    <value>Check Media Info</value>
-  </data>
   <data name="ExperienceEnhanceOptions_FolderVideoGroupingLimit_Folder_Video_Grouping_Limit" xml:space="preserve">
     <value>Folder Video Grouping Limit</value>
   </data>
@@ -942,9 +909,6 @@
   </data>
   <data name="RuntimeStatus_ServerRestarting" xml:space="preserve">
     <value>The server is restarting.</value>
-  </data>
-  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
-    <value>Scrape Intro &amp; Credits Markers</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFetchRating_Fetch_Douban_Rating" xml:space="preserve">
     <value>Douban Rating on Web</value>
@@ -1177,9 +1141,6 @@
   <data name="MergeScopeOption_FolderScope_FolderScope" xml:space="preserve">
     <value>Folder Scope</value>
   </data>
-  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
-    <value>Delete All People</value>
-  </data>
   <data name="MergeMultiVersionTask_Name_Merge_Multi_Versions" xml:space="preserve">
     <value>Merge Multiple Versions</value>
   </data>
@@ -1264,12 +1225,6 @@
   <data name="MediaInfoExtractOptions_EnableMediaInfoPreload_Extract_media_info_for_the_next_episode_in_the_background_while_playing__Default_is_OFF_" xml:space="preserve">
     <value>Extract the next episode's media info in the background during playback. Default is off.</value>
   </data>
-  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
-    <value>Extraction Control &amp; Performance</value>
-  </data>
-  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
-    <value>Playback Detection</value>
-  </data>
   <data name="ExperienceEnhanceOptions_Group_VersionMerge" xml:space="preserve">
     <value>Merge</value>
   </data>
@@ -1293,9 +1248,6 @@
   </data>
   <data name="GeneralOptions_Group_Memory" xml:space="preserve">
     <value>Memory</value>
-  </data>
-  <data name="GeneralOptions_Group_ConfigTransfer" xml:space="preserve">
-    <value>Configuration Backup &amp; Restore</value>
   </data>
   <data name="GeneralOptions_Group_RuntimeStatus" xml:space="preserve">
     <value>Maintenance</value>
@@ -1372,9 +1324,6 @@
   <data name="DisclaimerDialog_Contact_Description" xml:space="preserve">
     <value>If you believe this project may infringe any rights, please contact the developer.</value>
   </data>
-  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
-    <value>Clean Expired Metadata Cache</value>
-  </data>
   <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Server_Side_Version_Label" xml:space="preserve">
     <value>Server-side Version Label</value>
   </data>
@@ -1393,21 +1342,6 @@
   <data name="ScheduledTasks_NotFound" xml:space="preserve">
     <value>Task not found: {0}</value>
   </data>
-  <data name="GeneralOptions_ConfigTransferFolder_Config_Transfer_Folder" xml:space="preserve">
-    <value>Config Transfer Folder</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransferFolder_Description" xml:space="preserve">
-    <value>Leave empty to use the plugin configuration folder. Export writes StrmAssistant-Config.json; import reads the same file.</value>
-  </data>
-  <data name="GeneralOptions_ExportConfig_Export_Config" xml:space="preserve">
-    <value>Export Config</value>
-  </data>
-  <data name="GeneralOptions_ImportConfig_Import_Config" xml:space="preserve">
-    <value>Import Config</value>
-  </data>
-  <data name="GeneralOptions_ImportConfig_Confirm" xml:space="preserve">
-    <value>Overwrite the current settings with this file?</value>
-  </data>
   <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
     <value>The plugin is disabled. Enable it in Basic Settings before extracting media info.</value>
   </data>
@@ -1416,30 +1350,6 @@
   </data>
   <data name="MediaInfoMenu_DryRun" xml:space="preserve">
     <value>Dry run: no media info was deleted.</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransfer_Exported" xml:space="preserve">
-    <value>Config exported to: {0}</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransfer_FileMissing" xml:space="preserve">
-    <value>Config file not found: {0}</value>
-  </data>
-  <data name="GeneralOptions_ConfigTransfer_Imported" xml:space="preserve">
-    <value>Config imported: {0} restored, {1} rejected, {2} failed, {3} mismatched</value>
-  </data>
-  <data name="ConfigImport_EmptyBody" xml:space="preserve">
-    <value>The request body is empty. Select a configuration file.</value>
-  </data>
-  <data name="ConfigImport_TooLarge" xml:space="preserve">
-    <value>The configuration file exceeds the 1 MB limit.</value>
-  </data>
-  <data name="ConfigImport_MissingValues" xml:space="preserve">
-    <value>The configuration file is missing the values field.</value>
-  </data>
-  <data name="ConfigImport_InvalidJson" xml:space="preserve">
-    <value>Invalid configuration JSON: {0}.</value>
-  </data>
-  <data name="ConfigImport_Failed" xml:space="preserve">
-    <value>Import failed: {0}. Review the server log.</value>
   </data>
   <data name="PluginConfigurationCorrupt" xml:space="preserve">
     <value>The configuration is corrupt. Repair or delete it, then restart Emby.</value>
@@ -1498,62 +1408,14 @@
 <data name="NetworkProxyOptions_Group_NetworkDirectLink" xml:space="preserve">
     <value>Network &amp; Direct Link</value>
   </data>
-  <data name="PluginUpdateOptions_EditorTitle_Plugin_Update" xml:space="preserve">
-    <value>Plugin Update</value>
-  </data>
-  <data name="PluginUpdateOptions_CheckUpdate_Check_for_Updates" xml:space="preserve">
-    <value>Check for Updates</value>
-  </data>
-  <data name="PluginUpdateOptions_AutoDownloadUpdate_Auto_Download_Updates" xml:space="preserve">
-    <value>Auto Download Updates</value>
-  </data>
-  <data name="PluginUpdateOptions_AutoDownloadUpdate_Description" xml:space="preserve">
-    <value>Install updates within the current major version; major upgrades require a manual update. Default is off.</value>
-  </data>
-  <data name="PluginUpdateOptions_GitHubToken_GitHub_Token" xml:space="preserve">
-    <value>GitHub Token</value>
-  </data>
-  <data name="PluginUpdateOptions_GitHubToken_Description" xml:space="preserve">
-    <value>Optional. Raises the GitHub API limit (60/hour/IP unauthenticated, 5000/hour with a token). Sent only when connecting directly, never through a proxy.</value>
-  </data>
-  <data name="PluginUpdateOptions_GitHubProxy_GitHub_Proxy" xml:space="preserve">
-    <value>GitHub Proxy</value>
-  </data>
-  <data name="PluginUpdateOptions_GitHubProxy_Description" xml:space="preserve">
-    <value>Optional URL prefix for GitHub access, such as a mirror. Leave blank to connect directly. If the API limit is exhausted, the releases page is used as a fallback.</value>
-  </data>
   <data name="PluginUpdateTask_Name_Check_Plugin_Updates" xml:space="preserve">
     <value>Check Plugin Updates</value>
   </data>
   <data name="PluginUpdateTask_Description_Checks_GitHub_Releases_and_optionally_updates" xml:space="preserve">
     <value>Check official GitHub Releases weekly. When automatic download is enabled, install same-major updates; restart Emby afterward.</value>
   </data>
-  <data name="PluginUpdate_Status_NeverChecked" xml:space="preserve">
-    <value>Not checked yet</value>
-  </data>
-  <data name="PluginUpdate_Status_Summary" xml:space="preserve">
-    <value>Current {0} · Latest {1} · Checked {2}</value>
-  </data>
-  <data name="PluginUpdate_Status_UpToDate" xml:space="preserve">
-    <value>Up to date</value>
-  </data>
-  <data name="PluginUpdate_Status_UpdateAvailable" xml:space="preserve">
-    <value>Update {0} available</value>
-  </data>
-  <data name="PluginUpdate_Status_Updated" xml:space="preserve">
-    <value>Updated to {0}; restart to apply</value>
-  </data>
-  <data name="PluginUpdate_Status_MajorAvailable" xml:space="preserve">
-    <value>A new major version {0} is available; update manually.</value>
-  </data>
-  <data name="PluginUpdate_Status_Failed" xml:space="preserve">
-    <value>Update check failed</value>
-  </data>
   <data name="PluginUpdate_Notify_UpdateAvailable" xml:space="preserve">
     <value>Plugin update {0} is available.</value>
-  </data>
-  <data name="PluginUpdate_Notify_Updated" xml:space="preserve">
-    <value>Plugin updated to {0}. Restart Emby to apply.</value>
   </data>
   <data name="PluginUpdate_Notify_MajorAvailable" xml:space="preserve">
     <value>A new major version {0} is available. Review the release notes and update manually.</value>
@@ -1585,14 +1447,8 @@
   <data name="PluginUpdate_Error_FallbackParse" xml:space="preserve">
     <value>The releases page did not return a recognizable version tag.</value>
   </data>
-  <data name="PluginUpdate_Error_MissingDigest" xml:space="preserve">
-    <value>The release asset has no valid SHA-256; automatic installation was skipped. Check the asset or retry.</value>
-  </data>
   <data name="PluginUpdate_Activity_UpdateAvailable" xml:space="preserve">
     <value>Plugin update available</value>
-  </data>
-  <data name="PluginUpdate_Activity_Updated" xml:space="preserve">
-    <value>Plugin updated</value>
   </data>
   <data name="PluginUpdate_Activity_Failed" xml:space="preserve">
     <value>Plugin update failed</value>
@@ -1621,19 +1477,52 @@
   <data name="ScheduledTask_Category_Metadata" xml:space="preserve">
     <value>Metadata</value>
   </data>
-  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
-    <value>Intro &amp; Credits</value>
-  </data>
   <data name="ScheduledTask_Category_MultiVersion" xml:space="preserve">
     <value>Multiple Versions</value>
-  </data>
-  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
-    <value>Maintenance</value>
   </data>
   <data name="ScheduledTask_Category_PluginUpdate" xml:space="preserve">
     <value>Plugin Update</value>
   </data>
   <data name="ExperienceEnhanceOptions_DryRunPreview" xml:space="preserve">
     <value>Dry run: {0} group(s) would be split.</value>
+  </data>
+  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
+    <value>Clean Expired Metadata Cache</value>
+  </data>
+  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
+    <value>Delete All People</value>
+  </data>
+  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
+    <value>Generate audio fingerprints and update intro markers for episodes that lack them; credits are not processed. Skipped when the fingerprint API is unavailable or intro detection enhancement is disabled.</value>
+  </data>
+  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
+    <value>Reset overwrites native intro and credits markers</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
+    <value>Playback Detection</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
+    <value>Enables intro-detection scope controls and STRM support. Default is off.</value>
+  </data>
+  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
+    <value>Check Media Info</value>
+  </data>
+  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
+    <value>Extraction Control &amp; Performance</value>
+  </data>
+  <data name="Operation_Failed" xml:space="preserve">
+    <value>Operation failed. Review the server log.</value>
+  </data>
+  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
+    <value>Scan External Subtitles &amp; Audio</value>
+  </data>
+  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
+    <value>Intro &amp; Credits</value>
+  </data>
+  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
+    <value>Scrape Intro &amp; Credits Markers</value>
   </data>
 </root>

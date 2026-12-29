@@ -18,7 +18,7 @@ namespace StrmAssistant.Options
         [DisplayNameL("GeneralOptions_Group_RuntimeStatus", typeof(Resources))]
         public override string EditorTitle => Resources.GeneralOptions_Group_RuntimeStatus;
 
-        /// <summary>旧版配置迁移用；新位置见 <see cref="ConfigTransferOptions"/>。</summary>
+        /// <summary>旧版配置遗留字段（配置导入导出已移除），仅为兼容历史 JSON 保留。</summary>
         [Browsable(false)]
         public string ConfigTransferFolder { get; set; } = string.Empty;
 
