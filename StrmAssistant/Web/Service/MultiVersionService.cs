@@ -117,7 +117,10 @@ namespace StrmAssistant.Web.Service
             var libraryOptions = Plugin.LibraryManager.GetLibraryOptions(item);
             var uiOptions = Plugin.Instance.ExperienceEnhanceStore.GetOptions();
 
-            var sources = item.GetMediaSources(false, false, libraryOptions)
+            // 必须带 enableAlternateMediaSources=true：同文件夹合并的多版本条目在 4.11 里是
+            // 共享 PresentationUniqueKey 的独立行，false 只返回当前条目自己那一个源，
+            // 详情页第二个版本行就匹配不到标签。
+            var sources = item.GetMediaSources(true, false, libraryOptions)
                 .Where(source => IsSourceVisible(source, item, user))
                 .Select(source =>
                 {

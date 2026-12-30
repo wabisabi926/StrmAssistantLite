@@ -770,18 +770,27 @@ define([
 
             function decorateSources(page, res) {
                 const container = page.querySelector('.mediaSources');
-                if (!container || container.getAttribute('data-mv-done')) return;
+                if (!container) return;
 
                 const sources = (res && (res.Sources || res.sources)) || [];
-                container.setAttribute('data-mv-done', '1');
-
                 if (!sources.length) return;
 
                 const rows = Array.prototype.slice.call(container.querySelectorAll('.mediaSource'));
+                if (!rows.length) return;
+
+                // 4.11 桌面版路径行没有 .sectionTitle，路径是 .mediaInfoItems 的前一个兄弟 div；
+                // 取不到路径时退回按行序对应（服务端已按同一顺序返回）。
+                function rowPath(row) {
+                    const title = row.querySelector('.sectionTitle');
+                    if (title) return title.textContent.trim();
+                    const items = row.querySelector('.mediaInfoItems');
+                    const prev = items && items.previousElementSibling;
+                    return prev ? prev.textContent.trim() : '';
+                }
+
                 const usedSources = [];
                 const entries = rows.map(function (row, i) {
-                    const title = row.querySelector('.sectionTitle');
-                    const path = title ? title.textContent.trim() : '';
+                    const path = rowPath(row);
                     let sourceIndex = sources.findIndex(function (source, j) {
                         const sourcePath = source.Path || source.path;
                         return sourcePath && sourcePath === path && usedSources.indexOf(j) < 0;
@@ -853,8 +862,10 @@ define([
                     decorateCards(page);
 
                     const container = page.querySelector('.mediaSources');
-                    if (!container || container.getAttribute('data-mv-done')) return;
+                    if (!container) return;
 
+                    // 不加永久 done 标记：Emby 会在数据到达后重绘 .mediaSource 行，
+                    // 切换版本也会清空容器重建行；每次扫描按缓存回填缺失的角标即可。
                     if (currentId !== match[1]) {
                         currentId = match[1];
                         currentRes = null;
