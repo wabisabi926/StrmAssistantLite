@@ -17,6 +17,10 @@ Lite 首个版本：由 StrmAssistantPlus 4.0.1.11 裁剪而来，只维护 Emby
 - `EnhanceMissingEpisodes` / `OptimizeItemOrder` / `EnforceUserPreferences` 未上报功能开关，健康报告把「未启用」算成「已启用」；三项现按选项正确计入 Skipped
 - 「集倒序」在 4.11 不生效：网页端季页走 `/Shows/{Id}/Episodes`，不经过 `SetAutoSorting`（翻转排序字段无效）；改为在该接口返回后按季分组反转，并在指定季时一页取完再反转，避免分页错位
 - 多 VOB 的 DVD 目录（`VTS_01_1.VOB` + `VTS_01_2.VOB` …）丢章节：Emby 会以 `concat:"a|b"` 作为探测输入，此前解析碟片根时未处理该前缀，IFO 章节补写被整段跳过；现支持从 `concat:` 取首段定位碟片根，多分段 DVD 也会按整组 VOB 采样，章节与时长和单 VOB 盘一致
+- 多版本画质角标在 4.11 详情页只标出一个版本：`MultiVersion/Info?Id=` 未带 `enableAlternateMediaSources`，只返回当前条目自己的源；现返回同文件夹全部版本，并按路径匹配（4.11 桌面路径行没有 `.sectionTitle`），切换版本重绘后角标自动回填
+- 分集标题美化在 4.11 剧集页/分集列表不生效：列表请求不带 `Path` 字段时无法与文件名比较，现按 DTO Id 回查条目取文件名，「第 N 集」在卡片列表同样生效
+- 库顺序强制与季集显示强制在 4.11 对第二用户完全无效：管理员配置更新后缓存未刷新（旧 User 实例）、`OrderedViews` 在 4.11 为数字 InternalId 而旧比较只比 GUID、`UserManager` 类型名被混淆导致补丁未挂上且 `/usersettings/{id}/Partial` 改走 `UpdateUserSettings(long, UserSettings)`；三处已适配，第二用户视图顺序与 `seriesDisplay` 均跟随首位管理员且不落库
+- 同文件夹多版本分组上限在 4.11 不生效：`GetVideosGroupedByVersion` 的常量由 8 变为 12，transpiler 现同时匹配 8/12
 
 ⚡ 优化
 
