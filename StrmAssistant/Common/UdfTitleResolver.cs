@@ -1312,7 +1312,9 @@ namespace StrmAssistant.Common
 
             public LocalDiscFs(string driveRoot)
             {
-                _root = driveRoot.EndsWith("\\") || driveRoot.EndsWith("/") ? driveRoot : driveRoot + "\\";
+                // 内部相对路径统一用 '\\'（与 UDF/ISO 一致），但根目录必须按当前 OS 的
+                // 路径分隔符拼接，否则 Linux/Docker 下会生成 "/tmp/disc\\" 这种非法目录名。
+                _root = driveRoot.TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
             }
 
             public bool DirectoryExists(string relativeDir) => Directory.Exists(ToLocal(relativeDir));
@@ -1358,15 +1360,23 @@ namespace StrmAssistant.Common
             public Stream OpenRead(string relativePath) =>
                 new FileStream(ToLocal(relativePath), FileMode.Open, FileAccess.Read, FileShare.Read);
 
-            private string ToLocal(string relativePath) => Path.Combine(_root, relativePath);
+            private string ToLocal(string relativePath)
+            {
+                var localRelative = relativePath.Replace('/', Path.DirectorySeparatorChar)
+                                                .Replace('\\', Path.DirectorySeparatorChar)
+                                                .TrimStart(Path.DirectorySeparatorChar);
+                return Path.Combine(_root, localRelative);
+            }
 
             private string Normalize(string fullPath)
             {
-                var relative = fullPath.StartsWith(_root, StringComparison.Ordinal)
-                    ? fullPath.Substring(_root.Length)
-                    : fullPath;
+                var normalized = fullPath.Replace('/', Path.DirectorySeparatorChar)
+                                         .Replace('\\', Path.DirectorySeparatorChar);
+                var relative = normalized.StartsWith(_root, StringComparison.Ordinal)
+                    ? normalized.Substring(_root.Length)
+                    : normalized;
 
-                return relative.Replace('/', '\\').TrimStart('\\');
+                return relative.Replace(Path.DirectorySeparatorChar, '\\').TrimStart('\\');
             }
         }
     }
