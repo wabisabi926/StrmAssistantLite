@@ -33,6 +33,7 @@
   - 豆瓣成功抓取后不覆盖社区评分终态（2026-12-30 更新有效 DoubanCookie 后实测）：`POST /Douban/RefreshRating` 对《倩女幽魂》(1297447) 与《阳光女子合唱团》(37193250) 均成功匹配并写入评分缓存（8.8 / 853218 票、7.3 / 42009 票，无风控），`Applied=false`、`EverApplied=false`；两条目 `CommunityRating` 保持 7.3 / 7.2、`CommunityRatingSource=tmdb` 不变，`/Douban/Ratings` 返回豆瓣分 8.8 + `Applied=false`，详情页同时显示社区评分 7.3 与豆瓣徽章 8.8。
   - 仍无法验证：ARM64 实机（待另行测试或接 CI）。
   - 清理（2026-12-30，`ac5673c`）：移除 4.11 上无效的「显示媒体信息」「屏蔽搜索推荐」两项开关及前端代码/文案。
+  - 设置收敛（2026-12-30，`34f7fb8` / `5f9a488`）：移除演练模式与「播放、清理与安全」空分组；「规范音轨字幕语言」移到「媒体信息 → 结果与持久化」并迁移已开启的配置值（713 单测通过）。
 - 测试后环境已还原：插件选项（`ExperienceEnhanceOptions` / `MediaInfoExtractOptions`）恢复原样，管理员 `DisplayMissingEpisodes=false` / `OrderedViews=[]` / `seriesDisplay` 清空，第二用户删除，测试样本与测试合集删除，`Health` 恢复 `21 Running / 14 Skipped / Failed=0`。
 
 ---
