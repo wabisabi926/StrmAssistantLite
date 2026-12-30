@@ -2,7 +2,7 @@
 
 本文件随仓库同步，换机器 `git clone` 后即可看到。内部设计文档仍在本地 `docs/`（被 `.gitignore` 排除，不入库）。
 
-仓库分工（2026-12-30 起）：源码与 CI（含 `ubuntu-24.04-arm` 门禁）在**私有仓库** `wabisabi926/StrmAssistantLite-Source`；对外 DLL/Release 发布在**公开仓库** `wabisabi926/StrmAssistantLite`（与插件自更新检查地址一致）。`build.yml` 打 `v*` 标签时会把 DLL 交叉发布到公开仓库，需在私有仓库配置 Actions Secret `PUBLISH_TOKEN`（对公开仓库有 Contents: write 权限的 PAT）。
+仓库（2026-12-30 起）：统一在 `wabisabi926/StrmAssistantLite`（原 `-Source` 私有仓库已改名合并于此；当前可见性为 Private，如需公开源码可在 GitHub Settings 切换）。源码、CI（含 `ubuntu-24.04-arm` ARM64 门禁）与 DLL Release 均在同一仓库，`build.yml` 打 `v*` 标签时在当前仓库发布 DLL，无需跨仓库 `PUBLISH_TOKEN`。
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 

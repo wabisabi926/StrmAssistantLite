@@ -127,24 +127,11 @@ jobs:
           compression-level: 0  # DLL已经是二进制，不需要压缩
           retention-days: 30
 
-      # 源码私有 + 对外发 DLL：制品发布到公开仓库 wabisabi926/StrmAssistantLite，
-      # 与插件自更新检查/公开下载链接保持一致；需要仓库 Secret PUBLISH_TOKEN
-      #（对公开仓库有 Contents: write 权限的 PAT 或 GitHub App token）。
-      - name: Verify publish token
-        shell: pwsh
-        env:
-          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
-        run: |
-          if (-not $env:PUBLISH_TOKEN) {
-            throw "Missing secret PUBLISH_TOKEN: create a PAT with Contents:write on wabisabi926/StrmAssistantLite and add it as Actions secret PUBLISH_TOKEN in this private repository."
-          }
-
-      - name: Create Release in public DLL repo
+      # 在当前仓库发布 Release（资产无需认证即可下载；仓库可见性决定源码是否公开）
+      - name: Create Release
         id: release
         uses: softprops/action-gh-release@v2
         with:
-          repository: wabisabi926/StrmAssistantLite
-          token: ${{ secrets.PUBLISH_TOKEN }}
           tag_name: v${{ steps.version.outputs.value }}
           name: StrmAssistantLite v${{ steps.version.outputs.value }}
           body_path: release-notes.md
