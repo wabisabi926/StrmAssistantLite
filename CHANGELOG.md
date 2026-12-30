@@ -21,6 +21,8 @@ Lite 首个版本：由 StrmAssistantPlus 4.0.1.11 裁剪而来，只维护 Emby
 - 分集标题美化在 4.11 剧集页/分集列表不生效：列表请求不带 `Path` 字段时无法与文件名比较，现按 DTO Id 回查条目取文件名，「第 N 集」在卡片列表同样生效
 - 库顺序强制与季集显示强制在 4.11 对第二用户完全无效：管理员配置更新后缓存未刷新（旧 User 实例）、`OrderedViews` 在 4.11 为数字 InternalId 而旧比较只比 GUID、`UserManager` 类型名被混淆导致补丁未挂上且 `/usersettings/{id}/Partial` 改走 `UpdateUserSettings(long, UserSettings)`；三处已适配，第二用户视图顺序与 `seriesDisplay` 均跟随首位管理员且不落库
 - 同文件夹多版本分组上限在 4.11 不生效：`GetVideosGroupedByVersion` 的常量由 8 变为 12，transpiler 现同时匹配 8/12
+- TMDb 缺集在 4.11 不生效：4.11 的 TVDB 提供者 Order=0 排在 TMDb（Order=1）之前，`GetAllEpisodes` 取列表首个提供者时实际走了 TVDB；现把插件的 TMDb 系列提供者放到列表最前，缺集列表来自 TMDb（《1989一念间》实测 13 条虚拟缺集）
+- 虚拟缺集无标题时未美化：`/Shows/Missing` 的虚拟分集没有 `Id`/`Path`，标题为空时现按集号显示「第 N 集」，已有标题保持原样
 
 ⚡ 优化
 
