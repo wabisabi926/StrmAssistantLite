@@ -1365,7 +1365,12 @@ namespace StrmAssistant.Common
                 var localRelative = relativePath.Replace('/', Path.DirectorySeparatorChar)
                                                 .Replace('\\', Path.DirectorySeparatorChar)
                                                 .TrimStart(Path.DirectorySeparatorChar);
-                return Path.Combine(_root, localRelative);
+                var candidate = Path.Combine(_root, localRelative);
+                if (File.Exists(candidate) || Directory.Exists(candidate)) return candidate;
+
+                // 兼容 Unix 上以字面反斜杠命名的挂载目录（IDiscFs 相对路径统一用 '\\'）：
+                // 先按 OS 分隔符查找真实嵌套目录，找不到再按原始字面名查找。
+                return Path.Combine(_root, relativePath.TrimStart('\\', '/'));
             }
 
             private string Normalize(string fullPath)
