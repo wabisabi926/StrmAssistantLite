@@ -15,6 +15,7 @@ Lite 首个版本：由 StrmAssistantPlus 4.0.1.11 裁剪而来，只维护 Emby
 
 - 体验增强的「用总集数替换未看数」与「库卡片条目数角标」在 4.11 网页端失效：新版卡片根元素不再带 `data-type` / `data-id`，改为从封面 URL 取条目 id、按当前用户的媒体库列表识别库卡片，并在查询总集数时带上 `UserId`（不带时接口返回空值）
 - `EnhanceMissingEpisodes` / `OptimizeItemOrder` / `EnforceUserPreferences` 未上报功能开关，健康报告把「未启用」算成「已启用」；三项现按选项正确计入 Skipped
+- 「集倒序」在 4.11 不生效：网页端季页走 `/Shows/{Id}/Episodes`，不经过 `SetAutoSorting`（翻转排序字段无效）；改为在该接口返回后按季分组反转，并在指定季时一页取完再反转，避免分页错位
 
 ⚡ 优化
 
