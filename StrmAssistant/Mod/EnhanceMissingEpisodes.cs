@@ -51,16 +51,16 @@ namespace StrmAssistant.Mod
         {
             if (item is Series && item.ProviderIds.ContainsKey(MetadataProviders.Tmdb.ToString()))
             {
-                var movieDbSeriesProvider =
-                    __result.FirstOrDefault(p => p.GetType().FullName == "MovieDb.MovieDbSeriesProvider");
                 var newResult = __result.Where(p => p.GetType().FullName != typeof(MovieDbSeriesProvider).FullName)
                     .ToList();
                 var provider = Plugin.MetadataApi.GetMovieDbSeriesProvider();
 
-                if (movieDbSeriesProvider != null)
+                if (provider != null)
                 {
-                    var index = newResult.IndexOf(movieDbSeriesProvider);
-                    newResult.Insert(index, provider);
+                    // 4.11 里 TVDB 的 Order=0、TMDb 的 Order=1，ProviderManager.GetAllEpisodes
+                    // 取列表里第一个 ISeriesMetadataProvider；插在原生 TMDb 位置会排在 TVDB 之后
+                    // 导致缺集查询实际走 TVDB。必须插到最前，缺集数据才来自 TMDb。
+                    newResult.Insert(0, provider);
                 }
                 else if (!newResult.Any(p => p is ISeriesMetadataProvider))
                 {
