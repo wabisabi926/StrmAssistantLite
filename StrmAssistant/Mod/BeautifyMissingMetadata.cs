@@ -236,13 +236,36 @@ namespace StrmAssistant.Mod
             {
                 return;
             }
-            if (string.IsNullOrEmpty(dto.Path)) return;
+            if (string.IsNullOrEmpty(dto.Path))
+            {
+                // 4.11 的批量 DTO patch 已停用，列表请求（如 /Shows/{Id}/Episodes）不一定带 Path 字段，
+                // 此时按 Id 回查条目拿 FileNameWithoutExtension，否则列表里的分集标题无法美化。
+                var fileName = ResolveFileName(dto);
+                if (string.IsNullOrEmpty(fileName)) return;
+                if (!string.Equals(dto.Name, fileName, StringComparison.Ordinal)) return;
+                dto.Name = $"第 {dto.IndexNumber} 集";
+                return;
+            }
 
-            var fileName = Path.GetFileNameWithoutExtension(dto.Path);
-            if (string.IsNullOrEmpty(fileName)) return;
-            if (!string.Equals(dto.Name, fileName, StringComparison.Ordinal)) return;
+            var pathFileName = Path.GetFileNameWithoutExtension(dto.Path);
+            if (string.IsNullOrEmpty(pathFileName)) return;
+            if (!string.Equals(dto.Name, pathFileName, StringComparison.Ordinal)) return;
 
             dto.Name = $"第 {dto.IndexNumber} 集";
+        }
+
+        private static string ResolveFileName(BaseItemDto dto)
+        {
+            if (string.IsNullOrEmpty(dto.Id) || !long.TryParse(dto.Id, out var internalId)) return null;
+
+            try
+            {
+                return (Plugin.LibraryManager?.GetItemById(internalId) as Episode)?.FileNameWithoutExtension;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         [HarmonyPostfix]
