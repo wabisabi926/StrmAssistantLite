@@ -248,14 +248,16 @@ namespace StrmAssistant.Mod
             var replaced = 0;
             for (var i = 0; i < code.Count - 1; i++)
             {
-                // 目标模式：callvirt get_Count 后紧跟常量 8（覆盖 ldc.i4.8 / ldc.i4.s 8 / ldc.i4 8 三种编码形态）
+                // 目标模式：callvirt get_Count 后紧跟常量（Emby 4.11 为 12，旧版为 8）；
+                // 覆盖 ldc.i4.8 / ldc.i4.s / ldc.i4 三种编码形态，sbyte/byte 两种操作数类型。
                 if (!code[i].Calls(countGetter)) continue;
 
                 var next = code[i + 1];
                 var isLimitConstant =
                     next.opcode == OpCodes.Ldc_I4_8 ||
-                    (next.opcode == OpCodes.Ldc_I4_S && next.operand is byte b && b == 8) ||
-                    (next.opcode == OpCodes.Ldc_I4 && next.operand is int n && n == 8);
+                    (next.opcode == OpCodes.Ldc_I4_S && next.operand is sbyte sb && (sb == 8 || sb == 12)) ||
+                    (next.opcode == OpCodes.Ldc_I4_S && next.operand is byte b && (b == 8 || b == 12)) ||
+                    (next.opcode == OpCodes.Ldc_I4 && next.operand is int n && (n == 8 || n == 12));
 
                 if (!isLimitConstant) continue;
 
