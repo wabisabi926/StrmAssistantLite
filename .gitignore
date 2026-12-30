@@ -21,5 +21,6 @@ memory/
 TestResults/
 artifacts/
 
-# 本地内部文档（不发布到仓库）
+# 本地内部文档与截图/排障临时文件（不发布到仓库）
 docs/
+.screenshots/
