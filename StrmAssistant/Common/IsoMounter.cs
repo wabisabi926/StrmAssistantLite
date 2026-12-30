@@ -458,6 +458,21 @@ namespace StrmAssistant.Common
                 return null;
             }
 
+            // DVD：VOB 是 MPEG-PS，没有章节原子，ffprobe 读不到章节；
+            // 章节只存在于 IFO 的节目链（PGC），这里用 IFO 补齐章节与总时长。
+            if (!info.IsBluray && (info.Chapters == null || info.Chapters.Count == 0))
+            {
+                var vtsNumber = GetVtsNumber(info.RelativePath);
+                if (DvdIfoChapters.TryResolve(root, vtsNumber, out var dvdChapters, out var dvdDuration))
+                {
+                    info.Chapters = dvdChapters;
+                    if (info.DurationSeconds <= 0) info.DurationSeconds = dvdDuration;
+                    Plugin.Instance?.Logger?.Info(
+                        $"IsoExtraction - DVD IFO chapters resolved: {dvdChapters.Count} " +
+                        $"(duration={dvdDuration:F1}s, vts={vtsNumber}) for {root}");
+                }
+            }
+
             RememberTitle(root, info, false);
 
             if (!string.IsNullOrEmpty(info.UnsupportedReason))
@@ -477,6 +492,16 @@ namespace StrmAssistant.Common
                 $"IsoExtraction - disc title resolved: {root} -> {titlePath} (playlist={info.SourceName})");
 
             return titlePath;
+        }
+
+        /// <summary>从 <c>VTS_01_1.VOB</c> 形式的相对路径里取出 VTS 号（1）。</summary>
+        private static int GetVtsNumber(string relativePath)
+        {
+            if (string.IsNullOrEmpty(relativePath)) return 1;
+
+            var leaf = Path.GetFileName(relativePath ?? string.Empty);
+            var parts = leaf.Split('_');
+            return parts.Length > 1 && int.TryParse(parts[1], out var number) ? number : 1;
         }
 
         /// <summary>

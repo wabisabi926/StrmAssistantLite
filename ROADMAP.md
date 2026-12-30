@@ -15,6 +15,7 @@
 - 清理残留：删除失效的「清除内嵌元数据」开关（独占提取移除后无作用）、`OptionTransfer` / `UserDataScope` 死代码与 15 个孤儿资源键；单测 715 通过。
 - 验证（Emby 4.11.0.28 实机）：中文/拼音/繁体/TMDb ID/IMDb ID 搜索与 FTS 重建、社区评分去豆瓣后的三来源设置页与旧配置降级、多版本合并（详情页 2 个版本 1080p/720p）、规范音轨字幕语言（9448 条，0 处需修正）、STRM 直链播放（补丁 Applied 且播放成功）、BDMV 目录采样（`多段300-BDMV-real`：选中 `00000.MPLS`，300 段 / 600s，采样 256 段 66.9MB，按 TS 字节账重算码率并补齐 2 条音轨）、VIDEO_TS 目录（公开测试盘 `Level-Test01-PAL`：识别为 `VTS_01_1.VOB`，落库 `mpeg2video 720×576` + `ac3 448kbps`，时长 291.7s）。
 - 修复：提取入口把碟片目录当作「文件不存在」跳过（`IFileSystem.GetFile` 对目录返回不存在），导致 DVD/BDMV 文件夹条目的媒体信息无法写入；已按 `IsoMounter.LooksLikeBdmvPath/LooksLikeVideoTsPath/LooksLikeDiscDirectory` 放行，两种目录现均能通过快捷提取落库。
+- 新增：VIDEO_TS 从 `VTS_xx_0.IFO` 的 PGC 节目链补写章节与总时长（复用 Emby 自带 DvdLib，缺失时静默跳过）；公开测试盘实测落库 18 个章节（首 0.000s、末 251.240s）。
 - 待验证：ARM64 实机哈希与功能一致性、UI 增强套件全量、豆瓣评分成功抓取后不覆盖社区评分的终态（出口 IP 被豆瓣风控，需换出口或等解封）。
 
 ---
