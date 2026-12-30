@@ -404,6 +404,23 @@ namespace StrmAssistant.Common
             FirstAdminInternalId = firstAdmin?.InternalId ?? FirstAdminInternalId;
         }
 
+        /// <summary>
+        /// 管理员配置更新后刷新缓存：AllUsers 里保存的是启动/建用户时的 User 实例，
+        /// 事件参数才是带新 OrderedViews 的最新实例，必须替换掉旧键，否则强制库顺序一直读到旧值。
+        /// </summary>
+        public void UpdateAdminOrderedViews(User updatedUser)
+        {
+            if (updatedUser == null) return;
+
+            foreach (var key in AllUsers.Keys.Where(u => u.Id == updatedUser.Id).ToList())
+            {
+                AllUsers.Remove(key);
+            }
+
+            AllUsers[updatedUser] = updatedUser.Policy.IsAdministrator;
+            FetchAdminOrderedViews();
+        }
+
         public bool HasMediaInfo(BaseItem item)
         {
             if (!item.RunTimeTicks.HasValue) return false;

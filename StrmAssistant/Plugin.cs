@@ -463,7 +463,7 @@ namespace StrmAssistant
         private void OnUserConfigurationUpdated(object sender, GenericEventArgs<User> e)
         {
             if (IsShuttingDown) return;
-            if (e.Argument.Policy.IsAdministrator) LibraryApi.FetchAdminOrderedViews();
+            if (e.Argument.Policy.IsAdministrator) LibraryApi.UpdateAdminOrderedViews(e.Argument);
         }
 
         private void OnLibraryOptionsUpdated(object sender, GenericEventArgs<Tuple<CollectionFolder, LibraryOptions>> e)

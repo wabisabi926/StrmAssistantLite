@@ -75,10 +75,15 @@ namespace StrmAssistant.Mod
                 var sortedList = new List<Folder>();
                 var remainingFolders = __result.ToList();
 
-                // 先按照 AdminOrderedViews 的顺序添加
+                // 先按照 AdminOrderedViews 的顺序添加。
+                // 4.11 的 OrderedViews 存的是数字 InternalId（DTO 的 Id 也是 "47713" 这种），
+                // 旧代码只比 GUID("N") 永远匹配不上，需要同时兼容 GUID 与 InternalId。
                 foreach (var orderedViewId in orderedViews)
                 {
-                    var folder = remainingFolders.FirstOrDefault(f => f.Id.ToString("N") == orderedViewId);
+                    var folder = remainingFolders.FirstOrDefault(f =>
+                        string.Equals(f.Id.ToString("N"), orderedViewId, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(f.InternalId.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                            orderedViewId, StringComparison.Ordinal));
                     if (folder != null)
                     {
                         sortedList.Add(folder);
