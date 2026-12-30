@@ -30,9 +30,12 @@ namespace StrmAssistant.Mod
 
         public OptimizeItemOrder()
         {
+            var enabled = IsModuleEnabled();
+            PatchTracker.IsFeatureEnabled = enabled;
+
             Initialize();
 
-            if (IsModuleEnabled()) Patch();
+            if (enabled) Patch();
         }
 
         private static string Preferences =>

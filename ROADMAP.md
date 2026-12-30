@@ -16,7 +16,10 @@
 - 验证（Emby 4.11.0.28 实机）：中文/拼音/繁体/TMDb ID/IMDb ID 搜索与 FTS 重建、社区评分去豆瓣后的三来源设置页与旧配置降级、多版本合并（详情页 2 个版本 1080p/720p）、规范音轨字幕语言（9448 条，0 处需修正）、STRM 直链播放（补丁 Applied 且播放成功）、BDMV 目录采样（`多段300-BDMV-real`：选中 `00000.MPLS`，300 段 / 600s，采样 256 段 66.9MB，按 TS 字节账重算码率并补齐 2 条音轨）、VIDEO_TS 目录（公开测试盘 `Level-Test01-PAL`：识别为 `VTS_01_1.VOB`，落库 `mpeg2video 720×576` + `ac3 448kbps`，时长 291.7s）。
 - 修复：提取入口把碟片目录当作「文件不存在」跳过（`IFileSystem.GetFile` 对目录返回不存在），导致 DVD/BDMV 文件夹条目的媒体信息无法写入；已按 `IsoMounter.LooksLikeBdmvPath/LooksLikeVideoTsPath/LooksLikeDiscDirectory` 放行，两种目录现均能通过快捷提取落库。
 - 新增：VIDEO_TS 从 `VTS_xx_0.IFO` 的 PGC 节目链补写章节与总时长（复用 Emby 自带 DvdLib，缺失时静默跳过）；公开测试盘实测落库 18 个章节（首 0.000s、末 251.240s）。
-- 待验证：ARM64 实机哈希与功能一致性、UI 增强套件全量、豆瓣评分成功抓取后不覆盖社区评分的终态（出口 IP 被豆瓣风控，需换出口或等解封）。
+- 验证（UI 增强套件全量，Emby 4.11.0.28 实机）：10 个 UI 补丁全部 ✓（`HidePersonNoImage` / `BeautifyMissingMetadata` 走 4.11 替代路径），`Health` = Healthy、`Failed = 0`、`WithErrors = 0`。实证项：人物无图过滤（3 部影片 22/23/25 人、无图 0）、日志倒序（API 反向分页，新→旧）、剧集页按季合集（只含某季的合集可返回）、库卡片条目数角标（8 个库均出数字）、剧集卡片总集数（未看 23 → 显示 24）、季倒序（4>3>2>1）、合集按创建时间排序。无样本暂未实测：缺集美化 / TMDb 缺集（全库虚拟条目 0）、多版本角标（全库多版本条目 0）、合集自动创建拦截、库顺序强制的多用户对比；`BlockSearchRecommend` / `ShowMediaInfo` 在 4.11 搜索页找不到对应区块（只剩自动补全建议）。
+- 修复：4.11 网页端卡片 DOM 不再带 `data-type` / `data-id`，导致两个前端角标失效；改为封面 URL 取条目 id、按用户媒体库列表匹配库卡片、总集数接口带 `UserId`，并在每次 DOM 扫描时按缓存回填（Emby 渲染晚于卡片出现）。
+- 待办：`OptimizeItemOrder` 的「集倒序」在 4.11 未生效（季倒序正常），疑似 `Season` 覆盖了 `Folder.SetAutoSorting`，需单独排查。
+- 待验证：ARM64 实机哈希与功能一致性、豆瓣评分成功抓取后不覆盖社区评分的终态（出口 IP 被豆瓣风控，需换出口或等解封）。
 
 ---
 

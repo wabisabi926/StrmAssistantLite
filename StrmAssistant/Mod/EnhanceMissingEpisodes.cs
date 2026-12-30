@@ -20,9 +20,12 @@ namespace StrmAssistant.Mod
 
         public EnhanceMissingEpisodes()
         {
+            var enabled = Plugin.Instance.ExperienceEnhanceStore.GetOptions().ItemDisplay.EnhanceMissingEpisodes;
+            PatchTracker.IsFeatureEnabled = enabled;
+
             Initialize();
 
-            if (Plugin.Instance.ExperienceEnhanceStore.GetOptions().ItemDisplay.EnhanceMissingEpisodes)
+            if (enabled)
             {
                 Patch();
             }

@@ -34,17 +34,29 @@ namespace StrmAssistant.Mod
 
         public EnforceUserPreferences()
         {
+            var enabled = IsSeriesDisplayEnabled();
+            PatchTracker.IsFeatureEnabled = enabled;
+
             Initialize();
 
-            if (IsSeriesDisplayEnabled()) Patch();
+            if (enabled) Patch();
         }
 
         private static string Scope =>
             Plugin.Instance.ExperienceEnhanceStore.GetOptions().LibraryOrder.EnforceUserPreferencesScope;
 
-        private static bool IsSeriesDisplayEnabled() =>
-            Scope?.IndexOf(nameof(LibraryOrderOptions.EnforceUserDisplayOption.SeriesDisplay),
-                StringComparison.OrdinalIgnoreCase) >= 0;
+        /// <summary>
+        /// 与 <c>ExperienceEnhanceOptionsStore</c> 的启用条件一致：
+        /// 总开关 <c>EnforceLibraryOrder</c> 打开且作用范围含 <c>SeriesDisplay</c> 才打补丁。
+        /// </summary>
+        private static bool IsSeriesDisplayEnabled()
+        {
+            var libraryOrder = Plugin.Instance.ExperienceEnhanceStore.GetOptions().LibraryOrder;
+
+            return libraryOrder.EnforceLibraryOrder &&
+                   Scope?.IndexOf(nameof(LibraryOrderOptions.EnforceUserDisplayOption.SeriesDisplay),
+                       StringComparison.OrdinalIgnoreCase) >= 0;
+        }
 
         protected override void OnInitialize()
         {

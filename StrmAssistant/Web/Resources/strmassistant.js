@@ -894,6 +894,7 @@ define([
         ui: (function () {
             let initialized = false;
             let countCache = {};
+            let libraryViews = null;
 
             function cfg() { return window.__saUI || {}; }
 
@@ -997,45 +998,90 @@ define([
                 });
             }
 
+            // 4.11 网页端的卡片根元素已不再带 data-type，剧集卡片连 data-id 都没有，
+            // 条目 id 只能从封面 URL（/emby/Items/{id}/Images/...）里取；
+            // 「是不是剧集」也不再靠 DOM 属性判断，改用 API 返回的 Type。
+            function itemIdOf(card) {
+                if (!card) return null;
+                const attr = card.getAttribute('data-id');
+                if (attr) return attr;
+                const img = card.querySelector('img[src*="/Items/"]');
+                const src = img ? (img.getAttribute('src') || '') : '';
+                const matched = src ? /\/Items\/([^\/?]+)\/Images\//.exec(src) : null;
+                return matched ? matched[1] : null;
+            }
+
+            // 角标类名是 cardIndicator / cardCountIndicator（旧的 .cardIndicators .indicator 在 4.11 上匹配不到）
+            function countIndicatorOf(card) {
+                return card.querySelector('.cardIndicator') || card.querySelector('.cardCountIndicator');
+            }
+
+            // 总集数按 id 缓存：Emby 渲染卡片是异步的，角标往往晚于卡片节点出现，
+            // 只改一次会被后续渲染覆盖，所以每次扫描都按缓存回填，直到文案一致。
+            let totalCache = {};
+            const pendingTotals = {};
+
+            function applyTotal(card, total) {
+                const ind = countIndicatorOf(card);
+                if (!ind) return;
+                const text = (ind.textContent || '').trim();
+                if (!/^\d+$/.test(text) || text === String(total)) return;
+                ind.textContent = total;
+                const locale = (globalize.getCurrentLocale() || '').toLowerCase();
+                ind.title = total + ' ' + (locale.startsWith('zh') ? '集' : 'Episodes');
+            }
+
             function scanTotalEpisodes() {
                 if (!cfg().replaceUnplayedWithTotal) return;
-                const cards = Array.prototype.slice.call(
-                    document.querySelectorAll('.card[data-type="Series"][data-id]:not([data-sa-total])'));
+                const cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
                 if (!cards.length) return;
 
                 const ids = [];
                 cards.forEach(function (c) {
-                    const id = c.getAttribute('data-id');
-                    if (id && ids.indexOf(id) < 0) ids.push(id);
-                    c.setAttribute('data-sa-total', 'pending');
+                    const id = itemIdOf(c);
+                    if (!id) return;
+
+                    if (typeof totalCache[id] === 'number') {
+                        if (totalCache[id] > 0) applyTotal(c, totalCache[id]);
+                        return;
+                    }
+
+                    if (pendingTotals[id] || ids.indexOf(id) >= 0) return;
+                    ids.push(id);
                 });
                 if (!ids.length) return;
 
+                ids.forEach(function (id) { pendingTotals[id] = true; });
+
                 apiClient().getJSON(apiClient().getUrl('Items', {
                     Ids: ids.join(','), Fields: 'RecursiveItemCount', Limit: ids.length,
+                    // RecursiveItemCount 是按用户计算的：不带 UserId 时接口直接返回空值
+                    UserId: apiClient().getCurrentUserId(),
                     EnableTotalRecordCount: false
                 })).then(function (res) {
-                    const byId = {};
+                    const totals = {};
                     ((res && res.Items) || []).forEach(function (it) {
-                        byId[it.Id] = it.RecursiveItemCount;
-                    });
-                    cards.forEach(function (card) {
-                        const total = byId[card.getAttribute('data-id')];
-                        if (total === undefined) { card.setAttribute('data-sa-total', '1'); return; }
-                        card.setAttribute('data-sa-total', '1');
-                        const ind = card.querySelector('.cardIndicators .indicator') ||
-                            card.querySelector('.indicator');
-                        if (ind && /^\d+$/.test((ind.textContent || '').trim())) {
-                            ind.textContent = total;
-                            const locale = (globalize.getCurrentLocale() || '').toLowerCase();
-                            ind.title = total + ' ' + (locale.startsWith('zh') ? '集' : 'Episodes');
+                        if (it && it.Type === 'Series' && typeof it.RecursiveItemCount === 'number') {
+                            totals[it.Id] = it.RecursiveItemCount;
                         }
                     });
-                }).catch(function () { });
+                    // 查不到（非剧集 / 无该字段）也记 0，避免每轮扫描重复请求
+                    ids.forEach(function (id) { totalCache[id] = totals[id] || 0; });
+
+                    cards.forEach(function (c) {
+                        const id = itemIdOf(c);
+                        if (id && totalCache[id] > 0) applyTotal(c, totalCache[id]);
+                    });
+                }).catch(function () {
+                }).then(function () {
+                    ids.forEach(function (id) { delete pendingTotals[id]; });
+                });
             }
 
             function applyCount(card, count) {
-                card.setAttribute('data-sa-count', '1');
+                // 卡片节点会被虚拟滚动复用，重新套用时先清掉上一个条目的角标
+                const stale = card.querySelectorAll('.sa-lib-count');
+                for (const el of stale) el.remove();
                 const host = card.querySelector('.cardScalable') || card.querySelector('.cardBox') || card;
                 if (!host) return;
                 const pill = document.createElement('div');
@@ -1048,32 +1094,54 @@ define([
                 host.appendChild(pill);
             }
 
+            // 4.11 的库卡片同样没有 data-type，改成「按当前用户的媒体库 id 列表匹配」：
+            // 只有 id 出现在 /Users/{uid}/Views 里的卡片才是库卡片。
+            function libraryIds() {
+                if (!libraryViews) {
+                    const uid = apiClient().getCurrentUserId ? apiClient().getCurrentUserId() : null;
+                    if (!uid) return Promise.resolve(null);
+                    libraryViews = apiClient().getJSON(apiClient().getUrl('Users/' + uid + '/Views'))
+                        .then(function (res) {
+                            const map = {};
+                            ((res && res.Items) || []).forEach(function (it) { map[it.Id] = 1; });
+                            return map;
+                        }).catch(function () { libraryViews = null; return null; });
+                }
+                return libraryViews;
+            }
+
             function scanLibraryCounts() {
                 if (!cfg().showLibraryItemCount) return;
-                const cards = Array.prototype.slice.call(
-                    document.querySelectorAll('.card[data-type="CollectionFolder"][data-id]:not([data-sa-count])'));
-                if (!cards.length) return;
+                libraryIds().then(function (views) {
+                    if (!views) return;
+                    const cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
 
-                cards.forEach(function (card) {
-                    const id = card.getAttribute('data-id');
-                    if (!id) { card.setAttribute('data-sa-count', '1'); return; }
-                    card.setAttribute('data-sa-count', 'pending');
+                    cards.forEach(function (card) {
+                        const id = itemIdOf(card);
+                        if (!id || !views[id]) return;
 
-                    const cached = countCache[id];
-                    if (cached && Date.now() - cached.ts < 300000) {
-                        applyCount(card, cached.count);
-                        return;
-                    }
+                        const cached = countCache[id];
+                        if (cached && Date.now() - cached.ts < 300000) {
+                            card.setAttribute('data-sa-count', id);
+                            // 卡片重渲染会把角标冲掉，缓存命中时按需补回
+                            if (!card.querySelector('.sa-lib-count')) applyCount(card, cached.count);
+                            return;
+                        }
 
-                    apiClient().getJSON(apiClient().getUrl('Items', {
-                        ParentId: id, Recursive: true, Limit: 0, EnableTotalRecordCount: true
-                    })).then(function (res) {
-                        const total = res && res.TotalRecordCount;
-                        if (typeof total !== 'number') { card.setAttribute('data-sa-count', '1'); return; }
-                        countCache[id] = { count: total, ts: Date.now() };
-                        applyCount(card, total);
-                    }).catch(function () { card.setAttribute('data-sa-count', '1'); });
-                });
+                        // 已经为这个条目发过请求，等回调即可
+                        if (card.getAttribute('data-sa-count') === id) return;
+                        card.setAttribute('data-sa-count', id);
+
+                        apiClient().getJSON(apiClient().getUrl('Items', {
+                            ParentId: id, Recursive: true, Limit: 0, EnableTotalRecordCount: true
+                        })).then(function (res) {
+                            const total = res && res.TotalRecordCount;
+                            if (typeof total !== 'number') return;
+                            countCache[id] = { count: total, ts: Date.now() };
+                            applyCount(card, total);
+                        }).catch(function () { });
+                    });
+                }).catch(function () { });
             }
 
             // 日志倒序由服务端在 API 层完成（反向分页），前端不做 DOM 反转，
