@@ -341,7 +341,7 @@
     <value>Libraries &amp; Sorting</value>
   </data>
   <data name="SearchLogOptions_EditorTitle_Search_and_Logs" xml:space="preserve">
-    <value>Search &amp; Logs</value>
+    <value>Logs</value>
   </data>
   <data name="UIFunctionOptions_BeautifyMissingMetadata_Beautify_Missing_Metadata" xml:space="preserve">
     <value>Beautify Title Display</value>
@@ -670,12 +670,6 @@
   <data name="UIFunctionOptions_ShowLibraryItemCount_Show_item_count_badge_on_library_cards_on_the_home_screen__Default_is_OFF_" xml:space="preserve">
     <value>Show item count badge on library cards on the home screen. Default is off.</value>
   </data>
-  <data name="UIFunctionOptions_BlockSearchRecommend_Block_Search_Recommendations" xml:space="preserve">
-    <value>Block Search Recommendations</value>
-  </data>
-  <data name="UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_" xml:space="preserve">
-    <value>Hide the recommendations section on the search page. Default is off.</value>
-  </data>
   <data name="UIFunctionOptions_ReverseLogLines_Logs_Newest_First" xml:space="preserve">
     <value>Logs Newest First</value>
   </data>
@@ -708,12 +702,6 @@
   </data>
   <data name="ModOptions_MixedChineseVariants_Match_traditional_simplified_and_variant_Chinese_characters_interchangeably__Default_is_OFF_" xml:space="preserve">
     <value>Match traditional, simplified and variant Chinese characters interchangeably in search. Default is off.</value>
-  </data>
-  <data name="ModOptions_ShowMediaInfo_Show_Media_Info" xml:space="preserve">
-    <value>Show Media Info</value>
-  </data>
-  <data name="ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_" xml:space="preserve">
-    <value>Show media info on search result items. Default is off.</value>
   </data>
   <data name="PluginOptions_IsHarmonyModFailed_Harmony_Mod_Failed" xml:space="preserve">
     <value>Harmony patch failed. Enable debug logging and restart to troubleshoot.</value>

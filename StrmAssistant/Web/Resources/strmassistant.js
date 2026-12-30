@@ -914,99 +914,7 @@ define([
 
             function anyEnabled() {
                 const c = cfg();
-                return c.replaceUnplayedWithTotal || c.showLibraryItemCount ||
-                    c.blockSearchRecommend || c.showMediaInfo;
-            }
-
-            // ShowMediaInfo：搜索结果按当前 tab 追加媒体字段。
-            //
-            // 独立实现：在 ListController.getViewSettings() 出口统一补字段。
-            // Emby 的 getBaseQuery() 与卡片渲染都会读这个结果，因此请求的 Fields
-            // 和最终展示保持一致；不修改 ItemsView.getViewSettingDefaults()。
-            //
-            // tab -> 追加字段：评分类用于影视/季，容器格式用于可出现单集/视频的 tab。
-            const SEARCH_MEDIA_FIELDS = {
-                Movie: ['Container', 'CommunityRating', 'CriticRating'],
-                Series: ['CommunityRating', 'CriticRating'],
-                Season: ['CommunityRating', 'CriticRating'],
-                Episode: ['Container'],
-                Video: ['Container']
-            };
-
-            let mediaInfoPatched = false;
-
-            function activeSearchTab(view) {
-                const tab = view && view.querySelector('.emby-searchable-tab-button.emby-tab-button-active');
-                return tab ? tab.getAttribute('data-searchtype') : null;
-            }
-
-            function appendSearchMediaFields(settings, tab) {
-                const extra = SEARCH_MEDIA_FIELDS[tab];
-                if (!extra || !settings) return;
-
-                const fields = Array.isArray(settings.fields) ? settings.fields : (settings.fields = []);
-                for (let i = 0; i < extra.length; i++) {
-                    if (fields.indexOf(extra[i]) < 0) fields.push(extra[i]);
-                }
-            }
-
-            // Emby 4.10.2 的 ItemsView 模块 id 是 ListPage（./list/list.js）；
-            // 旧版本使用 components/items/itemsview。按候选顺序探测，避免单一路径 404。
-            const ITEMSVIEW_MODULE_IDS = ['ListPage', 'components/items/itemsview', '../../list/list.js'];
-
-            function resolveItemsViewModule(module) {
-                const candidate = module && (module.default || module);
-                return candidate && candidate.prototype ? candidate : null;
-            }
-
-            function loadItemsView(onLoaded) {
-                let index = 0;
-
-                function attempt() {
-                    if (index >= ITEMSVIEW_MODULE_IDS.length) return;
-
-                    const id = ITEMSVIEW_MODULE_IDS[index++];
-
-                    try {
-                        require([id], function (module) {
-                            const ItemsView = resolveItemsViewModule(module);
-                            if (ItemsView) onLoaded(ItemsView);
-                            else attempt();
-                        }, function () {
-                            attempt();
-                        });
-                    } catch (e) {
-                        attempt();
-                    }
-                }
-
-                attempt();
-            }
-
-            function patchSearchMediaInfo() {
-                if (mediaInfoPatched || !cfg().showMediaInfo) return;
-
-                loadItemsView(function (ItemsView) {
-                    const proto = ItemsView.prototype;
-                    if (!proto || typeof proto.getViewSettings !== 'function' ||
-                        proto.__saSearchMediaPatched) return;
-
-                    const original = proto.getViewSettings;
-                    proto.getViewSettings = function () {
-                        const settings = original.apply(this, arguments);
-                        try {
-                            const params = this.params;
-                            if (params && params.type === 'search') {
-                                appendSearchMediaFields(settings, activeSearchTab(this.view));
-                            }
-                        } catch (e) {
-                            // 字段补充失败时保持 Emby 原始设置
-                        }
-                        return settings;
-                    };
-                    proto.__saSearchMediaPatched = true;
-                    mediaInfoPatched = true;
-                });
+                return c.replaceUnplayedWithTotal || c.showLibraryItemCount;
             }
 
             // 4.11 网页端的卡片根元素已不再带 data-type，剧集卡片连 data-id 都没有，
@@ -1158,20 +1066,10 @@ define([
             // 日志倒序由服务端在 API 层完成（反向分页），前端不做 DOM 反转，
             // 否则会和分页顺序叠加导致错乱。
 
-            function scanSearchRecs() {
-                if (!cfg().blockSearchRecommend) return;
-                const recs = document.querySelectorAll(
-                    '.searchSuggestions, [class*="searchSuggestion"], #searchSuggestions');
-                for (const el of recs) {
-                    if (el.style.display !== 'none') el.style.display = 'none';
-                }
-            }
-
             function scan() {
                 try {
                     scanTotalEpisodes();
                     scanLibraryCounts();
-                    scanSearchRecs();
                 } catch (e) {
                     // ignore
                 }
@@ -1182,10 +1080,9 @@ define([
                 initialized = true;
 
                 if (!anyEnabled()) return;
-                patchSearchMediaInfo();
                 scan();
-                    registerScan(scan);
-                    startSharedObserver();
+                registerScan(scan);
+                startSharedObserver();
             }
 
             return { init: init };

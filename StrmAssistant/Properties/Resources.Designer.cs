@@ -783,25 +783,6 @@ namespace StrmAssistant.Properties {
                 return ResourceManager.GetString("UIFunctionOptions_ShowLibraryItemCount_Show_item_count_badge_on_library_cards_on_the_home_screen__Default_is_OFF_", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Block Search Recommendations.
-        /// </summary>
-        public static string UIFunctionOptions_BlockSearchRecommend_Block_Search_Recommendations {
-            get {
-                return ResourceManager.GetString("UIFunctionOptions_BlockSearchRecommend_Block_Search_Recommendations", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Hide the recommendations section on the search page. Default is OFF.
-        /// </summary>
-        public static string UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_ {
-            get {
-                return ResourceManager.GetString("UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_", resourceCulture);
-            }
-        }
-        
         /// <summary>
         ///   Looks up a localized string similar to Logs Newest First.
         /// </summary>
@@ -2255,25 +2236,6 @@ namespace StrmAssistant.Properties {
                         "haracters_interchangeably__Default_is_OFF_", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show Media Info.
-        /// </summary>
-        public static string ModOptions_ShowMediaInfo_Show_Media_Info {
-            get {
-                return ResourceManager.GetString("ModOptions_ShowMediaInfo_Show_Media_Info", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show media info on search result items. Default is OFF..
-        /// </summary>
-        public static string ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_ {
-            get {
-                return ResourceManager.GetString("ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_", resourceCulture);
-            }
-        }
-        
         /// <summary>
         ///   Looks up a localized string similar to Fallback Languages.
         /// </summary>

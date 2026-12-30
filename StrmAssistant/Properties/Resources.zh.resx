@@ -254,7 +254,7 @@
     <value>媒体库与排序</value>
   </data>
   <data name="SearchLogOptions_EditorTitle_Search_and_Logs" xml:space="preserve">
-    <value>搜索与日志</value>
+    <value>日志</value>
   </data>
   <data name="UIFunctionOptions_BeautifyMissingMetadata_Beautify_Missing_Metadata" xml:space="preserve">
     <value>美化标题显示</value>
@@ -583,12 +583,6 @@
   <data name="UIFunctionOptions_ShowLibraryItemCount_Show_item_count_badge_on_library_cards_on_the_home_screen__Default_is_OFF_" xml:space="preserve">
     <value>主屏幕媒体库卡片显示项目数量角标。默认关闭。</value>
   </data>
-  <data name="UIFunctionOptions_BlockSearchRecommend_Block_Search_Recommendations" xml:space="preserve">
-    <value>屏蔽搜索推荐</value>
-  </data>
-  <data name="UIFunctionOptions_BlockSearchRecommend_Hide_the_recommendations_section_on_the_search_page__Default_is_OFF_" xml:space="preserve">
-    <value>隐藏搜索页的推荐区块。默认关闭。</value>
-  </data>
   <data name="UIFunctionOptions_ReverseLogLines_Logs_Newest_First" xml:space="preserve">
     <value>日志最新在前</value>
   </data>
@@ -621,12 +615,6 @@
   </data>
   <data name="ModOptions_MixedChineseVariants_Match_traditional_simplified_and_variant_Chinese_characters_interchangeably__Default_is_OFF_" xml:space="preserve">
     <value>搜索时繁体、简体与异体字互通匹配，默认关闭。</value>
-  </data>
-  <data name="ModOptions_ShowMediaInfo_Show_Media_Info" xml:space="preserve">
-    <value>显示媒体信息</value>
-  </data>
-  <data name="ModOptions_ShowMediaInfo_Show_media_info_on_search_result_items__Default_is_OFF_" xml:space="preserve">
-    <value>在搜索结果项上显示媒体信息，默认关闭。</value>
   </data>
   <data name="PluginOptions_IsHarmonyModFailed_Harmony_Mod_Failed" xml:space="preserve">
     <value>Harmony 补丁套用失败。请启用调试日志并重启后排查。</value>

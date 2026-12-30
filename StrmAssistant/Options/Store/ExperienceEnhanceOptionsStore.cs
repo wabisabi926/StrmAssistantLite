@@ -87,9 +87,7 @@ namespace StrmAssistant.Options.Store
 
                 // UI 注入选项变更：重新生成前端注入字符串，下次请求即生效
                 if (changedProperties.Contains(nameof(ItemDisplayOptions.ReplaceUnplayedWithTotal)) ||
-                    changedProperties.Contains(nameof(LibraryOrderOptions.ShowLibraryItemCount)) ||
-                    changedProperties.Contains(nameof(SearchLogOptions.BlockSearchRecommend)) ||
-                    changedProperties.Contains(nameof(SearchLogOptions.ShowMediaInfo)))
+                    changedProperties.Contains(nameof(LibraryOrderOptions.ShowLibraryItemCount)))
                 {
                     Web.Helper.ShortcutMenuHelper.Refresh();
                 }

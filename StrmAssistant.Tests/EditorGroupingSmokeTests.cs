@@ -211,9 +211,9 @@ namespace StrmAssistant.Tests
                         versions.FindIndex(i => NameOrId(i, "SplitMoviesProgress")));
 
             var searchLog = groups.First(g => NameOrId(g, "SearchLog"));
-            Assert.Contains(searchLog.EditorItems, i => NameOrId(i, "ShowMediaInfo"));
-            Assert.Contains(searchLog.EditorItems, i => NameOrId(i, "BlockSearchRecommend"));
             Assert.Contains(searchLog.EditorItems, i => NameOrId(i, "ReverseLogLines"));
+            Assert.DoesNotContain(searchLog.EditorItems, i => NameOrId(i, "ShowMediaInfo"));
+            Assert.DoesNotContain(searchLog.EditorItems, i => NameOrId(i, "BlockSearchRecommend"));
             Assert.DoesNotContain(groups, g => NameOrId(g, "NotificationsLogs"));
         }
 
