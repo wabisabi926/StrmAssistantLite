@@ -28,6 +28,25 @@ namespace StrmAssistant.Options.Store
 
         public MetadataEnhanceOptions MetadataEnhanceOptions => GetOptions();
 
+        /// <summary>
+        /// 规范化已废弃的配置值：社区评分来源「豆瓣」已移除，
+        /// 加载后降级为「不干预」并写回。删除枚举值不属于结构变更，不需要 schema 迁移。
+        /// </summary>
+        public void NormalizeDeprecatedValues()
+        {
+            var options = GetOptions();
+            var source = options?.CommunityRating?.CommunityRatingSource;
+
+            if (string.IsNullOrWhiteSpace(source)) return;
+            if (Enum.TryParse<CommunityRatingSourceOption>(source, true, out _)) return;
+
+            _logger.Warn(
+                $"CommunityRatingSource '{source}' is no longer supported (Douban is not a community rating source); reset to None");
+
+            options.CommunityRating.CommunityRatingSource = CommunityRatingSourceOption.None.ToString();
+            SetOptions(options);
+        }
+
         private void OnFileSaving(object sender, FileSavingEventArgs e)
         {
             if (e.Options is MetadataEnhanceOptions options)
@@ -243,8 +262,6 @@ namespace StrmAssistant.Options.Store
                     options.CommunityRating?.IsMdbListProviderRatingEnabled);
                 _logger.Info("DoubanCookie is set to {0}",
                     !string.IsNullOrEmpty(options.DoubanAssist.DoubanCookie) ? "CONFIGURED" : "EMPTY");
-                _logger.Info("DoubanAccessToken is set to {0}",
-                    !string.IsNullOrEmpty(options.DoubanAssist.DoubanAccessToken) ? "CONFIGURED" : "EMPTY");
                 _logger.Info("CommunityRatingSource is set to {0}",
                     options.CommunityRating.CommunityRatingSource);
                 _logger.Info("DoubanCastChinese is set to {0}", options.DoubanAssist.DoubanCastChinese);

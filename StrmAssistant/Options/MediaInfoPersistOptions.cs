@@ -19,11 +19,6 @@ namespace StrmAssistant.Options
         [DisplayNameL("MediaInfoExtractOptions_Group_MediaInfoPersist", typeof(Resources))]
         public override string EditorTitle => Resources.MediaInfoExtractOptions_Group_MediaInfoPersist;
 
-        [DisplayNameL("MediaInfoExtractOptions_ClearEmbeddedMetadata_Clear_Embedded_Metadata", typeof(Resources))]
-        [DescriptionL("MediaInfoExtractOptions_ClearEmbeddedMetadata_Strip_embedded_metadata_from_movie_and_episode_probe_results__Default_is_ON_", typeof(Resources))]
-        [Required]
-        public bool ClearEmbeddedMetadata { get; set; } = true;
-
         [Browsable(false)]
         public List<EditorRadioOption> PersistMediaInfoOptionList { get; set; } = new List<EditorRadioOption>();
 

@@ -3,13 +3,12 @@
 ## 环境
 
 - .NET SDK：插件目标 `net6.0`，测试目标 `net8.0`，两个 SDK 都要装
-- 本机只维护两套固定测试实例（目录名固定，设置随目录保留）：
-  - `D:\下载\embyserver-win-x64-4.11`（8096）：当前 4.11.0.28
-  - `D:\下载\embyserver-win-x64-4.10`（8097）：当前 4.10.3.0
+- 本机只维护一套测试实例（目录名固定，设置随目录保留）：
+  - `D:\下载\embyserver-win-x64-4.11`（8096）：当前 4.11.0.28，Lite 唯一支持的基线
 - **每个版本同一时间只开一个 Emby 进程**；重启或切换前先停掉旧进程，
-  且只能从上述两个目录启动，不要从临时解压目录启动。
-- **同版本升级直接覆盖对应目录的 `system`**：例如升级 4.10 就更新
-  `embyserver-win-x64-4.10`，不要另建带版本号/日期的新测试目录。
+  且只能从上述目录启动，不要从临时解压目录启动。
+- **同版本升级直接覆盖该目录的 `system`**：例如升级到 4.11.0.28 就更新
+  `embyserver-win-x64-4.11`，不要另建带版本号/日期的新测试目录。
   升级前把原 `system` 备份为目录内 `system.bak-<旧版本>-<日期>`，临时解压目录用完即删。
 - 目录改名/迁移后还要修正 `programdata/config/system.xml` 的 `DashboardSourcePath`
   和 `programdata/data/kinora-web` 里的符号链接，并重启确认；细节见
@@ -24,7 +23,7 @@ dotnet build StrmAssistant/StrmAssistant.csproj -c Release -p:StrmAssistantPlugi
 # 需要部署时显式指定目标插件目录
 dotnet build StrmAssistant/StrmAssistant.csproj -c Release -p:StrmAssistantPluginOutputDir=<plugins 目录>
 
-# 发布包：bin/Release/net6.0/StrmAssistantPlus_v<版本>.dll
+# 发布包：bin/Release/net6.0/StrmAssistantLite_v<版本>.dll
 
 # 测试：先构建测试项目，再使用已构建产物运行
 dotnet build StrmAssistant.Tests/StrmAssistant.Tests.csproj -c Release
@@ -34,9 +33,9 @@ dotnet test StrmAssistant.Tests/StrmAssistant.Tests.csproj -c Release --no-build
 两个顺序约束：
 
 1. **先构建插件，再跑测试**。测试工程引用的是构建产物，不是源码；顺序反了测的是旧 DLL。
-2. **运行目录只保留一个可加载的插件 DLL**。本地构建自动部署默认文件名为 `StrmAssistant.dll`；
-   按 README 安装 Release 包时重命名为 `StrmAssistantPlus.dll`。两种方式都不要同时保留多个可加载副本；
-   版本化产物 `StrmAssistantPlus_v<版本>.dll` 只用于 Release 资产。
+2. **运行目录只保留一个可加载的插件 DLL**。本地构建自动部署默认文件名为 `StrmAssistantLite.dll`；
+   按 README 安装 Release 包时同样重命名为 `StrmAssistantLite.dll`。两种方式都不要同时保留多个可加载副本；
+   版本化产物 `StrmAssistantLite_v<版本>.dll` 只用于 Release 资产。
 
 测试工程已在 `StrmAssistant.sln` 中，IDE 可直接构建与运行；CI 的 `Build Plugin` 也会在构建后执行 `dotnet test`，
 测试不通过不会进入发布步骤。
@@ -44,7 +43,7 @@ dotnet test StrmAssistant.Tests/StrmAssistant.Tests.csproj -c Release --no-build
 ## 配置迁移
 
 改设置结构（分组、键名、默认值、跨文件搬迁）前先读 [MIGRATIONS.md](MIGRATIONS.md)。
-4.0 起不再内置旧布局迁移，直接升级最低版本为 **3.0.0.78**；新增结构变更必须递增
+Lite 使用独立的 `StrmAssistantLite*.json` 配置前缀，不内置旧布局迁移；新增结构变更必须递增
 `OptionsSchema.CurrentVersion`、补迁移并登记清单。
 
 ## 版本号与标签
@@ -56,8 +55,8 @@ dotnet test StrmAssistant.Tests/StrmAssistant.Tests.csproj -c Release --no-build
 - 推送 `v*` 标签会**自动触发** CI 构建并发布 Release；CI 会校验「标签名 == `v` + 工程版本号」，
   不一致直接失败。也可在 Actions 页面手动 `Run workflow`。
 - `CHANGELOG.md` 的版本段要与代码版本同步；README 的「插件版本」表格同理。
-- **CHANGELOG 写法**：从 4.0.1.0 起用「短标题：用户视角一句话」的简洁风格
-  （`## StrmAssistantPlus vX.Y.Z（日期）` + 🐛 修复 / ✨ 新增 / ⚡ 优化分组），
+- **CHANGELOG 写法**：用「短标题：用户视角一句话」的简洁风格
+  （`## StrmAssistantLite vX.Y.Z（日期）` + 🐛 修复 / ✨ 新增 / ⚡ 优化分组），
   只写用户能看到的结果，不写实现细节、类名或测试数字；技术证据留在提交信息与本地 `docs/`。
   模板与反例见 [`docs/dev/changelog-style.md`](docs/dev/changelog-style.md)（本地开发文档）。
 
@@ -65,7 +64,7 @@ dotnet test StrmAssistant.Tests/StrmAssistant.Tests.csproj -c Release --no-build
 
 - [ ] `dotnet build StrmAssistant/StrmAssistant.csproj -c Release -p:StrmAssistantPluginOutputDir=` **0 警告 0 错误**
 - [ ] 构建输出 `[OK] resx keys consistent`
-- [ ] `dotnet test` 全绿（当前基线：848 通过 / 0 跳过）
+- [ ] `dotnet test` 全绿（当前基线：753 通过 / 0 跳过）
 - [ ] 涉及 Emby 内部行为的改动，在真机上验证过，并把日志原文贴进提交信息
 - [ ] 新增选项同步了三语 resx（Designer 会自动补）
 

@@ -78,10 +78,6 @@ namespace StrmAssistant.Options
                     new EditorGroupSpec(Resources.MediaInfoExtractOptions_Group_IsoHdr,
                         "IsoHdr", "HdrTagging", "IsoTool"));
 
-                // 破坏性的清除内嵌元数据放到持久化组尾。
-                EditorGroupHelper.MoveItemsToEnd(editContainer, "MediaInfoPersist",
-                    nameof(MediaInfoPersistOptions.ClearEmbeddedMetadata));
-
                 LocalizationHelper.ApplyDescriptions(editContainer, this);
             }
 

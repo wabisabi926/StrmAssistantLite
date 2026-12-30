@@ -25,7 +25,8 @@ namespace StrmAssistant.Tests
         [Theory]
         [InlineData("Tmdb", CommunityRatingSourceOption.Tmdb, true)]
         [InlineData("IMDb", CommunityRatingSourceOption.Imdb, true)]
-        [InlineData("douban", CommunityRatingSourceOption.Douban, false)]
+        // 已移除的「豆瓣」来源：老配置反序列化后降级为不干预
+        [InlineData("douban", CommunityRatingSourceOption.None, false)]
         [InlineData("", CommunityRatingSourceOption.None, false)]
         [InlineData("garbage", CommunityRatingSourceOption.None, false)]
         public void ParsedSource_IsCaseInsensitiveAndSafe(string raw, CommunityRatingSourceOption expected,
@@ -41,9 +42,8 @@ namespace StrmAssistant.Tests
         [InlineData(CommunityRatingSourceOption.None, false, false)]
         [InlineData(CommunityRatingSourceOption.Tmdb, false, false)]
         [InlineData(CommunityRatingSourceOption.Imdb, false, false)]
-        [InlineData(CommunityRatingSourceOption.Douban, false, true)]
         [InlineData(CommunityRatingSourceOption.Tmdb, true, true)]
-        public void DoubanDataLayer_ActivatesForDoubanSourceOrCapability(CommunityRatingSourceOption source,
+        public void DoubanDataLayer_IsNotDrivenByCommunityRatingSource(CommunityRatingSourceOption source,
             bool capability, bool expected)
         {
             var options = new MetadataEnhanceOptions
@@ -52,7 +52,6 @@ namespace StrmAssistant.Tests
                 DoubanAssist = { DoubanFetchRating = capability }
             };
 
-            Assert.Equal(source == CommunityRatingSourceOption.Douban, options.IsDoubanRatingSource);
             Assert.Equal(expected, options.IsDoubanDataEnabled);
         }
 
@@ -155,7 +154,6 @@ namespace StrmAssistant.Tests
                 "CommunityRatingSourceOption_None_Do_Not_Interfere",
                 "CommunityRatingSourceOption_Tmdb_TMDb",
                 "CommunityRatingSourceOption_Imdb_IMDb_via_MdbList",
-                "CommunityRatingSourceOption_Douban_Douban",
                 "MetadataEnhanceOptions_CommunityRatingMinVotes_Minimum_Votes",
                 "MetadataEnhanceOptions_CommunityRatingMinVotes_Description",
                 "MetadataEnhanceOptions_CommunityRatingClearWhenMissing_Clear_When_No_Rating",

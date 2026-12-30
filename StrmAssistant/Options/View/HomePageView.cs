@@ -28,8 +28,6 @@ namespace StrmAssistant.Options.View
 {
     internal class HomePageView : PluginPageView
     {
-        private const string RunScheduledTaskCommand = "RunScheduledTask";
-
         private readonly PluginInfo _pluginInfo;
         private readonly PluginOptionsStore _store;
         private readonly ITaskManager _taskManager;
@@ -53,43 +51,6 @@ namespace StrmAssistant.Options.View
         }
 
         public PluginOptions PluginOptions => ContentData as PluginOptions;
-
-        private void RunScheduledTask(string key)
-        {
-            try
-            {
-                var pluginAssembly = typeof(Plugin).Assembly;
-                var worker = _taskManager.ScheduledTasks.FirstOrDefault(t =>
-                    t?.ScheduledTask != null &&
-                    t.ScheduledTask.GetType().Assembly == pluginAssembly &&
-                    string.Equals(t.ScheduledTask.Key, key, StringComparison.OrdinalIgnoreCase));
-
-                if (worker == null)
-                {
-                    Notify(string.Format(Resources.ScheduledTasks_NotFound, key));
-                    return;
-                }
-
-                if (worker.State != TaskState.Idle)
-                {
-                    Notify(string.Format(Resources.ScheduledTasks_AlreadyRunning, worker.Name));
-                    return;
-                }
-
-                _taskManager.Execute(worker, new TaskOptions()).FireAndForget(Plugin.Instance.Logger);
-                Notify(string.Format(Resources.ScheduledTasks_Started, worker.Name));
-                Plugin.Instance.Logger.Info($"HomePage - 手动执行计划任务: {worker.Name} ({key})");
-            }
-            catch (Exception e)
-            {
-                Plugin.Instance.Logger.Warn($"HomePage - 执行计划任务失败: {e.Message}");
-                Notify(Resources.ScheduledTask_StartFailed);
-            }
-        }
-
-        private static void Notify(string message) =>
-            Plugin.NotificationApi?.SendMessageToAdmins(
-                $"[{Resources.PluginOptions_EditorTitle_Strm_Assistant}] {message}", 8000);
 
         /// <summary>
         /// 刷新「运行概览」状态条：内存 / 任务 / 队列 / 索引，异常时追加重启倒计时。
@@ -201,12 +162,6 @@ namespace StrmAssistant.Options.View
                 case "DisclaimerDialog":
                     var disclaimerDialog = new DisclaimerDialogView(_pluginInfo);
                     return Task.FromResult<IPluginUIView>(disclaimerDialog);
-
-                case RunScheduledTaskCommand:
-                    RunScheduledTask(itemId);
-                    PopulateOverview();
-                    RaiseUIViewInfoChanged();
-                    return Task.FromResult<IPluginUIView>(this);
 
                 case "CleanMemoryNow":
                     MemoryCleaner.RequestCleanup("手动清理（选项页）");

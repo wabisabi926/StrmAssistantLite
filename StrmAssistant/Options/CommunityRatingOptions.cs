@@ -15,6 +15,7 @@ namespace StrmAssistant.Options
     /// <summary>
     /// 社区评分来源。写入的是 Emby 唯一的 <c>CommunityRating</c> 字段，
     /// 因此同一时间只能有一个来源生效（互斥）。
+    /// 只支持 TMDb 与 IMDb：豆瓣评分不参与社区评分，只用于徽章与 ProviderIds 输出。
     /// </summary>
     public enum CommunityRatingSourceOption
     {
@@ -23,9 +24,7 @@ namespace StrmAssistant.Options
         [DescriptionL("CommunityRatingSourceOption_Tmdb_TMDb", typeof(Resources))]
         Tmdb,
         [DescriptionL("CommunityRatingSourceOption_Imdb_IMDb_via_MdbList", typeof(Resources))]
-        Imdb,
-        [DescriptionL("CommunityRatingSourceOption_Douban_Douban", typeof(Resources))]
-        Douban
+        Imdb
     }
 
     /// <summary>
@@ -70,10 +69,11 @@ namespace StrmAssistant.Options
     }
 
     /// <summary>
-    /// 元数据增强 · 社区评分分组：把 CommunityRating 统一为 TMDB / IMDb（或豆瓣）。
+    /// 元数据增强 · 社区评分分组：把 CommunityRating 统一为 TMDB / IMDb。
     ///
-    /// 背景：Emby 的 CommunityRating 是单字段，刮削器、豆瓣覆盖、NFO、历史数据都往里写，
+    /// 背景：Emby 的 CommunityRating 是单字段，刮削器、NFO、历史数据都往里写，
     /// 谁最后写谁生效且不记录来源，于是同一库里会混着不同来源的分数。这里提供一个唯一写入口。
+    /// 豆瓣评分只写评分徽章与 ProviderIds，不参与社区评分。
     /// </summary>
     public class CommunityRatingOptions : EditableOptionsBase
     {
@@ -87,9 +87,6 @@ namespace StrmAssistant.Options
         [DescriptionL("MetadataEnhanceOptions_CommunityRatingSource_Description", typeof(Resources))]
         [SelectItemsSource(nameof(CommunityRatingSourceList))]
         public string CommunityRatingSource { get; set; } = CommunityRatingSourceOption.None.ToString();
-
-        [DisplayName("")]
-        public LabelItem WorkflowNote => new LabelItem(Resources.MetadataEnhanceOptions_CommunityRatingWorkflowNote);
 
         /// <summary>
         /// MdbList API Key：外部评分源的凭据，由「来源 = IMDb」的社区评分与
@@ -161,9 +158,7 @@ namespace StrmAssistant.Options
             new ButtonItem(Resources.MetadataEnhanceOptions_UnifyCommunityRatingButton_Unify_Now)
             {
                 Icon = IconNames.refresh, Data1 = "UnifyCommunityRating",
-                ConfirmationPrompt = ParsedSource == CommunityRatingSourceOption.Douban
-                    ? Resources.MetadataEnhanceOptions_UnifyCommunityRatingButton_Douban_Confirmation
-                    : Resources.AreYouSureToContinue
+                ConfirmationPrompt = Resources.AreYouSureToContinue
             };
 
         [Browsable(false)]
@@ -178,7 +173,7 @@ namespace StrmAssistant.Options
         [Browsable(false)]
         public bool HasCommunityRatingSource => ParsedSource != CommunityRatingSourceOption.None;
 
-        /// <summary>是否由本分组接管 CommunityRating（TMDB / IMDb）；豆瓣由 DoubanAssist 的评分流程接管。</summary>
+        /// <summary>是否由本分组接管 CommunityRating（TMDb / IMDb）。</summary>
         [Browsable(false)]
         public bool IsUnificationEnabled =>
             ParsedSource == CommunityRatingSourceOption.Tmdb || ParsedSource == CommunityRatingSourceOption.Imdb;

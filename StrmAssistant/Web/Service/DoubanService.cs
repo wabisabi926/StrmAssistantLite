@@ -67,10 +67,9 @@ namespace StrmAssistant.Web.Service
             // 逐条按当前用户可见性过滤，与 MultiVersionService 保持一致
             response.Ratings = Plugin.DoubanAssist.GetRatings(itemIds, user);
 
-            // 未勾选「抓取豆瓣评分」且来源不是豆瓣时，不把豆瓣分暴露给 Web 端，
-            // 避免「只要了简介却附带豆瓣徽章」的隐式行为。社区评分来源图标仍可正常使用。
-            if (options.CommunityRating?.ParsedSource != CommunityRatingSourceOption.Douban &&
-                !options.DoubanAssist.DoubanFetchRating)
+            // 未勾选「抓取豆瓣评分」时不把豆瓣分暴露给 Web 端，
+            // 避免「只要了简介却附带豆瓣徽章」的隐式行为。
+            if (!options.DoubanAssist.DoubanFetchRating)
             {
                 foreach (var rating in response.Ratings)
                 {
@@ -116,10 +115,9 @@ namespace StrmAssistant.Web.Service
 
             response.Ratings = Plugin.DoubanAssist.GetRatingsByKeys(keys, user);
 
-            // Kodi 端同理：只有需要豆瓣评分（社区评分/徽章/第三评分）时才暴露分数。
+            // Kodi 端同理：只有需要豆瓣评分（徽章 / 第三评分输出）时才暴露分数。
             var options = Plugin.Instance.MetadataEnhanceStore.GetOptions();
-            if (options.CommunityRating?.ParsedSource != CommunityRatingSourceOption.Douban &&
-                !options.DoubanAssist.DoubanFetchRating &&
+            if (!options.DoubanAssist.DoubanFetchRating &&
                 !options.DoubanAssist.DoubanRatingToKodi)
             {
                 foreach (var rating in response.Ratings)

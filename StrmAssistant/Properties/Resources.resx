@@ -99,13 +99,10 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
   <data name="LegacyConfigWarning" xml:space="preserve">
-    <value>Legacy configuration detected ({0}). Version 4.0 no longer includes migration. Start version 3.0.0.78 once to migrate, then upgrade to 4.0.</value>
+    <value>Legacy flat configuration detected ({0}). Lite does not bundle layout migration: back up the file, delete it and restart. To keep the old values, rewrite them using the current grouped structure.</value>
   </data>
   <data name="Plugin_Description" xml:space="preserve">
-    <value>Extract media info and enable intro/credits skipping</value>
-  </data>
-  <data name="ScheduledTask_StartFailed" xml:space="preserve">
-    <value>Failed to start the task. Review the server log.</value>
+    <value>Extract media info (ISO / BDMV included) and enhance Chinese search, metadata ratings, multi-version and direct links</value>
   </data>
   <data name="PluginUpdate_Error_Unknown" xml:space="preserve">
     <value>Check or update failed. Review the server log.</value>
@@ -524,22 +521,16 @@
     <value>Community rating source</value>
   </data>
   <data name="MetadataEnhanceOptions_CommunityRatingSource_Description" xml:space="preserve">
-    <value>Unify CommunityRating using the selected source. The plugin writes the selected TMDb or IMDb rating; Douban uses its own rating workflow. Default: Do not interfere.</value>
-  </data>
-  <data name="MetadataEnhanceOptions_CommunityRatingWorkflowNote" xml:space="preserve">
-    <value>The selected source is the only writer of CommunityRating. Douban uses different lookup rules but shares this entry point. Run 'Sync Rating Data' first to fill IDs and cache, then 'Unify Community Rating'.</value>
+    <value>Unify CommunityRating from the selected source: TMDb directly, IMDb via MdbList.</value>
   </data>
   <data name="CommunityRatingSourceOption_None_Do_Not_Interfere" xml:space="preserve">
-    <value>Do not interfere (keep as is)</value>
+    <value>Do not interfere (default)</value>
   </data>
   <data name="CommunityRatingSourceOption_Tmdb_TMDb" xml:space="preserve">
     <value>TMDb</value>
   </data>
   <data name="CommunityRatingSourceOption_Imdb_IMDb_via_MdbList" xml:space="preserve">
     <value>IMDb (via MdbList)</value>
-  </data>
-  <data name="CommunityRatingSourceOption_Douban_Douban" xml:space="preserve">
-    <value>Douban</value>
   </data>
   <data name="MetadataEnhanceOptions_CommunityRatingMinVotes_Minimum_Votes" xml:space="preserve">
     <value>Minimum votes</value>
@@ -557,16 +548,13 @@
     <value>Unify Ratings Now</value>
   </data>
   <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Description" xml:space="preserve">
-    <value>Unify CommunityRating across the library using the selected source; the Douban source is not limited by the rating lookback. Save settings first; add a recurring trigger in Scheduled Tasks if needed.</value>
-  </data>
-  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Douban_Confirmation" xml:space="preserve">
-    <value>Douban ratings come from matched subjects first, then fall back to a third-party lookup by IMDb ID. The whole library is processed regardless of the rating lookback; existing ratings are kept if the lookup fails. Continue?</value>
+    <value>Unify CommunityRating across the library using the selected source, regardless of the rating lookback. Save settings first; add a recurring trigger in Scheduled Tasks if needed.</value>
   </data>
   <data name="UnifyCommunityRatingTask_Name_Unify_Community_Rating" xml:space="preserve">
     <value>Unify Community Rating</value>
   </data>
   <data name="UnifyCommunityRatingTask_Description_Unify_CommunityRating_to_the_configured_source" xml:space="preserve">
-    <value>Unify CommunityRating for all movies and series. TMDb and IMDb use the community rating service; Douban uses subject cache, IMDb snapshot, then a lightweight lookup, and processes the full library regardless of lookback. No trigger is configured by default.</value>
+    <value>Unify CommunityRating for all movies and series using the selected source, regardless of the rating lookback. No trigger is configured by default.</value>
   </data>
   <data name="MetadataEnhanceOptions_Group_DoubanAssist" xml:space="preserve">
     <value>Douban</value>
@@ -769,12 +757,6 @@
   <data name="MediaInfoExtractOptions_EnableIsoExtraction_Include_ISO_images_in_media_info_extraction__Windows_native_OS_mount__Linux_Docker_in_process_UDF_read_with_custom_ffprobe__Default_is_OFF_" xml:space="preserve">
     <value>Include local and remote ISOs. Windows mounts them; Linux/Docker reads UDF and samples titles. Remote ISO screenshots use a sampled file and may fail. Default is off.</value>
   </data>
-  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Clear_Embedded_Metadata" xml:space="preserve">
-    <value>Clear Embedded Metadata</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Strip_embedded_metadata_from_movie_and_episode_probe_results__Default_is_ON_" xml:space="preserve">
-    <value>Clears embedded metadata fields and images from movie and episode probe results; applies only when Exclusive Extract is active. Default is on.</value>
-  </data>
   <data name="MetadataEnhanceOptions_ChineseTvdb_Try_to_get_Chinese_or_Japanese_metadata_from_Tvdb__Default_is_OFF_" xml:space="preserve">
     <value>Prefer Chinese or Japanese metadata. Default is off.</value>
   </data>
@@ -914,7 +896,7 @@
     <value>Douban Rating on Web</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFetchRating_Description" xml:space="preserve">
-    <value>Fetch and cache Douban ratings. This setting is ignored when the community rating source is Douban. Default is on.</value>
+    <value>Fetch and cache Douban ratings for the badge and ProviderIds output. Default is on.</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFillOverview_Fill_Overview_Genres_Productions" xml:space="preserve">
     <value>Fill Overview and Genres</value>
@@ -980,13 +962,10 @@
     <value>Refreshes when an item is viewed or played and the last check is older than this many days. 0 disables it. Default is 7 days.</value>
   </data>
   <data name="MetadataEnhanceOptions_RatingUpdateLookbackDays_Description" xml:space="preserve">
-    <value>Only updates items whose premiere date falls within this many days. First-time writes and manual full syncs are not limited. 0 disables the limit. Default is 365 days.</value>
+    <value>Only updates items whose premiere date falls within this many days; applies to MdbList auxiliary ratings only. Manual actions and first-time writes are not limited. 0 disables the limit. Default is 365 days.</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanCookie_Description" xml:space="preserve">
-    <value>Used for Douban web, cast, and image requests; the Access Token does not cover them. Leave blank for anonymous access, or set it when access is restricted.</value>
-  </data>
-  <data name="MetadataEnhanceOptions_DoubanAccessToken_Description" xml:space="preserve">
-    <value>Douban open-platform V2 token. The official API is preferred when set and covers overview, rating, genres, regions, and languages. Cast and posters still come from web pages / search suggestions, so a Cookie may still be needed. Default is empty.</value>
+    <value>Used for Douban web, cast, and image requests. Leave blank for anonymous access, or set it when access is restricted.</value>
   </data>
   <data name="MetadataEnhanceOptions_MdbListApiKey_Description" xml:space="preserve">
     <value>Fetches ratings by IMDb ID: IMDb for the community rating, Rotten Tomatoes for the critic rating, and selected sources for ProviderIds output. Required when the source is IMDb, critic ratings are enabled, or ProviderIds output is enabled; when empty, the MdbList switches stay visible but are disabled.</value>
@@ -996,9 +975,6 @@
   </data>
   <data name="MetadataEnhanceOptions_DoubanCookie_Douban_Cookie" xml:space="preserve">
     <value>Douban Cookie</value>
-  </data>
-  <data name="MetadataEnhanceOptions_DoubanAccessToken_Douban_Access_Token" xml:space="preserve">
-    <value>Douban Access Token</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanRatingToKodi_Sync_Douban_Rating_to_Kodi" xml:space="preserve">
     <value>Write Douban Rating to ProviderIds</value>
@@ -1148,7 +1124,7 @@
     <value>Sync Rating Data</value>
   </data>
   <data name="BuildDoubanCacheTask_Description_Pre_fetches_Douban_subject_data_for_movies_and_series_into_the_local_cache__Cached_items_are_skipped" xml:space="preserve">
-    <value>Sync Douban IDs, subject data, and selected rating outputs for movies, series, and seasons; write the rating badge, DoubanRating, overview, cast, poster, and MdbList ratings as configured. Updates CommunityRating only when its source is Douban; leaves it untouched for other sources. No trigger is configured by default.</value>
+    <value>Sync Douban IDs, subject data, and selected rating outputs for movies, series, and seasons; write the rating badge, DoubanRating, overview, cast, poster, and MdbList ratings as configured. No trigger is configured by default.</value>
   </data>
   <data name="RefreshEpisodeTask_Name_Refresh_Episode" xml:space="preserve">
     <value>Refresh Episode Metadata</value>
@@ -1330,18 +1306,6 @@
   <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Write_the_same_label_into_MediaSourceInfo_Name_so_Kodi_Apple_TV_and_mobile_apps_see_it_too__Only_applies_when_a_title_has_multiple_versions__Default_is_OFF_" xml:space="preserve">
     <value>Write version labels to server-side media source names; multiple versions only, with a non-system label source. Default is off.</value>
   </data>
-  <data name="ScheduledTasks_EditorTitle_Scheduled_Tasks" xml:space="preserve">
-    <value>Common Tasks</value>
-  </data>
-  <data name="ScheduledTasks_Started" xml:space="preserve">
-    <value>Started: {0}</value>
-  </data>
-  <data name="ScheduledTasks_AlreadyRunning" xml:space="preserve">
-    <value>Task is already running: {0}</value>
-  </data>
-  <data name="ScheduledTasks_NotFound" xml:space="preserve">
-    <value>Task not found: {0}</value>
-  </data>
   <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
     <value>The plugin is disabled. Enable it in Basic Settings before extracting media info.</value>
   </data>
@@ -1353,18 +1317,6 @@
   </data>
   <data name="PluginConfigurationCorrupt" xml:space="preserve">
     <value>The configuration is corrupt. Repair or delete it, then restart Emby.</value>
-  </data>
-  <data name="ScheduledTasks_EditorTitle_Common_Tasks" xml:space="preserve">
-    <value>Common Tasks</value>
-  </data>
-  <data name="ScheduledTasks_Button_Extract_MediaInfo" xml:space="preserve">
-    <value>Extract Media Info</value>
-  </data>
-  <data name="ScheduledTasks_Button_Merge_MultiVersion" xml:space="preserve">
-    <value>Merge Multiple Versions</value>
-  </data>
-  <data name="ScheduledTasks_Button_Refresh_Episodes" xml:space="preserve">
-    <value>Refresh Episode Metadata</value>
   </data>
   <data name="Overview_Status_Caption" xml:space="preserve">
     <value>Runtime Overview</value>
@@ -1462,9 +1414,6 @@
   <data name="CommunityRating_Notify_Apply" xml:space="preserve">
     <value>Community rating unification completed: source {0}, {1} items; updated {2}, unchanged {3}, cleared {4}, locked {5}, no ID {6}, no rating {7}, low votes {8}, failed {9}.</value>
   </data>
-  <data name="DoubanUnify_Notify_Summary" xml:space="preserve">
-    <value>Douban rating unification completed: {0} items; updated {1}, unchanged {2}, cleared {3}, locked {4}, no ID {5}, no rating {6}, failed {7}.</value>
-  </data>
   <data name="MemoryGuard_Notify_Restart" xml:space="preserve">
     <value>Memory usage {0} MB exceeds the {1} MB limit; the server will restart automatically in {2} seconds.</value>
   </data>
@@ -1485,44 +1434,5 @@
   </data>
   <data name="ExperienceEnhanceOptions_DryRunPreview" xml:space="preserve">
     <value>Dry run: {0} group(s) would be split.</value>
-  </data>
-  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
-    <value>Clean Expired Metadata Cache</value>
-  </data>
-  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
-    <value>Delete All People</value>
-  </data>
-  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
-    <value>Generate audio fingerprints and update intro markers for episodes that lack them; credits are not processed. Skipped when the fingerprint API is unavailable or intro detection enhancement is disabled.</value>
-  </data>
-  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
-    <value>Reset overwrites native intro and credits markers</value>
-  </data>
-  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
-    <value>Playback Detection</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
-    <value>Enables intro-detection scope controls and STRM support. Default is off.</value>
-  </data>
-  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
-    <value>Check Media Info</value>
-  </data>
-  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
-    <value>Extraction Control &amp; Performance</value>
-  </data>
-  <data name="Operation_Failed" xml:space="preserve">
-    <value>Operation failed. Review the server log.</value>
-  </data>
-  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
-    <value>Scan External Subtitles &amp; Audio</value>
-  </data>
-  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
-    <value>Intro &amp; Credits</value>
-  </data>
-  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
-    <value>Maintenance</value>
-  </data>
-  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
-    <value>Scrape Intro &amp; Credits Markers</value>
   </data>
 </root>

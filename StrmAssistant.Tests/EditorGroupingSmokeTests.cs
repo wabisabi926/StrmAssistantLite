@@ -31,16 +31,12 @@ namespace StrmAssistant.Tests
             var chineseIndex = items.FindIndex(i => NameOrId(i, "ChineseSearch"));
             var concurrencyIndex = items.FindIndex(i => NameOrId(i, "TaskConcurrency"));
             var memoryIndex = items.FindIndex(i => NameOrId(i, "Memory"));
-            var tasksIndex = items.FindIndex(i => NameOrId(i, "ScheduledTasks"));
             var diagnosticsIndex = items.FindIndex(i => NameOrId(i, "DiagnosticsMaintenance"));
-            var tasks = items.OfType<EditorGroup>().FirstOrDefault(g => NameOrId(g, "ScheduledTasks"));
-            Assert.NotNull(tasks);
-            Assert.Equal(Resources.ScheduledTasks_EditorTitle_Common_Tasks, tasks.DisplayName);
+            Assert.DoesNotContain(items.OfType<EditorGroup>(), g => NameOrId(g, "ScheduledTasks"));
             Assert.True(concurrencyIndex > enableIndex);
             Assert.True(chineseIndex > concurrencyIndex);
             Assert.True(memoryIndex > chineseIndex);
-            Assert.True(tasksIndex > memoryIndex);
-            Assert.True(diagnosticsIndex > tasksIndex);
+            Assert.True(diagnosticsIndex > memoryIndex);
 
             var concurrency = items.OfType<EditorGroup>()
                 .FirstOrDefault(g => NameOrId(g, "TaskConcurrency"));
@@ -101,7 +97,7 @@ namespace StrmAssistant.Tests
 
             var persist = groups.First(g => NameOrId(g, "MediaInfoPersist"));
             Assert.Contains(persist.EditorItems, i => i.Id == "MediaInfoPersist.PersistMediaInfoMode");
-            Assert.Equal("MediaInfoPersist.ClearEmbeddedMetadata", persist.EditorItems.Last().Id);
+            Assert.DoesNotContain(persist.EditorItems, i => i.Id == "MediaInfoPersist.ClearEmbeddedMetadata");
         }
 
         [Fact]
@@ -138,7 +134,6 @@ namespace StrmAssistant.Tests
             Assert.Contains(doubanItems, i => NameOrId(i, "DoubanCastChinese"));
             Assert.Contains(doubanItems, i => NameOrId(i, "DoubanPosterFallback"));
             Assert.Contains(doubanItems, i => NameOrId(i, "DoubanCookie"));
-            Assert.Contains(doubanItems, i => NameOrId(i, "DoubanAccessToken"));
             Assert.Contains(doubanItems, i => NameOrId(i, "ClearSeasonMapButton"));
             Assert.DoesNotContain(doubanItems, i => NameOrId(i, "EnableMdbListCriticRating"));
 
@@ -248,12 +243,6 @@ namespace StrmAssistant.Tests
         {
             var container = (EditObjectContainer)new PluginOptions().CreateEditContainer();
             var groups = container.EditorRoot.EditorItems.OfType<EditorGroup>().ToList();
-
-            var tasks = groups.First(g => NameOrId(g, "ScheduledTasks"));
-            var taskButtons = tasks.EditorItems.OfType<EditorButtonGroup>().Single().EditorItems.ToList();
-            Assert.Equal(
-                new[] { "ExtractMediaInfoButton", "RefreshEpisodesButton", "MergeMultiVersionButton" },
-                taskButtons.Select(b => b.Name).ToArray());
 
             var maintenance = groups.First(g => NameOrId(g, "DiagnosticsMaintenance"));
             var maintenanceButtons = maintenance.EditorItems.OfType<EditorButtonGroup>().First()

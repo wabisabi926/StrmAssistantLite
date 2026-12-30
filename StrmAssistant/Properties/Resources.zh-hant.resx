@@ -12,13 +12,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="LegacyConfigWarning" xml:space="preserve">
-    <value>偵測到舊版設定（{0}）。4.0 起不再內建遷移，請先切換至 3.0.0.78 並完成一次啟動遷移，再升級至 4.0。</value>
+    <value>偵測到舊版扁平設定（{0}）。Lite 不內建舊版配置遷移：請先備份該檔案，刪除後重新啟動；如需保留原設定，請依目前分組結構手動改寫。</value>
   </data>
   <data name="Plugin_Description" xml:space="preserve">
-    <value>擷取媒體資訊並啟用片頭片尾跳過</value>
-  </data>
-  <data name="ScheduledTask_StartFailed" xml:space="preserve">
-    <value>任務啟動失敗，請查看伺服器日誌。</value>
+    <value>擷取媒體資訊（含 ISO / BDMV）並強化中文搜尋、中繼資料評分、多版本與直連</value>
   </data>
   <data name="PluginUpdate_Error_Unknown" xml:space="preserve">
     <value>檢查或更新失敗，請查看伺服器日誌。</value>
@@ -437,22 +434,16 @@
     <value>社群評分來源</value>
   </data>
   <data name="MetadataEnhanceOptions_CommunityRatingSource_Description" xml:space="preserve">
-    <value>依所選來源統一 CommunityRating。選擇 TMDb 或 IMDb 時由本外掛寫入，選擇豆瓣時由豆瓣評分流程寫入。預設不干預。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_CommunityRatingWorkflowNote" xml:space="preserve">
-    <value>社群評分來源決定 CommunityRating 的唯一寫入入口。豆瓣取分規則不同但復用此入口；建議先執行「同步評分資料」補齊豆瓣 ID 與快取，再執行「統一社群評分」。</value>
+    <value>依所選來源統一 CommunityRating：TMDb 直接取分，IMDb 經 MdbList。</value>
   </data>
   <data name="CommunityRatingSourceOption_None_Do_Not_Interfere" xml:space="preserve">
-    <value>不干預（保持現狀）</value>
+    <value>不干預（預設）</value>
   </data>
   <data name="CommunityRatingSourceOption_Tmdb_TMDb" xml:space="preserve">
     <value>TMDb</value>
   </data>
   <data name="CommunityRatingSourceOption_Imdb_IMDb_via_MdbList" xml:space="preserve">
     <value>IMDb（經 MdbList）</value>
-  </data>
-  <data name="CommunityRatingSourceOption_Douban_Douban" xml:space="preserve">
-    <value>豆瓣</value>
   </data>
   <data name="MetadataEnhanceOptions_CommunityRatingMinVotes_Minimum_Votes" xml:space="preserve">
     <value>最低票數</value>
@@ -470,16 +461,13 @@
     <value>統一評分</value>
   </data>
   <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Description" xml:space="preserve">
-    <value>依目前來源統一全庫社群評分；豆瓣來源不受評分回看期限制。請先儲存設定；可在「計畫任務」中設定定期觸發器。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Douban_Confirmation" xml:space="preserve">
-    <value>豆瓣評分優先取自已比對的豆瓣條目，缺失時依 IMDb ID 查詢第三方介面。將處理全庫，不受評分回看期限制；查詢失敗時保持原評分。繼續？</value>
+    <value>依目前來源統一全庫社群評分，不受評分更新回看天數限制。請先儲存設定；可在「計畫任務」中設定定期觸發器。</value>
   </data>
   <data name="UnifyCommunityRatingTask_Name_Unify_Community_Rating" xml:space="preserve">
     <value>統一社群評分</value>
   </data>
   <data name="UnifyCommunityRatingTask_Description_Unify_CommunityRating_to_the_configured_source" xml:space="preserve">
-    <value>依所選來源統一全庫電影與劇集的社群評分。TMDb/IMDb 由社群評分服務取分；豆瓣走豆瓣條目快取 → IMDb 快照 → 輕量介面，處理全庫且不受回看期限制。預設不設定觸發器。</value>
+    <value>依所選來源統一全庫電影與劇集的社群評分，不受評分更新回看天數限制。預設不設定觸發器。</value>
   </data>
   <data name="MetadataEnhanceOptions_Group_DoubanAssist" xml:space="preserve">
     <value>豆瓣</value>
@@ -682,12 +670,6 @@
   <data name="MediaInfoExtractOptions_EnableIsoExtraction_Include_ISO_images_in_media_info_extraction__Windows_native_OS_mount__Linux_Docker_in_process_UDF_read_with_custom_ffprobe__Default_is_OFF_" xml:space="preserve">
     <value>本機/遠端 ISO 納入擷取；Windows 自動掛載，Linux/Docker 讀取 UDF 並取樣。遠端 ISO 使用取樣檔案截圖，可能失敗。預設關閉。</value>
   </data>
-  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Clear_Embedded_Metadata" xml:space="preserve">
-    <value>清除內嵌元資料</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Strip_embedded_metadata_from_movie_and_episode_probe_results__Default_is_ON_" xml:space="preserve">
-    <value>清理電影和單集探測結果中的內嵌元資料欄位及內嵌影像；僅獨佔擷取模組生效。預設開啟。</value>
-  </data>
   <data name="MetadataEnhanceOptions_ChineseTvdb_Try_to_get_Chinese_or_Japanese_metadata_from_Tvdb__Default_is_OFF_" xml:space="preserve">
     <value>優先取得中文或日文元資料。預設關閉。</value>
   </data>
@@ -827,7 +809,7 @@
     <value>Web 詳細頁豆瓣評分</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFetchRating_Description" xml:space="preserve">
-    <value>擷取並快取豆瓣評分。社區評分來源設為豆瓣時，此開關不生效。預設開啟。</value>
+    <value>擷取並快取豆瓣評分，用於評分徽章與 ProviderIds 輸出。預設開啟。</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFillOverview_Fill_Overview_Genres_Productions" xml:space="preserve">
     <value>補全簡介與類型</value>
@@ -893,13 +875,10 @@
     <value>條目被檢視或播放時，距上次檢查超過此天數才重新整理。0 表示關閉。預設 7 天。</value>
   </data>
   <data name="MetadataEnhanceOptions_RatingUpdateLookbackDays_Description" xml:space="preserve">
-    <value>只更新首播日期在此天數內的條目；首次寫入與手動全庫同步不受此限制。0 表示不限制。預設 365 天。</value>
+    <value>只更新首播日期在此天數內的條目，僅作用於 MdbList 輔助評分；手動操作與首次寫入不受限制。0 表示不限制。預設 365 天。</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanCookie_Description" xml:space="preserve">
-    <value>用於豆瓣網頁、演員表與影像請求；Access Token 不涵蓋這些請求。留空匿名存取，遇到存取限制時設定。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_DoubanAccessToken_Description" xml:space="preserve">
-    <value>豆瓣開放平台 V2 Token。設定後優先使用官方介面，涵蓋簡介、評分、類型、地區、語言；演員表仍透過網頁取得，海報取自搜尋建議，Cookie 仍可能需要。預設留空。</value>
+    <value>用於豆瓣網頁、演員表與影像請求。留空匿名存取，遇到存取限制時設定。</value>
   </data>
   <data name="MetadataEnhanceOptions_MdbListApiKey_Description" xml:space="preserve">
     <value>依 IMDb ID 取分：來源為 IMDb 時寫入社群評分，啟用影評人評分時寫入爛番茄分，啟用 ProviderIds 輸出時寫入所選評分。來源為 IMDb、開啟影評人評分或 ProviderIds 輸出時必填；留空時 MdbList 相關開關保持可見但不可用。</value>
@@ -909,9 +888,6 @@
   </data>
   <data name="MetadataEnhanceOptions_DoubanCookie_Douban_Cookie" xml:space="preserve">
     <value>豆瓣 Cookie</value>
-  </data>
-  <data name="MetadataEnhanceOptions_DoubanAccessToken_Douban_Access_Token" xml:space="preserve">
-    <value>豆瓣 Access Token</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanRatingToKodi_Sync_Douban_Rating_to_Kodi" xml:space="preserve">
     <value>寫入豆瓣評分到 ProviderIds</value>
@@ -1061,7 +1037,7 @@
     <value>同步評分資料</value>
   </data>
   <data name="BuildDoubanCacheTask_Description_Pre_fetches_Douban_subject_data_for_movies_and_series_into_the_local_cache__Cached_items_are_skipped" xml:space="preserve">
-    <value>同步電影、劇集與季的豆瓣 ID、條目資料與勾選的評分輸出；依設定寫入評分徽章、DoubanRating、簡介、演員、海報與 MdbList 評分。僅當社群評分來源為豆瓣時更新 CommunityRating；其他來源不動社群評分。預設不設定觸發器。</value>
+    <value>同步電影、劇集與季的豆瓣 ID、條目資料與勾選的評分輸出；依設定寫入評分徽章、DoubanRating、簡介、演員、海報與 MdbList 評分。預設不設定觸發器。</value>
   </data>
   <data name="RefreshEpisodeTask_Name_Refresh_Episode" xml:space="preserve">
     <value>重新整理單集元資料</value>
@@ -1243,18 +1219,6 @@
   <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Write_the_same_label_into_MediaSourceInfo_Name_so_Kodi_Apple_TV_and_mobile_apps_see_it_too__Only_applies_when_a_title_has_multiple_versions__Default_is_OFF_" xml:space="preserve">
     <value>將版本標籤寫入伺服器媒體來源名稱；僅限多版本條目，且標籤來源不能為系統預設。預設關閉。</value>
   </data>
-  <data name="ScheduledTasks_EditorTitle_Scheduled_Tasks" xml:space="preserve">
-    <value>常用任務</value>
-  </data>
-  <data name="ScheduledTasks_Started" xml:space="preserve">
-    <value>已開始執行：{0}</value>
-  </data>
-  <data name="ScheduledTasks_AlreadyRunning" xml:space="preserve">
-    <value>任務正在執行：{0}</value>
-  </data>
-  <data name="ScheduledTasks_NotFound" xml:space="preserve">
-    <value>任務不存在：{0}</value>
-  </data>
   <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
     <value>外掛已停用，無法擷取媒體資訊。請先在基礎設定中啟用外掛。</value>
   </data>
@@ -1266,18 +1230,6 @@
   </data>
   <data name="PluginConfigurationCorrupt" xml:space="preserve">
     <value>設定已損毀。請修復或刪除後重新啟動 Emby。</value>
-  </data>
-  <data name="ScheduledTasks_EditorTitle_Common_Tasks" xml:space="preserve">
-    <value>常用任務</value>
-  </data>
-  <data name="ScheduledTasks_Button_Extract_MediaInfo" xml:space="preserve">
-    <value>擷取媒體資訊</value>
-  </data>
-  <data name="ScheduledTasks_Button_Merge_MultiVersion" xml:space="preserve">
-    <value>合併多版本</value>
-  </data>
-  <data name="ScheduledTasks_Button_Refresh_Episodes" xml:space="preserve">
-    <value>重新整理單集元資料</value>
   </data>
   <data name="Overview_Status_Caption" xml:space="preserve">
     <value>執行概覽</value>
@@ -1375,9 +1327,6 @@
   <data name="CommunityRating_Notify_Apply" xml:space="preserve">
     <value>社群評分統一完成：來源 {0}，共 {1} 項；更新 {2}，無變化 {3}，清空 {4}，已鎖定 {5}，無 ID {6}，無評分 {7}，票數不足 {8}，失敗 {9}。</value>
   </data>
-  <data name="DoubanUnify_Notify_Summary" xml:space="preserve">
-    <value>豆瓣評分統一完成：共 {0} 項；更新 {1}，無變化 {2}，清空 {3}，已鎖定 {4}，無 ID {5}，無評分 {6}，失敗 {7}。</value>
-  </data>
   <data name="MemoryGuard_Notify_Restart" xml:space="preserve">
     <value>記憶體 {0} MB 超過上限 {1} MB，伺服器將在 {2} 秒後自動重新啟動。</value>
   </data>
@@ -1398,44 +1347,5 @@
   </data>
   <data name="ExperienceEnhanceOptions_DryRunPreview" xml:space="preserve">
     <value>演練：將拆分 {0} 組</value>
-  </data>
-  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
-    <value>清理過期元資料快取</value>
-  </data>
-  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
-    <value>刪除所有人物項目</value>
-  </data>
-  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
-    <value>為缺少片頭標記的單集產生音訊指紋並更新片頭標記，不處理片尾。指紋介面不可用或未啟用片頭偵測增強時不執行。</value>
-  </data>
-  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
-    <value>重設時覆蓋原生片頭片尾標記</value>
-  </data>
-  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
-    <value>播放偵測</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
-    <value>啟用片頭偵測範圍控制並支援 STRM。預設關閉。</value>
-  </data>
-  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
-    <value>檢查媒體資訊</value>
-  </data>
-  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
-    <value>擷取控制與效能</value>
-  </data>
-  <data name="Operation_Failed" xml:space="preserve">
-    <value>操作失敗，請查看伺服器日誌。</value>
-  </data>
-  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
-    <value>掃描外掛字幕與音軌</value>
-  </data>
-  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
-    <value>片頭片尾</value>
-  </data>
-  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
-    <value>維護工具</value>
-  </data>
-  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
-    <value>刮削片頭片尾標記</value>
   </data>
 </root>

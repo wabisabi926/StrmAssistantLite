@@ -6,9 +6,10 @@ using System.Text.Json;
 namespace StrmAssistant.Options.Store
 {
     /// <summary>
-    /// 4.0 起不再内置旧布局迁移。启动时只做一次轻量检测：
-    /// 在**根级**出现旧平铺键即判定为旧配置，要求先安装 3.0.0.78 完成迁移。
+    /// 不再内置旧布局迁移。启动时只做一次轻量检测：
+    /// 在**根级**出现旧平铺键即判定为旧配置，拒绝加载并提示备份后删除该文件。
     ///
+    /// 检测清单按 Lite 的配置前缀命名（`StrmAssistantLite*.json`），与 Plus 的配置文件互不干扰。
     /// 只检查根级键，避免把新版嵌套结构里的同名字段误判为旧配置。
     /// JSON 损坏时不在这里拦截，交给 Store 自身的解析逻辑处理。
     /// </summary>
@@ -17,26 +18,26 @@ namespace StrmAssistant.Options.Store
         private static readonly Dictionary<string, string[]> LegacyRootKeys =
             new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
             {
-                ["StrmAssistant.json"] = new[]
+                [Plugin.ConfigNamePrefix + ".json"] = new[]
                 {
                     "GeneralOptions", "ModOptions", "CatchupMode",
                     "EnableMemoryAutoRestart", "EnableMemoryCleanup",
                     "MaxConcurrentCount", "Tier2MaxConcurrentCount"
                 },
-                ["StrmAssistant_MediaInfoExtractOptions.json"] = new[]
+                [Plugin.ConfigNamePrefix + "_MediaInfoExtractOptions.json"] = new[]
                 {
                     "EnableImageCapture", "ImageCapturePosition",
                     "ForcePortraitPoster", "EnsureEpisode16x9",
                     "EnableIsoExtraction", "CustomProbePath", "CustomEncoderPath",
                     "PersistMediaInfoMode"
                 },
-                ["StrmAssistant_MetadataEnhanceOptions.json"] = new[]
+                [Plugin.ConfigNamePrefix + "_MetadataEnhanceOptions.json"] = new[]
                 {
                     "EnableDoubanAssist", "DoubanRatingOverride",
                     "ChineseMovieDb", "ChineseTvdb",
                     "MovieDbEpisodeGroup", "MdbListApiKey"
                 },
-                ["StrmAssistant_ExperienceEnhanceOptions.json"] = new[]
+                [Plugin.ConfigNamePrefix + "_ExperienceEnhanceOptions.json"] = new[]
                 {
                     "MergeMultiVersion", "UIFunctionOptions",
                     "EnableMultiVersionEnhance", "EnableAutoMarkWatched", "EnableDeepDelete"

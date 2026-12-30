@@ -22,12 +22,12 @@ namespace StrmAssistant.Common
     /// <summary>
     /// 社区评分统一：把 <see cref="BaseItem.CommunityRating"/> 固定为某一个来源（TMDB / IMDb）。
     ///
-    /// 为什么需要它：Emby 只有一个 CommunityRating 字段，刮削器、豆瓣覆盖、NFO、历史数据都往里写，
+    /// 为什么需要它：Emby 只有一个 CommunityRating 字段，刮削器、NFO、历史数据都往里写，
     /// 谁最后写谁生效，且 Emby 不记录来源（官方文档明确说明无法识别）。本服务是唯一写入口：
     /// 按配置的来源取分、写入，并在 ProviderIds 留下来源标记，供前端与 Kodi 判断。
     ///
-    /// 与豆瓣评分互斥：来源选 TMDB / IMDb 时，豆瓣评分只写 <c>DoubanRating</c>（若开启 ProviderIds 输出），
-    /// 不再修改 <c>CommunityRating</c>；来源选豆瓣时由 <c>DoubanAssist</c> 接管社区评分。
+    /// 与豆瓣评分解耦：豆瓣评分只写 <c>DoubanRating</c>（若开启 ProviderIds 输出）与评分徽章，
+    /// 任何情况下都不修改 <c>CommunityRating</c>。
     /// </summary>
     public class CommunityRatingService
     {

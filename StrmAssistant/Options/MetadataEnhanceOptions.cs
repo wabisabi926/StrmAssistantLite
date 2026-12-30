@@ -58,18 +58,13 @@ namespace StrmAssistant.Options
         [DisplayNameL("MetadataEnhanceOptions_Group_MetadataRefresh", typeof(Resources))]
         public MetadataRefreshOptions MetadataRefresh { get; set; } = new MetadataRefreshOptions();
 
-        /// <summary>社区评分来源是否为豆瓣；为 true 时豆瓣评分直接接管社区评分，无需额外开关。</summary>
-        [Browsable(false)]
-        public bool IsDoubanRatingSource => CommunityRating?.ParsedSource == CommunityRatingSourceOption.Douban;
-
         /// <summary>
         /// 是否需要豆瓣数据层（关联 ID / subject 抓取 / 缓存）：
-        /// 来源=豆瓣，或任意豆瓣能力（徽章评分 / ProviderIds 评分输出 / 简介 / 演员 / 海报）开启。
-        /// 全部关闭时不会产生任何豆瓣请求。
+        /// 任意豆瓣能力（徽章评分 / ProviderIds 评分输出 / 简介 / 演员 / 海报）开启即为 true。
+        /// 全部关闭时不会产生任何豆瓣请求。豆瓣评分不参与社区评分。
         /// </summary>
         [Browsable(false)]
         public bool IsDoubanDataEnabled =>
-            IsDoubanRatingSource ||
             DoubanAssist?.DoubanFetchRating == true ||
             DoubanAssist?.DoubanRatingToKodi == true ||
             DoubanAssist?.DoubanFillOverview == true ||

@@ -6,7 +6,7 @@ using Xunit;
 namespace StrmAssistant.Tests
 {
     /// <summary>
-    /// 4.0 旧配置保护：只认根级旧键，不能把新版嵌套结构误判为旧配置。
+    /// Lite 旧配置保护：只认根级旧键，不能把新版嵌套结构误判为旧配置。
     /// </summary>
     public class LegacyConfigGuardTests : IDisposable
     {
@@ -36,7 +36,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void Detects_Flat_Main_Options()
         {
-            Write("StrmAssistant.json", "{\"GeneralOptions\":{},\"EnablePlugin\":true}");
+            Write("StrmAssistantLite.json", "{\"GeneralOptions\":{},\"EnablePlugin\":true}");
 
             Assert.NotNull(LegacyConfigGuard.Detect(_configDir));
         }
@@ -44,9 +44,17 @@ namespace StrmAssistant.Tests
         [Fact]
         public void Ignores_Current_Grouped_Config()
         {
-            Write("StrmAssistant.json", "{\"ChineseSearch\":{\"EnhanceChineseSearch\":true}}");
-            Write("StrmAssistant_IntroSkipOptions.json",
-                "{\"Fingerprint\":{\"UnlockIntroSkip\":true},\"Playback\":{},\"Scrape\":{}}");
+            Write("StrmAssistantLite.json", "{\"ChineseSearch\":{\"EnhanceChineseSearch\":true}}");
+            Write("StrmAssistantLite_MetadataEnhanceOptions.json",
+                "{\"DoubanAssist\":{},\"CommunityRating\":{},\"ChineseMetadata\":{}}");
+
+            Assert.Null(LegacyConfigGuard.Detect(_configDir));
+        }
+
+        [Fact]
+        public void Ignores_Plus_Config_Files()
+        {
+            Write("StrmAssistant.json", "{\"GeneralOptions\":{},\"EnablePlugin\":true}");
 
             Assert.Null(LegacyConfigGuard.Detect(_configDir));
         }
@@ -54,7 +62,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void Ignores_Corrupt_Config()
         {
-            Write("StrmAssistant.json", "not-json");
+            Write("StrmAssistantLite.json", "not-json");
 
             Assert.Null(LegacyConfigGuard.Detect(_configDir));
         }

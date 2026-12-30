@@ -83,35 +83,4 @@ namespace StrmAssistant.Provider.Douban
         public string Source { get; set; }
         public double? CommunityRating { get; set; }
     }
-
-    /// <summary>豆瓣统一评分的统计结果。</summary>
-    public sealed class DoubanUnifyReport
-    {
-        private const int MaxSamples = 20;
-
-        public int Total { get; set; }
-        public int Updated { get; set; }
-        public int Same { get; set; }
-        public int Cleared { get; set; }
-        public int Locked { get; set; }
-        public int NoId { get; set; }
-        public int NoRating { get; set; }
-        public int Failed { get; set; }
-        public List<string> Samples { get; } = new List<string>();
-
-        public string BuildSummary()
-        {
-            return string.Format(
-                "DoubanUnify - total={0} updated={1} same={2} cleared={3} locked={4} noId={5} noRating={6} failed={7}",
-                Total, Updated, Same, Cleared, Locked, NoId, NoRating, Failed);
-        }
-
-        public string BuildUserSummary()
-        {
-            var format = Resources.ResourceManager.GetString("DoubanUnify_Notify_Summary",
-                CultureInfo.CurrentUICulture);
-            return string.Format(format ?? string.Empty,
-                Total, Updated, Same, Cleared, Locked, NoId, NoRating, Failed);
-        }
-    }
 }

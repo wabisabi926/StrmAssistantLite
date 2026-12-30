@@ -45,25 +45,10 @@ namespace StrmAssistant.Options.View
                     _store.SetOptions(options);
                 }
 
-                var pageOptions = ContentData as MetadataEnhanceOptions;
-                var source = pageOptions?.CommunityRating?.ParsedSource ?? CommunityRatingSourceOption.None;
-
                 _ = BackgroundTaskRunner.Run("CommunityRating.Unify", async () =>
                 {
                     try
                     {
-                        // 豆瓣：条目分优先、IMDb 快照/轻量接口兜底；带频控 + 熔断。
-                        if (source == CommunityRatingSourceOption.Douban)
-                        {
-                            var doubanReport = await Plugin.DoubanAssist
-                                .UnifyRatingsAsync(null, CancellationToken.None).ConfigureAwait(false);
-                            Plugin.Instance.Logger.Info(doubanReport.BuildSummary());
-                            Plugin.NotificationApi?.SendMessageToAdmins(
-                                $"[{Resources.PluginOptions_EditorTitle_Strm_Assistant}] {doubanReport.BuildUserSummary()}",
-                                15000);
-                            return;
-                        }
-
                         var report = await Plugin.RatingUnifier
                             .UnifyAllAsync(null, CancellationToken.None).ConfigureAwait(false);
 

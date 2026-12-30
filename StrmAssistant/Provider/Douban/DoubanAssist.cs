@@ -36,12 +36,6 @@ namespace StrmAssistant.Provider.Douban
         private const string SparqlUrl = "https://query.wikidata.org/sparql";
         private const string DoubanProviderId = DoubanConstants.ProviderId;
 
-        // 豆瓣开放平台 V2 API：配置 DoubanAccessToken 后优先走官方接口，
-        // 可绕过网页端风控，且返回结构化 JSON。未配置 Token 时回退到 movie.douban.com 网页刮削。
-        private const string DoubanV2BaseUrl = "https://api.douban.com/v2";
-        private const string DoubanV2MoviePath = "/movie/{0}";
-        private const string DoubanV2TvPath = "/tv/{0}";
-
         private static readonly TimeSpan RequestInterval = TimeSpan.FromSeconds(2);
         private static readonly TimeSpan CacheDuration = TimeSpan.FromDays(7);
         private static readonly TimeSpan BreakerCooldown = TimeSpan.FromHours(6);
@@ -174,9 +168,6 @@ namespace StrmAssistant.Provider.Douban
             public int NoMatch;
             public int SkippedLocked;
             public int SkippedLanguage;
-            public int RatingApplied;
-            public int RatingSkippedLookback;
-            public int RatingSkippedSource;
         }
 
         private PopulateStats _populateStats;
@@ -565,10 +556,8 @@ namespace StrmAssistant.Provider.Douban
                 // 一行分布日志：直接回答「为什么有些条目没有豆瓣评分」
                 _logger.Info(
                     "DoubanPopulate - Summary: candidates={0} matched={1} noMatch={2} " +
-                    "skipped[locked={3}, language={4}] ratingApplied={5} " +
-                    "ratingSkipped[lookback={6}, sourceNotDouban={7}]",
-                    stats.Total, stats.Matched, stats.NoMatch, stats.SkippedLocked, stats.SkippedLanguage,
-                    stats.RatingApplied, stats.RatingSkippedLookback, stats.RatingSkippedSource);
+                    "skipped[locked={3}, language={4}]",
+                    stats.Total, stats.Matched, stats.NoMatch, stats.SkippedLocked, stats.SkippedLanguage);
 
                 lock (_retryLock)
                 {
@@ -583,7 +572,7 @@ namespace StrmAssistant.Provider.Douban
         /// <summary>
         /// 全库同步评分数据：逐条匹配豆瓣条目、写关联 ID、缓存 subject，
         /// 并按勾选应用徽章评分 / ProviderIds 评分输出 / 简介 / 演员 / 海报 / MdbList。
-        /// 来源=豆瓣时 ApplyAsync 会同时写社区评分；来源不是豆瓣时不动社区评分。
+        /// 豆瓣评分不参与社区评分：CommunityRating 只由「社区评分来源」（TMDb / IMDb）写入。
         /// 全程复用 2 秒频控、6 小时熔断、缓存命中跳过。
         /// </summary>
         public async Task<DoubanDataSyncReport> SyncAllDoubanDataAsync(IProgress<double> progress,
@@ -680,11 +669,6 @@ namespace StrmAssistant.Provider.Douban
             return report;
         }
 
-        /// <summary>全库统一社区评分（手动任务；处理全库，不受评分回看期限制）。</summary>
-        public Task<DoubanUnifyReport> UnifyRatingsAsync(IProgress<double> progress,
-            CancellationToken cancellationToken) =>
-            _ratingService.UnifyRatingsAsync(progress, cancellationToken);
-
         /// <summary>
         /// 解析条目生效的元数据语言：条目级为空时回退到所属媒体库的 LibraryOptions。
         /// （Emby 4.10 的 item.PreferredMetadataLanguage 不再继承库设置，实测返回空。）
@@ -768,17 +752,10 @@ namespace StrmAssistant.Provider.Douban
                     changed = true;
                 }
 
-                // 评分（社区评分 / Web 徽章 / ProviderIds 输出）由评分服务统一处理。
-                var ratingResult = await _ratingService.ApplyToItemAsync(item, subject, ignoreRatingLookback,
+                // 评分（Web 徽章 / ProviderIds 输出）由评分服务统一处理，不写社区评分。
+                var ratingResult = await _ratingService.ApplyToItemAsync(item, subject,
                     cancellationToken).ConfigureAwait(false);
                 changed = ratingResult.Changed || changed;
-
-                if (stats != null)
-                {
-                    if (ratingResult.Applied) Interlocked.Increment(ref stats.RatingApplied);
-                    if (ratingResult.SkippedLookback) Interlocked.Increment(ref stats.RatingSkippedLookback);
-                    if (ratingResult.SkippedSource) Interlocked.Increment(ref stats.RatingSkippedSource);
-                }
 
                 if (allowNameOverview)
                 {
@@ -1369,26 +1346,6 @@ namespace StrmAssistant.Provider.Douban
 
             if (IsBreakerEngaged()) return null;
 
-            // 优先走豆瓣开放平台 V2 API（若已配置 Access Token）。
-            var accessToken = Plugin.Instance.MetadataEnhanceStore.GetOptions().DoubanAssist.DoubanAccessToken;
-            if (!string.IsNullOrWhiteSpace(accessToken))
-            {
-                var apiSubject = await FetchSubjectViaApiAsync(subjectId, accessToken.Trim(), cancellationToken)
-                    .ConfigureAwait(false);
-                if (apiSubject != null)
-                {
-                    SetCache(key, apiSubject);
-                    if (apiSubject.Rating.HasValue)
-                    {
-                        _ratingService.RecordSubjectRating(subjectId, apiSubject.Rating.Value, apiSubject.Votes);
-                    }
-
-                    return apiSubject;
-                }
-
-                _logger.Info("DoubanAssist - V2 API failed for {0}, falling back to HTML scraping", subjectId);
-            }
-
             var html = await RequestAsync($"{BaseUrl}/subject/{subjectId}/", cancellationToken).ConfigureAwait(false);
             if (html == null) return null;
 
@@ -1413,110 +1370,6 @@ namespace StrmAssistant.Provider.Douban
             }
 
             return subject;
-        }
-
-        /// <summary>
-        /// 通过豆瓣开放平台 V2 API 拉取条目（需 Access Token）。
-        /// 先按电影 /movie/{id} 尝试，失败再按剧集 /tv/{id} 尝试。任何异常均返回 null 以触发网页回退。
-        /// </summary>
-        private async Task<DoubanSubject> FetchSubjectViaApiAsync(string subjectId, string accessToken,
-            CancellationToken cancellationToken)
-        {
-            var subject = await TryFetchV2Async(string.Format(DoubanV2MoviePath, subjectId), accessToken, cancellationToken)
-                              .ConfigureAwait(false)
-                          ?? await TryFetchV2Async(string.Format(DoubanV2TvPath, subjectId), accessToken, cancellationToken)
-                              .ConfigureAwait(false);
-
-            if (subject != null) subject.SubjectId = subjectId;
-            return subject;
-        }
-
-        private async Task<DoubanSubject> TryFetchV2Async(string path, string accessToken,
-            CancellationToken cancellationToken)
-        {
-            try
-            {
-                var requestOptions = new HttpRequestOptions
-                {
-                    Url = DoubanV2BaseUrl + path,
-                    CancellationToken = cancellationToken,
-                    AcceptHeader = "application/json",
-                    BufferContent = true,
-                    UserAgent = Plugin.Instance.UserAgent
-                };
-                requestOptions.RequestHeaders["Authorization"] = "Bearer " + accessToken;
-
-                using var response = await _httpClient.SendAsync(requestOptions, "GET").ConfigureAwait(false);
-                if (response.StatusCode != HttpStatusCode.OK)
-                {
-                    _logger.Debug("DoubanAssist - V2 {0} returned {1}", path, response.StatusCode);
-                    return null;
-                }
-
-                await using var contentStream = response.Content;
-                var payload = _jsonSerializer.DeserializeFromStream<DoubanV2Subject>(contentStream);
-                if (payload == null || string.IsNullOrEmpty(payload.id)) return null;
-
-                var subject = new DoubanSubject
-                {
-                    Summary = payload.intro
-                };
-
-                if (payload.rating != null && payload.rating.value > 0)
-                {
-                    subject.Rating = payload.rating.value;
-                }
-
-                if (payload.rating != null && payload.rating.count > 0)
-                {
-                    subject.Votes = payload.rating.count;
-                }
-
-                if (payload.genres != null)
-                {
-                    subject.Genres = payload.genres.Where(g => !string.IsNullOrWhiteSpace(g))
-                        .Select(g => g.Trim()).ToList();
-                }
-
-                if (payload.countries != null)
-                {
-                    subject.Countries = payload.countries.Where(c => !string.IsNullOrWhiteSpace(c))
-                        .Select(c => c.Trim()).ToList();
-                }
-
-                if (payload.languages != null)
-                {
-                    subject.Languages = payload.languages.Where(l => !string.IsNullOrWhiteSpace(l))
-                        .Select(l => l.Trim()).ToList();
-                }
-
-                return subject;
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception e)
-            {
-                _logger.Debug("DoubanAssist - V2 request failed for {0}: {1}", path, e.Message);
-                return null;
-            }
-        }
-
-        private class DoubanV2Subject
-        {
-            public string id { get; set; }
-            public string intro { get; set; }
-            public DoubanV2Rating rating { get; set; }
-            public List<string> genres { get; set; }
-            public List<string> countries { get; set; }
-            public List<string> languages { get; set; }
-        }
-
-        private class DoubanV2Rating
-        {
-            public double value { get; set; }
-            public long count { get; set; }
         }
 
         private static DoubanSubject ParseSubject(string subjectId, string html)

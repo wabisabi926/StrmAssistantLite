@@ -9,7 +9,7 @@ using Xunit;
 namespace StrmAssistant.Tests
 {
     /// <summary>
-    /// 配置 schema 版本记录：4.0 起只记录版本，不再执行旧布局迁移。
+    /// 配置 schema 版本记录：Lite 只记录版本，不执行旧布局迁移。
     /// </summary>
     public class OptionsSchemaTests : IDisposable
     {
@@ -36,7 +36,7 @@ namespace StrmAssistant.Tests
             }
         }
 
-        private string SchemaPath => Path.Combine(_configDir, "StrmAssistant_options_schema.json");
+        private string SchemaPath => Path.Combine(_configDir, "StrmAssistantLite_options_schema.json");
 
         private void WriteSchema(string content) => File.WriteAllText(SchemaPath, content);
 

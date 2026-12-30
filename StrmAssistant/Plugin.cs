@@ -197,6 +197,9 @@ namespace StrmAssistant
             // 中文搜索索引方案升级检查：与配置结构迁移无关，每次启动都要执行
             MigrateChineseSearchOptions();
 
+            // 已废弃的配置值（社区评分来源「豆瓣」）降级为「不干预」并写回
+            MetadataEnhanceStore.NormalizeDeprecatedValues();
+
             EnsureChineseSearchUsable();
             InitializeOptionCache();
 
@@ -897,9 +900,11 @@ namespace StrmAssistant
 
         /// <summary>
         /// 配置文件命名前缀。Lite 独立命名，与 Plus 的 StrmAssistant*.json 互不干扰，
-        /// 避免同机并存时两套配置互相覆盖。
+        /// 避免同机并存时两套配置互相覆盖。schema 记录与旧配置保护同样按此前缀命名。
         /// </summary>
-        public string ConfigName => "StrmAssistantLite";
+        public const string ConfigNamePrefix = "StrmAssistantLite";
+
+        public string ConfigName => ConfigNamePrefix;
 
         public string CurrentVersion => Assembly.GetExecutingAssembly().GetName().Version?.ToString();
 

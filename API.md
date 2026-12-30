@@ -140,7 +140,7 @@ GET /StrmAssistant/Ratings?Keys=tt0111161,tmdb:550
 | `ItemId` | Emby 内部条目 ID |
 | `Imdb` / `Tmdb` / `Douban` | 条目自身的 ProviderIds，不是评分 |
 | `CommunityRating` | Emby 社区评分 |
-| `CommunityRatingSource` | 社区评分来源：`tmdb` / `imdb` / `douban`，空表示无标记 |
+| `CommunityRatingSource` | 社区评分来源：`tmdb` / `imdb`；`douban` 只可能出现在历史数据里，空表示无标记 |
 | `Ratings` | 多来源评分字典，值统一为 **0–10**；缺失的来源不会出现 |
 
 支持的 `Ratings` 键：
@@ -164,16 +164,17 @@ GET /StrmAssistant/Ratings?Keys=tt0111161,tmdb:550
 | `Imdb` | 仅接口 2：条目自身的 IMDb ID，可能为空（不是评分来源） |
 | `SubjectId` | 豆瓣条目 ID |
 | `Rating` / `Votes` | 豆瓣评分与评价人数 |
-| `Applied` | 当前 `CommunityRating` 是否确为豆瓣分（未被 TMDB/IMDb 覆盖） |
-| `Source` | 当前社区评分来源：`douban` / `tmdb` / `imdb`，空表示无显式来源 |
+| `Applied` | 兼容字段：历史数据里表示 `CommunityRating` 曾是豆瓣分；当前版本恒为 `false` |
+| `Source` | 当前社区评分来源：`tmdb` / `imdb`；`douban` 仅出现在历史数据中，空表示无显式来源 |
 | `CommunityRating` | 条目当前的社区评分，供调用方校验图标与数字同源 |
 
 行为说明：
 
-- `/Douban/Ratings` 的 `Enabled` 在「豆瓣数据」或「社区评分来源」任一开启时为 `true`。
+- `/Douban/Ratings` 的 `Enabled` 在「豆瓣数据」开启时为 `true`。
 - `/Douban/RatingsByImdb` 只要求「豆瓣数据」开启；`Ids` 支持 IMDb / TMDb / 豆瓣键，接口内部按条目 ProviderIds 取豆瓣快照。
 - 查询键只用于定位 Emby 条目；条目没有豆瓣 ID 时，仍会尝试 IMDb key 下的兜底评分快照。
-- 社区评分来源非豆瓣且未开启「抓取豆瓣评分」时，`/Douban/Ratings` 不返回评分（`Rating`/`Votes` 为 `null`，`Applied=false`）；ID 映射仍返回。
+- 未开启「抓取豆瓣评分」时，`/Douban/Ratings` 不返回评分（`Rating`/`Votes` 为 `null`）；ID 映射仍返回。
+- 豆瓣评分不参与社区评分：`CommunityRating` 只由「社区评分来源」（TMDb / IMDb）写入。
 - `/Douban/RatingsByImdb` 还需同时关闭「写入豆瓣评分到 ProviderIds」才置空评分；开启 ProviderIds 输出时仍返回分数。
 
 ## 示例

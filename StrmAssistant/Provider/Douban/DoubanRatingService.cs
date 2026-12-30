@@ -378,15 +378,13 @@ namespace StrmAssistant.Provider.Douban
         /// 元数据写入仍由调用方负责。
         /// </summary>
         public async Task<DoubanRatingApplyResult> ApplyToItemAsync(BaseItem item, DoubanSubject subject,
-            bool ignoreRatingLookback, CancellationToken cancellationToken)
+            CancellationToken cancellationToken)
         {
             var result = new DoubanRatingApplyResult();
             if (item == null || subject == null) return result;
 
             var options = Plugin.Instance.MetadataEnhanceStore.GetOptions();
-            var isDoubanRatingSource = options.IsDoubanRatingSource;
-            var needDoubanRating = isDoubanRatingSource ||
-                                   options.DoubanAssist.DoubanFetchRating ||
+            var needDoubanRating = options.DoubanAssist.DoubanFetchRating ||
                                    options.DoubanAssist.DoubanRatingToKodi;
             var doubanRating = subject.Rating;
 
@@ -401,59 +399,9 @@ namespace StrmAssistant.Provider.Douban
                 }
             }
 
+            // 豆瓣评分只写评分徽章与 ProviderIds；社区评分由「社区评分来源」（TMDb / IMDb）独占。
             var changed = SyncRatingProviderId(item, doubanRating,
                 options.DoubanAssist.DoubanRatingToKodi);
-
-            // 社区评分只由「社区评分来源」决定；字段被锁定时不写。
-            if (isDoubanRatingSource && doubanRating.HasValue &&
-                !CommunityRatingService.IsRatingLocked(item))
-            {
-                // 自动刷新受回看期限制；手动全库同步与首次写入不受限。
-                var lookbackDays = options.DoubanAssist.RatingUpdateLookbackDays;
-                var ratingAllowed = DoubanRatingPolicy.IsRatingUpdateAllowed(
-                    ignoreRatingLookback, lookbackDays, item.PremiereDate,
-                    HasRatingEverApplied(subject.SubjectId), DateTimeOffset.UtcNow);
-
-                if (ratingAllowed)
-                {
-                    var previousRating = item.CommunityRating;
-
-                    if (Math.Abs((previousRating ?? 0) - doubanRating.Value) > 0.05)
-                    {
-                        item.CommunityRating = (float)doubanRating.Value;
-                        changed = true;
-                        _logger.Info("DoubanAssist - Rating updated for {0}: {1} -> {2} (votes {3})",
-                            item.Name, previousRating?.ToString("0.0") ?? "N/A", doubanRating.Value,
-                            subject.Votes);
-                    }
-
-                    // 社区评分此刻归豆瓣所有：写来源标记，避免「同分不同源」误判。
-                    if (!string.Equals(item.GetProviderId(CommunityRatingService.SourceProviderId), "douban",
-                            StringComparison.OrdinalIgnoreCase))
-                    {
-                        item.ProviderIds[CommunityRatingService.SourceProviderId] = "douban";
-                        changed = true;
-                    }
-
-                    MarkRatingApplied(subject.SubjectId, true);
-                    result.Applied = true;
-                }
-                else
-                {
-                    result.SkippedLookback = true;
-                    _logger.Info("DoubanAssist - Rating skipped (reason=Lookback, {0}d): {1}", lookbackDays,
-                        item.Name);
-                }
-            }
-            else if (isDoubanRatingSource && doubanRating.HasValue)
-            {
-                _logger.Info("DoubanAssist - Rating skipped (reason=LockedField): {0}", item.Name);
-            }
-            else if (doubanRating.HasValue)
-            {
-                result.SkippedSource = true;
-                _logger.Debug("DoubanAssist - Rating skipped (reason=SourceNotDouban): {0}", item.Name);
-            }
 
             result.Changed = changed;
             return result;
@@ -603,32 +551,7 @@ namespace StrmAssistant.Provider.Douban
             return false;
         }
 
-        /// <summary>「无评分时清空」：只清社区评分及其来源快照，保留独立的 DoubanRating 第三评分。</summary>
-        private static bool ClearMainRating(BaseItem item)
-        {
-            var changed = false;
-
-            if (item.CommunityRating.HasValue)
-            {
-                item.CommunityRating = null;
-                changed = true;
-            }
-
-            foreach (var key in new[]
-                     {
-                         CommunityRatingService.SourceProviderId,
-                         CommunityRatingService.TmdbRatingProviderId,
-                         CommunityRatingService.ImdbRatingProviderId
-                     })
-            {
-                if (item.ProviderIds.Remove(key)) changed = true;
-            }
-
-            return changed;
-        }
-
-        /// <summary>
-        /// 按需刷新入口（详情页 / 开始播放）：冷却到期才抓豆瓣，异步执行，不阻塞调用方。
+        /// <summary>按需刷新入口（详情页 / 开始播放）：冷却到期才抓豆瓣，异步执行，不阻塞调用方。
         /// 只处理已有豆瓣 ID 的条目——缺 ID 的由扫库补全任务负责。
         /// </summary>
         public bool TryScheduleRatingRefresh(BaseItem item, string origin)
@@ -732,62 +655,41 @@ namespace StrmAssistant.Provider.Douban
         }
 
         /// <summary>
-        /// 标记某豆瓣条目对应的 <c>CommunityRating</c> 是否已由豆瓣评分写入。
-        /// 全量填充时逐条调用，写盘按时间节流，收尾由 <see cref="FlushRatings"/> 兜底。
+        /// 社区评分被 TMDb / IMDb 接管或清空时，复位历史快照里的「豆瓣已写入社区评分」标记。
+        /// 只影响旧数据的徽章展示：新代码不再把豆瓣分写进 CommunityRating，也不会再置位该标记。
         /// </summary>
-        private void MarkRatingApplied(string subjectId, bool applied)
-        {
-            lock (_ratingsLock)
-            {
-                if (_ratings == null) LoadRatings();
-
-                if (!_ratings.TryGetValue(subjectId, out var snapshot)) return;
-
-                var writtenSource = applied ? "douban" : null;
-                var everChanged = applied && !snapshot.EverApplied;
-
-                if (applied)
-                {
-                    snapshot.EverApplied = true;
-                }
-
-                if (!everChanged && snapshot.Applied == applied && snapshot.WrittenSource == writtenSource) return;
-
-                snapshot.Applied = applied;
-                snapshot.WrittenSource = writtenSource;
-
-                if (DateTime.UtcNow - _lastRatingsSave < RatingsSaveThrottle) return;
-                _lastRatingsSave = DateTime.UtcNow;
-                SaveRatings();
-            }
-        }
-
-        /// <summary>快照是否曾被豆瓣写入过社区评分；旧版快照用 Applied/WrittenSource 兼容推断。</summary>
-        private bool HasRatingEverApplied(string key)
-        {
-            if (string.IsNullOrEmpty(key)) return false;
-
-            lock (_ratingsLock)
-            {
-                if (_ratings == null) LoadRatings();
-
-                if (!_ratings.TryGetValue(key, out var snapshot)) return false;
-
-                return snapshot.EverApplied || snapshot.Applied == true ||
-                       string.Equals(snapshot.WrittenSource, "douban", StringComparison.OrdinalIgnoreCase);
-            }
-        }
-
-        /// <summary>社区评分被 TMDB / IMDb 接管或清空时，复位豆瓣快照的应用标记。</summary>
         public void InvalidateRatingApplied(BaseItem item)
         {
             if (item == null) return;
 
+            var keys = new List<string>(2);
             var subjectId = item.GetProviderId(DoubanConstants.ProviderId);
-            if (!string.IsNullOrEmpty(subjectId)) MarkRatingApplied(subjectId, false);
-
+            if (!string.IsNullOrEmpty(subjectId)) keys.Add(subjectId);
             var imdbKey = GetImdbSnapshotKey(item.GetProviderId(MetadataProviders.Imdb));
-            if (!string.IsNullOrEmpty(imdbKey)) MarkRatingApplied(imdbKey, false);
+            if (!string.IsNullOrEmpty(imdbKey)) keys.Add(imdbKey);
+            if (keys.Count == 0) return;
+
+            lock (_ratingsLock)
+            {
+                if (_ratings == null) LoadRatings();
+
+                var changed = false;
+
+                foreach (var key in keys)
+                {
+                    if (!_ratings.TryGetValue(key, out var snapshot)) continue;
+                    if (snapshot.Applied != true && snapshot.WrittenSource == null) continue;
+
+                    snapshot.Applied = false;
+                    snapshot.WrittenSource = null;
+                    changed = true;
+                }
+
+                if (!changed) return;
+
+                SaveRatings();
+                _lastRatingsSave = DateTime.UtcNow;
+            }
         }
 
         /// <summary>强制把评分快照落盘（批量任务收尾用）。</summary>
@@ -832,177 +734,11 @@ namespace StrmAssistant.Provider.Douban
             }
         }
 
-        /// <summary>
-        /// 全库统一社区评分：优先豆瓣条目分，缺失时回退 IMDb 第三方 API。
-        /// 手动任务处理全库，不受评分回看期限制。
-        /// </summary>
-        public async Task<DoubanUnifyReport> UnifyRatingsAsync(IProgress<double> progress,
-            CancellationToken cancellationToken)
-        {
-            var report = new DoubanUnifyReport();
-            var options = Plugin.Instance.MetadataEnhanceStore.GetOptions();
-
-            if (!options.IsDoubanRatingSource)
-            {
-                _logger.Warn("DoubanUnify - skipped: community rating source is not Douban");
-                progress?.Report(100);
-                return report;
-            }
-
-            if (Plugin.LibraryManager == null)
-            {
-                _logger.Warn("DoubanUnify - skipped: library manager not ready");
-                progress?.Report(100);
-                return report;
-            }
-
-            var toKodi = options.DoubanAssist.DoubanRatingToKodi;
-
-            var items = Plugin.LibraryManager.GetItemList(new InternalItemsQuery
-            {
-                IncludeItemTypes = new[] { nameof(Movie), nameof(Series) }
-            });
-
-            report.Total = items.Length;
-            _logger.Info($"DoubanUnify - items={items.Length}");
-
-            var index = 0;
-
-            try
-            {
-                foreach (var item in items)
-                {
-                    try
-                    {
-                        cancellationToken.ThrowIfCancellationRequested();
-
-                        index++;
-                        progress?.Report(items.Length == 0 ? 100 : index * 100.0 / items.Length);
-
-                        if (CommunityRatingService.IsRatingLocked(item))
-                        {
-                            report.Locked++;
-                            continue;
-                        }
-
-                        var doubanId = item.GetProviderId(DoubanConstants.ProviderId);
-
-                        DoubanSubject subject = null;
-
-                        // ① 条目本身已匹配豆瓣：优先用豆瓣条目分（subject 缓存命中时不发请求）。
-                        if (!string.IsNullOrEmpty(doubanId))
-                        {
-                            subject = await _fetchSubject(doubanId, cancellationToken).ConfigureAwait(false);
-                        }
-
-                        // ② 条目无评分（或没有豆瓣 ID）：统一走 IMDb 快照 / legacy 兜底。
-                        var resolution = await ResolveRatingAsync(item, doubanId, subject?.Rating, subject?.Votes,
-                            cancellationToken).ConfigureAwait(false);
-
-                        if (resolution.Status == DoubanRatingClient.DoubanLightStatus.Failed)
-                        {
-                            report.Failed++;
-                            continue;
-                        }
-
-                        var rating = resolution.Status == DoubanRatingClient.DoubanLightStatus.Ok
-                            ? resolution.Rating
-                            : (double?)null;
-                        var snapshotKey = resolution.Status == DoubanRatingClient.DoubanLightStatus.Ok
-                            ? resolution.SnapshotKey
-                            : null;
-
-                        if (!rating.HasValue)
-                        {
-                            if (options.CommunityRating.CommunityRatingClearWhenMissing && ClearMainRating(item))
-                            {
-                                item.UpdateToRepository(ItemUpdateType.MetadataEdit);
-                                report.Cleared++;
-                            }
-                            else if (resolution.Status == DoubanRatingClient.DoubanLightStatus.NoId)
-                            {
-                                report.NoId++;
-                            }
-                            else
-                            {
-                                report.NoRating++;
-                            }
-
-                            continue;
-                        }
-
-                        var target = (float)Math.Round(rating.Value, 1);
-                        var changed = false;
-
-                        if (!item.CommunityRating.HasValue ||
-                            Math.Abs(item.CommunityRating.Value - target) > 0.05f)
-                        {
-                            item.CommunityRating = target;
-                            changed = true;
-                        }
-
-                        if (!string.Equals(item.GetProviderId(CommunityRatingService.SourceProviderId), "douban",
-                                StringComparison.OrdinalIgnoreCase))
-                        {
-                            item.ProviderIds[CommunityRatingService.SourceProviderId] = "douban";
-                            changed = true;
-                        }
-
-                        if (SyncRatingProviderId(item, rating, toKodi))
-                        {
-                            changed = true;
-                        }
-
-                        if (!string.IsNullOrEmpty(snapshotKey))
-                        {
-                            MarkRatingApplied(snapshotKey, true);
-                        }
-
-                        if (!changed)
-                        {
-                            report.Same++;
-                            continue;
-                        }
-
-                        item.UpdateToRepository(ItemUpdateType.MetadataEdit);
-                        report.Updated++;
-
-                        if (report.Samples.Count < 20)
-                        {
-                            report.Samples.Add($"update | {item.Name} | {item.InternalId}");
-                        }
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        _logger.Info("DoubanUnify - cancelled");
-                        throw;
-                    }
-                    catch (Exception e)
-                    {
-                        report.Failed++;
-                        if (report.Failed <= 10)
-                        {
-                            _logger.Warn($"DoubanUnify - {item.Name}: {e.Message}");
-                        }
-                    }
-                }
-            }
-            finally
-            {
-                FlushRatings();
-            }
-
-            _logger.Info(report.BuildSummary());
-            return report;
-        }
     }
 
     /// <summary>单条评分应用结果，供元数据服务更新扫库统计。</summary>
     public sealed class DoubanRatingApplyResult
     {
         public bool Changed { get; set; }
-        public bool Applied { get; set; }
-        public bool SkippedLookback { get; set; }
-        public bool SkippedSource { get; set; }
     }
 }

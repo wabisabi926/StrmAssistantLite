@@ -117,7 +117,6 @@ namespace StrmAssistant.Options.Store
                         ? options.MediaInfoPersist.MediaInfoJsonRootFolder
                         : "EMPTY");
                 _logger.Info("IncludeExtra is set to {0}", options.ExtractionScope.IncludeExtra);
-                _logger.Info("ClearEmbeddedMetadata is set to {0}", options.MediaInfoPersist.ClearEmbeddedMetadata);
                 _logger.Info("HdrTagging is set to {0} (DV P7={1}, Vivid={2})",
                     options.HdrTagging.EnableHdrTagging,
                     options.HdrTagging.EnableDolbyVisionProfileTagging,

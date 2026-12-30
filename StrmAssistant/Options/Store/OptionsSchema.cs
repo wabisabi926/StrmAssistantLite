@@ -7,17 +7,17 @@ using System.Text.Json;
 namespace StrmAssistant.Options.Store
 {
     /// <summary>
-    /// 配置 schema 版本记录。4.0 起不再内置旧布局迁移，只记录当前结构版本；
-    /// 升级自旧布局的配置由 <see cref="LegacyConfigGuard"/> 拦截，要求先安装 3.0.0.78 完成迁移。
+    /// 配置 schema 版本记录。不再内置旧布局迁移，只记录当前结构版本；
+    /// 升级自旧布局的配置由 <see cref="LegacyConfigGuard"/> 拦截，提示备份后删除该文件。
     ///
-    /// 缺失/损坏的版本文件不代表旧布局：3.0.0.78 用户没有该文件，视为当前结构。
+    /// 缺失/损坏的版本文件不代表旧布局：首次安装时没有该文件，视为当前结构。
     /// 版本高于当前插件（降级）时不回写、不降版本。
     /// </summary>
     internal static class OptionsSchema
     {
         public const int CurrentVersion = 1;
 
-        private const string FileName = "StrmAssistant_options_schema.json";
+        private const string FileName = Plugin.ConfigNamePrefix + "_options_schema.json";
         private static readonly object Sync = new object();
         private static readonly JsonSerializerOptions ReadOptions = new JsonSerializerOptions
         {

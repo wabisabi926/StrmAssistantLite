@@ -12,13 +12,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="LegacyConfigWarning" xml:space="preserve">
-    <value>检测到旧版配置（{0}）。4.0 起不再内置迁移，请先切换到 3.0.0.78 并完成一次启动迁移，再升级到 4.0。</value>
+    <value>检测到旧版平铺配置（{0}）。Lite 不内置旧布局迁移：请先备份该文件，删除后重新启动；如需保留原设置，请按当前分组结构手工改写。</value>
   </data>
   <data name="Plugin_Description" xml:space="preserve">
-    <value>提取媒体信息并启用片头片尾跳过</value>
-  </data>
-  <data name="ScheduledTask_StartFailed" xml:space="preserve">
-    <value>任务启动失败，请查看服务器日志。</value>
+    <value>提取媒体信息（含 ISO / BDMV）并增强中文搜索、元数据评分、多版本与直链</value>
   </data>
   <data name="PluginUpdate_Error_Unknown" xml:space="preserve">
     <value>检查或更新失败，请查看服务器日志。</value>
@@ -437,22 +434,16 @@
     <value>社区评分来源</value>
   </data>
   <data name="MetadataEnhanceOptions_CommunityRatingSource_Description" xml:space="preserve">
-    <value>按所选来源统一 CommunityRating。选择 TMDb 或 IMDb 时由本插件写入，选择豆瓣时由豆瓣评分流程写入。默认不干预。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_CommunityRatingWorkflowNote" xml:space="preserve">
-    <value>社区评分来源决定 CommunityRating 的唯一写入口。豆瓣取分规则不同但复用此入口；建议先运行“同步评分数据”补齐豆瓣 ID 与缓存，再运行“统一社区评分”。</value>
+    <value>按所选来源统一 CommunityRating：TMDb 直接取分，IMDb 经 MdbList。</value>
   </data>
   <data name="CommunityRatingSourceOption_None_Do_Not_Interfere" xml:space="preserve">
-    <value>不干预（保持现状）</value>
+    <value>不干预（默认）</value>
   </data>
   <data name="CommunityRatingSourceOption_Tmdb_TMDb" xml:space="preserve">
     <value>TMDb</value>
   </data>
   <data name="CommunityRatingSourceOption_Imdb_IMDb_via_MdbList" xml:space="preserve">
     <value>IMDb（经 MdbList）</value>
-  </data>
-  <data name="CommunityRatingSourceOption_Douban_Douban" xml:space="preserve">
-    <value>豆瓣</value>
   </data>
   <data name="MetadataEnhanceOptions_CommunityRatingMinVotes_Minimum_Votes" xml:space="preserve">
     <value>最低票数</value>
@@ -470,16 +461,13 @@
     <value>统一评分</value>
   </data>
   <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Description" xml:space="preserve">
-    <value>按当前来源统一全库社区评分；豆瓣来源不受评分回看期限制。请先保存设置；可在“计划任务”中设置定期触发器。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_UnifyCommunityRatingButton_Douban_Confirmation" xml:space="preserve">
-    <value>豆瓣评分优先取自已匹配的豆瓣条目，缺失时按 IMDb ID 查询第三方接口。将处理全库，不受评分回看期限制；查询失败时保持原评分。继续？</value>
+    <value>按当前来源统一全库社区评分，不受评分更新回看天数限制。请先保存设置；可在“计划任务”中设置定期触发器。</value>
   </data>
   <data name="UnifyCommunityRatingTask_Name_Unify_Community_Rating" xml:space="preserve">
     <value>统一社区评分</value>
   </data>
   <data name="UnifyCommunityRatingTask_Description_Unify_CommunityRating_to_the_configured_source" xml:space="preserve">
-    <value>按所选来源统一全库电影与剧集的社区评分。TMDb/IMDb 由社区评分服务取分；豆瓣走豆瓣条目缓存 → IMDb 快照 → 轻量接口，处理全库且不受回看期限制。默认不配置触发器。</value>
+    <value>按所选来源统一全库电影与剧集的社区评分，不受评分更新回看天数限制。默认不配置触发器。</value>
   </data>
   <data name="MetadataEnhanceOptions_Group_DoubanAssist" xml:space="preserve">
     <value>豆瓣</value>
@@ -682,12 +670,6 @@
   <data name="MediaInfoExtractOptions_EnableIsoExtraction_Include_ISO_images_in_media_info_extraction__Windows_native_OS_mount__Linux_Docker_in_process_UDF_read_with_custom_ffprobe__Default_is_OFF_" xml:space="preserve">
     <value>本地/远程 ISO 纳入提取；Windows 自动挂载，Linux/Docker 读取 UDF 并采样。远程 ISO 使用采样文件截图，可能失败。默认关闭。</value>
   </data>
-  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Clear_Embedded_Metadata" xml:space="preserve">
-    <value>清除内嵌元数据</value>
-  </data>
-  <data name="MediaInfoExtractOptions_ClearEmbeddedMetadata_Strip_embedded_metadata_from_movie_and_episode_probe_results__Default_is_ON_" xml:space="preserve">
-    <value>清理电影和单集探测结果中的内嵌元数据字段及内嵌图像；仅独占提取模块生效。默认开启。</value>
-  </data>
   <data name="MetadataEnhanceOptions_ChineseTvdb_Try_to_get_Chinese_or_Japanese_metadata_from_Tvdb__Default_is_OFF_" xml:space="preserve">
     <value>优先获取中文或日文元数据。默认关闭。</value>
   </data>
@@ -827,7 +809,7 @@
     <value>Web 详情页豆瓣评分</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFetchRating_Description" xml:space="preserve">
-    <value>抓取并缓存豆瓣评分。社区评分来源设为豆瓣时，此开关不生效。默认开启。</value>
+    <value>抓取并缓存豆瓣评分，用于评分徽章与 ProviderIds 输出。默认开启。</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanFillOverview_Fill_Overview_Genres_Productions" xml:space="preserve">
     <value>补全简介与类型</value>
@@ -893,13 +875,10 @@
     <value>条目被查看或播放时，距上次检查超过此天数才刷新。0 表示关闭。默认 7 天。</value>
   </data>
   <data name="MetadataEnhanceOptions_RatingUpdateLookbackDays_Description" xml:space="preserve">
-    <value>只更新首播日期在此天数内的条目；首次写入与手动全库同步不受此限制。0 表示不限制。默认 365 天。</value>
+    <value>只更新首播日期在此天数内的条目，仅作用于 MdbList 辅助评分；手动操作与首次写入不受限制。0 表示不限制。默认 365 天。</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanCookie_Description" xml:space="preserve">
-    <value>用于豆瓣网页、演员表与图片请求；Access Token 不覆盖这些请求。留空匿名访问，遇到访问限制时设置。</value>
-  </data>
-  <data name="MetadataEnhanceOptions_DoubanAccessToken_Description" xml:space="preserve">
-    <value>豆瓣开放平台 V2 Token。配置后优先使用官方接口，覆盖简介、评分、类型、地区、语言；演员表仍通过网页获取，海报取自搜索建议，Cookie 仍可能需要。默认留空。</value>
+    <value>用于豆瓣网页、演员表与图片请求。留空匿名访问，遇到访问限制时设置。</value>
   </data>
   <data name="MetadataEnhanceOptions_MdbListApiKey_Description" xml:space="preserve">
     <value>按 IMDb ID 取分：来源为 IMDb 时写入社区评分，启用影评人评分时写入烂番茄分，启用 ProviderIds 输出时写入所选评分。来源为 IMDb、开启影评人评分或 ProviderIds 输出时必填；留空时 MdbList 相关开关保持可见但不可用。</value>
@@ -909,9 +888,6 @@
   </data>
   <data name="MetadataEnhanceOptions_DoubanCookie_Douban_Cookie" xml:space="preserve">
     <value>豆瓣 Cookie</value>
-  </data>
-  <data name="MetadataEnhanceOptions_DoubanAccessToken_Douban_Access_Token" xml:space="preserve">
-    <value>豆瓣 Access Token</value>
   </data>
   <data name="MetadataEnhanceOptions_DoubanRatingToKodi_Sync_Douban_Rating_to_Kodi" xml:space="preserve">
     <value>写入豆瓣评分到 ProviderIds</value>
@@ -1061,7 +1037,7 @@
     <value>同步评分数据</value>
   </data>
   <data name="BuildDoubanCacheTask_Description_Pre_fetches_Douban_subject_data_for_movies_and_series_into_the_local_cache__Cached_items_are_skipped" xml:space="preserve">
-    <value>同步电影、剧集和季的豆瓣 ID、条目数据与勾选的评分输出；按设置写入评分徽章、DoubanRating、简介、演员、海报与 MdbList 评分。仅当社区评分来源为豆瓣时更新 CommunityRating；其他来源不动社区评分。默认不配置触发器。</value>
+    <value>同步电影、剧集和季的豆瓣 ID、条目数据与勾选的评分输出；按设置写入评分徽章、DoubanRating、简介、演员、海报与 MdbList 评分。默认不配置触发器。</value>
   </data>
   <data name="RefreshEpisodeTask_Name_Refresh_Episode" xml:space="preserve">
     <value>刷新单集元数据</value>
@@ -1243,18 +1219,6 @@
   <data name="ExperienceEnhanceOptions_EnableServerSideVersionLabel_Write_the_same_label_into_MediaSourceInfo_Name_so_Kodi_Apple_TV_and_mobile_apps_see_it_too__Only_applies_when_a_title_has_multiple_versions__Default_is_OFF_" xml:space="preserve">
     <value>将版本标签写入服务端媒体源名称；仅限多版本条目，且标签来源不能为系统默认。默认关闭。</value>
   </data>
-  <data name="ScheduledTasks_EditorTitle_Scheduled_Tasks" xml:space="preserve">
-    <value>常用任务</value>
-  </data>
-  <data name="ScheduledTasks_Started" xml:space="preserve">
-    <value>已开始执行：{0}</value>
-  </data>
-  <data name="ScheduledTasks_AlreadyRunning" xml:space="preserve">
-    <value>任务正在运行：{0}</value>
-  </data>
-  <data name="ScheduledTasks_NotFound" xml:space="preserve">
-    <value>任务不存在：{0}</value>
-  </data>
   <data name="MediaInfoMenu_PluginDisabled" xml:space="preserve">
     <value>插件已停用，无法提取媒体信息。请先在基础设置中启用插件。</value>
   </data>
@@ -1266,18 +1230,6 @@
   </data>
   <data name="PluginConfigurationCorrupt" xml:space="preserve">
     <value>配置已损坏。请修复或删除后重启 Emby。</value>
-  </data>
-  <data name="ScheduledTasks_EditorTitle_Common_Tasks" xml:space="preserve">
-    <value>常用任务</value>
-  </data>
-  <data name="ScheduledTasks_Button_Extract_MediaInfo" xml:space="preserve">
-    <value>提取媒体信息</value>
-  </data>
-  <data name="ScheduledTasks_Button_Merge_MultiVersion" xml:space="preserve">
-    <value>合并多版本</value>
-  </data>
-  <data name="ScheduledTasks_Button_Refresh_Episodes" xml:space="preserve">
-    <value>刷新单集元数据</value>
   </data>
   <data name="Overview_Status_Caption" xml:space="preserve">
     <value>运行概览</value>
@@ -1375,9 +1327,6 @@
   <data name="CommunityRating_Notify_Apply" xml:space="preserve">
     <value>社区评分统一完成：来源 {0}，共 {1} 项；更新 {2}，无变化 {3}，清空 {4}，已锁定 {5}，无 ID {6}，无评分 {7}，票数不足 {8}，失败 {9}。</value>
   </data>
-  <data name="DoubanUnify_Notify_Summary" xml:space="preserve">
-    <value>豆瓣评分统一完成：共 {0} 项；更新 {1}，无变化 {2}，清空 {3}，已锁定 {4}，无 ID {5}，无评分 {6}，失败 {7}。</value>
-  </data>
   <data name="MemoryGuard_Notify_Restart" xml:space="preserve">
     <value>内存 {0} MB 超过上限 {1} MB，服务器将在 {2} 秒后自动重启。</value>
   </data>
@@ -1398,44 +1347,5 @@
   </data>
   <data name="ExperienceEnhanceOptions_DryRunPreview" xml:space="preserve">
     <value>演练：将拆分 {0} 组</value>
-  </data>
-  <data name="CleanupMetadataCacheTask_Name_Cleanup_Metadata_Cache" xml:space="preserve">
-    <value>清理过期元数据缓存</value>
-  </data>
-  <data name="DeletePersonTask_Name_Delete_Persons" xml:space="preserve">
-    <value>删除所有人物条目</value>
-  </data>
-  <data name="ExtractIntroFingerprintTask_Description_Extracts_intro_fingerprint_from_episodes" xml:space="preserve">
-    <value>为缺少片头标记的单集生成音频指纹并更新片头标记，不处理片尾。指纹接口不可用或未启用片头检测增强时不执行。</value>
-  </data>
-  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
-    <value>重置时覆盖原生片头片尾标记</value>
-  </data>
-  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
-    <value>播放探测</value>
-  </data>
-  <data name="IntroSkipOptions_UnlockIntroSkip_Unlock_Strm_support_for_built_in_intro_skip_detection" xml:space="preserve">
-    <value>启用片头检测范围控制并支持 STRM。默认关闭。</value>
-  </data>
-  <data name="MediaHealthCheckTask_Name_Media_Health_Check" xml:space="preserve">
-    <value>检查媒体信息</value>
-  </data>
-  <data name="MediaInfoExtractOptions_Group_ExtractionPerformance" xml:space="preserve">
-    <value>提取控制与性能</value>
-  </data>
-  <data name="Operation_Failed" xml:space="preserve">
-    <value>操作失败，请查看服务器日志。</value>
-  </data>
-  <data name="ScanExternalSubtitleTask_Name_Scan_External_Subtitles" xml:space="preserve">
-    <value>扫描外挂字幕与音轨</value>
-  </data>
-  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
-    <value>片头片尾</value>
-  </data>
-  <data name="ScheduledTask_Category_Maintenance" xml:space="preserve">
-    <value>维护工具</value>
-  </data>
-  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
-    <value>刮削片头片尾标记</value>
   </data>
 </root>
