@@ -16,6 +16,7 @@ Lite 首个版本：由 StrmAssistantPlus 4.0.1.11 裁剪而来，只维护 Emby
 - 体验增强的「用总集数替换未看数」与「库卡片条目数角标」在 4.11 网页端失效：新版卡片根元素不再带 `data-type` / `data-id`，改为从封面 URL 取条目 id、按当前用户的媒体库列表识别库卡片，并在查询总集数时带上 `UserId`（不带时接口返回空值）
 - `EnhanceMissingEpisodes` / `OptimizeItemOrder` / `EnforceUserPreferences` 未上报功能开关，健康报告把「未启用」算成「已启用」；三项现按选项正确计入 Skipped
 - 「集倒序」在 4.11 不生效：网页端季页走 `/Shows/{Id}/Episodes`，不经过 `SetAutoSorting`（翻转排序字段无效）；改为在该接口返回后按季分组反转，并在指定季时一页取完再反转，避免分页错位
+- 多 VOB 的 DVD 目录（`VTS_01_1.VOB` + `VTS_01_2.VOB` …）丢章节：Emby 会以 `concat:"a|b"` 作为探测输入，此前解析碟片根时未处理该前缀，IFO 章节补写被整段跳过；现支持从 `concat:` 取首段定位碟片根，多分段 DVD 也会按整组 VOB 采样，章节与时长和单 VOB 盘一致
 
 ⚡ 优化
 

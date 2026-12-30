@@ -220,16 +220,26 @@ namespace StrmAssistant.Mod
                      IsoMounter.LooksLikeDiscDirectory(inputPath)))
                 {
                     var discInput = inputPath;
-                    var discProbePath = IsoMounter.GetProbePath(discInput);
-                    if (!string.IsNullOrEmpty(discProbePath))
-                    {
-                        inputPath = '"' + discProbePath + '"';
-                        protocol = MediaProtocol.File;
-                        logger.Info($"IsoExtraction - probing disc title for {discInput} -> {discProbePath}");
-                    }
-
                     var discRoot = IsoMounter.ResolveDiscRoot(discInput) ??
                                    IsoMounter.ResolveRootDirectory(discInput);
+
+                    // 多 VOB 的 DVD：Emby 已经用 concat:"a.VOB|b.VOB" 把全部分段交给 ffprobe，
+                    // 换成截断样本反而更差；这里保持探测输入不变，只补 IFO 章节与时长。
+                    if (IsoMounter.IsConcatInput(discInput))
+                    {
+                        if (!string.IsNullOrEmpty(discRoot)) IsoMounter.EnsureDiscDirHint(discRoot);
+                    }
+                    else
+                    {
+                        var discProbePath = IsoMounter.GetProbePath(discInput);
+                        if (!string.IsNullOrEmpty(discProbePath))
+                        {
+                            inputPath = '"' + discProbePath + '"';
+                            protocol = MediaProtocol.File;
+                            logger.Info($"IsoExtraction - probing disc title for {discInput} -> {discProbePath}");
+                        }
+                    }
+
                     __state = string.IsNullOrEmpty(discRoot) ? null : BuildLocalHint(discRoot);
 
                     return;

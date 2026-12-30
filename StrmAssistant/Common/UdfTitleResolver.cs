@@ -615,15 +615,51 @@ namespace StrmAssistant.Common
         {
             if (fs.FileExists(DvdMainTitle))
             {
-                return new TitleInfo
+                // DVD 规范限制单个 VOB 不超过 1GB，长片会拆成 VTS_01_1.VOB、VTS_01_2.VOB…
+                // 只取第一个分段会让时长/码率被截断（蓝光侧有 playlist 多段拼接，DVD 这里补齐）。
+                var vobPaths = CollectDvdVobs(fs, DvdVideoTsDir, 1);
+
+                if (vobPaths.Count > 0)
                 {
-                    IsBluray = false,
-                    RelativePath = DvdMainTitle,
-                    SourceName = LeafOf(DvdMainTitle)
-                };
+                    return new TitleInfo
+                    {
+                        IsBluray = false,
+                        // 多分段交给采样路径（单文件路径只会读第一段）
+                        RelativePath = vobPaths.Count == 1 ? vobPaths[0] : null,
+                        ProbePaths = vobPaths,
+                        SourceName = LeafOf(vobPaths[0]) +
+                                     (vobPaths.Count > 1 ? $" +{vobPaths.Count - 1}" : string.Empty)
+                    };
+                }
             }
 
             return LargestFile(fs, DvdVideoTsDir, ".vob", false);
+        }
+
+        /// <summary>
+        /// 收集某个 VTS 的正片分段（<c>VTS_xx_1.VOB</c>、<c>VTS_xx_2.VOB</c>…），按分段号升序。
+        /// <c>VTS_xx_0.VOB</c> 是菜单，不属于正片，不参与。
+        /// </summary>
+        private static List<string> CollectDvdVobs(IDiscFs fs, string dir, int vtsNumber)
+        {
+            var prefix = $"VTS_{vtsNumber:D2}_";
+
+            return fs.GetFiles(dir)
+                .Select(path =>
+                {
+                    var leaf = LeafOf(path);
+                    if (!leaf.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return (Path: path, Part: -1);
+                    if (!leaf.EndsWith(".VOB", StringComparison.OrdinalIgnoreCase)) return (Path: path, Part: -1);
+
+                    var partText = leaf.Substring(prefix.Length, leaf.Length - prefix.Length - 4);
+                    return int.TryParse(partText, out var part) && part >= 1
+                        ? (Path: path, Part: part)
+                        : (Path: path, Part: -1);
+                })
+                .Where(x => x.Part >= 1)
+                .OrderBy(x => x.Part)
+                .Select(x => x.Path)
+                .ToList();
         }
 
         /// <summary>兜底：目录内体积最大的指定扩展名文件。</summary>

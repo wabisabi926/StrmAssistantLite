@@ -389,6 +389,19 @@ namespace StrmAssistant.Common
         {
             var candidate = raw.Trim().Trim('"', '\'').Trim();
 
+            // Emby 对多 VOB 的 DVD 目录会用 concat:"a.VOB|b.VOB" 作为探测输入。
+            // 这里只取第一段用于「碟片根 / IFO 章节」解析，探测输入本身保持宿主原样。
+            var concatIndex = candidate.IndexOf("concat:", StringComparison.OrdinalIgnoreCase);
+            if (concatIndex >= 0)
+            {
+                candidate = candidate.Substring(concatIndex + "concat:".Length).Trim().Trim('"', '\'').Trim();
+
+                var pipe = candidate.IndexOf('|');
+                if (pipe >= 0) candidate = candidate.Substring(0, pipe);
+
+                candidate = candidate.Trim().Trim('"', '\'').Trim();
+            }
+
             if (candidate.StartsWith("file:", StringComparison.OrdinalIgnoreCase))
                 candidate = candidate.Substring(5).Trim().Trim('"', '\'').Trim();
 
@@ -399,6 +412,10 @@ namespace StrmAssistant.Common
         }
 
         private static string NormalizePathSeparators(string path) => path.Replace('\\', '/');
+
+        /// <summary>是否为 Emby 生成的 <c>concat:"a|b"</c> 多段输入（多 VOB 的 DVD 目录）。</summary>
+        public static bool IsConcatInput(string raw) =>
+            !string.IsNullOrEmpty(raw) && raw.IndexOf("concat:", StringComparison.OrdinalIgnoreCase) >= 0;
 
         /// <summary>
         /// 求出碟片目录的根：传入 BDMV/、BDMV/STREAM/x.m2ts、index.bdmv、VIDEO_TS/ 等都能回到根目录。
@@ -451,29 +468,12 @@ namespace StrmAssistant.Common
                 return null;
             }
 
-            var info = UdfTitleResolver.ResolveFromDirectory(root);
+            var info = ResolveDiscDirTitle(root);
             if (info == null)
             {
                 Plugin.Instance?.Logger?.Info($"IsoExtraction - disc structure not resolvable: {root}");
                 return null;
             }
-
-            // DVD：VOB 是 MPEG-PS，没有章节原子，ffprobe 读不到章节；
-            // 章节只存在于 IFO 的节目链（PGC），这里用 IFO 补齐章节与总时长。
-            if (!info.IsBluray && (info.Chapters == null || info.Chapters.Count == 0))
-            {
-                var vtsNumber = GetVtsNumber(info.RelativePath);
-                if (DvdIfoChapters.TryResolve(root, vtsNumber, out var dvdChapters, out var dvdDuration))
-                {
-                    info.Chapters = dvdChapters;
-                    if (info.DurationSeconds <= 0) info.DurationSeconds = dvdDuration;
-                    Plugin.Instance?.Logger?.Info(
-                        $"IsoExtraction - DVD IFO chapters resolved: {dvdChapters.Count} " +
-                        $"(duration={dvdDuration:F1}s, vts={vtsNumber}) for {root}");
-                }
-            }
-
-            RememberTitle(root, info, false);
 
             if (!string.IsNullOrEmpty(info.UnsupportedReason))
             {
@@ -494,12 +494,60 @@ namespace StrmAssistant.Common
             return titlePath;
         }
 
-        /// <summary>从 <c>VTS_01_1.VOB</c> 形式的相对路径里取出 VTS 号（1）。</summary>
-        private static int GetVtsNumber(string relativePath)
+        /// <summary>
+        /// 只解析碟片目录并缓存补充信息（章节 / 时长 / 语言），不产生探测替换路径。
+        /// 多 VOB 的 DVD 会由 Emby 自己用 <c>concat:"a|b"</c> 交给 ffprobe，
+        /// 这时只需要把 IFO 的章节补进 hint。
+        /// </summary>
+        public static void EnsureDiscDirHint(string root)
         {
+            if (!string.IsNullOrEmpty(root)) ResolveDiscDirTitle(root);
+        }
+
+        private static UdfTitleResolver.TitleInfo ResolveDiscDirTitle(string root)
+        {
+            var info = UdfTitleResolver.ResolveFromDirectory(root);
+            if (info == null) return null;
+
+            // DVD：VOB 是 MPEG-PS，没有章节原子，ffprobe 读不到章节；
+            // 章节只存在于 IFO 的节目链（PGC），这里用 IFO 补齐章节与总时长。
+            ApplyDvdIfoChapters(info, root);
+
+            RememberTitle(root, info, false);
+
+            return info;
+        }
+
+        /// <summary>
+        /// DVD 的章节与总时长只能从 IFO 节目链取（VOB 里没有章节原子）。
+        /// 单分段与多分段采样两条路径都要补，否则多分段盘会因为走采样分支丢掉章节。
+        /// </summary>
+        private static void ApplyDvdIfoChapters(UdfTitleResolver.TitleInfo info, string root)
+        {
+            if (info == null || info.IsBluray) return;
+            if (info.Chapters != null && info.Chapters.Count > 0) return;
+
+            var vtsNumber = GetVtsNumber(info);
+            if (DvdIfoChapters.TryResolve(root, vtsNumber, out var dvdChapters, out var dvdDuration))
+            {
+                info.Chapters = dvdChapters;
+                if (info.DurationSeconds <= 0) info.DurationSeconds = dvdDuration;
+                Plugin.Instance?.Logger?.Info(
+                    $"IsoExtraction - DVD IFO chapters resolved: {dvdChapters.Count} " +
+                    $"(duration={dvdDuration:F1}s, vts={vtsNumber}) for {root}");
+            }
+        }
+
+        /// <summary>从 <c>VTS_01_1.VOB</c> 形式的相对路径里取出 VTS 号（1）。</summary>
+        private static int GetVtsNumber(UdfTitleResolver.TitleInfo info)
+        {
+            var relativePath = !string.IsNullOrEmpty(info?.RelativePath)
+                ? info.RelativePath
+                : info?.ProbePaths.FirstOrDefault();
+
             if (string.IsNullOrEmpty(relativePath)) return 1;
 
-            var leaf = Path.GetFileName(relativePath ?? string.Empty);
+            var leaf = Path.GetFileName(relativePath);
             var parts = leaf.Split('_');
             return parts.Length > 1 && int.TryParse(parts[1], out var number) ? number : 1;
         }
@@ -1036,6 +1084,9 @@ namespace StrmAssistant.Common
                         if (title == null)
                             throw new InvalidDataException("No supported Blu-ray/DVD title found in disc directory");
 
+                        // 采样路径会重新解析一次碟片，IFO 章节不会自带，这里补回
+                        ApplyDvdIfoChapters(title, root);
+
                         TitleHints[root] = new TitleHint
                         {
                             Chapters = title.Chapters ?? new List<double>(),
@@ -1197,7 +1248,8 @@ namespace StrmAssistant.Common
             }
 
             logger.Info(
-                $"IsoExtraction - UDF resolved {(info.IsBluray ? "bluray" : "dvd")} title {info.RelativePath} " +
+                $"IsoExtraction - UDF resolved {(info.IsBluray ? "bluray" : "dvd")} title " +
+                $"{info.RelativePath ?? info.SourceName} " +
                 $"(playlist {info.SourceName}, {info.DurationSeconds:F1}s) in {isoPath}; probing the iso directly");
         }
 
