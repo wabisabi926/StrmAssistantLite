@@ -195,14 +195,12 @@ namespace StrmAssistant.Tests
             var groups = container.EditorRoot.EditorItems.OfType<EditorGroup>().ToList();
 
             Assert.Equal(
-                new[] { "MultipleVersions", "Playback", "ItemDisplay", "LibraryOrder", "SearchLog" },
+                new[] { "MultipleVersions", "ItemDisplay", "LibraryOrder", "SearchLog" },
                 groups.Select(g => g.Name).ToArray());
 
-            var playback = groups.First(g => NameOrId(g, "Playback"));
-            var playbackItems = playback.EditorItems.ToList();
-            Assert.Contains(playbackItems, i => NameOrId(i, "DryRun"));
             Assert.DoesNotContain(groups, g => NameOrId(g, "AdvancedPlayback"));
             Assert.DoesNotContain(groups, g => NameOrId(g, "Safety"));
+            Assert.DoesNotContain(groups, g => NameOrId(g, "Playback"));
 
             var versions = groups.First(g => NameOrId(g, "MultipleVersions")).EditorItems.ToList();
             Assert.True(versions.FindIndex(i => NameOrId(i, "MultiVersionSortOption")) <

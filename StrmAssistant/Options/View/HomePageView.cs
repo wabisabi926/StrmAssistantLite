@@ -113,11 +113,6 @@ namespace StrmAssistant.Options.View
                 var text = string.Format(Resources.Overview_Status_Text,
                     workingSetMb, threshold, percent, runningTasks, queueText, indexText, lastScanText);
 
-                if (DryRunMode.Enabled)
-                {
-                    text += Resources.Overview_Status_DryRun;
-                }
-
                 if (MemoryGuard.IsRestartPending && MemoryGuard.RestartAtUtc.HasValue)
                 {
                     var seconds = Math.Max(0,
@@ -128,7 +123,7 @@ namespace StrmAssistant.Options.View
 
                 var status = MemoryGuard.IsRestartPending || percent >= 90
                     ? ItemStatus.Failed
-                    : percent >= 75 || !indexInSync || DryRunMode.Enabled
+                    : percent >= 75 || !indexInSync
                         ? ItemStatus.Warning
                         : ItemStatus.Succeeded;
 

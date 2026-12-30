@@ -5,10 +5,9 @@ using Xunit;
 namespace StrmAssistant.Tests
 {
     /// <summary>
-    /// 演练模式收窄：社区评分统一始终写回；破坏性操作仍由 DryRunMode 保护。
-    /// 这里用源码契约防止后续把评分入口重新挂回演练开关。
+    /// 社区评分统一始终写回；源码契约防止后续把评分入口挂回破坏性操作保护。
     /// </summary>
-    public class CommunityRatingDryRunTests
+    public class CommunityRatingApplyTests
     {
         private static string RepoFile(string relativePath)
         {
@@ -18,7 +17,7 @@ namespace StrmAssistant.Tests
         }
 
         [Fact]
-        public void UnifyTask_DoesNotUseDryRunMode()
+        public void UnifyTask_HasNoDryRunGuard()
         {
             var source = RepoFile("StrmAssistant/ScheduledTask/UnifyCommunityRatingTask.cs");
 
@@ -27,7 +26,7 @@ namespace StrmAssistant.Tests
         }
 
         [Fact]
-        public void SettingsButton_DoesNotUseDryRunModeForUnify()
+        public void SettingsButton_HasNoDryRunGuardForUnify()
         {
             var source = RepoFile("StrmAssistant/Options/View/MetadataEnhancePageView.cs");
 
@@ -41,24 +40,6 @@ namespace StrmAssistant.Tests
 
             Assert.Contains("UnifyAllAsync(IProgress<double> progress", source);
             Assert.DoesNotContain("if (!apply)", source);
-        }
-
-        [Fact]
-        public void DryRunMode_StillGuardsDestructiveOperations()
-        {
-            var deepDelete = RepoFile("StrmAssistant/Web/Service/LibraryService.cs");
-            var clearMarkers = RepoFile("StrmAssistant/Common/ChapterApi.cs");
-
-            Assert.Contains("DryRunMode.Skip", deepDelete);
-            Assert.Contains("DryRunMode.Skip", clearMarkers);
-        }
-
-        [Fact]
-        public void SafetyDescription_StatesRatingUnifyIsNotAffected()
-        {
-            var resx = RepoFile("StrmAssistant/Properties/Resources.zh.resx");
-
-            Assert.Contains("社区评分统一等可重跑的元数据覆盖不受此开关影响", resx);
         }
     }
 }

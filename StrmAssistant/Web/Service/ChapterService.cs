@@ -34,9 +34,6 @@ namespace StrmAssistant.Web.Service
                 ? Plugin.ChapterApi.FetchClearChapterImageItems(new List<BaseItem> { itemById })
                 : new List<BaseItem> { itemById };
 
-            if (DryRunMode.Skip($"clear chapter images for {targets.Count} item(s)", _logger))
-                return;
-
             foreach (var item in targets.OfType<Video>())
             {
                 Plugin.ChapterApi.ClearChapterImages(item);

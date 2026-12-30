@@ -71,16 +71,6 @@ namespace StrmAssistant.Web.Service
 
             var deleteItems = deletePlan.Authorized.ToList();
 
-            if (DryRunMode.Skip($"delete {deleteItems.Count} version item(s)", _logger))
-            {
-                return new DeleteVersionResult
-                {
-                    Status = "DryRun",
-                    WouldDeleteCount = deleteItems.Count,
-                    SkippedCount = deletePlan.UnauthorizedCount
-                };
-            }
-
             var deleteFiles = new List<string>();
             var metadataDirectories = new List<string>();
 

@@ -42,8 +42,6 @@ namespace StrmAssistant.Common
 
         public void ClearChapterImages(BaseItem item)
         {
-            if (DryRunMode.Skip($"clear chapter images: {item.Name}", _logger)) return;
-
             var chapters = _itemRepository.GetChapters(item);
             var changed = false;
 
