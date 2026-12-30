@@ -238,6 +238,18 @@ namespace StrmAssistant.Mod
             }
             if (string.IsNullOrEmpty(dto.Path))
             {
+                // 虚拟缺集（/Shows/Missing 等接口直接由 RemoteSearchResult 构造 DTO，没有 Id/Path）：
+                // 4.11 不经过 DtoService，只能在这里按集号美化；TMDb 有标题时保留原标题。
+                if (string.IsNullOrEmpty(dto.Id))
+                {
+                    if (string.IsNullOrWhiteSpace(dto.Name))
+                    {
+                        dto.Name = $"第 {dto.IndexNumber} 集";
+                    }
+
+                    return;
+                }
+
                 // 4.11 的批量 DTO patch 已停用，列表请求（如 /Shows/{Id}/Episodes）不一定带 Path 字段，
                 // 此时按 Id 回查条目拿 FileNameWithoutExtension，否则列表里的分集标题无法美化。
                 var fileName = ResolveFileName(dto);

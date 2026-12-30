@@ -99,6 +99,26 @@ namespace StrmAssistant.Tests
             Assert.Contains("ReplaceAllImages = refreshImages", metadata);
         }
 
+        [Fact]
+        public void ApplyDtoBeautify_BeautifiesVirtualMissingEpisodeWithoutName()
+        {
+            var dto = new BaseItemDto { Type = "Episode", IndexNumber = 22 };
+
+            Invoke(typeof(BeautifyMissingMetadata), "ApplyDtoBeautify", dto);
+
+            Assert.Equal("第 22 集", dto.Name);
+        }
+
+        [Fact]
+        public void ApplyDtoBeautify_KeepsTitledVirtualMissingEpisode()
+        {
+            var dto = new BaseItemDto { Type = "Episode", IndexNumber = 22, Name = "殊途相守，酒局对峙" };
+
+            Invoke(typeof(BeautifyMissingMetadata), "ApplyDtoBeautify", dto);
+
+            Assert.Equal("殊途相守，酒局对峙", dto.Name);
+        }
+
         private static void Invoke(Type type, string methodName, params object[] args)
         {
             var method = type.GetMethod(methodName, BindingFlags.NonPublic | BindingFlags.Static);
