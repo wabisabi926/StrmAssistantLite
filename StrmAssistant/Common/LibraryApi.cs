@@ -1058,6 +1058,15 @@ namespace StrmAssistant.Common
             }
         }
 
+        /// <summary>
+        /// BDMV / VIDEO_TS 目录型碟片不是文件，<see cref="IFileSystem.GetFile"/> 对目录会返回“不存在”；
+        /// 这类条目的探测由 IsoExtraction 的碟片目录分支处理，不能当成文件缺失跳过。
+        /// </summary>
+        private static bool IsDiscDirectoryPath(string path) =>
+            !string.IsNullOrEmpty(path) &&
+            (IsoMounter.LooksLikeBdmvPath(path) || IsoMounter.LooksLikeVideoTsPath(path) ||
+             IsoMounter.LooksLikeDiscDirectory(path));
+
         public async Task<bool?> OrchestrateMediaInfoProcessAsync(BaseItem taskItem, string source,
             CancellationToken cancellationToken, bool forceProbe = false, bool? persistOverride = null)
         {
@@ -1091,7 +1100,7 @@ namespace StrmAssistant.Common
                 uri.Scheme == Uri.UriSchemeFile)
             {
                 var file = directoryService.GetFile(filePath);
-                if (file?.Exists != true)
+                if (file?.Exists != true && !IsDiscDirectoryPath(filePath))
                 {
                     return null;
                 }
