@@ -98,9 +98,17 @@ namespace StrmAssistant.Mod
             }
         }
 
+        private static bool _blockedLogged;
+
         [HarmonyPrefix]
         private static bool EnsureLibraryFolderPrefix()
         {
+            if (!_blockedLogged)
+            {
+                _blockedLogged = true;
+                Plugin.Instance.Logger.Info("NoBoxsetsAutoCreation - blocked BoxSets library auto creation");
+            }
+
             // 禁止 Emby 自动创建合集库文件夹
             return false;
         }
