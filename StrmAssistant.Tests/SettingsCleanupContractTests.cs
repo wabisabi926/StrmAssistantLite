@@ -30,7 +30,6 @@ namespace StrmAssistant.Tests
         public void SettingsConditions_DependOnMasterSwitches()
         {
             var hdr = ReadSource("StrmAssistant/Options/HdrTaggingOptions.cs");
-            var playback = ReadSource("StrmAssistant/Options/ExperiencePlaybackOptions.cs");
             var network = ReadSource("StrmAssistant/Options/NetworkOptions.cs");
 
             Assert.Contains("[EnabledCondition(nameof(EnableHdrTagging), SimpleCondition.IsTrue)]", hdr);
@@ -68,6 +67,17 @@ namespace StrmAssistant.Tests
             Assert.DoesNotContain("removeEmptySubCaptions", source);
             Assert.Contains("sa-settings-style", source);
             Assert.Contains(".mainContentParent > .verticalSection:has(> .mainSubTitle:empty)", source);
+        }
+
+        [Fact]
+        public void NormalizeTrackLanguage_LivesInMediaInfoPersistGroup()
+        {
+            var options = ReadSource("StrmAssistant/Options/MediaInfoPersistOptions.cs");
+            var subtitleApi = ReadSource("StrmAssistant/Common/SubtitleApi.cs");
+
+            Assert.Contains("public bool NormalizeTrackLanguage", options);
+            Assert.Contains("MediaInfoExtractStore", subtitleApi);
+            Assert.DoesNotContain("ExperienceEnhanceStore", subtitleApi);
         }
 
         private static string ReadSource(string relativePath)

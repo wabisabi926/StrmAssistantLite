@@ -112,6 +112,8 @@ namespace StrmAssistant.Options.Store
                 }
 
                 _logger.Info("PersistMediaInfoMode is set to {0}", options.MediaInfoPersist.PersistMediaInfoMode);
+                _logger.Info("NormalizeTrackLanguage is set to {0}",
+                    options.MediaInfoPersist.NormalizeTrackLanguage);
                 _logger.Info("MediaInfoJsonRootFolder is set to {0}",
                     !string.IsNullOrEmpty(options.MediaInfoPersist.MediaInfoJsonRootFolder)
                         ? options.MediaInfoPersist.MediaInfoJsonRootFolder

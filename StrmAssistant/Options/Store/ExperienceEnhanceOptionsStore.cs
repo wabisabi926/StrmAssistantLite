@@ -240,7 +240,6 @@ namespace StrmAssistant.Options.Store
                     _logger.Info("NoBoxsetsAutoCreation is set to {0}",
                         options.LibraryOrder.NoBoxsetsAutoCreation);
 
-                    _logger.Info("NormalizeTrackLanguage is set to {0}", options.Playback.NormalizeTrackLanguage);
                     _logger.Info("EnableMultiVersionEnhance is set to {0}", options.Display.EnableMultiVersionEnhance);
                     _logger.Info("FolderVideoGroupingLimit is set to {0}", options.Merge.FolderVideoGroupingLimit);
 

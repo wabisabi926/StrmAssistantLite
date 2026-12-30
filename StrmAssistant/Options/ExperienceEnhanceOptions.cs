@@ -30,14 +30,6 @@ namespace StrmAssistant.Options
         [DisplayNameL("ExperienceEnhanceOptions_Group_VersionDisplay", typeof(Resources))]
         public VersionDisplayOptions Display { get; set; } = new VersionDisplayOptions();
 
-        /// <summary>播放与清理：字幕轨道语言规范化。</summary>
-        [DisplayNameL("ExperienceEnhanceOptions_Group_Playback", typeof(Resources))]
-        public ExperiencePlaybackOptions Playback { get; set; } = new ExperiencePlaybackOptions();
-
-        /// <summary>安全：演练模式，破坏性操作只记录不执行。</summary>
-        [DisplayNameL("ExperienceEnhanceOptions_Group_Safety", typeof(Resources))]
-        public SafetyOptions Safety { get; set; } = new SafetyOptions();
-
         /// <summary>
         /// 显示优化：详情页人物列表、分集标题、缺集视图、剧集卡片上的显示效果。
         /// 顺序按「由内到外」：条目 → 媒体库 → 搜索与日志。
@@ -68,8 +60,6 @@ namespace StrmAssistant.Options
                 EditorGroupHelper.Rebuild(editContainer,
                     new EditorGroupSpec(Resources.ExperienceEnhanceOptions_Group_MultipleVersions,
                         "MultipleVersions", "Merge", "Display"),
-                    new EditorGroupSpec(Resources.ExperienceEnhanceOptions_Group_Playback,
-                        "Playback", "Playback", "Safety"),
                     new EditorGroupSpec(Resources.ItemDisplayOptions_EditorTitle_Item_Display,
                         "ItemDisplay", "ItemDisplay"),
                     new EditorGroupSpec(Resources.LibraryOrderOptions_EditorTitle_Library_and_Order,

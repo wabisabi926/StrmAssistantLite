@@ -25,7 +25,7 @@ namespace StrmAssistant.Common
         {
             try
             {
-                return Plugin.Instance?.ExperienceEnhanceStore?.GetOptions()?.Playback?.NormalizeTrackLanguage == true;
+                return Plugin.Instance?.MediaInfoExtractStore?.GetOptions()?.MediaInfoPersist?.NormalizeTrackLanguage == true;
             }
             catch
             {

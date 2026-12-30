@@ -38,6 +38,12 @@ namespace StrmAssistant.Options
         public bool CanUseAudioMetadataSnapshot =>
             PersistMediaInfoMode != MediaInfoExtractOptions.PersistMediaInfoOption.None.ToString();
 
+        /// <summary>外挂音轨/字幕语言标签规范化，随 JSON 持久化一起避免被恢复覆盖。</summary>
+        [DisplayNameL("ExperienceEnhanceOptions_NormalizeTrackLanguage_Normalize_Track_Language", typeof(Resources))]
+        [DescriptionL("ExperienceEnhanceOptions_NormalizeTrackLanguage_Fix_undetermined_language_tags_on_external_audio_and_subtitles__Simplified_and_Traditional_Chinese_are_shown_in_titles__Default_is_OFF_", typeof(Resources))]
+        [Required]
+        public bool NormalizeTrackLanguage { get; set; } = false;
+
         [DisplayNameL("MediaInfoExtractOptions_MediaInfoJsonRootFolder_MediaInfo_Json_Root_Folder", typeof(Resources))]
         [DescriptionL("MediaInfoExtractOptions_MediaInfoJsonRootFolder_Store_or_load_media_info_JSON_files_under_this_root_folder__Default_is_EMPTY_", typeof(Resources))]
         [EditFolderPicker]
