@@ -30,7 +30,8 @@
   - 合集自动创建拦截：创建测试合集时日志出现 `NoBoxsetsAutoCreation - blocked BoxSets library auto creation`，用户 `/Views` 不含 BoxSets 合集库；测试合集已删除。
   - 多版本分组上限：`FolderVideoGroupingLimit=3` 启动日志 `transpiler replaced 1 constant(s)`（4.11 常量是 12），已还原为 8。
   - TMDb 缺集（2026-12-30 二轮，TMDb 替换 `https://api.tmdb.org` 可用）：《1989一念间》本地 21 集 / TMDb 34 集，`/Shows/Missing?ParentId=28202&IncludeUnaired=true` 返回 13 条虚拟缺集（第 22-34 集，带 TMDb 集 ID）；修复 4.11 下 TVDB（Order=0）排在 TMDb（Order=1）之前导致缺集走 TVDB 的问题（`5e81ff2`），并支持无标题虚拟缺集显示「第 N 集」（`9de374d`，新增 2 条单测，全量 720 通过）。
-  - 仍无法验证：`BlockSearchRecommend` / `ShowMediaInfo` 在 4.11 搜索页无对应区块；ARM64 实机（待另行测试或接 CI）；豆瓣成功抓取终态（2026-12-30 二轮复测 `POST /Douban/RefreshRating?Id=1370` 仍返回 `blocked by douban risk control (sec page)`，需更新有效 DoubanCookie 或换出口 IP）。
+  - 仍无法验证：ARM64 实机（待另行测试或接 CI）；豆瓣成功抓取终态（2026-12-30 二轮复测 `POST /Douban/RefreshRating?Id=1370` 仍返回 `blocked by douban risk control (sec page)`，需更新有效 DoubanCookie 或换出口 IP）。
+  - 清理（2026-12-30，`ac5673c`）：移除 4.11 上无效的「显示媒体信息」「屏蔽搜索推荐」两项开关及前端代码/文案。
 - 测试后环境已还原：插件选项（`ExperienceEnhanceOptions` / `MediaInfoExtractOptions`）恢复原样，管理员 `DisplayMissingEpisodes=false` / `OrderedViews=[]` / `seriesDisplay` 清空，第二用户删除，测试样本与测试合集删除，`Health` 恢复 `21 Running / 14 Skipped / Failed=0`。
 
 ---
