@@ -9,6 +9,7 @@
 ## ✅ StrmAssistantLite 1.0.0.5 已完成（2026-12-31）
 
 - 「检查插件更新」任务改为 Lite 专属类型 `LitePluginUpdateTask` + 专属 Key `StrmAssistantLitePluginUpdateTask`：实机确认 Emby 任务 Id 由任务类型生成，Plus 与 Lite 的同名任务类会共用同一 Id（任务列表两条同 Id，执行时后加载者生效）；仅改 Key 无效。
+- 实机验证（Emby 4.11.0.28，与 Plus 4.0.4.0 并存）：Lite 1.0.0.2（含自动更新逻辑）触发「检查插件更新」计划任务 → 自动下载 v1.0.0.5、校验通过并替换 DLL（SHA-256 与 Release digest 一致 `4d4568ce…`）、备份为 `StrmAssistantLite.dll.bak-1.0.0.2-20261231-232038`、清理 3 份旧 `.bak-*`（保留 1 份）；重启后插件版本 1.0.0.5；Lite 与 Plus 的更新任务 Id 独立（`11cce7dd…` / `8c9326a2…`）。
 
 ## ✅ StrmAssistantLite 1.0.0.4 已完成（2026-12-31）
 
