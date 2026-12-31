@@ -6,12 +6,18 @@
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 
+## ✅ StrmAssistantLite 1.0.0.3 已完成（2026-12-31）
+
+- 计划任务「检查插件更新」恢复在线自动更新（对齐 Plus）：固定更新源；下载后校验资产名、大小、SHA-256、程序集名与版本号；跨主版本校验新 DLL 要求的最低 Emby 版本；通过后备份当前 DLL（`StrmAssistantLite.dll.bak-<版本>-<时间戳>`）并替换，只保留最近一份旧版备份，更新后提示重启 Emby 生效（不自动重启）。
+- 仅通知不替换：GitHub API 限流回退 releases 页面（无摘要）、缺少有效 SHA-256、新版本要求更高的 Emby、读不到最低 Emby 版本、无匹配资产、下载/替换失败（替换失败保留临时文件）。
+- 测试：更新相关单测（版本/资产/摘要/校验/备份保留/备份清理）齐全，全量 864 通过。
+
 ## ✅ StrmAssistantLite 1.0.0.2 已完成（2026-12-31）
 
 - 片头片尾 STRM 支持（Emby 4.11）：`UnlockIntroSkip` 让原生片头/片尾检测处理 `.strm`（默认开，可热切换）；新增统一刮削任务（TheOtherDB / IntroDB / TheIntroDB，默认 `Todb,IntroDb,Tidb`）、播放探测跳过并写 `#SA`、刷新后标记保护、清除标记 API 与第 5 个设置页「片头片尾」。
 - TODB 源：播放接口位于 Cloudflare 之后，请求改由系统 curl 发送（请求体/密钥/代理参数走临时配置文件）；容差按条目时长最近匹配（max 90s / 5%）。
 - 代理对齐 Plus：`ScrapeProxy` 统一 Emby HttpClient 补丁、插件自建 HttpClient 与 curl 的代理路由；「仅刮削」默认白名单补 IntroDB / TheIntroDB / TheOtherDB，旧默认自动升级。
-- 验证：单测 836 通过；实机验证部分通过（新 Tab、TheIntroDB 刮削、标记保护、模拟播放跳过、清除标记），TODB 端到端待正常启动的 Emby 复测，原生 credits/intro 整库未跑。
+- 验证：单测 836 通过；实机验证通过（新 Tab、TheIntroDB 刮削、标记保护、模拟播放跳过、清除标记；TODB 端到端 28 集全量命中，写入 0/105/2808s 等与 TODB 数据一致），原生 credits/intro 整库未跑。
 
 ## ✅ StrmAssistantLite 1.0.0.1 已完成（2026-12-29）
 

@@ -3,10 +3,10 @@
     <TargetFrameworks>net6.0</TargetFrameworks>
     <!-- Lite 独立版本体系：v1.0.0.x，与 Plus 的 4.0.1.x 解耦 -->
     <AssemblyName>StrmAssistantLite</AssemblyName>
-    <AssemblyVersion>1.0.0.2</AssemblyVersion>
-    <FileVersion>1.0.0.2</FileVersion>
-    <Version>1.0.0.2</Version>
-    <InformationalVersion>1.0.0.2</InformationalVersion>
+    <AssemblyVersion>1.0.0.3</AssemblyVersion>
+    <FileVersion>1.0.0.3</FileVersion>
+    <Version>1.0.0.3</Version>
+    <InformationalVersion>1.0.0.3</InformationalVersion>
     <CopyLocalLockFileAssemblies>True</CopyLocalLockFileAssemblies>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <LangVersion>latest</LangVersion>
@@ -77,7 +77,7 @@
     <!-- 显式拼接输出目录，避免 Build 目标里 TargetPath/TargetDir 为空 -->
     <StrmAssistantBuildOutputDir>$(MSBuildProjectDirectory)/bin/$(Configuration)/$(TargetFramework)/</StrmAssistantBuildOutputDir>
     <StrmAssistantMergedAssembly>$(StrmAssistantBuildOutputDir)$(AssemblyName).dll</StrmAssistantMergedAssembly>
-    <!-- 发布包命名：StrmAssistantLite_v1.0.0.2.dll；程序集名 StrmAssistantLite，与 Plus 的 StrmAssistant 互不冲突 -->
+    <!-- 发布包命名：StrmAssistantLite_v1.0.0.3.dll；程序集名 StrmAssistantLite，与 Plus 的 StrmAssistant 互不冲突 -->
     <StrmAssistantPackageAssembly>$(StrmAssistantBuildOutputDir)StrmAssistantLite_v$(Version).dll</StrmAssistantPackageAssembly>
 
     <!-- ILRepack 可执行文件：优先使用 NuGet 包目录，避免 $(ILRepack) 这类空属性 -->

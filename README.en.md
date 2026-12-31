@@ -18,7 +18,7 @@ A trimmed fork of the community edition of StrmAssistant, cut down from StrmAssi
 
 | Item | Value |
 |---|---|
-| Plugin Version | **1.0.0.2** |
+| Plugin Version | **1.0.0.3** |
 | Minimum Emby Version | **4.11.0.28** (refuses to load below this) |
 | Target Framework | .NET 6.0 |
 | Architecture | x64 (tested on a real server) / ARM64 (NAS basic deployment passed) |
@@ -38,18 +38,12 @@ Lite removes the following branches from Plus 4.0.1.11, along with their setting
 - **Config export/import and the common-task shortcut group**: two redundant entry points removed from the settings page.
 - **Legacy version tiers**: no 4.9 / 4.10 adaptation paths; a single 4.11.0.28 baseline.
 
-## What's new in 1.0.0.2
+## What's new in 1.0.0.3
 
-✨ Added
+⚡ Improved
 
-- Intro & credits markers for STRM items (Emby 4.11): native intro/credits detection now handles `.strm` items; a unified scrape task queries TheOtherDB (TODB) / IntroDB / TheIntroDB (TIDB) in order and writes `#DB` markers
-- Skips intro/credits during playback based on markers (`#SA`); restores existing markers after metadata refresh
-- New "Intro & Credits" settings page and "Clear intro/credits markers" action; optional TODB playback key
-
-🐛 Fixed
-
-- TODB requests are sent via system curl to pass Cloudflare, with request parameters in a temp config file
-- Intro/credits scraping follows the plugin Network Proxy settings; the Scrape Only whitelist now includes IntroDB / TheIntroDB / TheOtherDB by default, and old defaults are upgraded automatically
+- The "Check Plugin Updates" scheduled task updates automatically again: downloads, verifies (asset name, size, SHA-256, assembly name and version) and replaces the plugin DLL, keeping only one old backup; restart Emby to apply
+- If a new version requires a newer Emby, the GitHub API is rate-limited (download cannot be verified), verification data is missing, or download/replace fails, admins are only notified and nothing is replaced
 
 ## Features
 
@@ -133,7 +127,7 @@ Kodi limits:
 
 ### Plugin Updates
 
-- Checks this repository's Releases on a fixed schedule and only notifies admins about new versions; nothing is downloaded or replaced. Defaults to weekly
+- Checks this repository's Releases on a fixed schedule; when a newer version is available, downloads, verifies and replaces the plugin DLL automatically (keeping one old backup), effective after an Emby restart. Only a notification is sent if the new version requires a newer Emby. Defaults to weekly
 
 ## Settings Page
 
@@ -160,7 +154,7 @@ The plugin settings are organized into 5 tabs, with a **master switch** at the t
 | Refresh Episode Metadata | Refresh episode metadata by scope and lookback days |
 | Refresh People | Refresh people metadata and images |
 | Normalize Track Language | Fix `und` language tags on external audio / subtitles |
-| Check Plugin Updates | Weekly check of this repository's Releases; notification only |
+| Check Plugin Updates | Weekly check of this repository's Releases; downloads, verifies and replaces the plugin automatically (one old backup kept) |
 
 Post-scan tasks that run automatically: `auto media-info catch-up` and `populate Douban IDs after scan`.
 
@@ -198,7 +192,7 @@ The plugin adapts dynamically: it detects the Emby version at startup, prefers H
 
 ### Method 1: GitHub Actions
 
-- **Automatic on tag push**: `git push origin v1.0.0.2` builds and publishes that version (the tag name is validated against the project version)
+- **Automatic on tag push**: `git push origin v1.0.0.3` builds and publishes that version (the tag name is validated against the project version)
 - **Manually**: open the Actions tab, choose `Build Plugin`, then click `Run workflow`
 
 When done, download `StrmAssistantLite_v<version>.dll` for the matching tag from [Releases](https://github.com/wabisabi926/StrmAssistantLite/releases), rename it to `StrmAssistantLite.dll` and overwrite `config/plugins/StrmAssistantLite.dll`, then restart Emby.

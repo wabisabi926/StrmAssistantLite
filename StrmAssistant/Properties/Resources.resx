@@ -1337,7 +1337,7 @@
     <value>Check Plugin Updates</value>
   </data>
   <data name="PluginUpdateTask_Description_Checks_GitHub_Releases_and_optionally_updates" xml:space="preserve">
-    <value>Check official GitHub Releases weekly. When automatic download is enabled, install same-major updates; restart Emby afterward.</value>
+    <value>Check official GitHub Releases weekly. When a newer version is available, download, verify and replace the plugin DLL automatically (keeping one old backup); restart Emby to apply. If the new version requires a newer Emby, only a notification is sent.</value>
   </data>
   <data name="PluginUpdate_Notify_UpdateAvailable" xml:space="preserve">
     <value>Plugin update {0} is available.</value>
@@ -1539,5 +1539,44 @@
   </data>
   <data name="IntroSkipOptions_UnifiedIntroDbProviders_Description" xml:space="preserve">
     <value>Lookup order (Todb, IntroDb, Tidb). The first source that provides both intro and credits is adopted whole; otherwise missing fields are merged across sources. Blank = Todb,IntroDb,Tidb (movies always try TheIntroDB first).</value>
+  </data>
+  <data name="PluginUpdate_Notify_Updated" xml:space="preserve">
+    <value>StrmAssistant Lite has been updated to {0}. Restart Emby to apply.</value>
+  </data>
+  <data name="PluginUpdate_Notify_EmbyRequired" xml:space="preserve">
+    <value>Version {0} requires Emby >= {1} (current {2}); the update was not installed. Upgrade Emby first.</value>
+  </data>
+  <data name="PluginUpdate_Notify_ManualUpdateRequired" xml:space="preserve">
+    <value>Version {0} is available, but the GitHub API is rate-limited so the download cannot be verified. Download and install it manually.</value>
+  </data>
+  <data name="PluginUpdate_Activity_Updated" xml:space="preserve">
+    <value>StrmAssistant Lite updated</value>
+  </data>
+  <data name="PluginUpdate_Error_NoAsset" xml:space="preserve">
+    <value>The release {0} has no matching DLL asset.</value>
+  </data>
+  <data name="PluginUpdate_Error_CurrentDllNotFound" xml:space="preserve">
+    <value>Cannot locate the current plugin DLL.</value>
+  </data>
+  <data name="PluginUpdate_Error_ReplaceFailed" xml:space="preserve">
+    <value>Failed to replace the plugin file. The downloaded file has been kept.</value>
+  </data>
+  <data name="PluginUpdate_Error_SizeMismatch" xml:space="preserve">
+    <value>Downloaded file size does not match the release asset.</value>
+  </data>
+  <data name="PluginUpdate_Error_DigestMismatch" xml:space="preserve">
+    <value>Downloaded file failed SHA-256 verification.</value>
+  </data>
+  <data name="PluginUpdate_Error_AssemblyMismatch" xml:space="preserve">
+    <value>Downloaded file is not the current plugin assembly.</value>
+  </data>
+  <data name="PluginUpdate_Error_VersionMismatch" xml:space="preserve">
+    <value>Downloaded file version does not match the release version.</value>
+  </data>
+  <data name="PluginUpdate_Error_MissingDigest" xml:space="preserve">
+    <value>The release asset has no valid SHA-256 digest, so automatic installation was skipped. Check the asset or try again.</value>
+  </data>
+  <data name="PluginUpdate_Error_MinEmbyUnreadable" xml:space="preserve">
+    <value>Cannot read the minimum required Emby version from the downloaded plugin; automatic installation was skipped. Install it manually.</value>
   </data>
 </root>
