@@ -1,5 +1,11 @@
 # 更新日志 / Changelog
 
+## StrmAssistantLite v1.0.0.5（2026-12-31）
+
+🐛 修复
+
+- 计划任务「检查插件更新」改用 Lite 专属任务类型（`LitePluginUpdateTask`）：Emby 计划任务 Id 由任务类型生成，Plus 有同名同命名空间的任务类型，两者同机并存时会共用同一个任务 Id（任务列表出现两条同 Id 任务，后加载的插件顶替执行）。1.0.0.4 仅改任务 Key 无法区分，本版改用专属类型并保留专属 Key `StrmAssistantLitePluginUpdateTask`
+
 ## StrmAssistantLite v1.0.0.4（2026-12-31）
 
 🐛 修复

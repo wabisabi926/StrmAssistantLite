@@ -25,7 +25,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void TaskKey_IsLiteSpecific_ToAvoidCollisionWithPlus()
         {
-            var task = new PluginUpdateTask(null);
+            var task = new LitePluginUpdateTask(null);
 
             Assert.Equal("StrmAssistantLitePluginUpdateTask", task.Key);
             Assert.NotEqual("PluginUpdateTask", task.Key);
@@ -34,7 +34,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void RetentionCount_IsOne()
         {
-            Assert.Equal(1, PluginUpdateTask.BackupRetentionCount);
+            Assert.Equal(1, LitePluginUpdateTask.BackupRetentionCount);
         }
 
         [Fact]
@@ -57,7 +57,7 @@ namespace StrmAssistant.Tests
                 File.SetLastWriteTimeUtc(path, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddDays(i));
             }
 
-            var deleted = PluginUpdateTask.PruneOldBackups(_dll, 2);
+            var deleted = LitePluginUpdateTask.PruneOldBackups(_dll, 2);
 
             Assert.Equal(3, deleted);
             var remaining = Directory.GetFiles(_dir, "StrmAssistantLite.dll.bak-*");
@@ -87,7 +87,7 @@ namespace StrmAssistant.Tests
                 File.SetLastWriteTimeUtc(path, new DateTime(2026, 12, 31, 0, 0, 0, DateTimeKind.Utc).AddHours(i));
             }
 
-            var deleted = PluginUpdateTask.PruneOldBackups(dll, PluginUpdateTask.BackupRetentionCount);
+            var deleted = LitePluginUpdateTask.PruneOldBackups(dll, LitePluginUpdateTask.BackupRetentionCount);
 
             Assert.Equal(2, deleted);
             var remaining = Directory.GetFiles(_dir, "StrmAssistantLite.dll.bak-*");
@@ -105,7 +105,7 @@ namespace StrmAssistant.Tests
             File.WriteAllText(other, "other");
             File.WriteAllText(updateTmp, "tmp");
 
-            var deleted = PluginUpdateTask.PruneOldBackups(_dll, 3);
+            var deleted = LitePluginUpdateTask.PruneOldBackups(_dll, 3);
 
             Assert.Equal(0, deleted);
             Assert.True(File.Exists(backup));
@@ -119,7 +119,7 @@ namespace StrmAssistant.Tests
             File.WriteAllText(Path.Combine(_dir, "StrmAssistantLite.dll.bak-4.0.1.0-20261117-100000"), "x");
             File.WriteAllText(Path.Combine(_dir, "StrmAssistantLite.dll.bak-4.0.0.9-20261105-100000"), "y");
 
-            var deleted = PluginUpdateTask.PruneOldBackups(_dll, 0);
+            var deleted = LitePluginUpdateTask.PruneOldBackups(_dll, 0);
 
             Assert.Equal(2, deleted);
             Assert.Empty(Directory.GetFiles(_dir, "StrmAssistantLite.dll.bak-*"));
@@ -129,9 +129,9 @@ namespace StrmAssistant.Tests
         [Fact]
         public void Prune_MissingDirOrDll_ReturnsZero()
         {
-            Assert.Equal(0, PluginUpdateTask.PruneOldBackups(null, 3));
-            Assert.Equal(0, PluginUpdateTask.PruneOldBackups("   ", 3));
-            Assert.Equal(0, PluginUpdateTask.PruneOldBackups(Path.Combine(_dir, "nonexistent", "X.dll"), 3));
+            Assert.Equal(0, LitePluginUpdateTask.PruneOldBackups(null, 3));
+            Assert.Equal(0, LitePluginUpdateTask.PruneOldBackups("   ", 3));
+            Assert.Equal(0, LitePluginUpdateTask.PruneOldBackups(Path.Combine(_dir, "nonexistent", "X.dll"), 3));
         }
 
         public void Dispose()

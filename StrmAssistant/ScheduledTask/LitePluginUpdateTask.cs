@@ -22,20 +22,21 @@ namespace StrmAssistant.ScheduledTask
     /// 只保留最近一份旧版备份，更新后提示重启 Emby（不自动重启）。
     /// 跨主版本同样更新，但替换前会校验新 DLL 要求的最低 Emby 版本，不满足时只通知。
     /// </summary>
-    public class PluginUpdateTask : IScheduledTask
+    public class LitePluginUpdateTask : IScheduledTask
     {
         // 在线更新备份保留份数：已有手工 .bak 也会被清理，只留最新一份。
         internal const int BackupRetentionCount = 1;
 
         private readonly IActivityManager _activityManager;
 
-        public PluginUpdateTask(IActivityManager activityManager)
+        public LitePluginUpdateTask(IActivityManager activityManager)
         {
             _activityManager = activityManager;
         }
 
-        // Lite 专属 Key：与 Plus 的 "PluginUpdateTask" 区分。
-        // 两者同机并存时 Emby 按 Key 注册任务，同 Key 会被后加载的插件顶替（任务实现随重启切换）。
+        // Lite 专属 Key 与类型名：Emby 计划任务 Id 由任务类型生成，Plus 也有同名任务类型
+        // (StrmAssistant.ScheduledTask.PluginUpdateTask)，同机并存时会共用任务 Id 并互相顶替；
+        // 改用 Lite 专属类型名后才能与 Plus 的更新任务并存。
         public string Key => "StrmAssistantLitePluginUpdateTask";
 
         public string Name =>

@@ -6,6 +6,10 @@
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 
+## ✅ StrmAssistantLite 1.0.0.5 已完成（2026-12-31）
+
+- 「检查插件更新」任务改为 Lite 专属类型 `LitePluginUpdateTask` + 专属 Key `StrmAssistantLitePluginUpdateTask`：实机确认 Emby 任务 Id 由任务类型生成，Plus 与 Lite 的同名任务类会共用同一 Id（任务列表两条同 Id，执行时后加载者生效）；仅改 Key 无效。
+
 ## ✅ StrmAssistantLite 1.0.0.4 已完成（2026-12-31）
 
 - 计划任务「检查插件更新」改用 Lite 专属 Key `StrmAssistantLitePluginUpdateTask`，修复与 Plus 同机并存时两者共用 `PluginUpdateTask`、后加载插件顶替任务的问题（实机复现：重启后 Lite 的「检查插件更新」变成 Plus 的「神医助手更新」）。

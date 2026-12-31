@@ -39,7 +39,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void Verify_AcceptsMatchingAsset()
         {
-            var ex = Record.Exception(() => PluginUpdateTask.VerifyDownload(
+            var ex = Record.Exception(() => LitePluginUpdateTask.VerifyDownload(
                 ValidAsset(), _temp, new Version(0, 0, 0, 1), _version, "StrmAssistantLite"));
 
             Assert.Null(ex);
@@ -52,7 +52,7 @@ namespace StrmAssistant.Tests
             asset.Digest = null;
 
             Assert.Throws<InvalidOperationException>(() =>
-                PluginUpdateTask.VerifyDownload(asset, _temp, new Version(0, 0, 0, 1), _version, "StrmAssistantLite"));
+                LitePluginUpdateTask.VerifyDownload(asset, _temp, new Version(0, 0, 0, 1), _version, "StrmAssistantLite"));
         }
 
         [Fact]
@@ -62,7 +62,7 @@ namespace StrmAssistant.Tests
             asset.Size = _size + 1;
 
             Assert.Throws<InvalidOperationException>(() =>
-                PluginUpdateTask.VerifyDownload(asset, _temp, new Version(0, 0, 0, 1), _version, "StrmAssistantLite"));
+                LitePluginUpdateTask.VerifyDownload(asset, _temp, new Version(0, 0, 0, 1), _version, "StrmAssistantLite"));
         }
 
         [Fact]
@@ -72,14 +72,14 @@ namespace StrmAssistant.Tests
             asset.Digest = "sha256:" + new string('0', 64);
 
             Assert.Throws<InvalidOperationException>(() =>
-                PluginUpdateTask.VerifyDownload(asset, _temp, new Version(0, 0, 0, 1), _version, "StrmAssistantLite"));
+                LitePluginUpdateTask.VerifyDownload(asset, _temp, new Version(0, 0, 0, 1), _version, "StrmAssistantLite"));
         }
 
         [Fact]
         public void Verify_RejectsWrongAssemblyName()
         {
             Assert.Throws<InvalidOperationException>(() =>
-                PluginUpdateTask.VerifyDownload(ValidAsset(), _temp, new Version(0, 0, 0, 1), _version, "OtherPlugin"));
+                LitePluginUpdateTask.VerifyDownload(ValidAsset(), _temp, new Version(0, 0, 0, 1), _version, "OtherPlugin"));
         }
 
         [Fact]
@@ -88,7 +88,7 @@ namespace StrmAssistant.Tests
             var wrongLatest = new Version(_version.Major, _version.Minor, _version.Build + 1, 0);
 
             Assert.Throws<InvalidOperationException>(() =>
-                PluginUpdateTask.VerifyDownload(ValidAsset(), _temp, new Version(0, 0, 0, 1), wrongLatest,
+                LitePluginUpdateTask.VerifyDownload(ValidAsset(), _temp, new Version(0, 0, 0, 1), wrongLatest,
                     "StrmAssistantLite"));
         }
 

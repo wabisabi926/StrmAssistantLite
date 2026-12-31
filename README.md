@@ -18,7 +18,7 @@
 
 | 项目 | 说明 |
 |---|---|
-| 插件版本 | **1.0.0.4** |
+| 插件版本 | **1.0.0.5** |
 | 最低 Emby 版本 | **4.11.0.28**（低于此版本拒绝加载） |
 | 目标框架 | .NET 6.0 |
 | 架构 | x64（实机验证）/ ARM64（NAS 基础部署通过） |
@@ -38,7 +38,7 @@ Lite 在 Plus 4.0.1.11 基础上移除了以下支线，配置项、计划任务
 - **配置导入导出与常用任务快捷入口**：设置页不再提供这两处重复入口。
 - **低版本兼容分层**：不再保留 4.9 / 4.10 适配路径，只维护 4.11.0.28 单一基线。
 
-## 本版本变更（1.0.0.4）
+## 本版本变更（1.0.0.5）
 
 ⚡ 优化
 
@@ -47,7 +47,7 @@ Lite 在 Plus 4.0.1.11 基础上移除了以下支线，配置项、计划任务
 
 🐛 修复
 
-- 「检查插件更新」任务改用 Lite 专属任务 Key，避免与 Plus 同机并存时两者共用 `PluginUpdateTask` 而互相顶替
+- 「检查插件更新」任务改用 Lite 专属任务类型与任务 Key，避免与 Plus 同机并存时因任务类型同名导致任务 Id 冲突、互相顶替
 
 ## 功能特性
 
@@ -196,7 +196,7 @@ Kodi 限制：
 
 ### 方式一：GitHub Actions
 
-- **推送标签自动构建**：`git push origin v1.0.0.4` 即自动构建并发布（会校验标签名与工程版本号一致）
+- **推送标签自动构建**：`git push origin v1.0.0.5` 即自动构建并发布（会校验标签名与工程版本号一致）
 - **手动触发**：在 GitHub 仓库的 Actions 页面选择 `Build Plugin`，点击 `Run workflow` 执行
 
 构建完成后从 [Releases](https://github.com/wabisabi926/StrmAssistantLite/releases) 下载对应 tag 的 `StrmAssistantLite_v<版本>.dll`，重命名为 `StrmAssistantLite.dll` 覆盖到 `config/plugins/StrmAssistantLite.dll` 后重启 Emby。

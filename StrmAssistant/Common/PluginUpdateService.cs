@@ -30,7 +30,7 @@ namespace StrmAssistant.Common
 
     /// <summary>
     /// 插件在线更新：固定更新源、版本/资产匹配、下载校验与最低 Emby 版本读取。
-    /// 只做纯逻辑；网络下载与文件替换在 PluginUpdateTask 中。
+    /// 只做纯逻辑；网络下载与文件替换在 LitePluginUpdateTask 中。
     /// </summary>
     internal static class PluginUpdateService
     {
