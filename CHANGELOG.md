@@ -1,6 +1,6 @@
 # 更新日志 / Changelog
 
-## 未发布
+## StrmAssistantLite v1.0.0.2（2026-12-31）
 
 ✨ 新增
 

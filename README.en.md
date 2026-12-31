@@ -18,7 +18,7 @@ A trimmed fork of the community edition of StrmAssistant, cut down from StrmAssi
 
 | Item | Value |
 |---|---|
-| Plugin Version | **1.0.0.1** |
+| Plugin Version | **1.0.0.2** |
 | Minimum Emby Version | **4.11.0.28** (refuses to load below this) |
 | Target Framework | .NET 6.0 |
 | Architecture | x64 (tested on a real server) / ARM64 (NAS basic deployment passed) |
@@ -31,7 +31,6 @@ A trimmed fork of the community edition of StrmAssistant, cut down from StrmAssi
 
 Lite removes the following branches from Plus 4.0.1.11, along with their settings, scheduled tasks and frontend entries:
 
-- **Intro & credits pipeline**: playback detection, fingerprint detection, online scraping (IntroDB / TheIntroDB), marker clearing and the related tasks.
 - **Image capture**: screenshots, preview thumbnails, backdrops and the "exclusive extraction mode" that takes over Emby's native ffprobe and image capture.
 - **Metadata cache**: the two-layer `override/` + `cache/` structure, its TTL and the cleanup task.
 - **Deep delete**: removing files behind strm / symlinks when an item is deleted, plus delete-notification takeover.
@@ -39,27 +38,18 @@ Lite removes the following branches from Plus 4.0.1.11, along with their setting
 - **Config export/import and the common-task shortcut group**: two redundant entry points removed from the settings page.
 - **Legacy version tiers**: no 4.9 / 4.10 adaptation paths; a single 4.11.0.28 baseline.
 
-## What's new in 1.0.0.1
+## What's new in 1.0.0.2
 
 ✨ Added
 
-- Disc folder support: BDMV / VIDEO_TS folders that are not wrapped in an ISO are handled as discs, with in-process title selection; multi-clip playlists are sampled from the main title
-- Server logs are listed newest-first
-
-⚡ Improved
-
-- Chinese search no longer initializes the tokenizer or re-schedules background work while disabled, avoiding log floods
-- Chinese search index markers use the `StrmAssistantLite_` prefix, so switching plugins no longer misreads the index state
-- Proxy status is probed actively when missing, instead of showing a blank state in settings
-- Server-side version labels now hook `BaseItem.GetMediaSources`, keeping detail pages and clients consistent
+- Intro & credits markers for STRM items (Emby 4.11): native intro/credits detection now handles `.strm` items; a unified scrape task queries TheOtherDB (TODB) / IntroDB / TheIntroDB (TIDB) in order and writes `#DB` markers
+- Skips intro/credits during playback based on markers (`#SA`); restores existing markers after metadata refresh
+- New "Intro & Credits" settings page and "Clear intro/credits markers" action; optional TODB playback key
 
 🐛 Fixed
 
-- Chinese search index markers no longer collide with Plus, which previously led to a wrong index state
-
-📝 Notes
-
-- Plugin updates are checked against a fixed repository and only notify; nothing is downloaded or replaced automatically
+- TODB requests are sent via system curl to pass Cloudflare, with request parameters in a temp config file
+- Intro/credits scraping follows the plugin Network Proxy settings; the Scrape Only whitelist now includes IntroDB / TheIntroDB / TheOtherDB by default, and old defaults are upgraded automatically
 
 ## Features
 
@@ -200,7 +190,7 @@ The plugin adapts dynamically: it detects the Emby version at startup, prefers H
 
 - **Alternative implementations**: batch DTO filtering uses model setters; local discovery uses a serialization hook; chapter saving is scoped by marker type.
 - **Limited**: no takeover of Emby's native screenshots and thumbnails; no global `SaveChapters` protection hook.
-- **Not provided**: intro/credits detection and scraping, deep delete, media check, metadata cache.
+- **Not provided**: deep delete, media check, metadata cache.
 
 > ISO / disc extraction: Emby's third-party `IsoMounter` plugin is incompatible with 4.11 and blocks ISO probing; disable or remove it. This plugin does not depend on it. Local ISOs need no mount on Linux/Docker, and Windows falls back to title sampling when mounting fails.
 
@@ -208,7 +198,7 @@ The plugin adapts dynamically: it detects the Emby version at startup, prefers H
 
 ### Method 1: GitHub Actions
 
-- **Automatic on tag push**: `git push origin v1.0.0.1` builds and publishes that version (the tag name is validated against the project version)
+- **Automatic on tag push**: `git push origin v1.0.0.2` builds and publishes that version (the tag name is validated against the project version)
 - **Manually**: open the Actions tab, choose `Build Plugin`, then click `Run workflow`
 
 When done, download `StrmAssistantLite_v<version>.dll` for the matching tag from [Releases](https://github.com/wabisabi926/StrmAssistantLite/releases), rename it to `StrmAssistantLite.dll` and overwrite `config/plugins/StrmAssistantLite.dll`, then restart Emby.

@@ -6,6 +6,13 @@
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 
+## ✅ StrmAssistantLite 1.0.0.2 已完成（2026-12-31）
+
+- 片头片尾 STRM 支持（Emby 4.11）：`UnlockIntroSkip` 让原生片头/片尾检测处理 `.strm`（默认开，可热切换）；新增统一刮削任务（TheOtherDB / IntroDB / TheIntroDB，默认 `Todb,IntroDb,Tidb`）、播放探测跳过并写 `#SA`、刷新后标记保护、清除标记 API 与第 5 个设置页「片头片尾」。
+- TODB 源：播放接口位于 Cloudflare 之后，请求改由系统 curl 发送（请求体/密钥/代理参数走临时配置文件）；容差按条目时长最近匹配（max 90s / 5%）。
+- 代理对齐 Plus：`ScrapeProxy` 统一 Emby HttpClient 补丁、插件自建 HttpClient 与 curl 的代理路由；「仅刮削」默认白名单补 IntroDB / TheIntroDB / TheOtherDB，旧默认自动升级。
+- 验证：单测 836 通过；实机验证部分通过（新 Tab、TheIntroDB 刮削、标记保护、模拟播放跳过、清除标记），TODB 端到端待正常启动的 Emby 复测，原生 credits/intro 整库未跑。
+
 ## ✅ StrmAssistantLite 1.0.0.1 已完成（2026-12-29）
 
 - 建仓：由 StrmAssistantPlus 4.0.1.11 分叉，PluginId / 程序集名 `StrmAssistantLite` / 配置前缀 `StrmAssistantLite*.json` 全部独立，可与 Plus 并存；自更新仓库固定为 `wabisabi926/StrmAssistantLite`，仅提示不自动下载。
