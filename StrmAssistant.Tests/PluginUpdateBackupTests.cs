@@ -23,6 +23,15 @@ namespace StrmAssistant.Tests
         }
 
         [Fact]
+        public void TaskKey_IsLiteSpecific_ToAvoidCollisionWithPlus()
+        {
+            var task = new PluginUpdateTask(null);
+
+            Assert.Equal("StrmAssistantLitePluginUpdateTask", task.Key);
+            Assert.NotEqual("PluginUpdateTask", task.Key);
+        }
+
+        [Fact]
         public void RetentionCount_IsOne()
         {
             Assert.Equal(1, PluginUpdateTask.BackupRetentionCount);

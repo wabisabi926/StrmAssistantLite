@@ -1,5 +1,11 @@
 # 更新日志 / Changelog
 
+## StrmAssistantLite v1.0.0.4（2026-12-31）
+
+🐛 修复
+
+- 计划任务「检查插件更新」改用 Lite 专属任务 Key（`StrmAssistantLitePluginUpdateTask`）：与 Plus 同机并存时两者共用 `PluginUpdateTask`，Emby 按 Key 注册任务，后加载的插件会顶替该任务（实机出现重启后 Lite 的「检查插件更新」变成 Plus 的「神医助手更新」）
+
 ## StrmAssistantLite v1.0.0.3（2026-12-31）
 
 ⚡ 优化

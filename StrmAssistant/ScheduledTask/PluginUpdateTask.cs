@@ -34,7 +34,9 @@ namespace StrmAssistant.ScheduledTask
             _activityManager = activityManager;
         }
 
-        public string Key => "PluginUpdateTask";
+        // Lite 专属 Key：与 Plus 的 "PluginUpdateTask" 区分。
+        // 两者同机并存时 Emby 按 Key 注册任务，同 Key 会被后加载的插件顶替（任务实现随重启切换）。
+        public string Key => "StrmAssistantLitePluginUpdateTask";
 
         public string Name =>
             Resources.ResourceManager.GetString("PluginUpdateTask_Name_Check_Plugin_Updates",

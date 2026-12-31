@@ -6,6 +6,11 @@
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 
+## ✅ StrmAssistantLite 1.0.0.4 已完成（2026-12-31）
+
+- 计划任务「检查插件更新」改用 Lite 专属 Key `StrmAssistantLitePluginUpdateTask`，修复与 Plus 同机并存时两者共用 `PluginUpdateTask`、后加载插件顶替任务的问题（实机复现：重启后 Lite 的「检查插件更新」变成 Plus 的「神医助手更新」）。
+- 已知遗留：其余 10 个任务 Key 与 Plus 仍重名（BuildDoubanCacheTask / EpisodeRefreshTask / MediaInfoExtractTask / MediaInfoPersistTask / MediaInfoRestoreTask / MergeMultiVersionTask / NormalizeTrackLanguageTask / RefreshPersonTask / ScrapeIntroDbTask / UnifyCommunityRatingTask），同机并存时同样可能被顶替，待统一改名。
+
 ## ✅ StrmAssistantLite 1.0.0.3 已完成（2026-12-31）
 
 - 计划任务「检查插件更新」恢复在线自动更新（对齐 Plus）：固定更新源；下载后校验资产名、大小、SHA-256、程序集名与版本号；跨主版本校验新 DLL 要求的最低 Emby 版本；通过后备份当前 DLL（`StrmAssistantLite.dll.bak-<版本>-<时间戳>`）并替换，只保留最近一份旧版备份，更新后提示重启 Emby 生效（不自动重启）。
