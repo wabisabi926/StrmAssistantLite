@@ -65,8 +65,30 @@ namespace StrmAssistant.Tests
             Assert.DoesNotContain("sa-options-search", source);
             Assert.DoesNotContain("originalDisplays", source);
             Assert.DoesNotContain("removeEmptySubCaptions", source);
-            Assert.Contains("sa-settings-style", source);
-            Assert.Contains(".mainContentParent > .verticalSection:has(> .mainSubTitle:empty)", source);
+            // 4.11 已原生隐藏空副标题（.mainContentParent.fieldsets>.mainSubTitle:empty），旧的 verticalSection 注入已移除
+            Assert.DoesNotContain("sa-settings-style", source);
+            Assert.DoesNotContain("verticalSection:has", source);
+            Assert.Contains("sa-ui-style", source);
+        }
+
+        [Fact]
+        public void WebUiInjection_UsesSharedCardIdAndThemeClasses()
+        {
+            var source = ReadSource("StrmAssistant/Web/Resources/strmassistant.js");
+
+            // 4.11 卡片根节点没有 data-id（虚拟列表绑定）且会复用节点：不得再按 data-id 选卡片或写布尔 done 标记
+            Assert.DoesNotContain("querySelectorAll('.card[data-id]", source);
+            Assert.DoesNotContain("card[data-id]:not", source);
+            Assert.DoesNotContain("data-douban-badge", source);
+            Assert.DoesNotContain("data-mv-card", source);
+            // 4.11 详情页兜底容器为 .detail-mediaInfoPrimary；旧 .itemMiscInfo* 选择器不存在
+            Assert.DoesNotContain("querySelector('.itemMiscInfo", source);
+            // 角标/药丸改为类样式，不再写死深色主题绿
+            Assert.DoesNotContain("#7ee787", source);
+            Assert.Contains("function itemIdOf(card)", source);
+            Assert.Contains(".cardCountIndicator", source);
+            Assert.Contains("data-sa-badge-id", source);
+            Assert.Contains("data-sa-mv-id", source);
         }
 
         [Fact]

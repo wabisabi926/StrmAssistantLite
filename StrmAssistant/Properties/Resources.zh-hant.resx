@@ -1126,6 +1126,9 @@
   <data name="PluginOptions_EditorTitle_Basic_Settings" xml:space="preserve">
     <value>基礎設定</value>
   </data>
+  <data name="PluginOptions_Group_EnableAndCatchup" xml:space="preserve">
+    <value>啟用與追更</value>
+  </data>
   <data name="PluginOptions_EnablePlugin_Enable_Plugin" xml:space="preserve">
     <value>啟用外掛</value>
   </data>

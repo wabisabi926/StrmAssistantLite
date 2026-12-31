@@ -117,14 +117,57 @@ define([
         }
     })();
 
-    // ===== 插件设置页：隐藏 Emby 自带的空副标题容器 =====
-    (function hideEmptySettingsSubtitle() {
-        if (document.getElementById('sa-settings-style')) return;
+    // ===== Emby 4.11 页面样式（一次注入）=====
+    // 4.11 把设置页改成 formLayout + fieldset 卡片；这里只在插件配置页作用域内补齐细节：
+    // 非字段分组（品牌 / 诊断与维护）与字段分组（legend + 卡片）统一标题与卡片样式、状态条与顶层按钮间距。
+    // 其余是前端角标/评分标记的类样式（替代逐元素内联 style，颜色跟随 Emby 主题变量）。
+    (function injectUiStyles() {
+        if (document.getElementById('sa-ui-style')) return;
+        const root = document.head || document.documentElement;
+        if (!root) return;
+        const scope = 'form:has(.ge-container [id$="EnablePlugin"])';
         const style = document.createElement('style');
-        style.id = 'sa-settings-style';
-        style.textContent = '.mainContentParent > .verticalSection:has(> .mainSubTitle:empty){display:none!important;}';
-        document.head.appendChild(style);
+        style.id = 'sa-ui-style';
+        style.textContent = [
+            scope + ' .ge-container > .fieldsets > .fieldsets-item:not(fieldset) > .sectionTitleContainer.fieldsets-item{margin:0 0 .5em;}',
+            scope + ' .ge-container > .fieldsets > .fieldsets-item:not(fieldset) > .sectionTitleContainer.fieldsets-item > .sectionTitle{font-size:1.18em;line-height:1.3;font-weight:600;padding-inline-start:.5rem;}',
+            scope + ' .ge-container > .fieldsets > [id$="BrandOptions"]{row-gap:.5em;}',
+            scope + ' .ge-container .infoBanner.statusItem.fieldsets-item{margin-bottom:0;}',
+            scope + ' .ge-container > .fieldsets > .btnButtonItem.fieldsets-item{align-self:flex-start;}',
+            '.mv-quality-badge{color:var(--theme-accent-text-color,inherit);background:rgba(46,160,67,.18);font-weight:600;}',
+            '.mv-quality-pill,.sa-lib-count{position:absolute;top:.3em;inset-inline-start:.3em;z-index:5;display:inline-flex;align-items:center;max-width:calc(100% - .6em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:.76em;line-height:1.5;padding:0 .5em;border-radius:.6em;pointer-events:none;}',
+            '.mv-quality-pill{background:rgba(46,160,67,.85);}',
+            '.sa-lib-count{background:rgba(0,0,0,.72);}',
+            '.multi-select-active .mv-quality-pill,.multi-select-active .sa-lib-count{display:none;}',
+            '.rating-source-mark,.douban-mark{display:inline-block;border-radius:3px;margin-right:4px;max-width:none;vertical-align:var(--sa-mark-valign,-.15em);}',
+            '.rating-source-mark{width:auto;height:var(--sa-mark-size,1.15em);}',
+            '.douban-mark{width:var(--sa-mark-size,1em);height:var(--sa-mark-size,1em);}',
+            '.douban-rating-badge{display:inline-flex;align-items:center;white-space:nowrap;}'
+        ].join('\n');
+        root.appendChild(style);
     })();
+
+    // 4.11 网页端的卡片根元素不带 data-id（虚拟列表绑定路径），条目 id 从封面 URL 反取；
+    // badges / versions / ui 三个模块统一走这里，顺带兼容仍带 data-id 的卡片。
+    function itemIdOf(card) {
+        if (!card) return null;
+        const attr = card.getAttribute('data-id');
+        if (attr) return attr;
+        const img = card.querySelector('img[src*="/Items/"]');
+        const src = img ? (img.getAttribute('src') || '') : '';
+        const matched = src ? /\/Items\/([^\/?]+)\/Images\//.exec(src) : null;
+        return matched ? matched[1] : null;
+    }
+
+    // 角标宿主若为 static 定位则补 relative；用计算样式判断，避免覆盖卡片原本的 absolute 定位。
+    function ensureCardHostPositioned(host) {
+        if (!host) return;
+        try {
+            if (window.getComputedStyle(host).position === 'static') host.style.position = 'relative';
+        } catch (e) {
+            if (!host.style.position) host.style.position = 'relative';
+        }
+    }
 
     return {
         copy: function (libraryId) {
@@ -477,9 +520,8 @@ define([
                 mark.alt = cfg.title;
                 mark.title = cfg.title;
                 mark.src = cfg.src;
-                mark.setAttribute('style', 'display:inline-block;border-radius:3px;margin-right:4px;' +
-                    'height:' + size + ';width:auto;max-width:none;' +
-                    'vertical-align:' + verticalAlign + ';');
+                mark.style.setProperty('--sa-mark-size', size);
+                mark.style.setProperty('--sa-mark-valign', verticalAlign);
                 return mark;
             }
 
@@ -492,13 +534,15 @@ define([
                 mark.className = 'douban-mark';
                 mark.alt = '\u8C46\u74E3';
                 mark.src = DOUBAN_LOGO;
-                mark.setAttribute('style', 'display:inline-block;border-radius:3px;margin-right:4px;' +
-                    'width:' + size + ';height:' + size + ';vertical-align:' + verticalAlign + ';');
+                mark.style.setProperty('--sa-mark-size', size);
+                mark.style.setProperty('--sa-mark-valign', verticalAlign);
                 return mark;
             }
 
-            // 已确认有豆瓣评分的条目（ItemId -> info），供评分行换图标使用。
+            // 已确认有评分数据的条目（ItemId -> info），供评分行换图标使用。
             const doubanIds = {};
+            // 负缓存：已确认没有评分数据的条目，避免虚拟列表复用节点后反复请求。
+            const noRatingIds = {};
 
             function hashId() {
                 const m = (location.hash || '').match(/[?&]id=(\d+)/);
@@ -533,8 +577,9 @@ define([
                 for (const container of containers) {
                     const star = container.querySelector('.starIcon');
                     if (!star) continue;
-                    const holder = container.closest('.card[data-id]') || container.closest('[data-id]');
-                    const id = holder ? holder.getAttribute('data-id') : detailId;
+                    // 4.11 卡片根节点没有 data-id（虚拟列表绑定），由公共 itemIdOf 从封面 URL 取 id
+                    const holder = container.closest('.card') || container.closest('[data-id]');
+                    const id = holder ? itemIdOf(holder) : detailId;
                     if (!id || !doubanIds[id]) continue;
                     const info = doubanIds[id];
                     const source = sourceOf(info);
@@ -554,14 +599,15 @@ define([
                 }
             }
 
-            // 卡片只登记豆瓣分，供评分行换图标使用；不再往封面右上角盖「豆 7.8」角标：
+            // 卡片只登记评分数据，供评分行换图标使用；不再往封面右上角盖「豆 7.8」角标：
             // 详情页评分行已承载「豆瓣 logo + 分数」，卡片再标一次属于信息重复，
             // 且 absolute 定位会压住竖版海报的标题/年份区域。
-            function decorateCard(card, info) {
-                if (card.getAttribute('data-douban-badge')) return;
-                card.setAttribute('data-douban-badge', '1');
-                const cardId = card.getAttribute('data-id');
-                if (cardId) doubanIds[cardId] = info;
+            // 用「属性值 = 当前条目 id」而不是布尔 done 标记：4.11 虚拟列表会把同一张卡片
+            // 节点复用给别的条目，布尔标记会残留导致新条目永远不处理。
+            function decorateCard(card, id, info) {
+                doubanIds[id] = info;
+                delete noRatingIds[id];
+                card.setAttribute('data-sa-badge-id', id);
             }
 
             // 详情页追加「豆瓣」评分项：只要条目有豆瓣分就展示，不依赖「豆瓣评分覆盖」开关。
@@ -597,9 +643,9 @@ define([
                 const critic = page.querySelector('.mediaInfoCriticRating');
                 const anchor = critic || star;
                 // 补位锚点：两个原生评分都缺失时，插到详情页信息区开头
-                const fallback = page.querySelector('.itemMiscInfo-primary') ||
-                    page.querySelector('.itemMiscInfo') ||
-                    page.querySelector('.infoWrapper');
+                // （4.11 的信息区容器是 .detail-mediaInfoPrimary，旧 .itemMiscInfo* 选择器在 4.11 不存在）
+                const fallback = page.querySelector('.detail-mediaInfoPrimary') ||
+                    page.querySelector('.mediaInfoItems');
 
                 let badge = page.querySelector('.' + DOUBAN_BADGE_CLASS);
                 if (!badge) {
@@ -609,8 +655,6 @@ define([
                     const value = document.createElement('span');
                     value.className = 'douban-rating-value';
                     badge.appendChild(value);
-                    // 与 .mediaInfoCriticRating 一致：inline-flex + 垂直居中
-                    badge.setAttribute('style', 'display:inline-flex;align-items:center;white-space:nowrap;');
                 }
 
                 const valueEl = badge.querySelector('.douban-rating-value');
@@ -684,28 +728,48 @@ define([
                     applyStars();
                     applyDoubanBadge();
 
-                    const cards = Array.prototype.slice.call(
-                        document.querySelectorAll('.card[data-id]:not([data-douban-badge])'));
+                    // 不再用 `.card[data-id]`：4.11 卡片根节点没有 data-id，统一走 itemIdOf。
+                    const cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
                     if (!cards.length) return;
 
                     const seen = {};
                     const ids = [];
+                    const pendingCards = [];
                     for (const card of cards) {
-                        const id = card.getAttribute('data-id');
-                        if (!id || seen[id]) continue;
-                        seen[id] = true;
-                        ids.push(id);
-                        if (ids.length >= 60) break;
+                        const id = itemIdOf(card);
+                        if (!id) continue;
+                        // 已按当前 id 处理过（含负缓存）；节点被复用给别的条目时 id 变了会重新处理
+                        if (card.getAttribute('data-sa-badge-id') === id) continue;
+                        if (doubanIds[id] || noRatingIds[id]) {
+                            card.setAttribute('data-sa-badge-id', id);
+                            continue;
+                        }
+                        if (!seen[id]) {
+                            if (ids.length >= 60) continue;
+                            seen[id] = true;
+                            ids.push(id);
+                        }
+                        pendingCards.push({ card: card, id: id });
                     }
                     if (!ids.length) return;
 
                     fetchRatings(ids).then(function (list) {
                         const byId = {};
                         (list || []).forEach(function (info) { byId[idOf(info)] = info; });
-                        cards.forEach(function (card) {
-                            const info = byId[card.getAttribute('data-id')];
-                            if (info && (ratingOf(info) || communityRatingOf(info) != null)) decorateCard(card, info);
-                            else card.setAttribute('data-douban-badge', '1');
+                        ids.forEach(function (id) {
+                            const info = byId[id];
+                            if (info && (ratingOf(info) || communityRatingOf(info) != null)) {
+                                doubanIds[id] = info;
+                            } else {
+                                noRatingIds[id] = true;
+                            }
+                        });
+                        pendingCards.forEach(function (entry) {
+                            // 请求期间卡片节点可能已被虚拟列表复用给别的条目：只在 id 仍一致时落标记
+                            if (itemIdOf(entry.card) === entry.id) {
+                                if (doubanIds[entry.id]) decorateCard(entry.card, entry.id, doubanIds[entry.id]);
+                                else entry.card.setAttribute('data-sa-badge-id', entry.id);
+                            }
                         });
                         applyStars();
                     }).catch(function () {});
@@ -735,6 +799,9 @@ define([
             let enabled = null;
             let currentId = null;
             let currentRes = null;
+            // 附加部分卡片的多版本标签缓存（含「无标签」的 null），虚拟列表复用节点时按 id 回填
+            const mvInfoCache = {};
+            const mvPending = {};
 
             function apiClient() {
                 return connectionManager.currentApiClient();
@@ -758,7 +825,6 @@ define([
                 const hdr = info.Hdr || info.hdr;
                 const audio = info.Audio || info.audio;
                 chip.textContent = label + (hdr ? ' \u00b7 ' + hdr : '') + (audio ? ' \u00b7 ' + audio : '');
-                chip.setAttribute('style', 'color:#7ee787;background:rgba(46,160,67,.18);font-weight:600;');
                 return chip;
             }
 
@@ -806,42 +872,62 @@ define([
                 });
             }
 
+            function applyCardPill(card, id) {
+                if (itemIdOf(card) !== id) return;
+                if (card.querySelector('.mv-quality-pill')) return;
+                const info = mvInfoCache[id];
+                const label = info && (info.Label || info.label);
+                if (!label) return;
+                const host = card.querySelector('.cardBox') || card.querySelector('.cardScalable') || card;
+                if (!host) return;
+                ensureCardHostPositioned(host);
+                const hdr = info.Hdr || info.hdr;
+                const audio = info.Audio || info.audio;
+                const pill = document.createElement('div');
+                pill.className = 'mv-quality-pill';
+                pill.textContent = label + (hdr ? ' \u00b7 ' + hdr : '') + (audio ? ' \u00b7 ' + audio : '');
+                host.appendChild(pill);
+            }
+
             function decorateCards(page) {
                 const cards = Array.prototype.slice.call(
-                    page.querySelectorAll('.additionalPartsSection .card[data-id]:not([data-mv-card])'));
+                    page.querySelectorAll('.additionalPartsSection .card'));
                 if (!cards.length) return;
 
                 const ids = [];
-                const seen = {};
-                cards.forEach(function (c) {
-                    const id = c.getAttribute('data-id');
-                    if (id && !seen[id]) { seen[id] = true; ids.push(id); }
+                cards.forEach(function (card) {
+                    const id = itemIdOf(card);
+                    if (!id) return;
+                    if (card.getAttribute('data-sa-mv-id') !== id) {
+                        // 虚拟列表会把卡片节点复用给别的条目：先清掉上一个条目留下的角标，再记当前 id
+                        const stale = card.querySelectorAll('.mv-quality-pill');
+                        for (const el of stale) el.remove();
+                        card.setAttribute('data-sa-mv-id', id);
+                    }
+                    if (!(id in mvInfoCache)) {
+                        if (!mvPending[id] && ids.indexOf(id) < 0) ids.push(id);
+                        return;
+                    }
+                    // 缓存命中时每次扫描按需回填（Emby 重绘卡片内容会冲掉角标）
+                    applyCardPill(card, id);
                 });
                 if (!ids.length) return;
 
+                ids.forEach(function (id) { mvPending[id] = true; });
                 apiClient().getJSON(apiClient().getUrl('MultiVersion/Info', { Ids: ids.join(',') })).then(function (res) {
                     const byId = {};
                     ((res && (res.Items || res.items)) || []).forEach(function (info) {
                         byId[info.ItemId !== undefined ? info.ItemId : info.itemId] = info;
                     });
+                    ids.forEach(function (id) { mvInfoCache[id] = byId[id] || null; });
                     cards.forEach(function (card) {
-                        card.setAttribute('data-mv-card', '1');
-                        const info = byId[card.getAttribute('data-id')];
-                        const label = info && (info.Label || info.label);
-                        if (!label) return;
-                        const host = card.querySelector('.cardScalable') || card.querySelector('.cardBox') || card;
-                        if (!host) return;
-                        if (host.style.position !== 'absolute' && !host.style.position) host.style.position = 'relative';
-                        const hdr = info.Hdr || info.hdr;
-                        const audio = info.Audio || info.audio;
-                        const pill = document.createElement('div');
-                        pill.className = 'mv-quality-pill';
-                        pill.textContent = label + (hdr ? ' \u00b7 ' + hdr : '') + (audio ? ' \u00b7 ' + audio : '');
-                        pill.setAttribute('style', 'position:absolute;top:4px;left:4px;z-index:5;background:rgba(46,160,67,.85);' +
-                            'color:#fff;font-size:11px;line-height:15px;padding:0 5px;border-radius:6px;pointer-events:none;white-space:nowrap;');
-                        host.appendChild(pill);
+                        const id = itemIdOf(card);
+                        if (id) applyCardPill(card, id);
                     });
-                }).catch(function () {});
+                }).catch(function () {
+                }).then(function () {
+                    ids.forEach(function (id) { delete mvPending[id]; });
+                });
             }
 
             function scan() {
@@ -911,22 +997,11 @@ define([
                 return c.replaceUnplayedWithTotal || c.showLibraryItemCount;
             }
 
-            // 4.11 网页端的卡片根元素已不再带 data-type，剧集卡片连 data-id 都没有，
-            // 条目 id 只能从封面 URL（/emby/Items/{id}/Images/...）里取；
-            // 「是不是剧集」也不再靠 DOM 属性判断，改用 API 返回的 Type。
-            function itemIdOf(card) {
-                if (!card) return null;
-                const attr = card.getAttribute('data-id');
-                if (attr) return attr;
-                const img = card.querySelector('img[src*="/Items/"]');
-                const src = img ? (img.getAttribute('src') || '') : '';
-                const matched = src ? /\/Items\/([^\/?]+)\/Images\//.exec(src) : null;
-                return matched ? matched[1] : null;
-            }
-
-            // 角标类名是 cardIndicator / cardCountIndicator（旧的 .cardIndicators .indicator 在 4.11 上匹配不到）
+            // 角标类名是 cardIndicator / cardCountIndicator（旧的 .cardIndicators .indicator 在 4.11 上匹配不到）。
+            // 未看数角标专有类为 .cardCountIndicator；同卡片上还可能有 cardPremiereDevice / played / timer /
+            // disabled / 拖拽把手等 .cardIndicator，直接取 .cardIndicator 可能命中非数字节点导致总集数替换失效。
             function countIndicatorOf(card) {
-                return card.querySelector('.cardIndicator') || card.querySelector('.cardCountIndicator');
+                return card.querySelector('.cardCountIndicator') || card.querySelector('.cardIndicator');
             }
 
             // 总集数按 id 缓存：Emby 渲染卡片是异步的，角标往往晚于卡片节点出现，
@@ -992,19 +1067,22 @@ define([
             }
 
             function applyCount(card, count) {
-                // 卡片节点会被虚拟滚动复用，重新套用时先清掉上一个条目的角标
-                const stale = card.querySelectorAll('.sa-lib-count');
-                for (const el of stale) el.remove();
-                const host = card.querySelector('.cardScalable') || card.querySelector('.cardBox') || card;
+                // 卡片节点会被虚拟滚动复用：先按当前条目清理错位的角标，命中已有角标则只更新文案
+                const host = card.querySelector('.cardBox') || card.querySelector('.cardScalable') || card;
                 if (!host) return;
-                const pill = document.createElement('div');
-                pill.className = 'sa-lib-count';
-                pill.textContent = count;
-                pill.setAttribute('style', 'position:absolute;top:4px;left:4px;z-index:5;' +
-                    'background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:16px;' +
-                    'padding:0 6px;border-radius:8px;pointer-events:none;');
-                if (!host.style.position) host.style.position = 'relative';
-                host.appendChild(pill);
+                const stale = card.querySelectorAll('.sa-lib-count');
+                for (const el of stale) {
+                    if (el.parentNode !== host) el.remove();
+                }
+                let pill = host.querySelector('.sa-lib-count');
+                if (!pill) {
+                    pill = document.createElement('div');
+                    pill.className = 'sa-lib-count';
+                    ensureCardHostPositioned(host);
+                    host.appendChild(pill);
+                }
+                const text = String(count);
+                if (pill.textContent !== text) pill.textContent = text;
             }
 
             // 4.11 的库卡片同样没有 data-type，改成「按当前用户的媒体库 id 列表匹配」：
@@ -1031,13 +1109,23 @@ define([
 
                     cards.forEach(function (card) {
                         const id = itemIdOf(card);
-                        if (!id || !views[id]) return;
+                        if (!id) return;
+
+                        if (!views[id]) {
+                            // 节点可能刚被复用给非媒体库条目：清掉上一个库卡片留下的标记与角标
+                            if (card.getAttribute('data-sa-count')) {
+                                card.removeAttribute('data-sa-count');
+                                const stale = card.querySelectorAll('.sa-lib-count');
+                                for (const el of stale) el.remove();
+                            }
+                            return;
+                        }
 
                         const cached = countCache[id];
                         if (cached && Date.now() - cached.ts < 300000) {
                             card.setAttribute('data-sa-count', id);
-                            // 卡片重渲染会把角标冲掉，缓存命中时按需补回
-                            if (!card.querySelector('.sa-lib-count')) applyCount(card, cached.count);
+                            // 卡片重渲染会把角标冲掉，缓存命中时按需回填（已有则只更新文案）
+                            applyCount(card, cached.count);
                             return;
                         }
 
@@ -1051,7 +1139,8 @@ define([
                             const total = res && res.TotalRecordCount;
                             if (typeof total !== 'number') return;
                             countCache[id] = { count: total, ts: Date.now() };
-                            applyCount(card, total);
+                            // 请求期间卡片节点可能已被虚拟列表复用给别的条目：只在 id 仍一致时补角标
+                            if (itemIdOf(card) === id) applyCount(card, total);
                         }).catch(function () { });
                     });
                 }).catch(function () { });

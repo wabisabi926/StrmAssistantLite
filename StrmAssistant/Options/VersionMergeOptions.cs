@@ -1,6 +1,5 @@
 using Emby.Media.Common.Extensions;
 using Emby.Web.GenericEdit;
-using Emby.Web.GenericEdit.Common;
 using Emby.Web.GenericEdit.Elements;
 using Emby.Web.GenericEdit.Elements.List;
 using MediaBrowser.Model.Attributes;
@@ -71,9 +70,6 @@ namespace StrmAssistant.Options
 
         [VisibleCondition(nameof(HasSplitMoviesProgress), SimpleCondition.IsTrue)]
         public GenericItemList SplitMoviesProgress { get; set; } = new GenericItemList();
-
-        [VisibleCondition(nameof(HasSplitMoviesProgress), SimpleCondition.IsTrue)]
-        public SpacerItem SplitMovieProgressSeparator { get; set; } = new SpacerItem(SpacerSize.Small);
 
         [Browsable(false)]
         public bool HasSplitMoviesProgress => MergeMultiVersion && SplitMoviesProgress.Count > 0;

@@ -24,16 +24,27 @@ namespace StrmAssistant.Tests
             Dump(container.EditorRoot, 0);
 
             var items = container.EditorRoot.EditorItems.ToList();
-            var enableIndex = items.FindIndex(i => NameOrId(i, "EnablePlugin"));
-            Assert.True(enableIndex >= 0);
-            Assert.True(NameOrId(items[enableIndex + 1], "CatchupMode"));
+
+            // 4.11 会把根级连续表单字段包进无标题 fieldset：总开关与追更字段收进有标题的 BasicSwitch 分组
+            var basic = items.OfType<EditorGroup>().FirstOrDefault(g => NameOrId(g, "BasicSwitch"));
+            Assert.NotNull(basic);
+            Assert.Equal(
+                new[] { "EnablePlugin", "CatchupMode", "CatchupMinWaitSeconds", "CatchupTaskScope" },
+                basic.EditorItems.Select(i => i.Name).ToArray());
+            Assert.DoesNotContain(items, i => NameOrId(i, "EnablePlugin"));
+
+            var brandIndex = items.FindIndex(i => NameOrId(i, "BrandOptions"));
+            var overviewIndex = items.FindIndex(i => NameOrId(i, "OverviewStatus"));
+            var basicIndex = items.FindIndex(i => NameOrId(i, "BasicSwitch"));
+            Assert.True(brandIndex >= 0 && overviewIndex > brandIndex);
+            Assert.True(basicIndex > overviewIndex);
 
             var chineseIndex = items.FindIndex(i => NameOrId(i, "ChineseSearch"));
             var concurrencyIndex = items.FindIndex(i => NameOrId(i, "TaskConcurrency"));
             var memoryIndex = items.FindIndex(i => NameOrId(i, "Memory"));
             var diagnosticsIndex = items.FindIndex(i => NameOrId(i, "DiagnosticsMaintenance"));
             Assert.DoesNotContain(items.OfType<EditorGroup>(), g => NameOrId(g, "ScheduledTasks"));
-            Assert.True(concurrencyIndex > enableIndex);
+            Assert.True(concurrencyIndex > basicIndex);
             Assert.True(chineseIndex > concurrencyIndex);
             Assert.True(memoryIndex > chineseIndex);
             Assert.True(diagnosticsIndex > memoryIndex);

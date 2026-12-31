@@ -16,6 +16,9 @@ namespace StrmAssistant.Options
 {
     public class PluginOptions : EditableOptionsBase
     {
+        /// <summary>基础设置页第一个分组（总开关 + 追更模式）的内部名，4.11 下用于排序定位。</summary>
+        internal const string BasicSwitchGroupName = "BasicSwitch";
+
         [DisplayNameL("PluginOptions_EditorTitle_Basic_Settings", typeof(Resources))]
         public override string EditorTitle => Resources.PluginOptions_EditorTitle_Basic_Settings;
 
@@ -139,6 +142,16 @@ namespace StrmAssistant.Options
             var concurrencyGroup = new EditorGroup(Resources.GeneralOptions_Group_TaskConcurrency,
                 remaining.ToArray(), taskGroup.Name, taskGroup.ParentId, null);
 
+            // Emby 4.11 会把顶层连续的表单字段自动包进一个没有 legend 的匿名 fieldset：
+            // 把「总开关 + 追更模式」收进有标题的分组，渲染成正常的 fieldset + legend 卡片。
+            var enableItem = rootItems.FirstOrDefault(i => IsEditor(i, nameof(EnablePlugin)));
+            EditorGroup basicGroup = null;
+            if (enableItem != null)
+            {
+                basicGroup = new EditorGroup(Resources.PluginOptions_Group_EnableAndCatchup,
+                    new[] { enableItem }.Concat(catchupItems).ToArray(), BasicSwitchGroupName, root.Id, null);
+            }
+
             var newItems = new List<EditorBase>();
             foreach (var item in rootItems)
             {
@@ -148,11 +161,13 @@ namespace StrmAssistant.Options
                     continue;
                 }
 
-                newItems.Add(item);
-                if (IsEditor(item, nameof(EnablePlugin)))
+                if (basicGroup != null && ReferenceEquals(item, enableItem))
                 {
-                    newItems.AddRange(catchupItems);
+                    newItems.Add(basicGroup);
+                    continue;
                 }
+
+                newItems.Add(item);
             }
 
             root.EditorItems = newItems.ToArray();
@@ -180,11 +195,23 @@ namespace StrmAssistant.Options
             var remainingGroups = finalGroups.Except(orderedGroups).ToList();
             var brandGroup = remainingGroups.FirstOrDefault(group => IsEditor(group, nameof(BrandOptions)));
             remainingGroups.Remove(brandGroup);
+            remainingGroups.Remove(basicGroup);
             var reorderedRoot = finalItems.Where(item => !(item is EditorGroup)).ToList();
             if (brandGroup != null)
             {
                 var disclaimerIndex = reorderedRoot.FindIndex(item => IsEditor(item, nameof(DisclaimerButton)));
                 reorderedRoot.Insert(disclaimerIndex >= 0 ? disclaimerIndex + 1 : 0, brandGroup);
+            }
+
+            if (basicGroup != null)
+            {
+                var overviewIndex = reorderedRoot.FindIndex(item => IsEditor(item, nameof(OverviewStatus)));
+                if (overviewIndex < 0)
+                {
+                    overviewIndex = reorderedRoot.FindIndex(item => IsEditor(item, nameof(DisclaimerButton)));
+                }
+
+                reorderedRoot.Insert(overviewIndex >= 0 ? overviewIndex + 1 : reorderedRoot.Count, basicGroup);
             }
             root.EditorItems = reorderedRoot
                 .Concat(orderedGroups)
