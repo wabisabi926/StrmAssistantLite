@@ -26,6 +26,7 @@ using MediaBrowser.Model.Plugins.UI;
 using MediaBrowser.Model.Serialization;
 using MediaBrowser.Model.Tasks;
 using StrmAssistant.Common;
+using StrmAssistant.IntroSkip;
 using StrmAssistant.Mod;
 using StrmAssistant.Options;
 using StrmAssistant.Options.Store;
@@ -58,6 +59,7 @@ namespace StrmAssistant
         public readonly MetadataEnhanceOptionsStore MetadataEnhanceStore;
         public readonly ExperienceEnhanceOptionsStore ExperienceEnhanceStore;
         public readonly NetworkProxyOptionsStore NetworkProxyStore;
+        public readonly IntroSkipOptionsStore IntroSkipStore;
 
         public static Plugin Instance { get; private set; }
 
@@ -79,6 +81,8 @@ namespace StrmAssistant
         public static LibraryApi LibraryApi { get; private set; }
         public static MediaInfoApi MediaInfoApi { get; private set; }
         public static ChapterApi ChapterApi { get; private set; }
+        public static IntroDbApi IntroDbApi { get; private set; }
+        public static PlaySessionMonitor PlaySessionMonitor { get; private set; }
         public static NotificationApi NotificationApi { get; private set; }
         public static SubtitleApi SubtitleApi { get; private set; }
         public static global::StrmAssistant.Provider.Douban.DoubanAssist DoubanAssist { get; private set; }
@@ -193,6 +197,8 @@ namespace StrmAssistant
                 ConfigName + "_" + nameof(ExperienceEnhanceOptions));
             NetworkProxyStore = new NetworkProxyOptionsStore(applicationHost, Logger,
                 ConfigName + "_" + nameof(NetworkProxyOptions));
+            IntroSkipStore = new IntroSkipOptionsStore(applicationHost, Logger,
+                ConfigName + "_" + nameof(IntroSkipOptions));
 
             // 中文搜索索引方案升级检查：与配置结构迁移无关，每次启动都要执行
             MigrateChineseSearchOptions();
@@ -321,6 +327,9 @@ namespace StrmAssistant
             MediaInfoApi = new MediaInfoApi(libraryManager, fileSystem, providerManager, mediaSourceManager,
                 itemRepository, jsonSerializer, libraryMonitor);
             ChapterApi = new ChapterApi(libraryManager, itemRepository);
+            IntroDbApi = new IntroDbApi(jsonSerializer, libraryManager);
+            PlaySessionMonitor = new PlaySessionMonitor(libraryManager, userManager, sessionManager);
+            if (IntroSkipStore.GetOptions().Playback.EnableIntroSkip) PlaySessionMonitor.Initialize();
             DoubanAssist = new global::StrmAssistant.Provider.Douban.DoubanAssist(httpClient, jsonSerializer,
                 providerManager, fileSystem);
             RatingUnifier = new CommunityRatingService();
@@ -360,6 +369,22 @@ namespace StrmAssistant
             if (_libraryManager.IsScanRunning) return;
 
             var options = ExperienceEnhanceStore.GetOptions();
+
+            // 片头片尾在线刮削：刷新完成后按配置自动刮削（外部源只补缺失 #DB 标记）
+            var scrapeOptions = IntroSkipStore.GetOptions().Scrape;
+            if (scrapeOptions.EnableIntroDbScrape && scrapeOptions.EnableAutomaticIntroScraping && IntroDbApi != null)
+            {
+                if (e.Argument.Item is Series scrapeSeries && IntroDbApi.IsLibraryInScope(scrapeSeries))
+                {
+                    _ = BackgroundTaskRunner.Run("IntroDb.ScrapeSeries",
+                        () => IntroDbApi.ScrapeSeriesAsync(scrapeSeries, CancellationToken.None));
+                }
+                else if (e.Argument.Item is Movie scrapeMovie && IntroDbApi.IsLibraryInScope(scrapeMovie))
+                {
+                    _ = BackgroundTaskRunner.Run("IntroDb.ScrapeMovie",
+                        () => IntroDbApi.ScrapeMovieAsync(scrapeMovie, CancellationToken.None));
+                }
+            }
 
             // 豆瓣数据层：来源=豆瓣，或任意豆瓣能力（徽章/ Kodi / 简介 / 演员 / 海报）开启。
             var metadataOptions = MetadataEnhanceStore.GetOptions();
@@ -470,6 +495,17 @@ namespace StrmAssistant
         {
             if (IsShuttingDown) return;
             var library = e.Argument.Item1;
+
+            try
+            {
+                if (IntroSkipStore.GetOptions().Playback.EnableIntroSkip)
+                    PlaySessionMonitor?.UpdateLibraryPathsInScope();
+                IntroDbApi?.UpdateLibraryPathsInScope();
+            }
+            catch (Exception ex)
+            {
+                Logger.Debug("IntroSkip - scope refresh failed: " + ex.Message);
+            }
 
             if (!LibraryApi.ExcludedCollectionTypes.Contains(library.CollectionType))
             {
@@ -660,6 +696,14 @@ namespace StrmAssistant
 
             MemoryGuard.Stop();
             MemoryCleaner.DisposeInstance();
+            try
+            {
+                PlaySessionMonitor?.Dispose();
+            }
+            catch (Exception ex)
+            {
+                Logger.Debug("PlaySessionMonitor dispose failed: " + ex.Message);
+            }
             LibraryApi.FlushForceReExtract();
             PatchManager.Shutdown();
             Common.IsoMounter.DismountAll();
@@ -939,7 +983,7 @@ namespace StrmAssistant
                     {
                         new MainPageController(GetPluginInfo(), _libraryManager, MainOptionsStore,
                             MediaInfoExtractStore, MetadataEnhanceStore, ExperienceEnhanceStore,
-                            NetworkProxyStore, _taskManager, _sessionManager)
+                            NetworkProxyStore, IntroSkipStore, _taskManager, _sessionManager)
                     };
                 }
 

@@ -488,7 +488,7 @@
     <value>Scrape Proxy Whitelist</value>
   </data>
   <data name="NetworkOptions_ScrapeProxyWhitelist_Comma_separated_host_suffixes_that_go_through_the_proxy_in_ScrapeOnly_mode__Default_covers_TMDB_and_TVDB_" xml:space="preserve">
-    <value>Comma-separated host suffixes that go through the proxy in Scrape Only mode. Default covers TMDb and TVDB.</value>
+    <value>Comma-separated host suffixes that go through the proxy in Scrape Only mode. Default covers TMDb, TVDB, IntroDB and TheOtherDB (TODB).</value>
   </data>
   <data name="ProxyServer_Available" xml:space="preserve">
     <value>Available</value>
@@ -1404,5 +1404,140 @@
   </data>
   <data name="ScheduledTask_Category_PluginUpdate" xml:space="preserve">
     <value>Plugin Update</value>
+  </data>
+  <data name="ClearChapterMarkersTask_Description_Clears_behavior_based_intro_and_credits_markers" xml:space="preserve">
+    <value>Clear Intro &amp; Credits Markers</value>
+  </data>
+  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
+    <value>Reset overwrites native intro and credits markers</value>
+  </data>
+  <data name="IntroSkipOptions_ClearIntro_Confirmation" xml:space="preserve">
+    <value>Clear intro/credits markers in the selected scopes? If all scopes are blank, TV and mixed libraries are processed. Movies are not affected. Continue?</value>
+  </data>
+  <data name="IntroSkipOptions_ClientScope_Allowed_clients__Default_is_Emby_Infuse_SenPlayer" xml:space="preserve">
+    <value>Client name keywords, comma-separated; default Emby, Infuse, SenPlayer. Third-party clients may not detect reliably.</value>
+  </data>
+  <data name="IntroSkipOptions_ClientScope_Client_Scope" xml:space="preserve">
+    <value>Client Scope</value>
+  </data>
+  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Enable_Automatic_Scraping" xml:space="preserve">
+    <value>Automatic Scraping</value>
+  </data>
+  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Scrape_intro_credits_markers_for_new_content__May_slow_down_library_scans__Default_is_OFF_" xml:space="preserve">
+    <value>Automatically scrape missing markers after refresh; may slow library scans. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_EnableIntroDbScrape_IntroDb_Intro_Credits_Scraper" xml:space="preserve">
+    <value>Enable Online Scraping</value>
+  </data>
+  <data name="IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_" xml:space="preserve">
+    <value>Fetch missing intro and credits markers from TODB / IntroDB / TheIntroDB during scraping or refresh (fill missing only; existing markers from native detection or playback probing are kept). Default is OFF.</value>
+  </data>
+  <data name="IntroSkipOptions_Group_IntroCreditsDetection" xml:space="preserve">
+    <value>Intro &amp; Credits Detection</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
+    <value>Playback Detection</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Scrape" xml:space="preserve">
+    <value>Online Scraping</value>
+  </data>
+  <data name="IntroSkipOptions_IncludeMovies_Also_scrape_movies__movies_only_get_chapter_markers_and_do_not_participate_in_skip__Default_is_OFF_" xml:space="preserve">
+    <value>Also scrape movies; movie markers only add chapters and do not participate in skip. Default is off.</value>
+  </data>
+  <data name="IntroSkipOptions_IncludeMovies_Include_Movies" xml:space="preserve">
+    <value>Include Movies</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDbApiKey_Api_Key" xml:space="preserve">
+    <value>introdb.app API Key</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDbApiKey_Optional_TheIntroDB_API_key_sent_via_Bearer_auth_to_raise_the_daily_request_limit__Default_is_empty_" xml:space="preserve">
+    <value>IntroDb (introdb.app) API key. Lookups use IMDb ID; leave empty for the public limit.</value>
+  </data>
+  <data name="IntroSkipOptions_IntroSkipPreferences_Description" xml:space="preserve">
+    <value>Leave blank for default behavior; multiple selections allowed.</value>
+  </data>
+  <data name="IntroSkipOptions_IntroSkipPreferences_IntroSkip_Preferences" xml:space="preserve">
+    <value>Detection Preferences</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryScope_Library_Scope" xml:space="preserve">
+    <value>Playback Detection Libraries</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryScope_TV_shows_library_scope_to_detect__Blank_includes_all_" xml:space="preserve">
+    <value>TV and mixed libraries; leave blank to include all.</value>
+  </data>
+  <data name="IntroSkipOptions_MaxCreditsDurationSeconds" xml:space="preserve">
+    <value>Max Credits Duration (Seconds)</value>
+  </data>
+  <data name="IntroSkipOptions_MaxCreditsDurationSeconds_Description" xml:space="preserve">
+    <value>Range 10–600, default 360.</value>
+  </data>
+  <data name="IntroSkipOptions_MaxIntroDurationSeconds" xml:space="preserve">
+    <value>Max Intro Duration (Seconds)</value>
+  </data>
+  <data name="IntroSkipOptions_MaxIntroDurationSeconds_Description" xml:space="preserve">
+    <value>Range 10–600, default 150.</value>
+  </data>
+  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds" xml:space="preserve">
+    <value>Main Feature Threshold (Seconds)</value>
+  </data>
+  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds_Description" xml:space="preserve">
+    <value>Set the intro start to 0 when the first skip point exceeds this value; 30–120, default 60.</value>
+  </data>
+  <data name="IntroSkipOptions_ScrapeLibraryScope_Scrape_Library_Scope" xml:space="preserve">
+    <value>Scrape Libraries</value>
+  </data>
+  <data name="IntroSkipOptions_ScrapeLibraryScope_TV_and_mixed_libraries_to_scrape__Blank_includes_all_" xml:space="preserve">
+    <value>TV and mixed libraries; leave blank to include all.</value>
+  </data>
+  <data name="IntroSkipOptions_TidbApiKey_API_key_increases_daily_usage_limits__Default_is_empty_" xml:space="preserve">
+    <value>TheIntroDB (TIDB) API key. Lookups use TMDb ID; leave empty for the public limit.</value>
+  </data>
+  <data name="IntroSkipOptions_TidbApiKey_TIDB_API_Key" xml:space="preserve">
+    <value>TheIntroDB API Key</value>
+  </data>
+  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers" xml:space="preserve">
+    <value>Provider Order</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Enhanced" xml:space="preserve">
+    <value>Enable Native Intro &amp; Credits Detection</value>
+  </data>
+  <data name="IntroSkipOptions_UserScope_User_Scope" xml:space="preserve">
+    <value>User Scope</value>
+  </data>
+  <data name="IntroSkipOptions_UserScope_Users_allowed_to_detect__Blank_includes_all" xml:space="preserve">
+    <value>Leave blank to include all users.</value>
+  </data>
+  <data name="IntroSkipPreference_NoDetectionButReset_NoDetectionButReset" xml:space="preserve">
+    <value>Manual pause creates markers; no automatic detection</value>
+  </data>
+  <data name="PluginOptions_EnableIntroSkip_Enable_Intro_Skip__Experimental_" xml:space="preserve">
+    <value>Enable Playback Detection</value>
+  </data>
+  <data name="PluginOptions_EnableIntroSkip_Enable_intro_skip_and_credits_skip_for_episodes__Default_is_False_" xml:space="preserve">
+    <value>Detect intro and credits in real time from playback behavior; there is no separate scheduled task. Default is off.</value>
+  </data>
+  <data name="PluginOptions_IntroSkipOptions_Intro_Credits_Detection" xml:space="preserve">
+    <value>Intro &amp; Credits</value>
+  </data>
+  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
+    <value>Intro &amp; Credits</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB" xml:space="preserve">
+    <value>Fill missing intro and credits markers from the configured online sources within the selected library scope, without overwriting markers from other sources. Movies are excluded by default.</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
+    <value>Scrape Intro &amp; Credits Markers</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Lite_Description" xml:space="preserve">
+    <value>Allows Emby's native intro and credits detection to process STRM (.strm) items. Detection and scheduling still run through Emby's native tasks; credits detection must also be enabled in the library settings. Default is on.</value>
+  </data>
+  <data name="IntroSkipOptions_TodbApiKey_Todb_API_Key" xml:space="preserve">
+    <value>TODB API Key</value>
+  </data>
+  <data name="IntroSkipOptions_TodbApiKey_Description" xml:space="preserve">
+    <value>Optional. Sent via Bearer auth to the TheOtherDB playback API to raise rate limits. Default is empty.</value>
+  </data>
+  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Description" xml:space="preserve">
+    <value>Lookup order (Todb, IntroDb, Tidb). The first source that provides both intro and credits is adopted whole; otherwise missing fields are merged across sources. Blank = Todb,IntroDb,Tidb (movies always try TheIntroDB first).</value>
   </data>
 </root>

@@ -4022,5 +4022,410 @@ namespace StrmAssistant.Properties {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string ClearChapterMarkersTask_Description_Clears_behavior_based_intro_and_credits_markers {
+            get {
+                return ResourceManager.GetString("ClearChapterMarkersTask_Description_Clears_behavior_based_intro_and_credits_markers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite {
+            get {
+                return ResourceManager.GetString("IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_ClearIntro_Confirmation {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_ClearIntro_Confirmation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_ClientScope_Allowed_clients__Default_is_Emby_Infuse_SenPlayer {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_ClientScope_Allowed_clients__Default_is_Emby_Infuse_SenPlayer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_ClientScope_Client_Scope {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_ClientScope_Client_Scope", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_EnableAutomaticIntroScraping_Enable_Automatic_Scraping {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_EnableAutomaticIntroScraping_Enable_Automatic_Scraping", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_EnableAutomaticIntroScraping_Scrape_intro_credits_markers_for_new_content__May_slow_down_library_scans__Default_is_OFF_ {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_EnableAutomaticIntroScraping_Scrape_intro_credits_markers_for_new_content__May_slow_down_library_scans__Default_is_OFF_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_EnableIntroDbScrape_IntroDb_Intro_Credits_Scraper {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_EnableIntroDbScrape_IntroDb_Intro_Credits_Scraper", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_ {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_Group_IntroCreditsDetection {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_Group_IntroCreditsDetection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_Group_Playback {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_Group_Playback", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_Group_Scrape {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_Group_Scrape", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_IncludeMovies_Also_scrape_movies__movies_only_get_chapter_markers_and_do_not_participate_in_skip__Default_is_OFF_ {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_IncludeMovies_Also_scrape_movies__movies_only_get_chapter_markers_and_do_not_participate_in_skip__Default_is_OFF_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_IncludeMovies_Include_Movies {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_IncludeMovies_Include_Movies", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_IntroDbApiKey_Api_Key {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_IntroDbApiKey_Api_Key", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_IntroDbApiKey_Optional_TheIntroDB_API_key_sent_via_Bearer_auth_to_raise_the_daily_request_limit__Default_is_empty_ {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_IntroDbApiKey_Optional_TheIntroDB_API_key_sent_via_Bearer_auth_to_raise_the_daily_request_limit__Default_is_empty_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_IntroSkipPreferences_Description {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_IntroSkipPreferences_Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_IntroSkipPreferences_IntroSkip_Preferences {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_IntroSkipPreferences_IntroSkip_Preferences", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_LibraryScope_Library_Scope {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_LibraryScope_Library_Scope", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_LibraryScope_TV_shows_library_scope_to_detect__Blank_includes_all_ {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_LibraryScope_TV_shows_library_scope_to_detect__Blank_includes_all_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_MaxCreditsDurationSeconds {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_MaxCreditsDurationSeconds", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_MaxCreditsDurationSeconds_Description {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_MaxCreditsDurationSeconds_Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_MaxIntroDurationSeconds {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_MaxIntroDurationSeconds", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_MaxIntroDurationSeconds_Description {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_MaxIntroDurationSeconds_Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_MinOpeningPlotDurationSeconds {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_MinOpeningPlotDurationSeconds", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_MinOpeningPlotDurationSeconds_Description {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_MinOpeningPlotDurationSeconds_Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_ScrapeLibraryScope_Scrape_Library_Scope {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_ScrapeLibraryScope_Scrape_Library_Scope", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_ScrapeLibraryScope_TV_and_mixed_libraries_to_scrape__Blank_includes_all_ {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_ScrapeLibraryScope_TV_and_mixed_libraries_to_scrape__Blank_includes_all_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_TidbApiKey_API_key_increases_daily_usage_limits__Default_is_empty_ {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_TidbApiKey_API_key_increases_daily_usage_limits__Default_is_empty_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_TidbApiKey_TIDB_API_Key {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_TidbApiKey_TIDB_API_Key", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_TodbApiKey_Description {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_TodbApiKey_Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_TodbApiKey_Todb_API_Key {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_TodbApiKey_Todb_API_Key", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_UnifiedIntroDbProviders_Description {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_UnifiedIntroDbProviders_Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Enhanced {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Enhanced", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_UnlockIntroSkip_Lite_Description {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_UnlockIntroSkip_Lite_Description", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_UserScope_User_Scope {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_UserScope_User_Scope", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipOptions_UserScope_Users_allowed_to_detect__Blank_includes_all {
+            get {
+                return ResourceManager.GetString("IntroSkipOptions_UserScope_Users_allowed_to_detect__Blank_includes_all", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string IntroSkipPreference_NoDetectionButReset_NoDetectionButReset {
+            get {
+                return ResourceManager.GetString("IntroSkipPreference_NoDetectionButReset_NoDetectionButReset", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string PluginOptions_EnableIntroSkip_Enable_Intro_Skip__Experimental_ {
+            get {
+                return ResourceManager.GetString("PluginOptions_EnableIntroSkip_Enable_Intro_Skip__Experimental_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string PluginOptions_EnableIntroSkip_Enable_intro_skip_and_credits_skip_for_episodes__Default_is_False_ {
+            get {
+                return ResourceManager.GetString("PluginOptions_EnableIntroSkip_Enable_intro_skip_and_credits_skip_for_episodes__Default_is_False_", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string PluginOptions_IntroSkipOptions_Intro_Credits_Detection {
+            get {
+                return ResourceManager.GetString("PluginOptions_IntroSkipOptions_Intro_Credits_Detection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string ScheduledTask_Category_IntroCredits {
+            get {
+                return ResourceManager.GetString("ScheduledTask_Category_IntroCredits", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB {
+            get {
+                return ResourceManager.GetString("ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string.
+        /// </summary>
+        public static string ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb {
+            get {
+                return ResourceManager.GetString("ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb", resourceCulture);
+            }
+        }
+
     }
 }

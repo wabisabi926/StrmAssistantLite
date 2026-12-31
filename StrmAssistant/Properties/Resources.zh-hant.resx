@@ -401,7 +401,7 @@
     <value>刮削代理白名單</value>
   </data>
   <data name="NetworkOptions_ScrapeProxyWhitelist_Comma_separated_host_suffixes_that_go_through_the_proxy_in_ScrapeOnly_mode__Default_covers_TMDB_and_TVDB_" xml:space="preserve">
-    <value>僅刮削模式下走代理的主機字尾，逗號分隔。預設涵蓋 TMDb 和 TVDB。</value>
+    <value>僅刮削模式下走代理的主機字尾，逗號分隔。預設涵蓋 TMDb、TVDB、IntroDB 與 TheOtherDB（TODB）。</value>
   </data>
   <data name="ProxyServer_Available" xml:space="preserve">
     <value>可用</value>
@@ -1317,5 +1317,140 @@
   </data>
   <data name="ScheduledTask_Category_PluginUpdate" xml:space="preserve">
     <value>外掛更新</value>
+  </data>
+  <data name="ClearChapterMarkersTask_Description_Clears_behavior_based_intro_and_credits_markers" xml:space="preserve">
+    <value>清除片頭片尾標記</value>
+  </data>
+  <data name="IntroSkipControl_ResetAndOverwrite_ResetAndOverwrite" xml:space="preserve">
+    <value>重設時覆蓋原生片頭片尾標記</value>
+  </data>
+  <data name="IntroSkipOptions_ClearIntro_Confirmation" xml:space="preserve">
+    <value>清理所選範圍的片頭片尾標記；範圍均留空時處理電視劇庫及混合庫，不處理電影。繼續？</value>
+  </data>
+  <data name="IntroSkipOptions_ClientScope_Allowed_clients__Default_is_Emby_Infuse_SenPlayer" xml:space="preserve">
+    <value>使用者端名稱關鍵字，逗號分隔；預設 Emby, Infuse, SenPlayer；第三方使用者端可能偵測不準。</value>
+  </data>
+  <data name="IntroSkipOptions_ClientScope_Client_Scope" xml:space="preserve">
+    <value>使用者端範圍</value>
+  </data>
+  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Enable_Automatic_Scraping" xml:space="preserve">
+    <value>自動刮削</value>
+  </data>
+  <data name="IntroSkipOptions_EnableAutomaticIntroScraping_Scrape_intro_credits_markers_for_new_content__May_slow_down_library_scans__Default_is_OFF_" xml:space="preserve">
+    <value>重新整理後自動刮削缺失標記；可能拖慢掃庫。預設關閉。</value>
+  </data>
+  <data name="IntroSkipOptions_EnableIntroDbScrape_IntroDb_Intro_Credits_Scraper" xml:space="preserve">
+    <value>啟用線上刮削</value>
+  </data>
+  <data name="IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_" xml:space="preserve">
+    <value>從 TODB / IntroDB / TheIntroDB 抓取片頭片尾標記（只補缺失，不覆蓋原生偵測或播放探測已有標記）。預設關閉。</value>
+  </data>
+  <data name="IntroSkipOptions_Group_IntroCreditsDetection" xml:space="preserve">
+    <value>片頭與片尾偵測</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Playback" xml:space="preserve">
+    <value>播放偵測</value>
+  </data>
+  <data name="IntroSkipOptions_Group_Scrape" xml:space="preserve">
+    <value>線上刮削</value>
+  </data>
+  <data name="IntroSkipOptions_IncludeMovies_Also_scrape_movies__movies_only_get_chapter_markers_and_do_not_participate_in_skip__Default_is_OFF_" xml:space="preserve">
+    <value>同時刮削電影；僅寫章節標記，不參與跳過。預設關閉。</value>
+  </data>
+  <data name="IntroSkipOptions_IncludeMovies_Include_Movies" xml:space="preserve">
+    <value>包含電影</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDbApiKey_Api_Key" xml:space="preserve">
+    <value>introdb.app API Key</value>
+  </data>
+  <data name="IntroSkipOptions_IntroDbApiKey_Optional_TheIntroDB_API_key_sent_via_Bearer_auth_to_raise_the_daily_request_limit__Default_is_empty_" xml:space="preserve">
+    <value>introdb.app 的 Key，按 IMDb ID 查詢；留空使用公共限額。</value>
+  </data>
+  <data name="IntroSkipOptions_IntroSkipPreferences_Description" xml:space="preserve">
+    <value>留空使用預設行為；可多選。</value>
+  </data>
+  <data name="IntroSkipOptions_IntroSkipPreferences_IntroSkip_Preferences" xml:space="preserve">
+    <value>偵測偏好</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryScope_Library_Scope" xml:space="preserve">
+    <value>播放偵測媒體庫</value>
+  </data>
+  <data name="IntroSkipOptions_LibraryScope_TV_shows_library_scope_to_detect__Blank_includes_all_" xml:space="preserve">
+    <value>劇集/混合庫；留空包含全部。</value>
+  </data>
+  <data name="IntroSkipOptions_MaxCreditsDurationSeconds" xml:space="preserve">
+    <value>最大片尾時長（秒）</value>
+  </data>
+  <data name="IntroSkipOptions_MaxCreditsDurationSeconds_Description" xml:space="preserve">
+    <value>範圍 10–600，預設 360。</value>
+  </data>
+  <data name="IntroSkipOptions_MaxIntroDurationSeconds" xml:space="preserve">
+    <value>最大片頭時長（秒）</value>
+  </data>
+  <data name="IntroSkipOptions_MaxIntroDurationSeconds_Description" xml:space="preserve">
+    <value>範圍 10–600，預設 150。</value>
+  </data>
+  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds" xml:space="preserve">
+    <value>正片判定閾值（秒）</value>
+  </data>
+  <data name="IntroSkipOptions_MinOpeningPlotDurationSeconds_Description" xml:space="preserve">
+    <value>首次快進起點超過此值時，將片頭起點記為 0；範圍 30–120，預設 60。</value>
+  </data>
+  <data name="IntroSkipOptions_ScrapeLibraryScope_Scrape_Library_Scope" xml:space="preserve">
+    <value>刮削媒體庫</value>
+  </data>
+  <data name="IntroSkipOptions_ScrapeLibraryScope_TV_and_mixed_libraries_to_scrape__Blank_includes_all_" xml:space="preserve">
+    <value>劇集/混合庫；留空包含全部。</value>
+  </data>
+  <data name="IntroSkipOptions_TidbApiKey_API_key_increases_daily_usage_limits__Default_is_empty_" xml:space="preserve">
+    <value>TheIntroDB（TIDB）的 Key，按 TMDb ID 查詢；留空使用公共限額。</value>
+  </data>
+  <data name="IntroSkipOptions_TidbApiKey_TIDB_API_Key" xml:space="preserve">
+    <value>TheIntroDB API Key</value>
+  </data>
+  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers" xml:space="preserve">
+    <value>資料源順序</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Intro_Credits_Enhanced" xml:space="preserve">
+    <value>啟用原生片頭/片尾偵測</value>
+  </data>
+  <data name="IntroSkipOptions_UserScope_User_Scope" xml:space="preserve">
+    <value>使用者範圍</value>
+  </data>
+  <data name="IntroSkipOptions_UserScope_Users_allowed_to_detect__Blank_includes_all" xml:space="preserve">
+    <value>留空包含全部使用者。</value>
+  </data>
+  <data name="IntroSkipPreference_NoDetectionButReset_NoDetectionButReset" xml:space="preserve">
+    <value>僅手動暫停產生標記，不自動偵測</value>
+  </data>
+  <data name="PluginOptions_EnableIntroSkip_Enable_Intro_Skip__Experimental_" xml:space="preserve">
+    <value>啟用播放偵測</value>
+  </data>
+  <data name="PluginOptions_EnableIntroSkip_Enable_intro_skip_and_credits_skip_for_episodes__Default_is_False_" xml:space="preserve">
+    <value>依實際播放行為即時辨識片頭片尾；無獨立計畫任務。預設關閉。</value>
+  </data>
+  <data name="PluginOptions_IntroSkipOptions_Intro_Credits_Detection" xml:space="preserve">
+    <value>片頭片尾</value>
+  </data>
+  <data name="ScheduledTask_Category_IntroCredits" xml:space="preserve">
+    <value>片頭片尾</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB" xml:space="preserve">
+    <value>在所選媒體庫範圍內從線上資料來源補齊片頭片尾標記，不覆寫其他來源的標記；預設不包含電影。</value>
+  </data>
+  <data name="ScrapeIntroDbTask_Name_Scrape_Intro_Credits_from_IntroDb" xml:space="preserve">
+    <value>刮削片頭片尾標記</value>
+  </data>
+  <data name="IntroSkipOptions_UnlockIntroSkip_Lite_Description" xml:space="preserve">
+    <value>讓 Emby 原生片頭/片尾偵測也能處理 STRM（.strm）項目；偵測與排程仍由 Emby 原生工作執行，片尾偵測需在媒體庫設定中開啟。預設開啟。</value>
+  </data>
+  <data name="IntroSkipOptions_TodbApiKey_Todb_API_Key" xml:space="preserve">
+    <value>TODB API Key</value>
+  </data>
+  <data name="IntroSkipOptions_TodbApiKey_Description" xml:space="preserve">
+    <value>可選。以 Bearer 方式傳送給 TheOtherDB 播放介面，用於提高呼叫限額。預設留空。</value>
+  </data>
+  <data name="IntroSkipOptions_UnifiedIntroDbProviders_Description" xml:space="preserve">
+    <value>查詢順序（可選 Todb, IntroDb, Tidb）。第一個同時提供片頭與片尾的來源會被整條採用；都沒有完整資料時才按欄位互補。留空 = Todb,IntroDb,Tidb（電影始終先查 TheIntroDB）。</value>
   </data>
 </root>

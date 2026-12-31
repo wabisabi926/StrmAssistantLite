@@ -1,5 +1,18 @@
 # 更新日志 / Changelog
 
+## 未发布
+
+✨ 新增
+
+- 片头片尾 STRM 支持（Emby 4.11）：原生片头/片尾检测对 `.strm` 条目生效，检测与调度仍走 Emby 原生任务；新增统一刮削任务，按顺序查询 TheOtherDB（TODB）、IntroDB、TheIntroDB（TIDB）并写入 `#DB` 标记，默认 `Todb,IntroDb,Tidb`（电影先查 TheIntroDB），第一个同时提供片头与片尾的源整条采用，否则按字段互补
+- 播放时按标记跳过片头片尾并写入 `#SA` 标记；刷新元数据后自动恢复原有的片头片尾标记
+- 新增「片头片尾」设置页（片头与片尾检测 / 刮削 / 播放三组）与「清除片头片尾标记」操作；TODB 源支持可选播放密钥（Bearer，提高调用限额）
+
+🐛 修复
+
+- TheOtherDB 播放接口位于 Cloudflare 之后，默认 .NET TLS 指纹会被挑战（403）：请求改由系统 curl 发送，URL、请求体、密钥与代理参数写入临时配置文件，不再出现在命令行
+- 片头片尾刮削请求遵循插件「网络代理」设置（Emby 共用客户端、自建 HttpClient 与 curl 子进程同一套路由）；「仅刮削」模式白名单默认补上 IntroDB、TheIntroDB 与 TheOtherDB，旧默认值自动升级
+
 ## StrmAssistantLite v1.0.0.1（2026-12-29）
 
 Lite 首个版本：由 StrmAssistantPlus 4.0.1.11 裁剪而来，只维护 Emby 4.11.0.28 单一基线，使用独立的 PluginId、程序集名与 `StrmAssistantLite*.json` 配置，可与 Plus 同机并存。

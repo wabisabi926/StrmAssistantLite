@@ -1,0 +1,459 @@
+using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller.Entities.TV;
+using MediaBrowser.Controller.Library;
+using MediaBrowser.Controller.Session;
+using MediaBrowser.Model.Entities;
+using MediaBrowser.Model.Logging;
+using MediaBrowser.Model.Querying;
+using MediaBrowser.Model.Session;
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using static StrmAssistant.Options.Utility;
+
+namespace StrmAssistant.IntroSkip
+{
+    /// <summary>
+    /// 播放探测（手动记录）：监听播放事件，根据用户「跳过片头 / 暂停在片尾」的行为写入
+    /// IntroStart/IntroEnd/CreditsStart（#SA 来源）。不判断 IsShortcut，STRM 同样适用。
+    /// </summary>
+    public class PlaySessionMonitor
+    {
+        private readonly ILibraryManager _libraryManager;
+        private readonly IUserManager _userManager;
+        private readonly ISessionManager _sessionManager;
+        private readonly ILogger _logger;
+
+        private readonly TimeSpan _updateInterval = TimeSpan.FromSeconds(10);
+        private readonly ConcurrentDictionary<string, PlaySessionData> _playSessionData = new ConcurrentDictionary<string, PlaySessionData>();
+        // 以 InternalId 作键：不依赖 BaseItem 的相等性实现，字典也不再持有 Episode 引用。
+        private readonly ConcurrentDictionary<long, Task> _ongoingIntroUpdates = new ConcurrentDictionary<long, Task>();
+        private readonly ConcurrentDictionary<long, Task> _ongoingCreditsUpdates = new ConcurrentDictionary<long, Task>();
+        private readonly ConcurrentDictionary<long, DateTime> _lastIntroUpdateTimes = new ConcurrentDictionary<long, DateTime>();
+        private readonly ConcurrentDictionary<long, DateTime> _lastCreditsUpdateTimes = new ConcurrentDictionary<long, DateTime>();
+        private readonly object _introLock = new object();
+        private readonly object _creditsLock = new object();
+
+        public static List<string> LibraryPathsInScope;
+        public static User[] UsersInScope;
+        public static HashSet<string> ClientsInScope;
+
+        public PlaySessionMonitor(ILibraryManager libraryManager, IUserManager userManager,
+            ISessionManager sessionManager)
+        {
+            _logger = Plugin.Instance.Logger;
+            _libraryManager = libraryManager;
+            _userManager = userManager;
+            _sessionManager = sessionManager;
+
+            UpdateLibraryPathsInScope(Plugin.Instance.IntroSkipStore.GetOptions().Playback.LibraryScope);
+            UpdateUsersInScope(Plugin.Instance.IntroSkipStore.GetOptions().Playback.UserScope);
+            UpdateClientInScope(Plugin.Instance.IntroSkipStore.GetOptions().Playback.ClientScope);
+        }
+
+        public void UpdateLibraryPathsInScope(string currentScope)
+        {
+            var validLibraryIds = GetValidLibraryIds(currentScope);
+
+            var libraries = _libraryManager.GetVirtualFolders()
+                .Where(f => (f.CollectionType == CollectionType.TvShows.ToString() || f.CollectionType is null) &&
+                            (!validLibraryIds.Any() || validLibraryIds.Contains(f.Id)))
+                .ToList();
+
+            LibraryPathsInScope = libraries.SelectMany(l => l.Locations)
+                .Select(ls => ls.EndsWith(Path.DirectorySeparatorChar.ToString())
+                    ? ls
+                    : ls + Path.DirectorySeparatorChar)
+                .ToList();
+        }
+
+        public void UpdateLibraryPathsInScope()
+        {
+            UpdateLibraryPathsInScope(Plugin.Instance.IntroSkipStore.GetOptions().Playback.LibraryScope);
+        }
+
+        public void UpdateUsersInScope(string currentScope)
+        {
+            var userIds = currentScope
+                ?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(s => long.TryParse(s, out var id) ? id : 0)
+                .Where(id => id > 0)
+                .ToArray();
+
+            var userQuery = new UserQuery
+            {
+                IsDisabled = false
+            };
+
+            if (userIds != null && userIds.Any())
+            {
+                userQuery.UserIds = userIds;
+                UsersInScope = _userManager.GetUserList(userQuery);
+            }
+            else
+            {
+                UsersInScope = Array.Empty<User>();
+            }
+        }
+
+        public void UpdateClientInScope(string currentScope)
+        {
+            ClientsInScope = new HashSet<string>(
+                (currentScope ?? string.Empty).Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(p => p.Trim()), StringComparer.OrdinalIgnoreCase);
+        }
+
+        public void Initialize()
+        {
+            Dispose();
+
+            _sessionManager.PlaybackStart += OnPlaybackStart;
+            _sessionManager.PlaybackProgress += OnPlaybackProgress;
+            _sessionManager.PlaybackStopped += OnPlaybackStopped;
+        }
+
+        private void OnPlaybackStart(object sender, PlaybackProgressEventArgs e)
+        {
+            if (!(e.Item is Episode episode) || !e.PlaybackPositionTicks.HasValue || !episode.IndexNumber.HasValue ||
+                !(episode.ParentIndexNumber > 0))
+            {
+                return;
+            }
+
+            var options = Plugin.Instance.IntroSkipStore.GetOptions();
+
+            _logger.Info("IntroSkip - Client Name: " + e.ClientName);
+            _logger.Info("IntroSkip - Allowed Clients: " + options.Playback.ClientScope);
+
+            var intoSkipLibraryScope = string.Join(", ",
+                options.Playback.LibraryScope?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(v => options.Playback.LibraryList
+                        .FirstOrDefault(option => option.Value == v)
+                        ?.Name) ?? Enumerable.Empty<string>());
+            _logger.Info("IntroSkip - LibraryScope is set to {0}",
+                string.IsNullOrEmpty(intoSkipLibraryScope) ? "ALL" : intoSkipLibraryScope);
+
+            var introSkipUserScope = string.Join(", ",
+                options.Playback.UserScope?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(v => options.Playback.UserList
+                        .FirstOrDefault(option => option.Value == v)
+                        ?.Name) ?? Enumerable.Empty<string>());
+            _logger.Info("IntroSkip - UserScope is set to {0}",
+                string.IsNullOrEmpty(introSkipUserScope) ? "ALL" : introSkipUserScope);
+
+            _playSessionData.TryRemove(e.PlaySessionId, out _);
+            var playSessionData = GetPlaySessionData(e);
+            if (playSessionData is null)
+            {
+                _logger.Info("IntroSkip - No detection as not in scope");
+                return;
+            }
+
+            playSessionData.PlaybackStartTicks = e.PlaybackPositionTicks.Value;
+            playSessionData.PreviousPositionTicks = e.PlaybackPositionTicks.Value;
+            playSessionData.PreviousEventTime = DateTime.UtcNow;
+
+            if (playSessionData.NoDetectionButReset)
+            {
+                _logger.Info("IntroSkip - No detection but allows pause to reset");
+                return;
+            }
+
+            if (playSessionData.IntroStart.HasValue && playSessionData.CreditsStart.HasValue)
+            {
+                _logger.Info("IntroSkip - Intro marker and Credits marker already exist");
+            }
+            else
+            {
+                _logger.Info("Playback start time: " +
+                             new TimeSpan(playSessionData.PlaybackStartTicks).ToString(@"hh\:mm\:ss\.fff"));
+                _logger.Info("IntroSkip - Detection Started");
+                _logger.Info("IntroSkip - Intro marker is " +
+                             (playSessionData.IntroStart.HasValue ? "available" : "not available"));
+                _logger.Info("IntroSkip - Credits marker is " +
+                             (playSessionData.CreditsStart.HasValue ? "available" : "not available"));
+            }
+        }
+
+        private void OnPlaybackProgress(object sender, PlaybackProgressEventArgs e)
+        {
+            if (!(e.Item is Episode episode) || e.EventName != ProgressEvent.TimeUpdate && e.EventName != ProgressEvent.Unpause &&
+                e.EventName != ProgressEvent.PlaybackRateChange && e.EventName != ProgressEvent.Pause ||
+                !e.PlaybackPositionTicks.HasValue || e.PlaybackPositionTicks.Value == 0)
+                return;
+
+            var playSessionData = GetPlaySessionData(e);
+            if (playSessionData is null) return;
+
+            var currentPositionTicks = e.PlaybackPositionTicks.Value;
+            var currentEventTime = DateTime.UtcNow;
+            var introStart = playSessionData.IntroStart;
+            var introEnd = playSessionData.IntroEnd;
+            var creditsStart = playSessionData.CreditsStart;
+
+            if (!playSessionData.NoDetectionButReset && e.EventName == ProgressEvent.TimeUpdate && !introEnd.HasValue)
+            {
+                var elapsedTime = (currentEventTime - playSessionData.PreviousEventTime).TotalSeconds;
+                var positionTimeDiff = TimeSpan.FromTicks(currentPositionTicks - playSessionData.PreviousPositionTicks)
+                    .TotalSeconds;
+
+                if (Math.Abs(positionTimeDiff) - elapsedTime > 5 &&
+                    currentPositionTicks < playSessionData.MaxIntroDurationTicks)
+                {
+                    _logger.Info(
+                        positionTimeDiff > 0
+                            ? "Fast-forward {0} seconds by {1}."
+                            : "Rewind {0} seconds by {1}.", positionTimeDiff - elapsedTime, e.Session.UserName);
+
+                    if (!playSessionData.FirstJumpPositionTicks.HasValue &&
+                        TimeSpan.FromTicks(playSessionData.PlaybackStartTicks).TotalSeconds < 5 &&
+                        positionTimeDiff > 0) //fast-forward only
+                    {
+                        playSessionData.FirstJumpPositionTicks = playSessionData.PreviousPositionTicks;
+                        if (playSessionData.PreviousPositionTicks > playSessionData.MinOpeningPlotDurationTicks)
+                        {
+                            _logger.Info("First jump start time: " +
+                                         new TimeSpan(playSessionData.FirstJumpPositionTicks.Value).ToString(
+                                             @"hh\:mm\:ss\.fff"));
+                            playSessionData.MaxIntroDurationTicks += playSessionData.PreviousPositionTicks;
+                            _logger.Info("MaxIntroDurationSeconds is extended to: {0} ({1})",
+                                TimeSpan.FromTicks(playSessionData.MaxIntroDurationTicks).TotalSeconds
+                                , TimeSpan.FromTicks(playSessionData.MaxIntroDurationTicks).ToString(@"hh\:mm\:ss\.fff"));
+                        }
+                    }
+
+                    playSessionData.LastJumpPositionTicks = currentPositionTicks;
+                    _logger.Info("Last jump to time: " +
+                                 new TimeSpan(playSessionData.LastJumpPositionTicks.Value).ToString(@"hh\:mm\:ss\.fff"));
+                }
+
+                if (currentPositionTicks >= playSessionData.MaxIntroDurationTicks)
+                {
+                    if (playSessionData.LastJumpPositionTicks.HasValue)
+                    {
+                        UpdateIntroTask(episode, e.Session, playSessionData,
+                            playSessionData.FirstJumpPositionTicks.HasValue &&
+                            playSessionData.FirstJumpPositionTicks.Value > playSessionData.MinOpeningPlotDurationTicks
+                                ? playSessionData.FirstJumpPositionTicks.Value
+                                : new TimeSpan(0, 0, 0).Ticks,
+                            playSessionData.LastJumpPositionTicks.Value);
+                    }
+                }
+
+                playSessionData.PreviousPositionTicks = currentPositionTicks;
+                playSessionData.PreviousEventTime = currentEventTime;
+            }
+
+            if (e.EventName == ProgressEvent.Pause)
+            {
+                playSessionData.LastPauseEventTime = currentEventTime;
+                return;
+            }
+
+            if (e.EventName == ProgressEvent.PlaybackRateChange)
+            {
+                playSessionData.LastPlaybackRateChangeEventTime = currentEventTime;
+                return;
+            }
+
+            if (e.EventName == ProgressEvent.Unpause && playSessionData.LastPauseEventTime.HasValue &&
+                (currentEventTime - playSessionData.LastPauseEventTime.Value).TotalMilliseconds <
+                (playSessionData.LastPlaybackRateChangeEventTime.HasValue ? 1500 : 500))
+            {
+                playSessionData.LastPauseEventTime = null;
+                return;
+            }
+
+            if (!playSessionData.NoDetectionButReset && e.EventName == ProgressEvent.Unpause &&
+                playSessionData.LastPauseEventTime.HasValue &&
+                (currentEventTime - playSessionData.LastPauseEventTime.Value).TotalMilliseconds > 500 &&
+                (currentEventTime - playSessionData.LastPauseEventTime.Value).TotalMilliseconds < 5000 &&
+                introStart.HasValue && introStart.Value < currentPositionTicks && introEnd.HasValue &&
+                currentPositionTicks < Math.Max(playSessionData.MaxIntroDurationTicks, introEnd.Value) &&
+                Math.Abs(TimeSpan.FromTicks(currentPositionTicks - introEnd.Value).TotalMilliseconds) >
+                (playSessionData.LastPlaybackRateChangeEventTime.HasValue ? 500 : 0))
+            {
+                UpdateIntroTask(episode, e.Session, playSessionData, introStart.Value, currentPositionTicks);
+            }
+
+            if (playSessionData.NoDetectionButReset && e.EventName == ProgressEvent.Unpause &&
+                playSessionData.LastPauseEventTime.HasValue &&
+                (currentEventTime - playSessionData.LastPauseEventTime.Value).TotalMilliseconds > 500 &&
+                (currentEventTime - playSessionData.LastPauseEventTime.Value).TotalMilliseconds < 5000 &&
+                currentPositionTicks < playSessionData.MaxIntroDurationTicks &&
+                (!introEnd.HasValue ||
+                 Math.Abs(TimeSpan.FromTicks(currentPositionTicks - introEnd.Value).TotalMilliseconds) >
+                 (playSessionData.LastPlaybackRateChangeEventTime.HasValue ? 500 : 0)))
+            {
+                UpdateIntroTask(episode, e.Session, playSessionData, new TimeSpan(0, 0, 0).Ticks,
+                    currentPositionTicks);
+            }
+
+            if (e.EventName == ProgressEvent.Unpause && episode.RunTimeTicks.HasValue &&
+                playSessionData.LastPauseEventTime.HasValue &&
+                (currentEventTime - playSessionData.LastPauseEventTime.Value).TotalMilliseconds > 500 &&
+                (currentEventTime - playSessionData.LastPauseEventTime.Value).TotalMilliseconds < 5000 &&
+                currentPositionTicks > episode.RunTimeTicks - playSessionData.MaxCreditsDurationTicks &&
+                (creditsStart.HasValue || playSessionData.NoDetectionButReset))
+            {
+                if (episode.RunTimeTicks.Value > currentPositionTicks)
+                {
+                    UpdateCreditsTask(episode, e.Session, playSessionData,
+                        episode.RunTimeTicks.Value - currentPositionTicks);
+                }
+            }
+        }
+
+        private void OnPlaybackStopped(object sender, PlaybackStopEventArgs e)
+        {
+            if (!(e.Item is Episode episode) || !e.PlaybackPositionTicks.HasValue || !episode.RunTimeTicks.HasValue)
+            {
+                // 提前返回也必须清理会话数据，否则异常结束的播放会永久留在字典里
+                RemovePlaySession(e.PlaySessionId);
+                return;
+            }
+
+            var playSessionData = GetPlaySessionData(e);
+
+            // 注意：playSessionData 为 null（不在范围内）时不能直接 return ——
+            // 后面的清理必须照常执行，否则 _lastIntroUpdateTimes 等会残留到下次播放。
+            if (playSessionData != null && !playSessionData.CreditsStart.HasValue)
+            {
+                var currentPositionTicks = e.PlaybackPositionTicks.Value;
+                if (currentPositionTicks > episode.RunTimeTicks - playSessionData.MaxCreditsDurationTicks)
+                {
+                    if (episode.RunTimeTicks.Value > currentPositionTicks)
+                    {
+                        UpdateCreditsTask(episode, e.Session, playSessionData,
+                            episode.RunTimeTicks.Value - currentPositionTicks);
+                    }
+                }
+            }
+
+            RemovePlaySession(e.PlaySessionId);
+
+            var episodeId = episode.InternalId;
+            _lastIntroUpdateTimes.TryRemove(episodeId, out _);
+            _lastCreditsUpdateTimes.TryRemove(episodeId, out _);
+        }
+
+        private void RemovePlaySession(string playSessionId)
+        {
+            if (!string.IsNullOrEmpty(playSessionId)) _playSessionData.TryRemove(playSessionId, out _);
+        }
+
+        private PlaySessionData GetPlaySessionData(PlaybackProgressEventArgs e)
+        {
+            if (!IsLibraryInScope(e.Item) || !IsUserInScope(e.Session.UserInternalId) ||
+                !IsClientInScope(e.ClientName)) return null;
+
+            return _playSessionData.GetOrAdd(e.PlaySessionId, _ => new PlaySessionData(e.Item));
+        }
+
+        public bool IsLibraryInScope(BaseItem item)
+        {
+            return !string.IsNullOrEmpty(item.Path) && LibraryPathsInScope.Any(l => item.Path.StartsWith(l));
+        }
+
+        public bool IsUserInScope(long userInternalId)
+        {
+            if (!UsersInScope.Any())
+                return true;
+
+            return UsersInScope.Any(u => u.InternalId == userInternalId);
+        }
+
+        public bool IsClientInScope(string clientName)
+        {
+            return ClientsInScope.Any(c => clientName.Contains(c, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private void UpdateIntroTask(Episode episode, SessionInfo session, PlaySessionData playSessionData,
+            long introStartPositionTicks, long introEndPositionTicks)
+        {
+            var now = DateTime.UtcNow;
+            var episodeId = episode.InternalId;
+
+            lock (_introLock)
+            {
+                if (_ongoingIntroUpdates.ContainsKey(episodeId)) return;
+
+                if (_lastIntroUpdateTimes.TryGetValue(episodeId, out var lastUpdateTime) &&
+                    now - lastUpdateTime < _updateInterval)
+                    return;
+
+                var task = new Task(() =>
+                {
+                    try
+                    {
+                        Plugin.ChapterApi.UpdateIntro(episode, session, introStartPositionTicks,
+                            introEndPositionTicks);
+                        playSessionData.IntroStart = Plugin.ChapterApi.GetIntroStart(episode);
+                        playSessionData.IntroEnd = Plugin.ChapterApi.GetIntroEnd(episode);
+                    }
+                    catch (Exception e)
+                    {
+                        _logger.Debug(e.Message);
+                        _logger.Debug(e.StackTrace);
+                    }
+                });
+
+                if (_ongoingIntroUpdates.TryAdd(episodeId, task))
+                {
+                    task.ContinueWith(t => { _ongoingIntroUpdates.TryRemove(episodeId, out _); },
+                        TaskContinuationOptions.ExecuteSynchronously);
+                    _lastIntroUpdateTimes[episodeId] = now;
+                    task.Start();
+                }
+            }
+        }
+
+        private void UpdateCreditsTask(Episode episode, SessionInfo session, PlaySessionData playSessionData,
+            long creditsDurationTicks)
+        {
+            var now = DateTime.UtcNow;
+            var episodeId = episode.InternalId;
+
+            lock (_creditsLock)
+            {
+                if (_ongoingCreditsUpdates.ContainsKey(episodeId)) return;
+
+                if (_lastCreditsUpdateTimes.TryGetValue(episodeId, out var lastUpdateTime) &&
+                    now - lastUpdateTime < _updateInterval)
+                    return;
+
+                var task = new Task(() =>
+                {
+                    try
+                    {
+                        Plugin.ChapterApi.UpdateCredits(episode, session, creditsDurationTicks);
+                        playSessionData.CreditsStart = Plugin.ChapterApi.GetCreditsStart(episode);
+                    }
+                    catch (Exception e)
+                    {
+                        _logger.Debug(e.Message);
+                        _logger.Debug(e.StackTrace);
+                    }
+                });
+
+                if (_ongoingCreditsUpdates.TryAdd(episodeId, task))
+                {
+                    task.ContinueWith(t => { _ongoingCreditsUpdates.TryRemove(episodeId, out _); },
+                        TaskContinuationOptions.ExecuteSynchronously);
+                    _lastCreditsUpdateTimes[episodeId] = now;
+                    task.Start();
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            _sessionManager.PlaybackStart -= OnPlaybackStart;
+            _sessionManager.PlaybackProgress -= OnPlaybackProgress;
+            _sessionManager.PlaybackStopped -= OnPlaybackStopped;
+        }
+    }
+}

@@ -178,11 +178,19 @@ namespace StrmAssistant.Tests
         }
 
         [Fact]
-        public void Intro_Groups_AreRemoved()
+        public void Intro_Groups_AreRegistered()
         {
-            // 片头片尾已整体移除：设置页不再有 IntroSkip 组，也不再有对应 Options 类型。
-            Assert.Null(typeof(StrmAssistant.Options.CommunityRatingOptions).Assembly
-                .GetType("StrmAssistant.Options.IntroSkipOptions"));
+            // 片头片尾回归：独立 Options 根类型与 3 个分组（检测 / 播放探测 / 在线刮削）。
+            var options = new StrmAssistant.Options.IntroSkipOptions();
+            var container = (EditObjectContainer)options.CreateEditContainer();
+            var groups = container.EditorRoot.EditorItems.OfType<EditorGroup>().ToList();
+
+            Assert.Equal(new[] { "Fingerprint", "Playback", "Scrape" },
+                groups.Select(g => g.Name).ToArray());
+            Assert.True(options.Fingerprint.UnlockIntroSkip);
+            Assert.Contains(groups.First(g => g.Name == "Scrape").EditorItems,
+                i => NameOrId(i, "TodbApiKey"));
+            Assert.Contains("Todb,IntroDb,Tidb", options.Scrape.UnifiedIntroDbProviders);
         }
 
         [Fact]

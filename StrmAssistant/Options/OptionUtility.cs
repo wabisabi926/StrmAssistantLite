@@ -18,6 +18,7 @@ namespace StrmAssistant.Options
     public static class Utility
     {
         private static HashSet<string> _selectedCatchupTasks = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static HashSet<string> _selectedIntroSkipPreferences = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static string[] _includeItemTypes = Array.Empty<string>();
 
         // 读取枚举成员的本地化描述（DescriptionL）。
@@ -39,6 +40,33 @@ namespace StrmAssistant.Options
         {
             UpdateCatchupScope(Plugin.Instance.MainOptionsStore.GetOptions().TaskConcurrency.CatchupTaskScope);
             UpdateSearchScope(Plugin.Instance.MainOptionsStore.GetOptions().ChineseSearch.SearchScope);
+            UpdateIntroSkipPreferences(Plugin.Instance.IntroSkipStore.GetOptions().Playback.IntroSkipPreferences);
+        }
+
+        public static void UpdateIntroSkipPreferences(string currentPreferences)
+        {
+            _selectedIntroSkipPreferences = new HashSet<string>(
+                currentPreferences?.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries) ??
+                Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+        }
+
+        public static bool IsIntroSkipPreferenceSelected(
+            params IntroSkipPlaybackOptions.IntroSkipPreference[] preferencesToCheck)
+        {
+            return preferencesToCheck.Any(f => _selectedIntroSkipPreferences.Contains(f.ToString()));
+        }
+
+        public static string GetSelectedIntroSkipPreferenceDescription()
+        {
+            return string.Join(", ",
+                _selectedIntroSkipPreferences
+                    .Select(pref =>
+                        Enum.TryParse(pref.Trim(), true, out IntroSkipPlaybackOptions.IntroSkipPreference type)
+                            ? type
+                            : (IntroSkipPlaybackOptions.IntroSkipPreference?)null)
+                    .Where(type => type.HasValue)
+                    .OrderBy(type => type)
+                    .Select(type => GetEnumDescription(type.Value)));
         }
 
         public static void UpdateCatchupScope(string currentScope)

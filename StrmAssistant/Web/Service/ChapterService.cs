@@ -22,6 +22,23 @@ namespace StrmAssistant.Web.Service
             _libraryManager = libraryManager;
         }
 
+        public void Post(ClearIntro request)
+        {
+            if (!Plugin.IsPluginEnabled) return;
+
+            var itemById = _libraryManager.GetItemById(request.Id);
+
+            if (!(itemById is Series || itemById is Season || itemById is Episode || itemById is Movie)) return;
+
+            var episodes = Plugin.ChapterApi.FetchClearChapterImageItems(new List<BaseItem> { itemById });
+
+            foreach (var item in episodes)
+            {
+                Plugin.ChapterApi.RemoveIntroCreditsMarkers(item);
+                _logger.Info("IntroSkipClear - " + item.Name + " - " + item.Path);
+            }
+        }
+
         public void Post(ClearChapterImages request)
         {
             if (!Plugin.IsPluginEnabled) return;

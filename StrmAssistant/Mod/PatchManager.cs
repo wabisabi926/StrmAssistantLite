@@ -51,6 +51,8 @@ namespace StrmAssistant.Mod
         public static HdrStaticMetadata HdrStaticMetadata;
         public static DoubanRatingRefresh DoubanRatingRefresh;
         public static ServerSideVersionLabel ServerSideVersionLabel;
+        public static UnlockIntroSkip UnlockIntroSkip;
+        public static IntroMarkerProtector IntroMarkerProtector;
 
         private static readonly HashSet<Type> OptionalFeatureTypes = new HashSet<Type>
         {
@@ -137,6 +139,8 @@ namespace StrmAssistant.Mod
             HdrStaticMetadata = new HdrStaticMetadata();
             DoubanRatingRefresh = new DoubanRatingRefresh();
             ServerSideVersionLabel = new ServerSideVersionLabel();
+            IntroMarkerProtector = new IntroMarkerProtector();
+            UnlockIntroSkip = new UnlockIntroSkip();
 
             // ★ 总览日志：遍历所有 PatchTracker，打印每个模块的最终状态（Info 级别，无需开启 DebugMode）
             try
