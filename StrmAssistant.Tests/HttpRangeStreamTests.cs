@@ -301,8 +301,7 @@ namespace StrmAssistant.Tests
                 _contentRangeOffset = contentRangeOffset;
                 _shortBodyBytes = shortBodyBytes;
 
-                _listener = new TcpListener(IPAddress.Loopback, 0);
-                _listener.Start();
+                _listener = LoopbackListener.Start();
 
                 var port = ((IPEndPoint)_listener.LocalEndpoint).Port;
                 Url = $"http://127.0.0.1:{port}/test.iso";
@@ -319,8 +318,7 @@ namespace StrmAssistant.Tests
                 _supportsRange = true;
                 _stallBodyMs = 0;
 
-                _listener = new TcpListener(IPAddress.Loopback, 0);
-                _listener.Start();
+                _listener = LoopbackListener.Start();
 
                 var port = ((IPEndPoint)_listener.LocalEndpoint).Port;
                 Url = $"http://127.0.0.1:{port}/test.iso";

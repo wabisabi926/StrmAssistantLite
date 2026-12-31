@@ -55,8 +55,7 @@ namespace StrmAssistant.Tests
         public async Task DownloadRange_EnforcesHeaderAndBodyBudgets(bool sendHeaders, bool sendBody)
         {
             var path = Path.Combine(Path.GetTempPath(), "strm-range-" + Guid.NewGuid().ToString("N"));
-            var listener = new TcpListener(IPAddress.Loopback, 0);
-            listener.Start();
+            var listener = LoopbackListener.Start();
             var port = ((IPEndPoint)listener.LocalEndpoint).Port;
             // 在当前线程先把 Accept 挂起：不能等到 Task.Run 委托里再调用，
             // 否则高负载下线程池调度延迟可能让 finally 的 Stop() 先执行，
