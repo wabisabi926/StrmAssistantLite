@@ -65,6 +65,28 @@ namespace StrmAssistant.Tests
                 IntroDbApi.ParseUnifiedProviders("IntroDb,Todb,Tidb"));
         }
 
+        [Theory]
+        [InlineData("IntroDb,Tidb")]
+        [InlineData("IntroDb,Tidb,Todb")]
+        [InlineData("Todb,IntroDb,Tidb")]
+        public void TryNormalizeLegacyProviderOrder_NormalizesLegacyDefaults(string raw)
+        {
+            Assert.True(IntroDbApi.TryNormalizeLegacyProviderOrder(raw, out var normalized));
+            Assert.Equal("IntroDb,Todb,Tidb", normalized);
+        }
+
+        [Theory]
+        [InlineData("Todb,Tidb,IntroDb")]
+        [InlineData("IntroDb,Todb,Tidb")]
+        [InlineData("IntroDb")]
+        [InlineData("")]
+        [InlineData(null)]
+        public void TryNormalizeLegacyProviderOrder_KeepsCustomAndEmpty(string raw)
+        {
+            Assert.False(IntroDbApi.TryNormalizeLegacyProviderOrder(raw, out var normalized));
+            Assert.Null(normalized);
+        }
+
         [Fact]
         public void OrderProviders_DefaultConfig_MoviePutsTidbFirst_TvKeepsOrder()
         {

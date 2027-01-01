@@ -1,5 +1,13 @@
 # 更新日志 / Changelog
 
+## StrmAssistantLite v1.0.0.8（2027-01-01）
+
+🔄 调整
+
+- 在线刮削默认数据源顺序改为 `IntroDb,Todb,Tidb`（原 `Todb,IntroDb,Tidb`，对齐 Plus 4.0.4.1）：第一个同时提供片头与片尾的源整条采用，否则按字段互补；电影始终先查 TheIntroDB
+- 旧默认值（`IntroDb,Tidb`、`IntroDb,Tidb,Todb`、Lite 旧默认 `Todb,IntroDb,Tidb`）解析时自动归一为新默认；保存设置时也会把旧默认写回为新默认，避免设置页继续显示旧值而运行按新默认。自定义顺序保持不变（注意 `Todb,IntroDb,Tidb` 已按旧默认归一，想让 Todb 优先请填 `Todb,Tidb,IntroDb`）
+- 文案统一 TheOtherDB（三语）：启用刮削说明改为「从 TheOtherDB、IntroDB、TheIntroDB 补齐缺失标记」；密钥名称改为 `TheOtherDB API Key`，说明改为「TheOtherDB（TODB）的 Key，按 TMDb ID 查询；留空使用公共限额」；源顺序说明同步新默认与国内内容建议
+
 ## StrmAssistantLite v1.0.0.7（2027-01-01）
 
 🔄 调整

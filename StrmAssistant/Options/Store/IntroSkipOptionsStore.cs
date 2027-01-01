@@ -2,6 +2,7 @@ using Emby.Web.GenericEdit.Common;
 using Emby.Web.GenericEdit.PropertyDiff;
 using MediaBrowser.Common;
 using MediaBrowser.Model.Logging;
+using StrmAssistant.Common;
 using StrmAssistant.Mod;
 using StrmAssistant.Options.UIBaseClasses.Store;
 using System;
@@ -65,6 +66,13 @@ namespace StrmAssistant.Options.Store
 
                 options.Scrape.LibraryScope = FilterScope(options.Scrape.LibraryScope, options.Scrape.LibraryList,
                     nameof(IntroSkipScrapeOptions.LibraryScope));
+
+                // 旧默认源顺序保存时写回新默认（IntroDb,Todb,Tidb），避免设置页显示旧值而运行按新默认
+                if (IntroDbApi.TryNormalizeLegacyProviderOrder(options.Scrape.UnifiedIntroDbProviders,
+                        out var normalizedProviders))
+                {
+                    options.Scrape.UnifiedIntroDbProviders = normalizedProviders;
+                }
 
                 var changes = PropertyChangeDetector.DetectObjectPropertyChanges(IntroSkipOptions, options);
                 _pendingChangedProperties.UnionWith(changes.Select(c => c.PropertyName));

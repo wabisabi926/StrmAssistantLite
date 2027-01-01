@@ -6,6 +6,10 @@
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 
+## ✅ StrmAssistantLite 1.0.0.8 已完成（2027-01-01）
+
+- 在 1.0.0.7（默认顺序对齐 Plus：`IntroDb,Todb,Tidb`，旧默认归一，TheOtherDB 三语文案统一）基础上，设置保存时把旧默认顺序写回新默认，避免设置页显示旧值而运行按新默认；单测 879 通过。
+
 ## ✅ StrmAssistantLite 1.0.0.7 已完成（2027-01-01）
 
 - 对齐 Plus 4.0.4.1：在线刮削默认源顺序改为 `IntroDb,Todb,Tidb`；旧默认 `IntroDb,Tidb` / `IntroDb,Tidb,Todb` / Lite 旧默认 `Todb,IntroDb,Tidb` 解析时归一到新默认，自定义顺序保持（`Todb,IntroDb,Tidb` 已被归一，想 Todb 优先请用 `Todb,Tidb,IntroDb`）。

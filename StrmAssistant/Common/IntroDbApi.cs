@@ -409,9 +409,9 @@ namespace StrmAssistant.Common
         /// 其它自定义顺序保持不变。注意：想 Todb 优先请设 "Todb,Tidb,IntroDb"，
         /// "Todb,IntroDb,Tidb" 已被视为旧默认（Lite 1.0.0.2–1.0.0.6 默认值），会被归一到 IntroDb 先。
         /// </summary>
-        internal static List<string> ParseUnifiedProviders(string raw)
+        private static List<string> ParseProviderTokens(string raw)
         {
-            var list = (raw ?? string.Empty)
+            return (raw ?? string.Empty)
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
                 .Select(p => p.Trim())
                 .Where(p => p.Equals("IntroDb", StringComparison.OrdinalIgnoreCase) ||
@@ -421,22 +421,44 @@ namespace StrmAssistant.Common
                     p.Equals("Todb", StringComparison.OrdinalIgnoreCase) ? "Todb" : "IntroDb")
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
+        }
+
+        /// <summary>
+        /// 旧默认统一归一到当前默认（IntroDb,Todb,Tidb）：
+        ///   IntroDb,Tidb       —— Plus 时代默认
+        ///   IntroDb,Tidb,Todb  —— Plus 4.0.3–4.0.4 默认
+        ///   Todb,IntroDb,Tidb  —— Lite 1.0.0.2–1.0.0.6 默认
+        /// </summary>
+        private static bool IsLegacyDefaultOrder(IList<string> list)
+        {
+            return (list.Count == 2 && list[0] == "IntroDb" && list[1] == "Tidb") ||
+                   (list.Count == 3 && list[0] == "IntroDb" && list[1] == "Tidb" && list[2] == "Todb") ||
+                   (list.Count == 3 && list[0] == "Todb" && list[1] == "IntroDb" && list[2] == "Tidb");
+        }
+
+        /// <summary>
+        /// 配置保存时使用：若保存的源顺序是旧默认值，写回为新默认，避免设置页继续显示旧值但运行按新默认。
+        /// 自定义顺序或空值返回 false（原值不动）。
+        /// </summary>
+        internal static bool TryNormalizeLegacyProviderOrder(string raw, out string normalized)
+        {
+            normalized = null;
+            var list = ParseProviderTokens(raw);
+            if (list.Count == 0 || !IsLegacyDefaultOrder(list)) return false;
+            normalized = DefaultProviderList;
+            return true;
+        }
+
+        internal static List<string> ParseUnifiedProviders(string raw)
+        {
+            var list = ParseProviderTokens(raw);
 
             if (list.Count == 0)
             {
                 return DefaultProviderList.Split(',').ToList();
             }
 
-            // 旧默认统一归一到当前默认（IntroDb,Todb,Tidb）：
-            //   IntroDb,Tidb       —— Plus 时代默认
-            //   IntroDb,Tidb,Todb  —— Plus 4.0.3–4.0.4 默认
-            //   Todb,IntroDb,Tidb  —— Lite 1.0.0.2–1.0.0.6 默认
-            var isLegacyDefault =
-                (list.Count == 2 && list[0] == "IntroDb" && list[1] == "Tidb") ||
-                (list.Count == 3 && list[0] == "IntroDb" && list[1] == "Tidb" && list[2] == "Todb") ||
-                (list.Count == 3 && list[0] == "Todb" && list[1] == "IntroDb" && list[2] == "Tidb");
-
-            if (isLegacyDefault)
+            if (IsLegacyDefaultOrder(list))
             {
                 return DefaultProviderList.Split(',').ToList();
             }
