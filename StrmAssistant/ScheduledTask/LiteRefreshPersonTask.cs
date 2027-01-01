@@ -17,7 +17,7 @@ using static StrmAssistant.Common.LanguageUtility;
 
 namespace StrmAssistant.ScheduledTask
 {
-    public class RefreshPersonTask : IScheduledTask
+    public class LiteRefreshPersonTask : IScheduledTask
     {
         private readonly ILogger _logger;
         private readonly ILibraryManager _libraryManager;
@@ -26,7 +26,7 @@ namespace StrmAssistant.ScheduledTask
             new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "tmdb", "imdb", "tvdb" };
         private static readonly Random Random = new Random();
 
-        public RefreshPersonTask(ILibraryManager libraryManager)
+        public LiteRefreshPersonTask(ILibraryManager libraryManager)
         {
             _logger = Plugin.Instance.Logger;
             _libraryManager = libraryManager;
@@ -310,7 +310,7 @@ namespace StrmAssistant.ScheduledTask
         public string Category => Resources.ResourceManager.GetString("ScheduledTask_Category_Metadata",
             Plugin.Instance.DefaultUICulture);
 
-        public string Key => "RefreshPersonTask";
+        public string Key => "StrmAssistantLiteRefreshPersonTask";
 
         public string Description => Resources.ResourceManager.GetString(
             "RefreshPersonTask_Description_Refreshes_and_repairs_Chinese_actors", Plugin.Instance.DefaultUICulture);

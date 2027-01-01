@@ -13,7 +13,7 @@ namespace StrmAssistant.ScheduledTask
     /// 并按勾选应用徽章评分 / ProviderIds 评分输出 / 简介 / 演员 / 海报 / MdbList。
     /// 社区评分由「社区评分来源」决定；仅当来源=豆瓣时顺带写 CommunityRating，否则不动。
     /// </summary>
-    public class BuildDoubanCacheTask : IScheduledTask
+    public class LiteBuildDoubanCacheTask : IScheduledTask
     {
         private readonly ILogger _logger = Plugin.Instance.Logger;
 
@@ -33,7 +33,7 @@ namespace StrmAssistant.ScheduledTask
             Resources.ResourceManager.GetString("ScheduledTask_Category_Metadata",
                 Plugin.Instance.DefaultUICulture);
 
-        public string Key => "BuildDoubanCacheTask";
+        public string Key => "StrmAssistantLiteBuildDoubanCacheTask";
 
         public string Description => Resources.ResourceManager.GetString(
             "BuildDoubanCacheTask_Description_Pre_fetches_Douban_subject_data_for_movies_and_series_into_the_local_cache__Cached_items_are_skipped",

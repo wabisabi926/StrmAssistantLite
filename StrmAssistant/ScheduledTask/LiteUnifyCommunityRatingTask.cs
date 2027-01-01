@@ -16,9 +16,9 @@ namespace StrmAssistant.ScheduledTask
     ///
     /// 评分覆盖可重跑。默认不自动触发，由管理员在计划任务页手动运行。
     /// </summary>
-    public class UnifyCommunityRatingTask : IScheduledTask
+    public class LiteUnifyCommunityRatingTask : IScheduledTask
     {
-        public string Key => "UnifyCommunityRatingTask";
+        public string Key => "StrmAssistantLiteUnifyCommunityRatingTask";
 
         public string Name => Resources.ResourceManager.GetString(
             "UnifyCommunityRatingTask_Name_Unify_Community_Rating", Plugin.Instance.DefaultUICulture);

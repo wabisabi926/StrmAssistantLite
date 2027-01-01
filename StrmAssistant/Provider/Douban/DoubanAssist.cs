@@ -446,7 +446,7 @@ namespace StrmAssistant.Provider.Douban
 
         /// <summary>
         /// 扫库后补全豆瓣 ID：只处理**缺失 ID** 的条目。
-        /// 已有 ID 的条目跳过——它们的评分刷新由条目事件与 BuildDoubanCacheTask 负责，
+        /// 已有 ID 的条目跳过——它们的评分刷新由条目事件与 LiteBuildDoubanCacheTask 负责，
         /// 否则每次扫库都要把整库重跑一遍。上次失败的条目会被优先重试。
         /// </summary>
         public async Task PopulateDoubanIdsAsync(IProgress<double> progress, CancellationToken cancellationToken)

@@ -15,12 +15,12 @@ using System.Threading.Tasks;
 
 namespace StrmAssistant.ScheduledTask
 {
-    public class RestoreMediaInfoTask : IScheduledTask
+    public class LiteRestoreMediaInfoTask : IScheduledTask
     {
         private readonly ILogger _logger = Plugin.Instance.Logger;
         private readonly IFileSystem _fileSystem;
 
-        public RestoreMediaInfoTask(IFileSystem fileSystem)
+        public LiteRestoreMediaInfoTask(IFileSystem fileSystem)
         {
             _fileSystem = fileSystem;
         }
@@ -157,7 +157,7 @@ namespace StrmAssistant.ScheduledTask
         public string Category => Resources.ResourceManager.GetString("ScheduledTask_Category_MediaInfo",
             Plugin.Instance.DefaultUICulture);
 
-        public string Key => "MediaInfoRestoreTask";
+        public string Key => "StrmAssistantLiteMediaInfoRestoreTask";
 
         public string Description => Resources.ResourceManager.GetString(
             "RestoreMediaInfoTask_Description_Restores_media_info_from_JSON_file", Plugin.Instance.DefaultUICulture);

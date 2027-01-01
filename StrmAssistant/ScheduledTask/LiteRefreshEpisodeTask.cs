@@ -11,7 +11,7 @@ using static StrmAssistant.Options.Utility;
 
 namespace StrmAssistant.ScheduledTask
 {
-    public class RefreshEpisodeTask : IScheduledTask, IConfigurableScheduledTask
+    public class LiteRefreshEpisodeTask : IScheduledTask, IConfigurableScheduledTask
     {
         private readonly ILogger _logger = Plugin.Instance.Logger;
 
@@ -118,7 +118,7 @@ namespace StrmAssistant.ScheduledTask
         public string Category => Resources.ResourceManager.GetString("ScheduledTask_Category_Metadata",
             Plugin.Instance.DefaultUICulture);
 
-        public string Key => "EpisodeRefreshTask";
+        public string Key => "StrmAssistantLiteEpisodeRefreshTask";
 
         public string Description => Resources.ResourceManager.GetString(
             "EpisodeRefreshTask_Description_Refresh_metadata_for_episodes_missing_overview",

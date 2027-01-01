@@ -18,12 +18,12 @@ namespace StrmAssistant.ScheduledTask
     /// <summary>
     /// 从 TODB / IntroDB / TheIntroDB 批量刮削缺失的片头片尾标记（剧集 + 电影），供手动按需执行。
     /// </summary>
-    public class ScrapeIntroDbTask : IScheduledTask
+    public class LiteScrapeIntroDbTask : IScheduledTask
     {
         private readonly ILibraryManager _libraryManager;
         private readonly ILogger _logger;
 
-        public ScrapeIntroDbTask(ILibraryManager libraryManager)
+        public LiteScrapeIntroDbTask(ILibraryManager libraryManager)
         {
             _logger = Plugin.Instance.Logger;
             _libraryManager = libraryManager;
@@ -149,7 +149,7 @@ namespace StrmAssistant.ScheduledTask
         public string Category => Resources.ResourceManager.GetString("ScheduledTask_Category_IntroCredits",
             Plugin.Instance.DefaultUICulture);
 
-        public string Key => "ScrapeIntroDbTask";
+        public string Key => "StrmAssistantLiteScrapeIntroDbTask";
 
         public string Description => Resources.ResourceManager.GetString(
             "ScrapeIntroDbTask_Description_Fills_missing_intro_credits_markers_from_TheIntroDB",

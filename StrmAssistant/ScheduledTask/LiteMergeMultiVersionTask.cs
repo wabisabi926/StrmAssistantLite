@@ -20,9 +20,9 @@ namespace StrmAssistant.ScheduledTask
 {
     public class TriggerMergeMovieTask : ILibraryPostScanTask
     {
-        private readonly MergeMultiVersionTask _task;
+        private readonly LiteMergeMultiVersionTask _task;
         
-        public TriggerMergeMovieTask(MergeMultiVersionTask task) => _task = task;
+        public TriggerMergeMovieTask(LiteMergeMultiVersionTask task) => _task = task;
 
         public Task Run(IProgress<double> progress, CancellationToken cancellationToken)
         {
@@ -32,7 +32,7 @@ namespace StrmAssistant.ScheduledTask
         }
     }
 
-    public class MergeMultiVersionTask : IScheduledTask, IConfigurableScheduledTask
+    public class LiteMergeMultiVersionTask : IScheduledTask, IConfigurableScheduledTask
     {
         private readonly ILogger _logger;
         private readonly ILibraryManager _libraryManager;
@@ -43,7 +43,7 @@ namespace StrmAssistant.ScheduledTask
 
         public static readonly AsyncLocal<CollectionFolder> CurrentScanLibrary = new AsyncLocal<CollectionFolder>();
 
-        public MergeMultiVersionTask(ILibraryManager libraryManager, IProviderManager providerManager)
+        public LiteMergeMultiVersionTask(ILibraryManager libraryManager, IProviderManager providerManager)
         {
             _logger = Plugin.Instance.Logger;
             _libraryManager = libraryManager;
@@ -167,7 +167,7 @@ namespace StrmAssistant.ScheduledTask
         public string Category => Resources.ResourceManager.GetString("ScheduledTask_Category_MultiVersion",
             Plugin.Instance.DefaultUICulture);
 
-        public string Key => "MergeMultiVersionTask";
+        public string Key => "StrmAssistantLiteMergeMultiVersionTask";
 
         public string Description => Resources.ResourceManager.GetString(
             "MergeMovieTask_Description_Merge_movies_per_library_or_across_libraries_per_preference",

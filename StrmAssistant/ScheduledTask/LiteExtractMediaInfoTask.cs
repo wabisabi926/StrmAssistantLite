@@ -12,7 +12,7 @@ using static StrmAssistant.Options.MediaInfoExtractOptions;
 
 namespace StrmAssistant.ScheduledTask
 {
-    public class ExtractMediaInfoTask : IScheduledTask
+    public class LiteExtractMediaInfoTask : IScheduledTask
     {
         private readonly ILogger _logger = Plugin.Instance.Logger;
 
@@ -169,7 +169,7 @@ namespace StrmAssistant.ScheduledTask
             Resources.ResourceManager.GetString("ScheduledTask_Category_MediaInfo",
                 Plugin.Instance.DefaultUICulture);
 
-        public string Key => "MediaInfoExtractTask";
+        public string Key => "StrmAssistantLiteMediaInfoExtractTask";
 
         public string Description => Resources.ResourceManager.GetString(
             "ExtractMediaInfoTask_Description_Extracts_media_info_from_videos_and_audios",

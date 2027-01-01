@@ -13,7 +13,7 @@ namespace StrmAssistant.Tests
         public void ShouldScrapeMovie_OnlySkipsWhenExternalIntroAndCreditsExist(
             bool hasNonDbIntro, bool hasCredits, bool expected)
         {
-            Assert.Equal(expected, ScrapeIntroDbTask.ShouldScrapeMovie(hasNonDbIntro, hasCredits));
+            Assert.Equal(expected, LiteScrapeIntroDbTask.ShouldScrapeMovie(hasNonDbIntro, hasCredits));
         }
     }
 }

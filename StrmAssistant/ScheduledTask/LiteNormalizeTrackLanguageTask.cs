@@ -20,9 +20,9 @@ namespace StrmAssistant.ScheduledTask
     /// AudioLanguagePreference / SubtitleLanguagePreference / SubtitleMode 自然生效。
     /// 开关关闭时任务直接退出，行为与现状一致。
     /// </summary>
-    public class NormalizeTrackLanguageTask : IScheduledTask
+    public class LiteNormalizeTrackLanguageTask : IScheduledTask
     {
-        public string Key => "NormalizeTrackLanguageTask";
+        public string Key => "StrmAssistantLiteNormalizeTrackLanguageTask";
 
         public string Name => Resources.ResourceManager.GetString(
             "NormalizeTrackLanguageTask_Name_Normalize_Track_Language", Plugin.Instance.DefaultUICulture);

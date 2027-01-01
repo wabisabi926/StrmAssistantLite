@@ -57,7 +57,7 @@ namespace StrmAssistant.Common
         /// <summary>
         /// 规范化一个条目上全部外挂音轨与字幕，返回实际修正的轨道数。
         /// 仅在确有变化时落库，并按需同步重写 *-mediainfo.json——
-        /// 否则 RestoreMediaInfoTask 会用旧 json 把修正覆盖回去。
+        /// 否则 LiteRestoreMediaInfoTask 会用旧 json 把修正覆盖回去。
         /// </summary>
         public int NormalizeTrackLanguages(BaseItem item, bool persistMediaInfo)
         {

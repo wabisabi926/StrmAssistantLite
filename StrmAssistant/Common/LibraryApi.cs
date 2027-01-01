@@ -465,7 +465,7 @@ namespace StrmAssistant.Common
 
             if (!auto.AutoExtractOnScan) return;
 
-            if (StrmAssistant.ScheduledTask.ExtractMediaInfoTask.IsRunning)
+            if (StrmAssistant.ScheduledTask.LiteExtractMediaInfoTask.IsRunning)
             {
                 _logger.Info("MediaInfoExtract - Auto catch-up skipped: the scheduled task is running");
                 return;
@@ -572,7 +572,7 @@ namespace StrmAssistant.Common
                         }
                         else if (result is null)
                         {
-                            // 与 ExtractMediaInfoTask 保持一致：Restore 模式下 null（无 json 可恢复）
+                            // 与 LiteExtractMediaInfoTask 保持一致：Restore 模式下 null（无 json 可恢复）
                             // 是预期路径，不应计入重试失败
                             if (!mediaInfoRestoreMode)
                             {

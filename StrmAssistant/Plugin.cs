@@ -460,10 +460,10 @@ namespace StrmAssistant
                                         VersionMergeOptions.MergeSeriesScopeOption.GlobalScope ||
                                         library.CollectionType is null))
                 {
-                    MergeMultiVersionTask.CurrentScanLibrary.Value = library;
+                    LiteMergeMultiVersionTask.CurrentScanLibrary.Value = library;
 
                     var mergeMoviesTask = _taskManager.ScheduledTasks.FirstOrDefault(t =>
-                        t.ScheduledTask is MergeMultiVersionTask);
+                        t.ScheduledTask is LiteMergeMultiVersionTask);
 
                     if (mergeMoviesTask != null)
                     {

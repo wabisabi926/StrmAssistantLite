@@ -121,7 +121,7 @@ namespace StrmAssistant.Mod
 
         // --- 以下逻辑保持功能性不变 ---
 
-        private static TimeSpan GetPersonCacheTime() => RefreshPersonTask.IsRunning ? TimeSpan.FromHours(48) : MetadataApi.DefaultCacheTime;
+        private static TimeSpan GetPersonCacheTime() => LiteRefreshPersonTask.IsRunning ? TimeSpan.FromHours(48) : MetadataApi.DefaultCacheTime;
 
         [HarmonyTranspiler]
         private static IEnumerable<CodeInstruction> EnsurePersonInfoAsyncTranspiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
@@ -150,9 +150,9 @@ namespace StrmAssistant.Mod
         [HarmonyPrefix]
         private static bool PersonImportDataPrefix(Person item, object info, bool isFirstLanguage)
         {
-            if (!RefreshPersonTask.IsRunning) return true;
+            if (!LiteRefreshPersonTask.IsRunning) return true;
             var t = Traverse.Create(info);
-            if (t.Property("adult").GetValue<bool>() && RefreshPersonTask.NoAdult) return true;
+            if (t.Property("adult").GetValue<bool>() && LiteRefreshPersonTask.NoAdult) return true;
 
             var name = t.Property("name").GetValue<string>();
             var pBirth = t.Property("place_of_birth").GetValue<string>();

@@ -6,6 +6,11 @@
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 
+## ✅ StrmAssistantLite 1.0.0.6 已完成（2027-01-01）
+
+- 其余 10 个计划任务（豆瓣缓存、剧集刷新、媒体信息提取/持久化/恢复、多版本合并、音轨字幕语言、人物刷新、片头片尾刮削、社区评分统一）统一改为 Lite 专属类型 `LiteXxxTask` + 专属 Key `StrmAssistantLiteXxxTask`，消除与 Plus 同名任务共用任务 Id 的冲突；新增守卫测试（反射任务类型名 + 源码文件名/Key 前缀，共 867 通过）。
+- 实机验证（1.0.0.6 部署）：任务列表 Lite 11 个任务与 Plus 任务并存且 Id 互不相同。
+
 ## ✅ StrmAssistantLite 1.0.0.5 已完成（2026-12-31）
 
 - 「检查插件更新」任务改为 Lite 专属类型 `LitePluginUpdateTask` + 专属 Key `StrmAssistantLitePluginUpdateTask`：实机确认 Emby 任务 Id 由任务类型生成，Plus 与 Lite 的同名任务类会共用同一 Id（任务列表两条同 Id，执行时后加载者生效）；仅改 Key 无效。

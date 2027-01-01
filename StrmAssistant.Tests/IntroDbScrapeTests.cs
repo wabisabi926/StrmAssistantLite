@@ -54,7 +54,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void MovieQuery_AppliesScrapeLibraryScope()
         {
-            var query = ScrapeIntroDbTask.CreateMovieQuery(new[] { @"D:\MoviesA", @"D:\MoviesB" });
+            var query = LiteScrapeIntroDbTask.CreateMovieQuery(new[] { @"D:\MoviesA", @"D:\MoviesB" });
 
             Assert.Equal(new[] { @"D:\MoviesA", @"D:\MoviesB" }, query.PathStartsWithAny);
         }
@@ -62,7 +62,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void MovieQuery_NoScopeKeepsAllMovies()
         {
-            var query = ScrapeIntroDbTask.CreateMovieQuery(Array.Empty<string>());
+            var query = LiteScrapeIntroDbTask.CreateMovieQuery(Array.Empty<string>());
 
             Assert.Empty(query.PathStartsWithAny);
         }

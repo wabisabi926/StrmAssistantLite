@@ -19,7 +19,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void UnifyTask_HasNoDryRunGuard()
         {
-            var source = RepoFile("StrmAssistant/ScheduledTask/UnifyCommunityRatingTask.cs");
+            var source = RepoFile("StrmAssistant/ScheduledTask/LiteUnifyCommunityRatingTask.cs");
 
             Assert.DoesNotContain("DryRunMode", source);
             Assert.DoesNotContain("dry-run", source, StringComparison.OrdinalIgnoreCase);

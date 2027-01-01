@@ -11,12 +11,12 @@ using System.Threading.Tasks;
 
 namespace StrmAssistant
 {
-    public class PersistMediaInfoTask: IScheduledTask
+    public class LitePersistMediaInfoTask: IScheduledTask
     {
         private readonly ILogger _logger;
         private readonly IFileSystem _fileSystem;
 
-        public PersistMediaInfoTask(IFileSystem fileSystem)
+        public LitePersistMediaInfoTask(IFileSystem fileSystem)
         {
             _logger = Plugin.Instance.Logger;
             _fileSystem = fileSystem;
@@ -119,7 +119,7 @@ namespace StrmAssistant
         public string Category => Resources.ResourceManager.GetString("ScheduledTask_Category_MediaInfo",
             Plugin.Instance.DefaultUICulture);
 
-        public string Key => "MediaInfoPersistTask";
+        public string Key => "StrmAssistantLiteMediaInfoPersistTask";
 
         public string Description => Resources.ResourceManager.GetString(
             "PersistMediaInfoTask_Description_Persists_media_info_to_json_file", Plugin.Instance.DefaultUICulture);

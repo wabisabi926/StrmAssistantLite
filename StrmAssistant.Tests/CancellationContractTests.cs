@@ -20,11 +20,11 @@ namespace StrmAssistant.Tests
         {
             var files = new[]
             {
-                "StrmAssistant/ScheduledTask/ExtractMediaInfoTask.cs",
-                "StrmAssistant/ScheduledTask/PersistMediaInfoTask.cs",
-                "StrmAssistant/ScheduledTask/RefreshEpisodeTask.cs",
-                "StrmAssistant/ScheduledTask/NormalizeTrackLanguageTask.cs",
-                "StrmAssistant/ScheduledTask/RefreshPersonTask.cs"
+                "StrmAssistant/ScheduledTask/LiteExtractMediaInfoTask.cs",
+                "StrmAssistant/ScheduledTask/LitePersistMediaInfoTask.cs",
+                "StrmAssistant/ScheduledTask/LiteRefreshEpisodeTask.cs",
+                "StrmAssistant/ScheduledTask/LiteNormalizeTrackLanguageTask.cs",
+                "StrmAssistant/ScheduledTask/LiteRefreshPersonTask.cs"
             };
 
             foreach (var file in files)
@@ -38,7 +38,7 @@ namespace StrmAssistant.Tests
         [Fact]
         public void ForceReExtract_IsClearedOnlyAfterSuccess()
         {
-            var extract = ReadSource("StrmAssistant/ScheduledTask/ExtractMediaInfoTask.cs");
+            var extract = ReadSource("StrmAssistant/ScheduledTask/LiteExtractMediaInfoTask.cs");
             var catchup = ReadSource("StrmAssistant/Common/LibraryApi.cs");
 
             Assert.Contains("result == true && LibraryApi.IsForceReExtract", extract);

@@ -241,7 +241,7 @@ namespace StrmAssistant.Mod
         }
 
         private void PatchCacheTime() { if (_getEpisodeInfoAsync != null) PatchUnpatch(PatchTracker, true, _getEpisodeInfoAsync, transpiler: nameof(GetEpisodeInfoAsyncTranspiler)); }
-        private static TimeSpan GetEpisodeCacheTime() => (RefreshEpisodeTask.IsRunning || QueueManager.IsEpisodeRefreshProcessTaskRunning) ? TimeSpan.Zero : MetadataApi.DefaultCacheTime;
+        private static TimeSpan GetEpisodeCacheTime() => (LiteRefreshEpisodeTask.IsRunning || QueueManager.IsEpisodeRefreshProcessTaskRunning) ? TimeSpan.Zero : MetadataApi.DefaultCacheTime;
         [HarmonyTranspiler]
         private static IEnumerable<CodeInstruction> GetEpisodeInfoAsyncTranspiler(IEnumerable<CodeInstruction> ins, ILGenerator gen) {
             var cm = new CodeMatcher(ins, gen);
