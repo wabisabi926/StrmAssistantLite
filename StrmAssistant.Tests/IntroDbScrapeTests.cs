@@ -171,7 +171,7 @@ namespace StrmAssistant.Tests
         {
             var providers = IntroDbApi.ParseUnifiedProviders(string.Empty);
 
-            Assert.Equal(new[] { "Todb", "IntroDb", "Tidb" }, providers);
+            Assert.Equal(new[] { "IntroDb", "Todb", "Tidb" }, providers);
         }
 
         [Fact]

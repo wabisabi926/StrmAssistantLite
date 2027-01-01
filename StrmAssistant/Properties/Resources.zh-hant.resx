@@ -1343,7 +1343,7 @@
     <value>啟用線上刮削</value>
   </data>
   <data name="IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_" xml:space="preserve">
-    <value>從 TODB / IntroDB / TheIntroDB 抓取片頭片尾標記（只補缺失，不覆蓋原生偵測或播放探測已有標記）。預設關閉。</value>
+    <value>從 TheOtherDB、IntroDB、TheIntroDB 補齊缺失標記。預設關閉。</value>
   </data>
   <data name="IntroSkipOptions_Group_IntroCreditsDetection" xml:space="preserve">
     <value>片頭與片尾偵測</value>
@@ -1445,13 +1445,13 @@
     <value>讓 Emby 原生片頭/片尾偵測也能處理 STRM（.strm）項目；偵測與排程仍由 Emby 原生工作執行，片尾偵測需在媒體庫設定中開啟。預設開啟。</value>
   </data>
   <data name="IntroSkipOptions_TodbApiKey_Todb_API_Key" xml:space="preserve">
-    <value>TODB API Key</value>
+    <value>TheOtherDB API Key</value>
   </data>
   <data name="IntroSkipOptions_TodbApiKey_Description" xml:space="preserve">
-    <value>可選。以 Bearer 方式傳送給 TheOtherDB 播放介面，用於提高呼叫限額。預設留空。</value>
+    <value>TheOtherDB（TODB）的 Key，按 TMDb ID 查詢；留空使用公共限額。</value>
   </data>
   <data name="IntroSkipOptions_UnifiedIntroDbProviders_Description" xml:space="preserve">
-    <value>查詢順序（可選 Todb, IntroDb, Tidb）。第一個同時提供片頭與片尾的來源會被整條採用；都沒有完整資料時才按欄位互補。留空 = Todb,IntroDb,Tidb（電影始終先查 TheIntroDB）。</value>
+    <value>查詢順序。第一個同時提供片頭與片尾的來源會整條採用；都沒有完整資料時才按欄位互補。留空 = IntroDb,Todb,Tidb（電影始終先查 TheIntroDB）。國內內容建議把 Todb 排前，如 Todb,Tidb,IntroDb。</value>
   </data>
   <data name="PluginUpdate_Notify_Updated" xml:space="preserve">
     <value>神醫助手 Lite 已更新到 {0}，請重啟 Emby 生效。</value>

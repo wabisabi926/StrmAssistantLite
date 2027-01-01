@@ -63,7 +63,7 @@ namespace StrmAssistant.Common
         internal const long TodbVersionToleranceSeconds = 90;
         internal const double TodbVersionToleranceRatio = 0.05;
 
-        private const string DefaultProviderList = "Todb,IntroDb,Tidb";
+        private const string DefaultProviderList = "IntroDb,Todb,Tidb";
 
         // 独立走 System.Net.Http：Emby 的 IHttpClient 对非 2xx 直接抛 HttpException，
         // 既不返回 HttpResponseMessage 也不带响应体，读不到 404 的 code。
@@ -404,9 +404,10 @@ namespace StrmAssistant.Common
         }
 
         /// <summary>
-        /// 解析配置的源顺序。空配置才用默认值；不再偷偷补上未配置的源（允许真正的单源）。
-        /// 默认顺序为 Todb,IntroDb,Tidb。
-        /// 兼容 Plus 时代默认值 "IntroDb,Tidb"：该组合补上 TODB，避免老配置看不到新源。
+        /// 解析配置的源顺序。空配置用默认值 IntroDb,Todb,Tidb；不再偷偷补上未配置的源（允许真正的单源）。
+        /// 历史默认值（"IntroDb,Tidb"、"IntroDb,Tidb,Todb"、"Todb,IntroDb,Tidb"）解析时归一到当前默认；
+        /// 其它自定义顺序保持不变。注意：想 Todb 优先请设 "Todb,Tidb,IntroDb"，
+        /// "Todb,IntroDb,Tidb" 已被视为旧默认（Lite 1.0.0.2–1.0.0.6 默认值），会被归一到 IntroDb 先。
         /// </summary>
         internal static List<string> ParseUnifiedProviders(string raw)
         {
@@ -423,18 +424,21 @@ namespace StrmAssistant.Common
 
             if (list.Count == 0)
             {
-                list.Add("Todb");
-                list.Add("IntroDb");
-                list.Add("Tidb");
-                return list;
+                return DefaultProviderList.Split(',').ToList();
             }
 
-            // 旧默认 "IntroDb,Tidb" 归一为含 TODB 的新默认
-            if (list.Count == 2 &&
-                list.Contains("IntroDb", StringComparer.OrdinalIgnoreCase) &&
-                list.Contains("Tidb", StringComparer.OrdinalIgnoreCase))
+            // 旧默认统一归一到当前默认（IntroDb,Todb,Tidb）：
+            //   IntroDb,Tidb       —— Plus 时代默认
+            //   IntroDb,Tidb,Todb  —— Plus 4.0.3–4.0.4 默认
+            //   Todb,IntroDb,Tidb  —— Lite 1.0.0.2–1.0.0.6 默认
+            var isLegacyDefault =
+                (list.Count == 2 && list[0] == "IntroDb" && list[1] == "Tidb") ||
+                (list.Count == 3 && list[0] == "IntroDb" && list[1] == "Tidb" && list[2] == "Todb") ||
+                (list.Count == 3 && list[0] == "Todb" && list[1] == "IntroDb" && list[2] == "Tidb");
+
+            if (isLegacyDefault)
             {
-                list.Insert(0, "Todb");
+                return DefaultProviderList.Split(',').ToList();
             }
 
             return list;
@@ -442,7 +446,7 @@ namespace StrmAssistant.Common
 
         /// <summary>
         /// 电影把 TheIntroDB 提到最前：它支持 duration_ms 版本匹配，混源错位风险也集中在电影。
-        /// 剧集保持配置顺序（默认 TODB 先，国内内容命中更高、延迟更低）。
+        /// 剧集保持配置顺序（默认 IntroDb 先、Todb 次之；国内内容可在设置里把 Todb 提前，如 Todb,Tidb,IntroDb）。
         /// </summary>
         internal static List<string> OrderProviders(List<string> providers, bool isMovie)
         {

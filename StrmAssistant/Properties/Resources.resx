@@ -1430,7 +1430,7 @@
     <value>Enable Online Scraping</value>
   </data>
   <data name="IntroSkipOptions_EnableIntroDbScrape_Scrape_intro_credits_markers_from_TheIntroDB_when_refreshing_series_or_movies__fill_missing_only__Default_is_OFF_" xml:space="preserve">
-    <value>Fetch missing intro and credits markers from TODB / IntroDB / TheIntroDB during scraping or refresh (fill missing only; existing markers from native detection or playback probing are kept). Default is OFF.</value>
+    <value>Fill missing markers from TheOtherDB, IntroDB and TheIntroDB. Default is off.</value>
   </data>
   <data name="IntroSkipOptions_Group_IntroCreditsDetection" xml:space="preserve">
     <value>Intro &amp; Credits Detection</value>
@@ -1532,13 +1532,13 @@
     <value>Allows Emby's native intro and credits detection to process STRM (.strm) items. Detection and scheduling still run through Emby's native tasks; credits detection must also be enabled in the library settings. Default is on.</value>
   </data>
   <data name="IntroSkipOptions_TodbApiKey_Todb_API_Key" xml:space="preserve">
-    <value>TODB API Key</value>
+    <value>TheOtherDB API Key</value>
   </data>
   <data name="IntroSkipOptions_TodbApiKey_Description" xml:space="preserve">
-    <value>Optional. Sent via Bearer auth to the TheOtherDB playback API to raise rate limits. Default is empty.</value>
+    <value>TheOtherDB (TODB) API key. Lookups use TMDb ID; leave empty for the public limit.</value>
   </data>
   <data name="IntroSkipOptions_UnifiedIntroDbProviders_Description" xml:space="preserve">
-    <value>Lookup order (Todb, IntroDb, Tidb). The first source that provides both intro and credits is adopted whole; otherwise missing fields are merged across sources. Blank = Todb,IntroDb,Tidb (movies always try TheIntroDB first).</value>
+    <value>Query order. The first source that returns both intro and credits is used as a whole; if none is complete, fields are merged. Empty = IntroDb,Todb,Tidb (movies always try TheIntroDB first). For Chinese content, consider putting Todb first, e.g. Todb,Tidb,IntroDb.</value>
   </data>
   <data name="PluginUpdate_Notify_Updated" xml:space="preserve">
     <value>StrmAssistant Lite has been updated to {0}. Restart Emby to apply.</value>

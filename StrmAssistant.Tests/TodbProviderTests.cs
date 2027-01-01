@@ -40,16 +40,29 @@ namespace StrmAssistant.Tests
         [Fact]
         public void ParseUnifiedProviders_DefaultIncludesTodb()
         {
-            Assert.Equal(new[] { "Todb", "IntroDb", "Tidb" }, IntroDbApi.ParseUnifiedProviders(null));
-            Assert.Equal(new[] { "Todb", "IntroDb", "Tidb" }, IntroDbApi.ParseUnifiedProviders(" "));
+            Assert.Equal(new[] { "IntroDb", "Todb", "Tidb" }, IntroDbApi.ParseUnifiedProviders(null));
+            Assert.Equal(new[] { "IntroDb", "Todb", "Tidb" }, IntroDbApi.ParseUnifiedProviders(" "));
+        }
+
+        [Theory]
+        [InlineData("IntroDb,Tidb")]
+        [InlineData("IntroDb,Tidb,Todb")]
+        [InlineData("Todb,IntroDb,Tidb")]
+        [InlineData("introdb, TIDB, todb")]
+        public void ParseUnifiedProviders_LegacyDefaultsNormalizeToDefault(string raw)
+        {
+            var list = IntroDbApi.ParseUnifiedProviders(raw);
+
+            Assert.Equal(new[] { "IntroDb", "Todb", "Tidb" }, list);
         }
 
         [Fact]
-        public void ParseUnifiedProviders_LegacyDefaultUpgraded()
+        public void ParseUnifiedProviders_KeepsCustomOrder()
         {
-            var list = IntroDbApi.ParseUnifiedProviders("IntroDb,Tidb");
-
-            Assert.Equal(new[] { "Todb", "IntroDb", "Tidb" }, list);
+            Assert.Equal(new[] { "Todb", "Tidb", "IntroDb" },
+                IntroDbApi.ParseUnifiedProviders("Todb,Tidb,IntroDb"));
+            Assert.Equal(new[] { "IntroDb", "Todb", "Tidb" },
+                IntroDbApi.ParseUnifiedProviders("IntroDb,Todb,Tidb"));
         }
 
         [Fact]
@@ -57,8 +70,8 @@ namespace StrmAssistant.Tests
         {
             var providers = IntroDbApi.ParseUnifiedProviders(string.Empty);
 
-            Assert.Equal(new[] { "Tidb", "Todb", "IntroDb" }, IntroDbApi.OrderProviders(providers, true));
-            Assert.Equal(new[] { "Todb", "IntroDb", "Tidb" }, IntroDbApi.OrderProviders(providers, false));
+            Assert.Equal(new[] { "Tidb", "IntroDb", "Todb" }, IntroDbApi.OrderProviders(providers, true));
+            Assert.Equal(new[] { "IntroDb", "Todb", "Tidb" }, IntroDbApi.OrderProviders(providers, false));
         }
 
         [Fact]

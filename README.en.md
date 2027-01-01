@@ -18,7 +18,7 @@ A trimmed fork of the community edition of StrmAssistant, cut down from StrmAssi
 
 | Item | Value |
 |---|---|
-| Plugin Version | **1.0.0.6** |
+| Plugin Version | **1.0.0.7** |
 | Minimum Emby Version | **4.11.0.28** (refuses to load below this) |
 | Target Framework | .NET 6.0 |
 | Architecture | x64 (tested on a real server) / ARM64 (NAS basic deployment passed) |
@@ -38,16 +38,12 @@ Lite removes the following branches from Plus 4.0.1.11, along with their setting
 - **Config export/import and the common-task shortcut group**: two redundant entry points removed from the settings page.
 - **Legacy version tiers**: no 4.9 / 4.10 adaptation paths; a single 4.11.0.28 baseline.
 
-## What's new in 1.0.0.6
+## What's new in 1.0.0.7
 
-🐛 Fixed
+🔄 Changed
 
-- The "Check Plugin Updates" scheduled task updates automatically again: downloads, verifies and replaces the plugin DLL, keeping one old backup; falls back to notify-only when a newer Emby is required, the GitHub API is rate-limited, or download/replace fails
-- All 11 scheduled tasks now use Lite-specific type names (`LiteXxxTask`) and keys (`StrmAssistantLiteXxxTask`), so they no longer share task ids with Plus when both plugins run on the same server
-
-📝 Notes
-
-- After upgrading, scheduled tasks appear under new ids; customized triggers (run times) are reset to defaults
+- Default scrape source order is now `IntroDb,Todb,Tidb` (was `Todb,IntroDb,Tidb`): legacy defaults (`IntroDb,Tidb`, `IntroDb,Tidb,Todb`, `Todb,IntroDb,Tidb`) normalize to the new default while custom orders are kept; to prefer TODB first use `Todb,Tidb,IntroDb`
+- TheOtherDB wording unified: scraping description now reads "Fill missing markers from TheOtherDB, IntroDB and TheIntroDB"; key label is `TheOtherDB API Key` with "lookups use TMDb ID; leave empty for the public limit"
 
 ## Features
 
@@ -196,7 +192,7 @@ The plugin adapts dynamically: it detects the Emby version at startup, prefers H
 
 ### Method 1: GitHub Actions
 
-- **Automatic on tag push**: `git push origin v1.0.0.6` builds and publishes that version (the tag name is validated against the project version)
+- **Automatic on tag push**: `git push origin v1.0.0.7` builds and publishes that version (the tag name is validated against the project version)
 - **Manually**: open the Actions tab, choose `Build Plugin`, then click `Run workflow`
 
 When done, download `StrmAssistantLite_v<version>.dll` for the matching tag from [Releases](https://github.com/wabisabi926/StrmAssistantLite/releases), rename it to `StrmAssistantLite.dll` and overwrite `config/plugins/StrmAssistantLite.dll`, then restart Emby.

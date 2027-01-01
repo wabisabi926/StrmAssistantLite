@@ -18,7 +18,7 @@
 
 | 项目 | 说明 |
 |---|---|
-| 插件版本 | **1.0.0.6** |
+| 插件版本 | **1.0.0.7** |
 | 最低 Emby 版本 | **4.11.0.28**（低于此版本拒绝加载） |
 | 目标框架 | .NET 6.0 |
 | 架构 | x64（实机验证）/ ARM64（NAS 基础部署通过） |
@@ -38,16 +38,12 @@ Lite 在 Plus 4.0.1.11 基础上移除了以下支线，配置项、计划任务
 - **配置导入导出与常用任务快捷入口**：设置页不再提供这两处重复入口。
 - **低版本兼容分层**：不再保留 4.9 / 4.10 适配路径，只维护 4.11.0.28 单一基线。
 
-## 本版本变更（1.0.0.6）
+## 本版本变更（1.0.0.7）
 
-🐛 修复
+🔄 调整
 
-- 计划任务「检查插件更新」恢复自动更新：发现新版本时自动下载、校验并替换插件 DLL，只保留一份旧版备份；新版本要求更高的 Emby、GitHub API 限流无法校验或下载/替换失败时只通知不替换
-- 全部 11 个计划任务改用 Lite 专属类型名（`LiteXxxTask`）与专属 Key（`StrmAssistantLiteXxxTask`），避免与 Plus 同机并存时任务 Id 冲突、互相顶替
-
-📝 说明
-
-- 升级后计划任务以新 Id 出现，已自定义的触发器（执行时间）会重置为默认
+- 在线刮削默认数据源顺序改为 `IntroDb,Todb,Tidb`（原 `Todb,IntroDb,Tidb`）：旧默认（`IntroDb,Tidb`、`IntroDb,Tidb,Todb`、`Todb,IntroDb,Tidb`）解析时自动归一为新默认，自定义顺序不变；想让 Todb 优先请填 `Todb,Tidb,IntroDb`
+- 统一 TheOtherDB 文案：启用刮削说明改为「从 TheOtherDB、IntroDB、TheIntroDB 补齐缺失标记」；密钥名改为 `TheOtherDB API Key`，说明为「按 TMDb ID 查询；留空使用公共限额」
 
 ## 功能特性
 
@@ -196,7 +192,7 @@ Kodi 限制：
 
 ### 方式一：GitHub Actions
 
-- **推送标签自动构建**：`git push origin v1.0.0.6` 即自动构建并发布（会校验标签名与工程版本号一致）
+- **推送标签自动构建**：`git push origin v1.0.0.7` 即自动构建并发布（会校验标签名与工程版本号一致）
 - **手动触发**：在 GitHub 仓库的 Actions 页面选择 `Build Plugin`，点击 `Run workflow` 执行
 
 构建完成后从 [Releases](https://github.com/wabisabi926/StrmAssistantLite/releases) 下载对应 tag 的 `StrmAssistantLite_v<版本>.dll`，重命名为 `StrmAssistantLite.dll` 覆盖到 `config/plugins/StrmAssistantLite.dll` 后重启 Emby。

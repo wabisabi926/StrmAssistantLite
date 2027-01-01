@@ -190,7 +190,7 @@ namespace StrmAssistant.Tests
             Assert.True(options.Fingerprint.UnlockIntroSkip);
             Assert.Contains(groups.First(g => g.Name == "Scrape").EditorItems,
                 i => NameOrId(i, "TodbApiKey"));
-            Assert.Contains("Todb,IntroDb,Tidb", options.Scrape.UnifiedIntroDbProviders);
+            Assert.Contains("IntroDb,Todb,Tidb", options.Scrape.UnifiedIntroDbProviders);
         }
 
         [Fact]

@@ -6,6 +6,11 @@
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 
+## ✅ StrmAssistantLite 1.0.0.7 已完成（2027-01-01）
+
+- 对齐 Plus 4.0.4.1：在线刮削默认源顺序改为 `IntroDb,Todb,Tidb`；旧默认 `IntroDb,Tidb` / `IntroDb,Tidb,Todb` / Lite 旧默认 `Todb,IntroDb,Tidb` 解析时归一到新默认，自定义顺序保持（`Todb,IntroDb,Tidb` 已被归一，想 Todb 优先请用 `Todb,Tidb,IntroDb`）。
+- 三语文案统一 TheOtherDB：启用刮削说明、`TheOtherDB API Key` 名称与说明、源顺序说明（新默认与国内建议示例）同步；单测 871 通过。
+
 ## ✅ StrmAssistantLite 1.0.0.6 已完成（2027-01-01）
 
 - 其余 10 个计划任务（豆瓣缓存、剧集刷新、媒体信息提取/持久化/恢复、多版本合并、音轨字幕语言、人物刷新、片头片尾刮削、社区评分统一）统一改为 Lite 专属类型 `LiteXxxTask` + 专属 Key `StrmAssistantLiteXxxTask`，消除与 Plus 同名任务共用任务 Id 的冲突；新增守卫测试（反射任务类型名 + 源码文件名/Key 前缀，共 867 通过）。

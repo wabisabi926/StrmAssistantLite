@@ -65,7 +65,7 @@ namespace StrmAssistant.Options
         [DisplayNameL("IntroSkipOptions_UnifiedIntroDbProviders_Unified_IntroDb_Providers", typeof(Resources))]
         [DescriptionL("IntroSkipOptions_UnifiedIntroDbProviders_Description", typeof(Resources))]
         [VisibleCondition(nameof(EnableIntroDbScrape), SimpleCondition.IsTrue)]
-        public string UnifiedIntroDbProviders { get; set; } = "Todb,IntroDb,Tidb";
+        public string UnifiedIntroDbProviders { get; set; } = "IntroDb,Todb,Tidb";
 
         public void Initialize(ILibraryManager libraryManager)
         {
