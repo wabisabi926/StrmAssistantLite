@@ -6,6 +6,10 @@
 
 约定：完成一项就删掉对应小节，并把行为变更写进 `CHANGELOG.md`。
 
+## ✅ StrmAssistantLite 1.0.0.9 已完成（2027-01-01）
+
+- 文档与构建完善：csproj 新增 `StrmAssistantDeploy=false`（`dotnet build -p:StrmAssistantDeploy=false` 不自动部署）；README/README.en 补片头片尾功能、第 6 个设置 Tab、任务表；MIGRATIONS 登记片头片尾配置与默认源顺序归一；CONTRIBUTING 修正构建命令并加计划任务命名约定；修正 CHANGELOG/ROADMAP 1.0.0.4 的过时描述。无运行时变化。
+
 ## ✅ StrmAssistantLite 1.0.0.8 已完成（2027-01-01）
 
 - 在 1.0.0.7（默认顺序对齐 Plus：`IntroDb,Todb,Tidb`，旧默认归一，TheOtherDB 三语文案统一）基础上，设置保存时把旧默认顺序写回新默认，避免设置页显示旧值而运行按新默认；单测 879 通过。
@@ -27,8 +31,7 @@
 
 ## ✅ StrmAssistantLite 1.0.0.4 已完成（2026-12-31）
 
-- 计划任务「检查插件更新」改用 Lite 专属 Key `StrmAssistantLitePluginUpdateTask`，修复与 Plus 同机并存时两者共用 `PluginUpdateTask`、后加载插件顶替任务的问题（实机复现：重启后 Lite 的「检查插件更新」变成 Plus 的「神医助手更新」）。
-- 已知遗留：其余 10 个任务 Key 与 Plus 仍重名（BuildDoubanCacheTask / EpisodeRefreshTask / MediaInfoExtractTask / MediaInfoPersistTask / MediaInfoRestoreTask / MergeMultiVersionTask / NormalizeTrackLanguageTask / RefreshPersonTask / ScrapeIntroDbTask / UnifyCommunityRatingTask），同机并存时同样可能被顶替，待统一改名。
+- 计划任务「检查插件更新」任务 Key 改为 Lite 专属 `StrmAssistantLitePluginUpdateTask`；实测仅改 Key 不足以区分任务 Id（Emby 任务 Id 由任务类型生成），完整修复见 1.0.0.5（更新任务类型名）与 1.0.0.6（其余 10 个任务统一改名）。
 
 ## ✅ StrmAssistantLite 1.0.0.3 已完成（2026-12-31）
 

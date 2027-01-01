@@ -18,7 +18,7 @@ A trimmed fork of the community edition of StrmAssistant, cut down from StrmAssi
 
 | Item | Value |
 |---|---|
-| Plugin Version | **1.0.0.8** |
+| Plugin Version | **1.0.0.9** |
 | Minimum Emby Version | **4.11.0.28** (refuses to load below this) |
 | Target Framework | .NET 6.0 |
 | Architecture | x64 (tested on a real server) / ARM64 (NAS basic deployment passed) |
@@ -38,12 +38,12 @@ Lite removes the following branches from Plus 4.0.1.11, along with their setting
 - **Config export/import and the common-task shortcut group**: two redundant entry points removed from the settings page.
 - **Legacy version tiers**: no 4.9 / 4.10 adaptation paths; a single 4.11.0.28 baseline.
 
-## What's new in 1.0.0.8
+## What's new in 1.0.0.9
 
-🔄 Changed
+📝 Docs & Build
 
-- Default scrape source order is now `IntroDb,Todb,Tidb` (was `Todb,IntroDb,Tidb`): legacy defaults (`IntroDb,Tidb`, `IntroDb,Tidb,Todb`, `Todb,IntroDb,Tidb`) normalize to the new default on lookup and are written back on save; custom orders are kept; to prefer TODB first use `Todb,Tidb,IntroDb`
-- TheOtherDB wording unified: scraping description now reads "Fill missing markers from TheOtherDB, IntroDB and TheIntroDB"; key label is `TheOtherDB API Key` with "lookups use TMDb ID; leave empty for the public limit"
+- Build script gains `-p:StrmAssistantDeploy=false` to explicitly disable auto-deploying local builds into Emby's plugins folder (an empty `-p:StrmAssistantPluginOutputDir=` still fell back to the default local folder)
+- Docs: README / README.en gain an "Intro & Credits" feature section, the 6th settings tab and the "Scrape Intro & Credits Markers" task; MIGRATIONS records the intro/credits config and default source-order normalization; CONTRIBUTING fixes the build command and adds the scheduled-task naming convention
 
 ## Features
 
@@ -114,6 +114,13 @@ Kodi limits:
 - **Library & sorting**: item count badges on library cards, block BoxSet auto-creation, natural sorting, enforced library order and its user-preference scope
 - **Search & logs**: hide the recommendations section on the search page, newest-first server logs
 
+### Intro & Credits
+
+- **STRM detection**: lets Emby's native intro/credits detection handle `.strm` items (default on; detection and scheduling still run through Emby's native tasks)
+- **Online scraping**: fills missing intro/credits markers (`#DB`) from TheOtherDB (TODB) / IntroDB / TheIntroDB via TMDb / IMDb / TVDB; default order `IntroDb,Todb,Tidb` (movies always try TheIntroDB first), the first source with both intro and credits is used whole; optional TODB playback key
+- **Playback skip**: skips intro/credits during playback based on markers (`#SA`); restores existing markers after metadata refresh
+- **Clear markers**: "Clear intro/credits markers" in settings or from the item context menu
+
 ### Playback & Safety
 
 - **Track language normalization**: fixes `und` tags on external audio / subtitles so Emby's own simplified/traditional preference actually applies (includes the "Normalize Track Language" task)
@@ -131,7 +138,7 @@ Kodi limits:
 
 ## Settings Page
 
-The plugin settings are organized into 5 tabs, with a **master switch** at the top (when off, patches are not loaded, events are not subscribed and queues are not initialized; restart required after changing):
+The plugin settings are organized into 6 tabs, with a **master switch** at the top (when off, patches are not loaded, events are not subscribed and queues are not initialized; restart required after changing):
 
 | Tab | Contents |
 |---|---|
@@ -139,6 +146,7 @@ The plugin settings are organized into 5 tabs, with a **master switch** at the t
 | Advanced Features | Multiple Versions (merge / display), Playback & Cleanup, Safety (dry run), Item Display, Library & Sorting, Search & Logs |
 | Media Info | Extraction Scope, Extraction Policy (auto catch-up / on demand), Persistence, ISO & HDR |
 | Metadata | Chinese metadata, community rating, Douban, poster & people, episode scraping & grouping, episode metadata refresh |
+| Intro & Credits | Intro/credits detection (STRM unlock), online scraping (TheOtherDB / IntroDB / TheIntroDB), playback detection, clear markers |
 | Network & API | Network & direct link, TMDb endpoint |
 
 ## Scheduled Tasks
@@ -153,6 +161,7 @@ The plugin settings are organized into 5 tabs, with a **master switch** at the t
 | Unify Community Rating | Align `CommunityRating` across the library for the selected source |
 | Refresh Episode Metadata | Refresh episode metadata by scope and lookback days |
 | Refresh People | Refresh people metadata and images |
+| Scrape Intro & Credits Markers | Fill missing intro/credits markers from TheOtherDB / IntroDB / TheIntroDB |
 | Normalize Track Language | Fix `und` language tags on external audio / subtitles |
 | Check Plugin Updates | Weekly check of this repository's Releases; downloads, verifies and replaces the plugin automatically (one old backup kept) |
 
@@ -192,7 +201,7 @@ The plugin adapts dynamically: it detects the Emby version at startup, prefers H
 
 ### Method 1: GitHub Actions
 
-- **Automatic on tag push**: `git push origin v1.0.0.8` builds and publishes that version (the tag name is validated against the project version)
+- **Automatic on tag push**: `git push origin v1.0.0.9` builds and publishes that version (the tag name is validated against the project version)
 - **Manually**: open the Actions tab, choose `Build Plugin`, then click `Run workflow`
 
 When done, download `StrmAssistantLite_v<version>.dll` for the matching tag from [Releases](https://github.com/wabisabi926/StrmAssistantLite/releases), rename it to `StrmAssistantLite.dll` and overwrite `config/plugins/StrmAssistantLite.dll`, then restart Emby.

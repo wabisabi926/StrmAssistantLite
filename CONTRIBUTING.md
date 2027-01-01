@@ -18,9 +18,9 @@
 
 ```bash
 # 安全构建：不自动部署到 Emby
-dotnet build StrmAssistant/StrmAssistant.csproj -c Release -p:StrmAssistantPluginOutputDir=
+dotnet build StrmAssistant/StrmAssistant.csproj -c Release -p:StrmAssistantDeploy=false
 
-# 需要部署时显式指定目标插件目录
+# 需要部署时显式指定目标插件目录（不指定时默认部署到本机 4.11 测试实例的 plugins 目录）
 dotnet build StrmAssistant/StrmAssistant.csproj -c Release -p:StrmAssistantPluginOutputDir=<plugins 目录>
 
 # 发布包：bin/Release/net6.0/StrmAssistantLite_v<版本>.dll
@@ -37,8 +37,17 @@ dotnet test StrmAssistant.Tests/StrmAssistant.Tests.csproj -c Release --no-build
    按 README 安装 Release 包时同样重命名为 `StrmAssistantLite.dll`。两种方式都不要同时保留多个可加载副本；
    版本化产物 `StrmAssistantLite_v<版本>.dll` 只用于 Release 资产。
 
+注意：`-p:StrmAssistantPluginOutputDir=` 传空**不能**关闭部署——在 Windows 上工程会回落到默认的
+本机 `D://下载//embyserver-win-x64-4.11//programdata//plugins`；不部署请用 `-p:StrmAssistantDeploy=false`。
+
 测试工程已在 `StrmAssistant.sln` 中，IDE 可直接构建与运行；CI 的 `Build Plugin` 也会在构建后执行 `dotnet test`，
 测试不通过不会进入发布步骤。
+
+## 计划任务命名约定
+
+- 新增或改名的计划任务类必须以 `Lite` 前缀命名（`LiteXxxTask`），任务的 `Key` 必须以 `StrmAssistantLite` 开头。
+- 原因：Emby 计划任务 Id 由**任务类型**生成；与 Plus 同名同命名空间的任务类会共用任务 Id，两个插件同机并存时会互相顶替。
+  `ScheduledTaskNamingTests` 守卫类型名、文件名与 Key 前缀；改任务名时同步更新测试中引用的文件路径。
 
 ## 配置迁移
 

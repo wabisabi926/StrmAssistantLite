@@ -3,7 +3,7 @@
 本文约束设置结构变更、旧配置兼容与迁移代码的退场规则。目标是：用户升级不丢设置，同时不让迁移代码无限累积。
 
 - 当前配置结构：schema v1。
-- 配置前缀：`StrmAssistantLite`（`StrmAssistantLite.json`、`StrmAssistantLite_MediaInfoExtractOptions.json`、`StrmAssistantLite_MetadataEnhanceOptions.json`、`StrmAssistantLite_ExperienceEnhanceOptions.json`、`StrmAssistantLite_NetworkProxyOptions.json`）。
+- 配置前缀：`StrmAssistantLite`（`StrmAssistantLite.json`、`StrmAssistantLite_MediaInfoExtractOptions.json`、`StrmAssistantLite_MetadataEnhanceOptions.json`、`StrmAssistantLite_ExperienceEnhanceOptions.json`、`StrmAssistantLite_NetworkProxyOptions.json`、`StrmAssistantLite_IntroSkipOptions.json`）。
 - 与 StrmAssistantPlus 的 `StrmAssistant*.json` 完全分离：**Lite 不存在从 Plus 配置升级的路径**，首次启用即按当前结构写入新文件；从 Plus 切换过来需要在新前缀下重新配置。
 - 兼容基线：只支持 Emby 4.11.0.28 及以上，不保留 4.9 / 4.10 的配置分支。
 
@@ -18,6 +18,18 @@
 7. **新增可选字段不视为需要迁移的结构变更**：只加字段、不搬路径，保持 schema v1，不写迁移；旧配置缺字段时使用默认值。只有移动、重命名或改变旧字段语义才升级 schema 并写迁移。
 8. **删除可选字段或整组设置同样不升级 schema**：旧配置 JSON 中的残留字段反序列化时被忽略。Lite 中如 `DoubanAssistOptions.DoubanAccessToken`、`PluginOptions.ScheduledTasks`（常用任务）、`DirectLinkOptions.EnableMultichannelAudioCompatibility`、社区评分来源枚举的 `Douban` 值都属于这一类，无需迁移。已移除的枚举值在加载时由 `MetadataEnhanceOptionsStore.NormalizeDeprecatedValues()` 降级为「不干预」并写回，日志留一条警告。
 
+## 默认值与语义归一（不升 schema，不写迁移代码）
+
+以下变更只是默认值或取值归一：旧值在解析时（必要时保存时）自动归一，不改变配置结构，无需升级 schema。
+
+| 引入版本 | 配置项 | 处理 |
+|---|---|---|
+| 1.0.0.2 | `StrmAssistantLite_NetworkProxyOptions.json` 的 `ScrapeProxyWhitelist` | 旧默认（仅 TMDb / TVDB）解析时升级为含 IntroDB / TheIntroDB / TheOtherDB 的新默认；自定义值不变 |
+| 1.0.0.7 / 1.0.0.8 | `StrmAssistantLite_IntroSkipOptions.json` 的 `Scrape.UnifiedIntroDbProviders` | 旧默认 `IntroDb,Tidb`、`IntroDb,Tidb,Todb`、`Todb,IntroDb,Tidb` 解析时归一到 `IntroDb,Todb,Tidb`，保存设置时写回；自定义顺序保持（想让 Todb 优先请用 `Todb,Tidb,IntroDb`） |
+| 1.0.0.5 / 1.0.0.6 | 计划任务 Id（非配置字段） | 任务类型与 Key 改 Lite 专属，Emby 任务 Id 随之变化；已自定义的触发器重置为默认、旧 Id 历史记录不再显示 |
+
+> 说明：1.0.0.5 / 1.0.0.6 之前 Lite 与 Plus 的计划任务类型同名，同机并存时会共用任务 Id 并互相顶替；此后 Lite 任务类型统一为 `LiteXxxTask`、Key 为 `StrmAssistantLiteXxxTask`。
+
 ## 已删除迁移（4.0.0.0，Plus 时期）
 
 | 迁移 | 范围 | 行数 |
@@ -30,7 +42,7 @@
 
 另外删除了插件级旧迁移：`MigrateLegacyOptionGroups`（GeneralOptions/ModOptions 拍平、分钟字段、配置迁移目录）与 `MigrateImageCaptureExcludeContainers`。合计约 1600 行迁移代码及对应测试。
 
-Lite 进一步删除了片头片尾、图像捕获与独占提取、元数据缓存等相关选项组，对应的 `IntroSkipOptionsMigration` 等迁移类已随功能一起不存在，不再登记。
+Lite 删除了图像捕获与独占提取、元数据缓存等相关选项组及对应迁移类。片头片尾自 1.0.0.2 起恢复，配置为独立文件 `StrmAssistantLite_IntroSkipOptions.json`（新结构，无旧布局迁移）。
 
 ## 从 Plus 迁移到 Lite
 

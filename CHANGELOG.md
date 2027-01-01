@@ -1,5 +1,12 @@
 # 更新日志 / Changelog
 
+## StrmAssistantLite v1.0.0.9（2027-01-01）
+
+📝 文档与构建
+
+- 构建脚本新增 `-p:StrmAssistantDeploy=false`，显式关闭本地构建自动部署到 Emby 插件目录（此前 `-p:StrmAssistantPluginOutputDir=` 传空仍会落到默认实机目录）
+- 补齐文档：README / README.en 增加「片头片尾」功能与第 6 个设置 Tab、任务表补「刮削片头片尾标记」；MIGRATIONS 登记片头片尾配置与默认源顺序归一；CONTRIBUTING 修正构建命令并补充计划任务命名约定
+
 ## StrmAssistantLite v1.0.0.8（2027-01-01）
 
 🔄 调整
@@ -33,7 +40,7 @@
 
 🐛 修复
 
-- 计划任务「检查插件更新」改用 Lite 专属任务 Key（`StrmAssistantLitePluginUpdateTask`）：与 Plus 同机并存时两者共用 `PluginUpdateTask`，Emby 按 Key 注册任务，后加载的插件会顶替该任务（实机出现重启后 Lite 的「检查插件更新」变成 Plus 的「神医助手更新」）
+- 计划任务「检查插件更新」任务 Key 改为 Lite 专属（`StrmAssistantLitePluginUpdateTask`）。注：Emby 任务 Id 实际由任务类型生成，仅改 Key 未能区分（实机仍出现两条同 Id 任务），完整修复见 1.0.0.5
 
 ## StrmAssistantLite v1.0.0.3（2026-12-31）
 
